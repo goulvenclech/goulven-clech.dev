@@ -13,7 +13,7 @@ import {
 	type Metrics,
 } from "./wellnessInputs"
 
-// Today's and yesterday's forms share the log page, so each labels its own fields.
+// Several days' forms share the log page, so each labels its own fields.
 let formCount = 0
 
 /** One value per metric; ties break on id, as the stats do. */

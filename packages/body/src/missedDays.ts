@@ -2,6 +2,7 @@ import { addDays } from "./dates"
 import { appendEntries, readLog } from "./logStore"
 import { planFor, planTitle } from "./program"
 import { LOG_SCHEMA_VERSION, type LogEntry, type SkippedEntry } from "./schemas"
+import { isAttendanceRecord, trackingStart } from "./stats"
 
 /**
  * One plan cycle: long enough for a device opened weekly to fill its holes,
@@ -21,21 +22,10 @@ export function missedDays(
 	log: readonly LogEntry[],
 	today: string,
 ): SkippedEntry[] {
-	// No wellness entry proves attendance: a weigh-in precedes a session that
-	// may still be abandoned.
+	const start = trackingStart(log)
+	if (start === null) return []
 	const recorded = new Set(
-		log
-			.filter(
-				(entry) =>
-					entry.kind === "strength" ||
-					entry.kind === "conditioning" ||
-					entry.kind === "skipped",
-			)
-			.map((entry) => entry.date),
-	)
-	if (recorded.size === 0) return []
-	const start = [...recorded].reduce((earliest, date) =>
-		date < earliest ? date : earliest,
+		log.filter(isAttendanceRecord).map((entry) => entry.date),
 	)
 
 	const missed: SkippedEntry[] = []

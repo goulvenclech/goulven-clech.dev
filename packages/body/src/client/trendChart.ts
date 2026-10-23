@@ -12,7 +12,7 @@ export function trendChart(
 	label: string,
 	bounds?: SparklineBounds,
 ): SVGSVGElement {
-	const { path, last } = sparkline(values, bounds)
+	const { path, bridges, last } = sparkline(values, bounds)
 
 	const svg = document.createElementNS(SVG_NS, "svg")
 	svg.setAttribute("viewBox", `0 0 ${SPARKLINE_WIDTH} ${SPARKLINE_HEIGHT}`)
@@ -28,6 +28,17 @@ export function trendChart(
 	line.setAttribute("stroke-linecap", "round")
 	line.setAttribute("stroke-linejoin", "round")
 	svg.append(line)
+
+	if (bridges) {
+		const dotted = document.createElementNS(SVG_NS, "path")
+		dotted.setAttribute("d", bridges)
+		dotted.setAttribute("fill", "none")
+		dotted.setAttribute("stroke", "currentColor")
+		dotted.setAttribute("stroke-width", "2")
+		dotted.setAttribute("stroke-linecap", "round")
+		dotted.setAttribute("stroke-dasharray", "1 5")
+		svg.append(dotted)
+	}
 
 	if (last) {
 		const dot = document.createElementNS(SVG_NS, "circle")

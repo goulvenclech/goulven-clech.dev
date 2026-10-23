@@ -16,6 +16,15 @@ describe("sparkline", () => {
 		expect(last).toEqual({ x: 282, y: 6 })
 	})
 
+	it("bridges each interior gap between the points either side", () => {
+		const { bridges } = sparkline([10, null, null, 20, 25, null, 30])
+		expect(bridges).toBe("M6.0 58.0 L144.0 32.0 M190.0 19.0 L282.0 6.0")
+	})
+
+	it("leaves leading and trailing gaps unbridged", () => {
+		expect(sparkline([null, 10, 20, null]).bridges).toBe("")
+	})
+
 	it("skips leading nulls without emitting a segment", () => {
 		const { path } = sparkline([null, 10, 20])
 		expect(path).toBe("M144.0 58.0 L282.0 6.0")
@@ -46,12 +55,17 @@ describe("sparkline", () => {
 	it("centres a single value", () => {
 		expect(sparkline([42])).toEqual({
 			path: "M144.0 32.0",
+			bridges: "",
 			last: { x: 144, y: 32 },
 		})
 	})
 
 	it("returns an empty path and no last point when all values are null", () => {
-		expect(sparkline([null, null])).toEqual({ path: "", last: null })
+		expect(sparkline([null, null])).toEqual({
+			path: "",
+			bridges: "",
+			last: null,
+		})
 	})
 })
 

@@ -9,6 +9,7 @@ function view(overrides: Partial<StatsView>): StatsView {
 	return {
 		site: SITE,
 		attendance: { done: 12, planned: 14, ratio: 12 / 14 },
+		strength: { weeks: [], done: 0, tracked: 0, since: null },
 		sleep: emptyTrend,
 		steps: emptyTrend,
 		weight: { latest: null, points: [] },
@@ -38,6 +39,39 @@ describe("renderStatsMd", () => {
 	it("renders adherence as a percentage over scheduled sessions", () => {
 		expect(renderStatsMd(view({}))).toContain(
 			"86% — 12 of the last 14 scheduled sessions.",
+		)
+	})
+
+	it("names the missed strength days, and when tracking began", () => {
+		const strength = {
+			weeks: [
+				[
+					{ date: "2026-08-03", mark: "untracked" as const },
+					{ date: "2026-08-07", mark: "missed" as const },
+				],
+				[
+					{ date: "2026-08-10", mark: "done" as const },
+					{ date: "2026-08-14", mark: "upcoming" as const },
+				],
+			],
+			done: 1,
+			tracked: 2,
+			since: "2026-08-07",
+		}
+		expect(renderStatsMd(view({ strength }))).toContain(
+			"Strength: 1 of 2 scheduled strength sessions since 2026-08-07. Missed: 2026-08-07.",
+		)
+	})
+
+	it("counts over the whole window once tracking predates it", () => {
+		const strength = {
+			weeks: [[{ date: "2026-08-10", mark: "done" as const }]],
+			done: 1,
+			tracked: 1,
+			since: null,
+		}
+		expect(renderStatsMd(view({ strength }))).toContain(
+			"Strength: 1 of the last 1 scheduled strength sessions. Missed: none.",
 		)
 	})
 

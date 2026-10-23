@@ -5,20 +5,24 @@ import { EXERCISES, WEEKLY_PLAN } from "../program"
 import type { LogEntry } from "../schemas"
 import { spanningBounds, type SparklineBounds } from "../sparkline"
 import {
+	STRENGTH_WEEKS,
 	TREND_WEEKS,
 	WELLNESS_DAYS,
 	adherence,
 	dailyWellnessTrend,
 	oneRepMaxTrends,
 	roundKg,
+	strengthAttendance,
 	weeklyTonnage,
 	weightTrend,
 	type DailyTrend,
 	type OneRepMaxTrend,
+	type SessionMark,
+	type StrengthAttendance,
 	type WeeklyPoint,
 	type WeightTrend,
 } from "../stats"
-import { el, storageErrorNote } from "./dom"
+import { el, storageErrorNote, type Child } from "./dom"
 import { sync } from "./sync"
 import { trendChart } from "./trendChart"
 
@@ -48,6 +52,7 @@ export async function renderStats(
 		})
 
 	const attendance = adherence(log, WEEKLY_PLAN, today)
+	const strength = strengthAttendance(log, WEEKLY_PLAN, today)
 	const trends = oneRepMaxTrends(log, EXERCISES, today)
 	const tonnage = weeklyTonnage(log, EXERCISES, today)
 	const sleep = dailyWellnessTrend(log, "sleepHours", today)
@@ -56,14 +61,17 @@ export async function renderStats(
 
 	root.replaceChildren(
 		el("h2", {}, ["Adherence"]),
-		el("section", { class: "panel numeric" }, [
-			el("p", { class: "text-5xl font-black" }, [
-				String(Math.round(attendance.ratio * 100)),
-				el("span", { class: "text-2xl" }, ["%"]),
+		el("div", { class: "grid auto-rows-fr gap-3" }, [
+			el("section", { class: "panel numeric" }, [
+				el("p", { class: "text-5xl font-black" }, [
+					String(Math.round(attendance.ratio * 100)),
+					el("span", { class: "text-2xl" }, ["%"]),
+				]),
+				el("p", { class: `${MUTED} mt-2 text-sm font-bold` }, [
+					`${attendance.done} of the last ${attendance.planned} scheduled sessions`,
+				]),
 			]),
-			el("p", { class: `${MUTED} mt-2 text-sm font-bold` }, [
-				`${attendance.done} of the last ${attendance.planned} scheduled sessions`,
-			]),
+			strengthPanel(strength),
 		]),
 
 		el("h2", {}, ["Wellness"]),
@@ -98,6 +106,64 @@ export async function renderStats(
 
 		el("h2", {}, ["Weekly tonnage"]),
 		el("section", { class: "panel numeric space-y-2" }, tonnageBars(tonnage)),
+	)
+}
+
+const MARK_CLASS: Record<SessionMark, string> = {
+	done: "bg-primary",
+	missed: "ring-muted-light dark:ring-muted-dark ring-[1.5px] ring-inset",
+	untracked: "bg-body-light dark:bg-body-dark",
+	upcoming: "bg-body-light dark:bg-body-dark",
+}
+
+function strengthCaption({
+	done,
+	tracked,
+	since,
+}: StrengthAttendance): Child[] {
+	if (tracked === 0) return ["No strength sessions tracked yet."]
+	const count = el(
+		"span",
+		{ class: "text-font-light dark:text-font-dark font-black" },
+		[`${done} of ${since === null ? `the last ${tracked}` : tracked}`],
+	)
+	return since === null
+		? [count, " strength sessions"]
+		: [
+				count,
+				" strength sessions since ",
+				el("span", { class: "whitespace-nowrap" }, [formatDayShort(since)]),
+			]
+}
+
+function strengthPanel(strength: StrengthAttendance): HTMLElement {
+	const days = strength.weeks[0]?.length ?? 0
+	const missed = strength.tracked - strength.done
+	return el(
+		"section",
+		{ class: "panel numeric flex flex-col justify-between gap-3" },
+		[
+			el(
+				"div",
+				{
+					class: "grid grid-flow-col gap-[3px]",
+					style: `grid-template-columns: repeat(${strength.weeks.length}, minmax(0, 1fr)); grid-template-rows: repeat(${days}, auto)`,
+					role: "img",
+					"aria-label": `Scheduled strength sessions over the last ${STRENGTH_WEEKS} weeks: ${strength.done} done, ${missed} missed`,
+				},
+				strength.weeks.flat().map((slot) =>
+					el("div", {
+						class: `aspect-square rounded-[3px] ${MARK_CLASS[slot.mark]}`,
+						title: `${formatDayShort(slot.date)} — ${slot.mark}`,
+					}),
+				),
+			),
+			el(
+				"p",
+				{ class: `${MUTED} text-sm font-bold` },
+				strengthCaption(strength),
+			),
+		],
 	)
 }
 

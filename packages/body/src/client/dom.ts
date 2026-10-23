@@ -1,4 +1,4 @@
-type Child = Node | string
+export type Child = Node | string
 
 export function el<K extends keyof HTMLElementTagNameMap>(
 	tag: K,

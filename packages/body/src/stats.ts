@@ -228,3 +228,92 @@ export function adherence(
 	const done = attended.size
 	return { done, planned, ratio: planned === 0 ? 0 : done / planned }
 }
+
+export const STRENGTH_WEEKS = 26
+
+/** "untracked" predates the log; "upcoming" is not settled yet. */
+export type SessionMark = "done" | "missed" | "untracked" | "upcoming"
+
+export interface StrengthSlot {
+	date: string
+	mark: SessionMark
+}
+
+export interface StrengthAttendance {
+	/** Oldest week first; each holds its strength days in plan order. */
+	weeks: StrengthSlot[][]
+	done: number
+	tracked: number
+	/** The first tracked day when the log starts inside the window, else null. */
+	since: string | null
+}
+
+/** A weigh-in proves nothing: it precedes a session that may be abandoned. */
+export const isAttendanceRecord = (entry: LogEntry): boolean =>
+	entry.kind === "strength" ||
+	entry.kind === "conditioning" ||
+	entry.kind === "skipped"
+
+/** Days before the log's first record were never there to be missed. */
+export function trackingStart(log: readonly LogEntry[]): string | null {
+	return log
+		.filter(isAttendanceRecord)
+		.reduce<string | null>(
+			(earliest, entry) =>
+				earliest === null || entry.date < earliest ? entry.date : earliest,
+			null,
+		)
+}
+
+/**
+ * Only a strength session fills a slot: conditioning on that day still misses
+ * it. Today stays upcoming until attended or declared skipped. Slots follow
+ * the current plan, so moving a strength day re-scores the whole window.
+ */
+export function strengthAttendance(
+	log: readonly LogEntry[],
+	plan: WeeklyPlan,
+	today: string,
+	weeks = STRENGTH_WEEKS,
+): StrengthAttendance {
+	const strengthDays = plan.flatMap((day, weekday) =>
+		day.kind === "strength" ? [weekday] : [],
+	)
+	const attended = new Set(
+		log.filter((entry) => entry.kind === "strength").map((entry) => entry.date),
+	)
+	const skipped = new Set(
+		log.filter((entry) => entry.kind === "skipped").map((entry) => entry.date),
+	)
+	const start = trackingStart(log)
+
+	const markOf = (date: string): SessionMark => {
+		if (start === null || date < start) return "untracked"
+		if (attended.has(date)) return "done"
+		if (date < today || (date === today && skipped.has(date))) return "missed"
+		return "upcoming"
+	}
+
+	const monday = addDays(today, -weekdayOf(today))
+	const grid = Array.from({ length: weeks }, (_, index) => {
+		const weekStart = addDays(monday, -7 * (weeks - 1 - index))
+		return strengthDays.map((weekday) => {
+			const date = addDays(weekStart, weekday)
+			return { date, mark: markOf(date) }
+		})
+	})
+
+	const slots = grid.flat()
+	const done = slots.filter((slot) => slot.mark === "done").length
+	const tracked = done + slots.filter((slot) => slot.mark === "missed").length
+	const startsInside = slots.some((slot) => slot.mark === "untracked")
+	const firstTracked = slots.find(
+		(slot) => slot.mark === "done" || slot.mark === "missed",
+	)
+	return {
+		weeks: grid,
+		done,
+		tracked,
+		since: startsInside ? (firstTracked?.date ?? null) : null,
+	}
+}

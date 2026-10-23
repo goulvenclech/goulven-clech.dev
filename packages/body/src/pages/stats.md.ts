@@ -8,11 +8,13 @@ import {
 	dailyWellnessTrend,
 	oneRepMaxTrends,
 	roundKg,
+	strengthAttendance,
 	weeklyTonnage,
 	weightTrend,
 	type Adherence,
 	type DailyTrend,
 	type OneRepMaxTrend,
+	type StrengthAttendance,
 	type WeeklyPoint,
 	type WeightTrend,
 } from "../stats"
@@ -22,6 +24,7 @@ export const prerender = false
 export interface StatsView {
 	site: string
 	attendance: Adherence
+	strength: StrengthAttendance
 	sleep: DailyTrend
 	steps: DailyTrend
 	weight: WeightTrend
@@ -54,6 +57,17 @@ function wellnessLine(
 	)}`
 }
 
+function strengthLine({ weeks, done, tracked, since }: StrengthAttendance) {
+	if (tracked === 0) return "Strength: No strength sessions tracked yet."
+	const missed = weeks
+		.flat()
+		.filter((slot) => slot.mark === "missed")
+		.map((slot) => slot.date)
+	const span = since === null ? `the last ${tracked}` : String(tracked)
+	const from = since === null ? "" : ` since ${since}`
+	return `Strength: ${done} of ${span} scheduled strength sessions${from}. Missed: ${missed.length === 0 ? "none" : missed.join(", ")}.`
+}
+
 function weightLine(trend: WeightTrend): string {
 	if (trend.latest === null) return "- Weight: No weight logged yet."
 	const first = trend.points[0].week
@@ -77,7 +91,8 @@ function trendLine(trend: OneRepMaxTrend): string {
 }
 
 export function renderStatsMd(view: StatsView): string {
-	const { site, attendance, sleep, steps, weight, trends, tonnage } = view
+	const { site, attendance, strength, sleep, steps, weight, trends, tonnage } =
+		view
 
 	const tonnageLine = `Total kg per week (${tonnage[0].week} → ${tonnage[tonnage.length - 1].week}): ${series(
 		tonnage.map((point) => point.value),
@@ -92,6 +107,8 @@ export function renderStatsMd(view: StatsView): string {
 		"## Adherence",
 		"",
 		`${Math.round(attendance.ratio * 100)}% — ${attendance.done} of the last ${attendance.planned} scheduled sessions.`,
+		"",
+		strengthLine(strength),
 		"",
 		"## Wellness",
 		"",
@@ -121,6 +138,7 @@ export async function GET(context: APIContext): Promise<Response> {
 		const document = renderStatsMd({
 			site,
 			attendance: adherence(entries, WEEKLY_PLAN, today),
+			strength: strengthAttendance(entries, WEEKLY_PLAN, today),
 			sleep: dailyWellnessTrend(entries, "sleepHours", today),
 			steps: dailyWellnessTrend(entries, "steps", today),
 			weight: weightTrend(entries, today),

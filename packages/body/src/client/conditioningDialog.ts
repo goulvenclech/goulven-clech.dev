@@ -9,7 +9,7 @@ import { el, inputValue, type Modal } from "./dom"
 import { submitDialog } from "./submitDialog"
 import { wellnessFields, type WellnessFields } from "./wellnessFields"
 
-// Two days' workouts can share the log page, so each form labels its own fields.
+// Several days' workouts can share the log page, so each form labels its own fields.
 let formCount = 0
 
 function conditioningForm(options: {

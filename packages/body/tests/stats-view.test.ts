@@ -137,3 +137,39 @@ it("leaves the 1RM trend on its own scale", async () => {
 		"M256.9 58.0 L282.0 6.0",
 	)
 })
+
+it("draws a strength cell per scheduled day, captioned from the log's start", async () => {
+	vi.useFakeTimers({ toFake: ["Date"] })
+	vi.setSystemTime(new Date("2026-08-19T10:00:00Z"))
+	// Mondays attended, the Friday between them missed.
+	await appendEntries([strength("2026-08-10", 80), strength("2026-08-17", 82)])
+
+	const root = document.createElement("div")
+	document.body.replaceChildren(root)
+	await renderStats(root, false)
+
+	const grid = root.querySelector('[aria-label^="Scheduled strength sessions"]')
+	expect(grid?.getAttribute("aria-label")).toBe(
+		"Scheduled strength sessions over the last 26 weeks: 2 done, 1 missed",
+	)
+	expect(grid?.children).toHaveLength(52)
+	expect(grid?.closest("section")?.textContent).toContain(
+		"2 of 3 strength sessions since Mon 10 Aug",
+	)
+})
+
+it("bridges a missed week with a dotted line under the trend", async () => {
+	vi.useFakeTimers({ toFake: ["Date"] })
+	vi.setSystemTime(new Date("2026-08-19T10:00:00Z"))
+	await appendEntries([strength("2026-08-03", 80), strength("2026-08-17", 85)])
+
+	const root = document.createElement("div")
+	document.body.replaceChildren(root)
+	await renderStats(root, false)
+
+	const bridge = chart(
+		root,
+		"Estimated one-rep max for Back squat",
+	)?.querySelector("path[stroke-dasharray]")
+	expect(bridge?.getAttribute("d")).toMatch(/^M[\d.]+ [\d.]+ L282\.0 [\d.]+$/)
+})

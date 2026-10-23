@@ -18,6 +18,8 @@ import { sync, syncToken, takeAbandoned } from "./sync"
 import { wellnessEditDialog } from "./wellnessDialog"
 
 const MUTED = "text-muted-light dark:text-muted-dark"
+
+const CORRECTABLE_DAYS = 3
 const LABEL =
 	"min-w-0 truncate text-xs font-extrabold tracking-widest uppercase"
 
@@ -75,7 +77,9 @@ export async function renderLog(
 	}
 
 	const today = localDateOf(new Date())
-	const correctable = hadToken ? [today, addDays(today, -1)] : []
+	const correctable = hadToken
+		? Array.from({ length: CORRECTABLE_DAYS }, (_, ago) => addDays(today, -ago))
+		: []
 
 	root.replaceChildren(
 		errorNote,
@@ -176,7 +180,7 @@ function dayCorrection(
 		open.addEventListener("click", () => {
 			// The forms were built for the days this render found fresh.
 			if (localDateOf(new Date()) !== today)
-				rerender("The day changed — only today and yesterday can be edited.")
+				rerender("The day changed — only the last three days can be edited.")
 			else form.open()
 		})
 		return open

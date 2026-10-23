@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest"
-import { adherence, oneRepMaxTrends, weeklyTonnage } from "$src/stats"
+import {
+	adherence,
+	oneRepMaxTrends,
+	strengthAttendance,
+	weeklyTonnage,
+} from "$src/stats"
 import type {
 	Catalogue,
 	ConditioningEntry,
+	SkippedEntry,
 	StrengthEntry,
 	WeeklyPlan,
 } from "$src/schemas"
@@ -199,6 +205,80 @@ describe("adherence", () => {
 			TODAY,
 		)
 		expect(result).toEqual({ done: 4, planned: 23, ratio: 4 / 23 })
+	})
+})
+
+describe("strengthAttendance", () => {
+	const plan: WeeklyPlan = [
+		{ kind: "strength", session: "strength-a" },
+		{ kind: "conditioning", title: "Cardio" },
+		{ kind: "rest" },
+		{ kind: "rest" },
+		{ kind: "strength", session: "strength-b" },
+		{ kind: "rest" },
+		{ kind: "rest" },
+	]
+
+	const skipped = (date: string): SkippedEntry => ({
+		kind: "skipped",
+		schemaVersion: 1,
+		id: crypto.randomUUID(),
+		date,
+		planned: "Strength",
+	})
+
+	it("marks each week's strength days, untracked before the log starts", () => {
+		const log = [
+			conditioning({ date: "2026-08-05" }),
+			strength({ date: "2026-08-10" }),
+			strength({ date: "2026-08-17" }),
+		]
+		expect(strengthAttendance(log, plan, TODAY, 3)).toEqual({
+			weeks: [
+				[
+					{ date: "2026-08-03", mark: "untracked" },
+					{ date: "2026-08-07", mark: "missed" },
+				],
+				[
+					{ date: "2026-08-10", mark: "done" },
+					{ date: "2026-08-14", mark: "missed" },
+				],
+				[
+					{ date: "2026-08-17", mark: "done" },
+					{ date: "2026-08-21", mark: "upcoming" },
+				],
+			],
+			done: 2,
+			tracked: 4,
+			since: "2026-08-07",
+		})
+	})
+
+	it("leaves today upcoming until it is attended or declared skipped", () => {
+		const friday = "2026-08-21"
+		const markOfToday = (log: Parameters<typeof strengthAttendance>[0]) =>
+			strengthAttendance(log, plan, friday, 1).weeks[0][1].mark
+		const start = strength({ date: "2026-08-17" })
+
+		expect(markOfToday([start])).toBe("upcoming")
+		expect(markOfToday([start, skipped(friday)])).toBe("missed")
+		expect(markOfToday([start, strength({ date: friday })])).toBe("done")
+	})
+
+	it("drops the start date once the log predates the window", () => {
+		const log = [conditioning({ date: "2026-07-01" })]
+		expect(strengthAttendance(log, plan, TODAY, 3).since).toBeNull()
+	})
+
+	it("tracks nothing on an empty log", () => {
+		const attendance = strengthAttendance([], plan, TODAY, 2)
+		expect(attendance.weeks.flat().map((slot) => slot.mark)).toEqual([
+			"untracked",
+			"untracked",
+			"untracked",
+			"untracked",
+		])
+		expect(attendance).toMatchObject({ done: 0, tracked: 0, since: null })
 	})
 })
 

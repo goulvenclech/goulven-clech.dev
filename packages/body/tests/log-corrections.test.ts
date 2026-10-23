@@ -213,13 +213,14 @@ afterEach(() => {
 })
 
 describe("which days can be corrected", () => {
-	it("offers today's workout and yesterday's session, nothing older", async () => {
+	it("offers the last three days, nothing older", async () => {
 		await appendEntries([
 			strengthSet(MONDAY, 1, 60, 5),
 			strengthSet(MONDAY, 2, 60, 5),
 			workout(TUESDAY),
 			strengthSet(LAST_MONDAY, 1, 55, 5),
 		])
+		vi.setSystemTime(new Date(`${WEDNESDAY}T10:00:00Z`))
 		const root = await render()
 
 		expect(labelsIn(cardFor(root, "Tue 18 Aug"))).toEqual([
@@ -681,8 +682,9 @@ describe("when the page outlives its day", () => {
 	})
 
 	it("refreshes rather than reopen a day that slipped out of reach", async () => {
+		vi.setSystemTime(new Date(`${WEDNESDAY}T10:00:00Z`))
 		const root = await render()
-		vi.setSystemTime(new Date(`${WEDNESDAY}T07:00:00Z`))
+		vi.setSystemTime(new Date(`${THURSDAY}T07:00:00Z`))
 		buttonIn(cardFor(root, "Mon 17 Aug"), "Edit session")!.click()
 		await settle()
 

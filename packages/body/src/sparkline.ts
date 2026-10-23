@@ -5,6 +5,8 @@ const PAD = 6
 export interface Sparkline {
 	/** SVG path data; gaps (nulls) break the line so a missed week stays visible. */
 	path: string
+	/** Segments across interior gaps only; leading and trailing gaps stay open. */
+	bridges: string
 	last: { x: number; y: number } | null
 }
 
@@ -45,6 +47,7 @@ export function sparkline(
 				((value - min) * (SPARKLINE_HEIGHT - 2 * PAD)) / (max - min)
 
 	let path = ""
+	let bridges = ""
 	let pen = false
 	let last: { x: number; y: number } | null = null
 	for (const [index, value] of values.entries()) {
@@ -52,11 +55,12 @@ export function sparkline(
 			pen = false
 			continue
 		}
-		const cx = x(index)
-		const cy = y(value)
-		path += `${pen ? "L" : "M"}${cx.toFixed(1)} ${cy.toFixed(1)} `
+		const point = `${x(index).toFixed(1)} ${y(value).toFixed(1)}`
+		if (!pen && last)
+			bridges += `M${last.x.toFixed(1)} ${last.y.toFixed(1)} L${point} `
+		path += `${pen ? "L" : "M"}${point} `
 		pen = true
-		last = { x: cx, y: cy }
+		last = { x: x(index), y: y(value) }
 	}
-	return { path: path.trim(), last }
+	return { path: path.trim(), bridges: bridges.trim(), last }
 }
