@@ -10,10 +10,13 @@ pnpm test:run       # run all tests (vitest)
 pnpm dev            # dev server with type-checking
 ```
 
+Start the dev server with `pnpm dev` or `pnpm start`. `pnpm exec astro dev` leaves `npm_package_version` unset, and [`isEntryPublished`](./src/blogUtils.ts) then throws.
+
 ## Keep in mind
 
 - The main [README](./README.md) describes notable features and project philosophy, the submodule [README](./src/content/README) describes content-specific conventions.
 - The project historically had no tests. All new features must include unit tests on observable behavior, and pre-existing features should be progressively covered when touched.
+- The Markdown twins (`src/pages/index.md.ts`, `src/pages/catalogue.md.ts`, and `src/pages/catalogue/todo.md.ts`) duplicate one agent-facing link format on purpose, pinned by their tests. Change it in all three.
 
 ## Quality Guidelines
 
@@ -29,3 +32,4 @@ pnpm dev            # dev server with type-checking
 - All code, comments, documentation, commit messages, and user-facing output must be in English.
 - Do not create documentation files to explain implementation.
 - Do not add external dependencies without justification. Prefer native APIs and existing utilities.
+- Work on `main`, with no branch, worktree, or PR unless asked.
