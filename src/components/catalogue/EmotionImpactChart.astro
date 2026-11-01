@@ -143,16 +143,16 @@ const ranked = [...layout.bubbles].sort((a, b) => b.avgRating - a.avgRating)
 					<thead>
 						<tr>
 							<th scope="col">Emotion</th>
-							<th scope="col">Tags</th>
-							<th scope="col">Average rating</th>
+							<th scope="col" class="text-right">Tags</th>
+							<th scope="col" class="text-right">Average rating</th>
 							<th scope="col">Band</th>
 						</tr>
 					</thead>
 					<tbody>
 						{ranked.map((bubble) => <tr>
 							<th scope="row">{bubble.emoji} {bubble.name}</th>
-							<td>{bubble.count}</td>
-							<td>{bubble.avgRating.toFixed(2)}</td>
+							<td class="text-right">{bubble.count}</td>
+							<td class="text-right">{bubble.avgRating.toFixed(2)}</td>
 							<td>{BAND_LABELS[bubble.band].split(" · ")[0]}</td>
 						</tr>)}
 					</tbody>
@@ -211,7 +211,7 @@ const ranked = [...layout.bubbles].sort((a, b) => b.avgRating - a.avgRating)
 	}
 
 	.axis-text {
-		@apply fill-font-light/70 dark:fill-font-dark/60 text-[11px];
+		@apply figures-data fill-font-light/70 dark:fill-font-dark/60 text-[11px];
 	}
 
 	.neutral-label {

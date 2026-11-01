@@ -6,12 +6,11 @@
 }
 
 [data-chart] .row-label {
-	@apply text-right text-xs whitespace-nowrap sm:text-sm;
+	@apply figures-data text-right text-xs whitespace-nowrap sm:text-sm;
 }
 
 [data-chart] .row-count {
-	@apply text-font-light/70 dark:text-font-dark/60 text-right text-xs whitespace-nowrap;
-	font-variant-numeric: tabular-nums;
+	@apply figures-data text-font-light/70 dark:text-font-dark/60 text-right text-xs whitespace-nowrap;
 }
 
 [data-chart] .row-bar {
@@ -58,8 +57,7 @@
 
 /* One floating box, created by `chartTooltip` and shared by every chart. */
 .chart-tooltip {
-	@apply bg-alt-dark text-body-light pointer-events-none fixed top-0 left-0 z-50 px-2 py-1 text-xs;
-	font-variant-numeric: tabular-nums;
+	@apply figures-data bg-alt-dark text-body-light pointer-events-none fixed top-0 left-0 z-50 px-2 py-1 text-xs;
 	max-width: 20rem;
 }
 

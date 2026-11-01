@@ -141,10 +141,10 @@ const armsOf = (row: BarRow) =>
 				<thead>
 					<tr>
 						<th scope="col">{rowHeader}</th>
-						{series.map((entry) => <th scope="col">
+						{series.map((entry) => <th scope="col" class="text-right">
 							{entry.emoji} {entry.label}
 						</th>)}
-						<th scope="col">total</th>
+						<th scope="col" class="text-right">total</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -156,13 +156,13 @@ const armsOf = (row: BarRow) =>
 							<th scope="row">{labelOf(row.key)}</th>
 							{series.map((entry) => {
 								const cell = counts.get(entry.key)
-								return <td>
+								return <td class="text-right">
 									{cell && cell.count > 0
 										? `${cell.count} (${formatShare(cell.share)})`
 										: "—"}
 								</td>
 							})}
-							<td>{row.total}</td>
+							<td class="text-right">{row.total}</td>
 						</tr>
 					})}
 				</tbody>
@@ -254,7 +254,7 @@ const armsOf = (row: BarRow) =>
 		/* A white glyph with a dark halo stays legible on any fill, light or dark. */
 		color: #fff;
 		text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
-		font-variant-numeric: tabular-nums;
+		@apply figures-data;
 	}
 
 	.row-empty {

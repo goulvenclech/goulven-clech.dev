@@ -25,6 +25,11 @@
 	print-color-adjust: exact;
 }
 
+/* Restates ligatures: this replaces the body's inherited feature list. */
+@utility figures-data {
+	font-feature-settings: "liga", "clig", "lnum", "tnum";
+}
+
 /* Out of the text flow so the whitespace formatters leave after <li> can't
    shift the text. */
 @utility manicule-list {
@@ -96,12 +101,16 @@
 @layer base {
 	body {
 		@apply bg-body-light text-font-light dark:bg-body-dark dark:text-font-dark print:bg-body-light print:text-font-light print:dark:bg-body-light print:dark:text-font-light font-serif text-sm sm:text-base;
-		font-feature-settings: "liga", "clig", "onum";
+		font-feature-settings: "liga", "clig", "onum", "pnum";
+	}
+
+	::selection {
+		background: color-mix(in srgb, var(--color-primary) 22%, transparent);
 	}
 
 	i,
 	em {
-		font-feature-settings: "liga", "clig", "dlig", "onum";
+		font-feature-settings: "liga", "clig", "dlig", "onum", "pnum";
 	}
 
 	main {
@@ -118,11 +127,10 @@
 	h1,
 	h2 {
 		@apply mt-10 mb-5;
-		font-feature-settings: "liga", "clig", "onum";
 	}
 
 	h1 {
-		@apply text-xl text-pretty sm:text-2xl;
+		@apply text-xl/[36px] text-balance sm:text-2xl/[36px];
 	}
 
 	h2 {
@@ -131,7 +139,6 @@
 
 	h3 {
 		@apply my-5 font-medium;
-		font-feature-settings: "liga", "clig", "onum";
 	}
 
 	abbr,
@@ -162,7 +169,7 @@
 	}
 
 	blockquote {
-		@apply border-alt-light dark:border-alt-dark border-l-4 pl-5 italic;
+		@apply border-font-light/20 dark:border-font-dark/20 print:dark:border-font-light/20 border-l pl-5 italic;
 	}
 
 	/*
@@ -225,7 +232,7 @@
 
 	th,
 	td {
-		@apply text-left align-top;
+		@apply figures-data text-left align-top;
 	}
 
 	th {
@@ -392,7 +399,7 @@
 	button,
 	summary {
 		/* decoration has a fixed value, so it doesn't change with the font size */
-		@apply text-font-light hover:text-primary dark:text-font-dark dark:hover:text-primary decoration-font-light dark:decoration-font-dark hover:decoration-primary dark:hover:decoration-primary whitespace-nowrap underline decoration-dotted decoration-[0.1rem] underline-offset-[3px];
+		@apply text-font-light hover:text-primary dark:text-font-dark dark:hover:text-primary decoration-font-light dark:decoration-font-dark hover:decoration-primary dark:hover:decoration-primary focus-visible:outline-primary whitespace-nowrap underline decoration-dotted decoration-[0.1rem] underline-offset-[3px] focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-3;
 	}
 
 	summary {
@@ -423,6 +430,7 @@
 		font-size: 0.65rem;
 		padding-right: 0.2rem;
 		display: inline-block;
+		line-height: 1;
 		@apply not-italic;
 	}
 
@@ -519,6 +527,7 @@
 		padding-left: 0.15rem;
 		color: inherit;
 		display: inline-block;
+		line-height: 1;
 	}
 
 	reset-button button::before {

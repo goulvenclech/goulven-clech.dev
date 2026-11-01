@@ -46,13 +46,13 @@ const rows = emotions.map((emotion) => ({
 				<thead>
 					<tr>
 						<th scope="col">Emotion</th>
-						<th scope="col">Reviews</th>
+						<th scope="col" class="text-right">Reviews</th>
 					</tr>
 				</thead>
 				<tbody>
 					{rows.map((row) => <tr>
 						<th scope="row">{row.label}</th>
-						<td>{row.count}</td>
+						<td class="text-right">{row.count}</td>
 					</tr>)}
 				</tbody>
 			</table>
