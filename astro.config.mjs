@@ -47,7 +47,6 @@ export default defineConfig({
 			entrypoint: "./src/imageService.ts",
 		},
 		domains: [
-			"avatars.githubusercontent.com",
 			"maps.googleapis.com",
 			"places.googleapis.com",
 			"lh3.googleusercontent.com",
@@ -88,7 +87,6 @@ export default defineConfig({
 				default: "http://localhost:4321/",
 			}),
 			MAPS_TOKEN: envField.string({ context: "server", access: "secret" }),
-			GITHUB_TOKEN: envField.string({ context: "server", access: "secret" }),
 			TURSO_TOKEN: envField.string({ context: "server", access: "secret" }),
 			TURSO_URL: envField.string({ context: "server", access: "public" }),
 			CATALOGUE_PASSWORD: envField.string({

@@ -1,6 +1,5 @@
 ---
 import Layout from "$layouts/Layout.astro"
-import GithubInline from "$components/typography/GithubInline.astro"
 
 import Changelog from "$components/changelog/Changelog.astro"
 import { RATING_SERIES } from "$components/catalogue/chartSeries"
@@ -44,8 +43,9 @@ const ramps = import.meta.env.DEV ? [gradient] : []
 		<h2 id="legal_notice">Legal notice</h2>
 		<p>
 			<strong>Contacts:</strong>
-			This website is administered by myself, <GithubInline user="35667800" />,
-			domiciled in Toulouse, France. Contact me by
+			This website is administered by myself,
+			<a href="https://github.com/goulvenclech">Goulven CLEC'H</a>, domiciled in
+			Toulouse, France. Contact me by
 			<a href="mailto:goulven.clech@protonmail.com">email</a>. This website (and
 			related services) is hosted by
 			<a href="https://www.netlify.com/">Netlify</a>, domiciled in San
