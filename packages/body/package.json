@@ -14,17 +14,17 @@
 		"test:watch": "vitest"
 	},
 	"dependencies": {
-		"zod": "^4.6.5"
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.10",
-		"@astrojs/netlify": "^8.2.9",
-		"@tailwindcss/vite": "^4.3.3",
-		"astro": "^7.3.8",
-		"fake-indexeddb": "^6.2.5",
-		"happy-dom": "^20.14.6",
-		"tailwindcss": "^4.3.3",
+		"@astrojs/check": "^0.9.12",
+		"@astrojs/netlify": "^8.2.11",
+		"@tailwindcss/vite": "^4.3.4",
+		"astro": "^7.4.5",
+		"fake-indexeddb": "^6.2.7",
+		"happy-dom": "^21.0.4",
+		"tailwindcss": "^4.3.4",
 		"typescript": "^6.0.3",
-		"vitest": "^5.0.3"
+		"vitest": "^5.1.0"
 	}
 }

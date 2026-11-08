@@ -1,9 +1,8 @@
 ---
 // TODO: rethink this component. The avatar is nice, but is it worth depending more on the GitHub
 // API for that? and wouldn't linking to people's own site or blog be friendlier?
-// @ts-ignore - Please EleventyFetch type your shit 🙏
-import EleventyFetch from "@11ty/eleventy-fetch"
 import { getImage } from "astro:assets"
+import { fetchGithubUser } from "$src/githubUtils"
 /**
  * Take a Github User ID, and render a link to this user account, with their avatar and name.
  * @param {string} user - What is the user's GitHub ID?
@@ -14,26 +13,11 @@ interface Props {
 
 const { user } = Astro.props
 
-/**
- * Await fetch function, to the public GitHub Api, using our fine grained GitHub personal
- * token stored in ~/.env (secret file)
- * See -> https://docs.github.com/en/rest/overview/other-authentication-methods#via-personal-access-tokens
- */
-const userData: any = EleventyFetch(`https://api.github.com/user/${user}`, {
-	duration: "1d",
-	type: "json",
-	headers: {
-		Authorization: "Bearer " + import.meta.env.GITHUB_TOKEN,
-	},
-})
-
-// Got what what we needed 💰 See response format ->
-// https://docs.github.com/en/rest/users/users#get-a-user
 const {
 	name: userName,
 	avatar_url: avatarUrl,
 	html_url: userUrl,
-} = await userData
+} = await fetchGithubUser(user, import.meta.env.GITHUB_TOKEN)
 
 // Optimize image size and quality
 const avatarImg = await getImage({
