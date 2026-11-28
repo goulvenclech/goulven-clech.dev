@@ -8,7 +8,7 @@ import type {
 	WellnessEntry,
 } from "./schemas"
 
-export const TREND_WEEKS = 12
+export const TREND_WEEKS = 28
 export const ADHERENCE_DAYS = 28
 export const WELLNESS_DAYS = 28
 
@@ -64,15 +64,19 @@ export function oneRepMaxTrends(
 
 /**
  * Total kg moved (load × reps) per ISO week. Descending exercises (a
- * counterweight is not load moved) and metre/second sets are excluded.
+ * counterweight is not load moved) and metre/second sets are excluded. A
+ * quiet week counts zero; a week before the log's start is null.
  */
 export function weeklyTonnage(
 	log: readonly LogEntry[],
 	catalogue: Catalogue,
 	today: string,
 	weeks = TREND_WEEKS,
-): WeeklyPoint[] {
+): WeeklyTrend {
 	const weekKeys = lastIsoWeeks(today, weeks)
+	const start = trackingStart(log)
+	// Zero-padded keys sort chronologically.
+	const firstWeek = start === null ? null : isoWeekOf(start)
 	const totals = new Map<string, number>()
 
 	for (const entry of log) {
@@ -83,7 +87,12 @@ export function weeklyTonnage(
 		totals.set(week, (totals.get(week) ?? 0) + entry.kg * entry.reps)
 	}
 
-	return weekKeys.map((week) => ({ week, value: totals.get(week) ?? 0 }))
+	const points = weekKeys.map((week) => ({
+		week,
+		value:
+			firstWeek === null || week < firstWeek ? null : (totals.get(week) ?? 0),
+	}))
+	return { points, average: averageOf(points) }
 }
 
 export interface DailyPoint {
@@ -95,6 +104,21 @@ export interface DailyTrend {
 	points: DailyPoint[]
 	/** Mean over logged days only; null when none. */
 	average: number | null
+}
+
+export interface WeeklyTrend {
+	points: WeeklyPoint[]
+	/** Mean over counted weeks only; null when none. */
+	average: number | null
+}
+
+function averageOf(points: readonly { value: number | null }[]): number | null {
+	const present = points.flatMap((point) =>
+		point.value === null ? [] : [point.value],
+	)
+	return present.length === 0
+		? null
+		: present.reduce((sum, value) => sum + value, 0) / present.length
 }
 
 /**
@@ -124,59 +148,7 @@ export function dailyWellnessTrend(
 		points.push({ date, value: values.get(date) ?? null })
 	}
 
-	const present = points.flatMap((point) =>
-		point.value === null ? [] : [point.value],
-	)
-	const average =
-		present.length === 0
-			? null
-			: present.reduce((sum, value) => sum + value, 0) / present.length
-	return { points, average }
-}
-
-export interface WeightTrend {
-	latest: { date: string; kg: number } | null
-	/** Mean of the week's readings. */
-	points: WeeklyPoint[]
-}
-
-/** Weight is read twice a week at best, so days would be mostly holes. */
-export function weightTrend(
-	log: readonly LogEntry[],
-	today: string,
-	weeks = TREND_WEEKS,
-): WeightTrend {
-	const weekKeys = lastIsoWeeks(today, weeks)
-
-	// One reading per day, sorted by id so every device keeps the same one.
-	const daily = new Map<string, number>()
-	const wellness = log
-		.filter((entry): entry is WellnessEntry => entry.kind === "wellness")
-		.sort((a, b) => a.id.localeCompare(b.id))
-	for (const entry of wellness) {
-		if (entry.weightKg === undefined) continue
-		if (!weekKeys.includes(isoWeekOf(entry.date))) continue
-		daily.set(entry.date, entry.weightKg)
-	}
-
-	const readings = new Map<string, number[]>()
-	let latest: { date: string; kg: number } | null = null
-	for (const [date, kg] of daily) {
-		const week = isoWeekOf(date)
-		readings.set(week, [...(readings.get(week) ?? []), kg])
-		if (latest === null || date > latest.date) latest = { date, kg }
-	}
-
-	const points = weekKeys.map((week) => {
-		const values = readings.get(week)
-		return {
-			week,
-			value: values
-				? values.reduce((sum, value) => sum + value, 0) / values.length
-				: null,
-		}
-	})
-	return { latest, points }
+	return { points, average: averageOf(points) }
 }
 
 export interface Adherence {
@@ -203,8 +175,8 @@ export function adherence(
 
 	const attended = new Set(
 		log
-			// A weigh-in precedes a session that may still be abandoned, and a
-			// skipped session is the record of not attending.
+			// Wellness says nothing about training, and a skipped session is
+			// the record of not attending.
 			.filter(
 				(entry) => entry.kind === "strength" || entry.kind === "conditioning",
 			)
@@ -248,7 +220,7 @@ export interface StrengthAttendance {
 	since: string | null
 }
 
-/** A weigh-in proves nothing: it precedes a session that may be abandoned. */
+/** Wellness proves nothing: sleep and steps are logged on any day. */
 export const isAttendanceRecord = (entry: LogEntry): boolean =>
 	entry.kind === "strength" ||
 	entry.kind === "conditioning" ||

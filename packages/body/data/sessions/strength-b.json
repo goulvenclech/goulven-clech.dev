@@ -17,7 +17,7 @@
 			"ref": "lat-pulldown",
 			"sets": 3,
 			"reps": { "min": 8, "max": 10 },
-			"increment": 2.5
+			"increment": 5
 		},
 		{
 			"ref": "bulgarian-split-squat",

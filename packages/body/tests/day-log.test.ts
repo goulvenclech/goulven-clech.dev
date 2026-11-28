@@ -173,12 +173,6 @@ describe("wellnessSummary", () => {
 		)
 		expect(wellnessSummary(wellness({ sleepHours: 9 }))).toBe("9 h sleep")
 		expect(wellnessSummary(wellness({ steps: 4200 }))).toBe("4200 steps")
-		expect(wellnessSummary(wellness({ weightKg: 72.4 }))).toBe(
-			"72.4 kg body weight",
-		)
-		expect(
-			wellnessSummary(wellness({ sleepHours: 9, steps: 4200, weightKg: 72.4 })),
-		).toBe("9 h sleep · 4200 steps · 72.4 kg body weight")
 	})
 
 	it("reads a night that is not a whole hour on the clock", () => {

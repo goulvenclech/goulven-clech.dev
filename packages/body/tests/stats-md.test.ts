@@ -12,12 +12,14 @@ function view(overrides: Partial<StatsView>): StatsView {
 		strength: { weeks: [], done: 0, tracked: 0, since: null },
 		sleep: emptyTrend,
 		steps: emptyTrend,
-		weight: { latest: null, points: [] },
 		trends: [],
-		tonnage: [
-			{ week: "2026-W33", value: 1240 },
-			{ week: "2026-W34", value: 0 },
-		],
+		tonnage: {
+			points: [
+				{ week: "2026-W33", value: 1240 },
+				{ week: "2026-W34", value: 0 },
+			],
+			average: 620,
+		},
 		...overrides,
 	}
 }
@@ -102,24 +104,11 @@ describe("renderStatsMd", () => {
 		)
 	})
 
-	it("renders the latest weigh-in with its weekly averages", () => {
-		const weight = {
-			latest: { date: "2026-08-19", kg: 72.5 },
-			points: [
-				{ week: "2026-W33", value: 73 },
-				{ week: "2026-W34", value: 72 },
-			],
-		}
-		expect(renderStatsMd(view({ weight }))).toContain(
-			"- Weight: latest 72.5 kg on 2026-08-19. Weekly average (2026-W33 → 2026-W34): 73.0 · 72.0",
-		)
-	})
-
-	it("falls back to the empty wellness, weight and 1RM states", () => {
+	it("falls back to the empty wellness and 1RM states", () => {
 		const document = renderStatsMd(view({}))
 		expect(document).toContain("- Sleep: No sleep logged yet.")
 		expect(document).toContain("- Steps: No steps logged yet.")
-		expect(document).toContain("- Weight: No weight logged yet.")
+		expect(document).not.toContain("Weight")
 		expect(document).toContain("No sets logged yet.")
 	})
 
@@ -143,9 +132,32 @@ describe("renderStatsMd", () => {
 		)
 	})
 
-	it("renders the weekly tonnage series", () => {
+	it("renders the weekly tonnage as the page heads it, then the series", () => {
 		expect(renderStatsMd(view({}))).toContain(
-			"Total kg per week (2026-W33 → 2026-W34): 1240 · 0",
+			"620 kg average per tracked week, this week 0 kg. Total kg per week (2026-W33 → 2026-W34, — before the log began): 1240 · 0",
 		)
+	})
+
+	it("marks the weeks before the log began with a dash", () => {
+		const tonnage = {
+			points: [
+				{ week: "2026-W33", value: null },
+				{ week: "2026-W34", value: 1240 },
+			],
+			average: 1240,
+		}
+		expect(renderStatsMd(view({ tonnage }))).toContain(
+			"(2026-W33 → 2026-W34, — before the log began): — · 1240",
+		)
+	})
+
+	it("says no sets are logged when no week was counted", () => {
+		const tonnage = {
+			points: [{ week: "2026-W34", value: null }],
+			average: null,
+		}
+		const document = renderStatsMd(view({ tonnage }))
+		expect(document).toContain("## Weekly tonnage\n\nNo sets logged yet.")
+		expect(document).not.toContain("Total kg per week")
 	})
 })

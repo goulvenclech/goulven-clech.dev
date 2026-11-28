@@ -32,7 +32,6 @@ import { logDialog } from "./logDialog"
 import { loginDialog } from "./loginDialog"
 import { skipDialog } from "./skipDialog"
 import { sync, syncToken } from "./sync"
-import { weightField, type WeightField } from "./weightField"
 import { wellnessFields, type WellnessFields } from "./wellnessFields"
 
 const MUTED = "text-muted-light dark:text-muted-dark"
@@ -122,10 +121,7 @@ export async function renderToday(
 					rerender,
 				),
 			)
-		else
-			children.push(
-				...inlineWellness(log, today, rerender, weightField(log, today)),
-			)
+		else children.push(...inlineWellness(log, today, rerender))
 	}
 
 	if (note)
@@ -181,30 +177,25 @@ function logControls(
 	]
 }
 
-/** Without this, yesterday's sleep and the weigh-in could never be logged. */
+/** Without this, yesterday's sleep and steps could never be logged. */
 function inlineWellness(
 	log: readonly LogEntry[],
 	today: string,
 	rerender: (note?: string) => void,
-	weight: WeightField | null = null,
 ): Node[] {
 	const wellness = wellnessFields(log, today)
-	if (!wellness && !weight) return []
-	const label = weight ? "Log wellness" : "Log yesterday"
+	if (!wellness) return []
 	return syncToken()
-		? [wellnessForm(wellness, weight, today, label, rerender)]
-		: wellnessSyncGate(label, rerender)
+		? [wellnessForm(wellness, today, rerender)]
+		: wellnessSyncGate(rerender)
 }
 
 /** The inline form has no dialog, so its gate swaps the fields for a login. */
-function wellnessSyncGate(
-	label: string,
-	rerender: (note?: string) => void,
-): Node[] {
+function wellnessSyncGate(rerender: (note?: string) => void): Node[] {
 	const login = loginDialog((authenticated) => {
 		if (authenticated) rerender()
 	})
-	const open = el("button", { class: "button-primary mt-6" }, [label])
+	const open = el("button", { class: "button-primary mt-6" }, ["Log yesterday"])
 	open.addEventListener("click", login.open)
 	return [open, login.element]
 }
@@ -241,17 +232,14 @@ function exercisePanel(plan: ExercisePlan): HTMLElement {
 }
 
 function wellnessForm(
-	wellness: WellnessFields | null,
-	weight: WeightField | null,
+	wellness: WellnessFields,
 	today: string,
-	label: string,
 	onSettled: (note?: string) => void,
 ): HTMLElement {
 	const form = el("form", {}, [
-		...(weight ? [weight.element] : []),
-		...(wellness ? [wellness.element] : []),
+		wellness.element,
 		el("p", { role: "alert", class: "text-primary mt-4 text-sm font-bold" }),
-		el("button", { class: "button-primary mt-6" }, [label]),
+		el("button", { class: "button-primary mt-6" }, ["Log yesterday"]),
 	])
 
 	form.addEventListener("submit", async (event) => {
@@ -262,21 +250,15 @@ function wellnessForm(
 			return
 		}
 		const alert = form.querySelector<HTMLParagraphElement>("[role=alert]")!
-		const entries = [weight?.entry(), wellness?.entry()].flatMap((entry) =>
-			entry ? [entry] : [],
-		)
-		if (entries.length === 0) {
-			const blocks = [
-				...(weight ? ["the weigh-in"] : []),
-				...(wellness ? ["sleep or steps"] : []),
-			]
-			alert.textContent = `Nothing to log — fill ${blocks.join(", ")}.`
+		const entry = wellness.entry()
+		if (!entry) {
+			alert.textContent = "Nothing to log — fill sleep or steps."
 			return
 		}
 		const button = form.querySelector<HTMLButtonElement>("button")!
 		button.disabled = true
 		try {
-			await appendEntries(entries)
+			await appendEntries([entry])
 			void sync()
 			onSettled()
 		} catch (error) {
@@ -297,7 +279,6 @@ const DAREBEE_FILTERS: Record<string, { label: string; url: string }[]> = {
 		{ label: "Cardio", url: `${DAREBEE}#ty=cardio` },
 		{ label: "HIIT", url: `${DAREBEE}#ty=hiit` },
 	],
-	Combat: [{ label: "Combat", url: `${DAREBEE}#ty=combat` }],
 }
 
 // Titles are free text in the plan, so an unmapped one falls back to a search.

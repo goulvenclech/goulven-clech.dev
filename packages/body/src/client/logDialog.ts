@@ -10,7 +10,6 @@ import {
 import { exerciseByRef } from "../program"
 import { el, inputValue, type Modal } from "./dom"
 import { submitDialog } from "./submitDialog"
-import { weightField, type WeightField } from "./weightField"
 import { wellnessFields, type WellnessFields } from "./wellnessFields"
 
 const MUTED = "text-muted-light dark:text-muted-dark"
@@ -204,11 +203,10 @@ function sessionDialog(options: {
 	session: DaySession
 	date: string
 	blocks: readonly ExerciseBlock[]
-	weight: WeightField | null
 	wellness: WellnessFields | null
 	onSettled: (note?: string) => void
 }): Modal {
-	const { session, date, weight } = options
+	const { session, date } = options
 	const blocks = options.blocks.map((block) => ({
 		...block,
 		...exerciseFields(block.plan, block.logged, block.initialRows),
@@ -217,10 +215,7 @@ function sessionDialog(options: {
 	return submitDialog({
 		title: options.title,
 		submitLabel: options.submitLabel,
-		fields: [
-			...(weight ? [weight.element] : []),
-			...blocks.map((block) => block.element),
-		],
+		fields: blocks.map((block) => block.element),
 		wellness: options.wellness,
 		invalidMessage: "Could not save — check the values (reps ≥ 1, RIR 0–10).",
 		onSettled: options.onSettled,
@@ -260,14 +255,10 @@ function sessionDialog(options: {
 				entries.push(...sets)
 			}
 
-			const extras: LogEntry[] = []
-			const weightEntry = weight?.entry()
-			if (weightEntry) extras.push(weightEntry)
-			if (wellnessEntry) extras.push(wellnessEntry)
 			// Retractions alone are not something to log.
-			if (kept === 0 && extras.length === 0)
+			if (kept === 0 && !wellnessEntry)
 				return { error: "Nothing to log — every set was removed." }
-			return { entries: [...entries, ...extras] }
+			return { entries: wellnessEntry ? [...entries, wellnessEntry] : entries }
 		},
 	})
 }
@@ -292,7 +283,6 @@ export function logDialog(
 			logged: [],
 			initialRows: plan.planned.sets,
 		})),
-		weight: weightField(log, today),
 		wellness: wellnessFields(log, today),
 		onSettled,
 	})
@@ -348,7 +338,6 @@ export function sessionEditDialog(
 			logged,
 			initialRows: correcting ? logged.length : plan.planned.sets,
 		})),
-		weight: null,
 		wellness: null,
 		onSettled,
 	})

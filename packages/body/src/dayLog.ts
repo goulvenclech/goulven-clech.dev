@@ -112,9 +112,6 @@ export function wellnessSummary(entry: WellnessEntry): string {
 			? []
 			: [`${formatHours(entry.sleepHours)} sleep`]),
 		...(entry.steps === undefined ? [] : [`${entry.steps} steps`]),
-		...(entry.weightKg === undefined
-			? []
-			: [`${entry.weightKg} kg body weight`]),
 	].join(" · ")
 }
 

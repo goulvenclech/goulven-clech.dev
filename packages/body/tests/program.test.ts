@@ -7,7 +7,9 @@ import {
 	exerciseByRef,
 	planFor,
 } from "$src/program"
+import { todaysSession } from "$src/engine"
 import {
+	LOG_SCHEMA_VERSION,
 	catalogueSchema,
 	exerciseSchema,
 	plannedExerciseSchema,
@@ -44,9 +46,34 @@ describe("planFor", () => {
 		expect(planFor("2026-08-23")).toEqual(WEEKLY_PLAN[6]) // Sunday
 	})
 
-	it("takes Thursday and Sunday off", () => {
+	it("takes Wednesday, Thursday and Sunday off", () => {
+		expect(planFor("2026-08-19").kind).toBe("rest")
 		expect(planFor("2026-08-20").kind).toBe("rest")
 		expect(planFor("2026-08-23").kind).toBe("rest")
+	})
+})
+
+describe("Lat pulldown", () => {
+	it("progresses by the machine's 5 kg plates", () => {
+		const session = todaysSession(
+			SESSIONS["strength-b"],
+			EXERCISES,
+			[1, 2, 3].map((set) => ({
+				kind: "strength" as const,
+				schemaVersion: LOG_SCHEMA_VERSION,
+				id: crypto.randomUUID(),
+				date: "2026-08-14",
+				session: "strength-b",
+				ref: "lat-pulldown",
+				set,
+				kg: 50,
+				reps: 10,
+				unit: "reps" as const,
+			})),
+			"2026-08-21",
+		)
+		const lat = session.exercises.find((plan) => plan.ref === "lat-pulldown")
+		expect(lat?.target).toMatchObject({ kg: 55, basis: "progress" })
 	})
 })
 

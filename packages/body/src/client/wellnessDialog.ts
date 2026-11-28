@@ -8,7 +8,6 @@ import {
 	sleepHoursInput,
 	sleepMinutesInput,
 	stepsInput,
-	weightInput,
 	wellnessEntryFrom,
 	type Metrics,
 } from "./wellnessInputs"
@@ -22,7 +21,6 @@ function metricsOf(logged: readonly WellnessEntry[]): Metrics {
 	for (const entry of [...logged].sort((a, b) => a.id.localeCompare(b.id))) {
 		if (entry.sleepHours !== undefined) metrics.sleepHours = entry.sleepHours
 		if (entry.steps !== undefined) metrics.steps = entry.steps
-		if (entry.weightKg !== undefined) metrics.weightKg = entry.weightKg
 	}
 	return metrics
 }
@@ -40,11 +38,9 @@ export function wellnessEditDialog(
 	const suffix = ++formCount
 	const sleepId = `wellness-sleep-${suffix}`
 	const stepsId = `wellness-steps-${suffix}`
-	const weightId = `wellness-weight-${suffix}`
 	const hours = sleepHoursInput(sleepId, sleptHours)
 	const minutes = sleepMinutesInput(sleptMinutes)
 	const steps = stepsInput(stepsId, current.steps)
-	const weight = weightInput(weightId, current.weightKg)
 
 	return submitDialog({
 		title: `Wellness · ${formatDayShort(date)}`,
@@ -54,29 +50,20 @@ export function wellnessEditDialog(
 				el("label", { for: sleepId }, ["Sleep (h / min)"]),
 				el("div", { class: "flex gap-2" }, [hours, minutes]),
 			]),
-			el("div", { class: "mt-6 flex gap-3" }, [
-				el("div", { class: "flex-1" }, [
-					el("label", { for: stepsId }, ["Steps"]),
-					steps,
-				]),
-				el("div", { class: "flex-1" }, [
-					el("label", { for: weightId }, ["Weight (kg)"]),
-					weight,
-				]),
+			el("div", { class: "mt-6" }, [
+				el("label", { for: stepsId }, ["Steps"]),
+				steps,
 			]),
 		],
 		wellness: null,
-		invalidMessage:
-			"Could not save — check the sleep, steps and weight (30–300 kg).",
+		invalidMessage: "Could not save — check the sleep hours and steps.",
 		onSettled,
 		build: (_, live) => {
-			const entry = wellnessEntryFrom({ hours, minutes, steps, weight }, date)
-			if (!entry)
-				return { error: "Nothing to log — fill sleep, steps or weight." }
+			const entry = wellnessEntryFrom({ hours, minutes, steps }, date)
+			if (!entry) return { error: "Nothing to log — fill sleep or steps." }
 			if (
 				entry.sleepHours === current.sleepHours &&
-				entry.steps === current.steps &&
-				entry.weightKg === current.weightKg
+				entry.steps === current.steps
 			)
 				return { entries: [] }
 			const standing = live.filter(

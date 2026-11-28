@@ -14,11 +14,20 @@ export function retractionOf(entry: LogEntry): RetractionEntry {
 	}
 }
 
+/** A retired weigh-in parses to a wellness entry left with nothing in it. */
+const isEmptyWellness = (entry: LogEntry): boolean =>
+	entry.kind === "wellness" &&
+	entry.sleepHours === undefined &&
+	entry.steps === undefined
+
 export function liveEntries(log: readonly LogEntry[]): LogEntry[] {
 	const retracted = new Set<string>()
 	for (const entry of log)
 		if (entry.kind === "retraction") retracted.add(entry.retracts)
 	return log.filter(
-		(entry) => entry.kind !== "retraction" && !retracted.has(entry.id),
+		(entry) =>
+			entry.kind !== "retraction" &&
+			!retracted.has(entry.id) &&
+			!isEmptyWellness(entry),
 	)
 }

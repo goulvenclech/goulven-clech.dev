@@ -8,7 +8,7 @@ import type { StrengthEntry, WellnessEntry } from "$src/schemas"
 
 const wellness = (
 	date: string,
-	metrics: { sleepHours?: number; steps?: number; weightKg?: number },
+	metrics: { sleepHours?: number; steps?: number },
 ): WellnessEntry => ({
 	kind: "wellness",
 	schemaVersion: 1,
@@ -53,7 +53,7 @@ afterEach(() => {
 	vi.useRealTimers()
 })
 
-it("groups sleep, steps and weight under one wellness heading, before the 1RM", async () => {
+it("groups sleep and steps under one wellness heading, before the 1RM", async () => {
 	const root = document.createElement("div")
 	document.body.replaceChildren(root)
 	await renderStats(root)
@@ -73,28 +73,6 @@ it("groups sleep, steps and weight under one wellness heading, before the 1RM", 
 	)!.nextElementSibling!
 	expect(wellness.textContent).toContain("No sleep logged yet.")
 	expect(wellness.textContent).toContain("No steps logged yet.")
-	expect(wellness.textContent).toContain("No weight logged yet.")
-})
-
-it("frames weight on a 4 kg window around the weigh-ins, headed by the last", async () => {
-	vi.useFakeTimers({ toFake: ["Date"] })
-	vi.setSystemTime(new Date("2026-08-19T10:00:00Z"))
-	await appendEntries([
-		wellness("2026-08-14", { weightKg: 71.5 }),
-		wellness("2026-08-19", { weightKg: 72.5 }),
-	])
-
-	const root = document.createElement("div")
-	document.body.replaceChildren(root)
-	await renderStats(root, false)
-
-	expect(chartPath(root, "Body weight")).toBe("M256.9 38.5 L282.0 25.5")
-	expect(
-		panelOf(root, "Body weight")?.querySelector("p.numeric")?.textContent,
-	).toBe("72.5 kg")
-	expect(panelOf(root, "Body weight")?.textContent).toContain(
-		"weighed in on Wed 19 Aug",
-	)
 })
 
 it("frames wellness on 5–9 h and 5000–9000 steps, captioned per metric", async () => {
@@ -124,7 +102,7 @@ it("frames wellness on 5–9 h and 5000–9000 steps, captioned per metric", asy
 	)
 })
 
-it("leaves the 1RM trend on its own scale", async () => {
+it("leaves the 1RM trend on its own scale, over 28 weeks", async () => {
 	vi.useFakeTimers({ toFake: ["Date"] })
 	vi.setSystemTime(new Date("2026-08-19T10:00:00Z"))
 	await appendEntries([strength("2026-08-12", 75), strength("2026-08-19", 80)])
@@ -134,7 +112,10 @@ it("leaves the 1RM trend on its own scale", async () => {
 	await renderStats(root, false)
 
 	expect(chartPath(root, "Estimated one-rep max")).toBe(
-		"M256.9 58.0 L282.0 6.0",
+		"M271.8 58.0 L282.0 6.0",
+	)
+	expect(chart(root, "Estimated one-rep max")?.getAttribute("aria-label")).toBe(
+		"Estimated one-rep max for Back squat, best per week over 28 weeks",
 	)
 })
 
@@ -172,4 +153,43 @@ it("bridges a missed week with a dotted line under the trend", async () => {
 		"Estimated one-rep max for Back squat",
 	)?.querySelector("path[stroke-dasharray]")
 	expect(bridge?.getAttribute("d")).toMatch(/^M[\d.]+ [\d.]+ L282\.0 [\d.]+$/)
+})
+
+it("columns the weekly tonnage, headed by the average of the counted weeks", async () => {
+	vi.useFakeTimers({ toFake: ["Date"] })
+	vi.setSystemTime(new Date("2026-08-19T10:00:00Z"))
+	// 2026-W32 at 80 × 5, a quiet W33, then W34 at 82 × 5.
+	await appendEntries([strength("2026-08-03", 80), strength("2026-08-17", 82)])
+
+	const root = document.createElement("div")
+	document.body.replaceChildren(root)
+	await renderStats(root, false)
+
+	const panel = panelOf(root, "Weekly tonnage in kg")
+	expect(chart(root, "Weekly tonnage in kg")?.getAttribute("aria-label")).toBe(
+		"Weekly tonnage in kg over 28 weeks",
+	)
+	expect(panel?.querySelector("p.numeric")?.textContent).toBe("270 kg")
+	expect(panel?.textContent).toContain(
+		"average per tracked week · this week 410 kg",
+	)
+	const bars = [...(panel?.querySelectorAll("rect") ?? [])]
+	expect(bars.map((bar) => bar.querySelector("title")?.textContent)).toEqual([
+		"2026-W32: 400 kg",
+		"2026-W33: 0 kg",
+		"2026-W34: 410 kg",
+	])
+	expect(bars.at(-1)?.getAttribute("class")).toBe("fill-primary")
+	expect(panel?.querySelector("path[stroke-dasharray]")).not.toBeNull()
+})
+
+it("says no sets are logged when the tonnage has no counted week", async () => {
+	const root = document.createElement("div")
+	document.body.replaceChildren(root)
+	await renderStats(root, false)
+
+	const tonnage = [...root.querySelectorAll("h2")].find(
+		(heading) => heading.textContent === "Weekly tonnage",
+	)!.nextElementSibling
+	expect(tonnage?.textContent).toBe("No sets logged yet.")
 })

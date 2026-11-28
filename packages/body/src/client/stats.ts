@@ -3,7 +3,7 @@ import { hoursParts } from "../duration"
 import { readLog } from "../logStore"
 import { EXERCISES, WEEKLY_PLAN } from "../program"
 import type { LogEntry } from "../schemas"
-import { spanningBounds, type SparklineBounds } from "../sparkline"
+import type { SparklineBounds } from "../sparkline"
 import {
 	STRENGTH_WEEKS,
 	TREND_WEEKS,
@@ -14,14 +14,13 @@ import {
 	roundKg,
 	strengthAttendance,
 	weeklyTonnage,
-	weightTrend,
 	type DailyTrend,
 	type OneRepMaxTrend,
 	type SessionMark,
 	type StrengthAttendance,
-	type WeeklyPoint,
-	type WeightTrend,
+	type WeeklyTrend,
 } from "../stats"
+import { columnChart } from "./columnChart"
 import { el, storageErrorNote, type Child } from "./dom"
 import { sync } from "./sync"
 import { trendChart } from "./trendChart"
@@ -31,7 +30,6 @@ const MUTED = "text-muted-light dark:text-muted-dark"
 // Default scale, so an ordinary week reads calm rather than jagged.
 const SLEEP_BOUNDS: SparklineBounds = { min: 5, max: 9 }
 const STEPS_BOUNDS: SparklineBounds = { min: 5000, max: 9000 }
-const WEIGHT_SPAN_KG = 4
 
 export async function renderStats(
 	root: HTMLElement,
@@ -57,7 +55,6 @@ export async function renderStats(
 	const tonnage = weeklyTonnage(log, EXERCISES, today)
 	const sleep = dailyWellnessTrend(log, "sleepHours", today)
 	const steps = dailyWellnessTrend(log, "steps", today)
-	const weight = weightTrend(log, today)
 
 	root.replaceChildren(
 		el("h2", {}, ["Adherence"]),
@@ -92,7 +89,6 @@ export async function renderStats(
 				label: `Steps per day over the last ${WELLNESS_DAYS} days`,
 				bounds: STEPS_BOUNDS,
 			}),
-			weightPanel(weight),
 		]),
 
 		el("h2", {}, ["Estimated 1RM (Epley)"]),
@@ -105,7 +101,7 @@ export async function renderStats(
 			: [el("div", { class: "space-y-3" }, trends.map(trendPanel))]),
 
 		el("h2", {}, ["Weekly tonnage"]),
-		el("section", { class: "panel numeric space-y-2" }, tonnageBars(tonnage)),
+		tonnagePanel(tonnage),
 	)
 }
 
@@ -209,35 +205,6 @@ function wellnessPanel({
 	])
 }
 
-function weightPanel(trend: WeightTrend): HTMLElement {
-	if (trend.latest === null)
-		return el("p", { class: `${MUTED} text-sm font-bold` }, [
-			"No weight logged yet.",
-		])
-
-	const values = trend.points.map((point) => point.value)
-	return el("section", { class: "panel" }, [
-		el("p", { class: "numeric text-5xl font-black" }, [
-			String(trend.latest.kg),
-			el("span", { class: "text-2xl" }, [" kg"]),
-		]),
-		el("p", { class: `${MUTED} mt-2 text-sm font-bold` }, [
-			`weighed in on ${formatDayShort(trend.latest.date)}`,
-		]),
-		el("div", { class: `${MUTED} mt-3` }, [
-			trendChart(
-				values,
-				`Body weight, average per week over ${TREND_WEEKS} weeks`,
-				spanningBounds(values, WEIGHT_SPAN_KG),
-			),
-		]),
-		axisLabels(
-			trend.points[0].week,
-			trend.points[trend.points.length - 1].week,
-		),
-	])
-}
-
 function trendPanel(trend: OneRepMaxTrend): HTMLElement {
 	const latest = [...trend.points]
 		.reverse()
@@ -271,29 +238,29 @@ function axisLabels(first: string, last: string): HTMLElement {
 	)
 }
 
-function tonnageBars(tonnage: WeeklyPoint[]): HTMLElement[] {
-	const max = Math.max(...tonnage.map((point) => point.value ?? 0), 1)
-	return tonnage.map((point) =>
-		el("div", { class: "flex items-center gap-3" }, [
-			el("p", { class: `${MUTED} w-14 text-[10px] font-extrabold` }, [
-				point.week.slice(5),
-			]),
-			el(
-				"div",
-				{
-					class:
-						"bg-body-light dark:bg-body-dark h-2 flex-1 overflow-hidden rounded-full",
-				},
-				[
-					el("div", {
-						class: "bg-primary h-full rounded-full",
-						style: `width: ${(((point.value ?? 0) / max) * 100).toFixed(1)}%`,
-					}),
-				],
-			),
-			el("p", { class: "w-16 text-right text-[10px] font-bold" }, [
-				`${Math.round(point.value ?? 0)} kg`,
-			]),
+function tonnagePanel({ points, average }: WeeklyTrend): HTMLElement {
+	if (average === null)
+		return el("p", { class: `${MUTED} text-sm font-bold` }, [
+			"No sets logged yet.",
+		])
+
+	const thisWeek = points[points.length - 1]
+	return el("section", { class: "panel" }, [
+		el("p", { class: "numeric text-5xl font-black" }, [
+			String(Math.round(average)),
+			el("span", { class: "text-2xl" }, [" kg"]),
 		]),
-	)
+		el("p", { class: `${MUTED} mt-2 text-sm font-bold` }, [
+			`average per tracked week · this week ${Math.round(thisWeek.value ?? 0)} kg`,
+		]),
+		el("div", { class: `${MUTED} mt-3` }, [
+			columnChart(
+				points.map((point) => point.value),
+				`Weekly tonnage in kg over ${TREND_WEEKS} weeks`,
+				(index) =>
+					`${points[index].week}: ${Math.round(points[index].value ?? 0)} kg`,
+			),
+		]),
+		axisLabels(points[0].week, thisWeek.week),
+	])
 }

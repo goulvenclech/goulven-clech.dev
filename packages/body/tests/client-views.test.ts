@@ -44,15 +44,15 @@ describe("today's header", () => {
 	it("names the session and the day, even when storage is blocked", async () => {
 		// Fake only Date: the mocked indexedDB.open resolves via queueMicrotask.
 		vi.useFakeTimers({ toFake: ["Date"] })
-		vi.setSystemTime(new Date("2026-08-19T10:00:00Z"))
+		vi.setSystemTime(new Date("2026-08-18T10:00:00Z"))
 		document.body.innerHTML =
 			'<h1><span id="page-title">Today</span></h1><p id="page-subtitle"></p>'
 
 		await renderToday(document.createElement("div"))
 
-		expect(document.getElementById("page-title")!.textContent).toBe("Combat")
+		expect(document.getElementById("page-title")!.textContent).toBe("Cardio")
 		expect(document.getElementById("page-subtitle")!.textContent).toBe(
-			"Wednesday 19 August, at home",
+			"Tuesday 18 August, at home",
 		)
 	})
 

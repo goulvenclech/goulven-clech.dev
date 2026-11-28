@@ -158,7 +158,7 @@ export const conditioningEntrySchema = z.strictObject({
 	sets: z.number().int().positive(),
 })
 
-/** Sleep and steps describe the day just past; weight, the day itself. */
+/** Sleep and steps describe the day just past. */
 export const wellnessEntrySchema = z
 	.strictObject({
 		kind: z.literal("wellness"),
@@ -167,15 +167,21 @@ export const wellnessEntrySchema = z
 		date: dateString,
 		sleepHours: z.number().positive().max(24).optional(),
 		steps: z.number().int().positive().optional(),
-		weightKg: z.number().min(30).max(300).optional(),
+		/**
+		 * Retired body weight, accepted so stored history keeps parsing, then
+		 * stripped. A weigh-in alone parses to an entry the refine below would
+		 * refuse as input; `liveEntries` hides it.
+		 */
+		weightKg: z.number().optional(),
 	})
 	.refine(
 		(entry) =>
 			entry.sleepHours !== undefined ||
 			entry.steps !== undefined ||
 			entry.weightKg !== undefined,
-		{ error: "a wellness entry needs sleep, steps or weight" },
+		{ error: "a wellness entry needs sleep or steps" },
 	)
+	.transform(({ weightKg: _retired, ...entry }) => entry)
 
 /** A scheduled session that did not happen; a miss rather than a hole. */
 export const skippedEntrySchema = z.strictObject({

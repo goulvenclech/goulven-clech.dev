@@ -8,9 +8,9 @@ import { appendEntries, readLog } from "$src/logStore"
 import { LOG_SCHEMA_VERSION } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
 
-/** Wednesday: the weekly plan schedules Combat. */
-const WEDNESDAY = "2026-08-19"
+/** Tuesday: the weekly plan schedules Cardio. */
 const TUESDAY = "2026-08-18"
+const MONDAY = "2026-08-17"
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
@@ -36,7 +36,7 @@ const triggersIn = (root: HTMLElement) =>
 const openTrigger = (root: HTMLElement) => triggersIn(root)[0]
 
 /** Filled in full, so only the date guard can stop the write. */
-function fillWorkout(dialog: HTMLDialogElement, workout = "combat"): void {
+function fillWorkout(dialog: HTMLDialogElement, workout = "intervals"): void {
 	dialog.querySelector<HTMLInputElement>(".workout")!.value = workout
 	dialog.querySelector<HTMLInputElement>(".level")!.value = "3"
 	dialog.querySelector<HTMLInputElement>(".sets")!.value = "4"
@@ -64,7 +64,7 @@ beforeEach(async () => {
 	vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")))
 	// Fake only Date so IndexedDB's real timers still run.
 	vi.useFakeTimers({ toFake: ["Date"] })
-	vi.setSystemTime(new Date(`${WEDNESDAY}T10:00:00Z`))
+	vi.setSystemTime(new Date(`${TUESDAY}T10:00:00Z`))
 })
 
 afterEach(() => {
@@ -82,18 +82,12 @@ it("presents a single Darebee card, with logging behind a closed dialog", async 
 	expect(dialog.open).toBe(false)
 })
 
-it("points a cardio day at the cardio and HIIT filters", async () => {
-	vi.setSystemTime(new Date("2026-08-22T10:00:00Z"))
+it("points a cardio day at the cardio and HIIT filters, in a new tab", async () => {
 	const root = await render()
 	expect(linksIn(root)).toEqual([
 		"https://darebee.com/workout.html#ty=cardio",
 		"https://darebee.com/workout.html#ty=hiit",
 	])
-})
-
-it("points a combat day at the combat filter", async () => {
-	const root = await render()
-	expect(linksIn(root)).toEqual(["https://darebee.com/workout.html#ty=combat"])
 	for (const anchor of root.querySelectorAll("section.panel a"))
 		expect(anchor.getAttribute("target")).toBe("_blank")
 })
@@ -111,9 +105,9 @@ it("logs the workout and shows it as done", async () => {
 	expect(await readLog()).toEqual([
 		expect.objectContaining({
 			kind: "conditioning",
-			date: WEDNESDAY,
-			category: "Combat",
-			workout: "combat",
+			date: TUESDAY,
+			category: "Cardio",
+			workout: "intervals",
 			level: 3,
 			sets: 4,
 		}),
@@ -131,7 +125,7 @@ it("offers nothing once the workout and yesterday are both logged", async () => 
 			kind: "wellness",
 			schemaVersion: LOG_SCHEMA_VERSION,
 			id: crypto.randomUUID(),
-			date: TUESDAY,
+			date: MONDAY,
 			sleepHours: 8,
 			steps: 9000,
 		},
@@ -155,7 +149,7 @@ it("keeps the plan's category when the workout is renamed", async () => {
 	await settle()
 
 	expect(await readLog()).toEqual([
-		expect.objectContaining({ category: "Combat", workout: "Ab Blaster" }),
+		expect.objectContaining({ category: "Cardio", workout: "Ab Blaster" }),
 	])
 })
 

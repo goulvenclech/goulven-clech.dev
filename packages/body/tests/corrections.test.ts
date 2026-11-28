@@ -20,7 +20,7 @@ const wellnessEntry: LogEntry = {
 	schemaVersion: LOG_SCHEMA_VERSION,
 	id: "22222222-2222-4222-8222-222222222222",
 	date: "2026-08-17",
-	weightKg: 72.4,
+	sleepHours: 7.5,
 }
 
 describe("liveEntries", () => {
@@ -42,6 +42,17 @@ describe("liveEntries", () => {
 		const retraction = retractionOf(strengthEntry)
 
 		expect(liveEntries([wellnessEntry, retraction])).toEqual([wellnessEntry])
+	})
+
+	it("drops a wellness entry left empty by the retired weigh-in", () => {
+		const weighIn: LogEntry = {
+			kind: "wellness",
+			schemaVersion: LOG_SCHEMA_VERSION,
+			id: "33333333-3333-4333-8333-333333333333",
+			date: "2026-08-17",
+		}
+
+		expect(liveEntries([weighIn, wellnessEntry])).toEqual([wellnessEntry])
 	})
 
 	it("keeps the target withdrawn when the retraction itself is retracted", () => {

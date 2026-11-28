@@ -10,13 +10,11 @@ import {
 	roundKg,
 	strengthAttendance,
 	weeklyTonnage,
-	weightTrend,
 	type Adherence,
 	type DailyTrend,
 	type OneRepMaxTrend,
 	type StrengthAttendance,
-	type WeeklyPoint,
-	type WeightTrend,
+	type WeeklyTrend,
 } from "../stats"
 
 export const prerender = false
@@ -27,9 +25,8 @@ export interface StatsView {
 	strength: StrengthAttendance
 	sleep: DailyTrend
 	steps: DailyTrend
-	weight: WeightTrend
 	trends: OneRepMaxTrend[]
-	tonnage: WeeklyPoint[]
+	tonnage: WeeklyTrend
 }
 
 const series = (
@@ -68,16 +65,6 @@ function strengthLine({ weeks, done, tracked, since }: StrengthAttendance) {
 	return `Strength: ${done} of ${span} scheduled strength sessions${from}. Missed: ${missed.length === 0 ? "none" : missed.join(", ")}.`
 }
 
-function weightLine(trend: WeightTrend): string {
-	if (trend.latest === null) return "- Weight: No weight logged yet."
-	const first = trend.points[0].week
-	const last = trend.points[trend.points.length - 1].week
-	return `- Weight: latest ${trend.latest.kg} kg on ${trend.latest.date}. Weekly average (${first} → ${last}): ${series(
-		trend.points.map((point) => point.value),
-		(value) => value.toFixed(1),
-	)}`
-}
-
 function trendLine(trend: OneRepMaxTrend): string {
 	const latest = [...trend.points]
 		.reverse()
@@ -90,14 +77,18 @@ function trendLine(trend: OneRepMaxTrend): string {
 	)}`
 }
 
-export function renderStatsMd(view: StatsView): string {
-	const { site, attendance, strength, sleep, steps, weight, trends, tonnage } =
-		view
-
-	const tonnageLine = `Total kg per week (${tonnage[0].week} → ${tonnage[tonnage.length - 1].week}): ${series(
-		tonnage.map((point) => point.value),
+function tonnageLine({ points, average }: WeeklyTrend): string {
+	if (average === null) return "No sets logged yet."
+	const first = points[0].week
+	const last = points[points.length - 1]
+	return `${rounded(average)} kg average per tracked week, this week ${rounded(last.value ?? 0)} kg. Total kg per week (${first} → ${last.week}, — before the log began): ${series(
+		points.map((point) => point.value),
 		rounded,
 	)}`
+}
+
+export function renderStatsMd(view: StatsView): string {
+	const { site, attendance, strength, sleep, steps, trends, tonnage } = view
 
 	return [
 		"# Body — stats",
@@ -114,7 +105,6 @@ export function renderStatsMd(view: StatsView): string {
 		"",
 		wellnessLine("Sleep", sleep, formatHours, "No sleep logged yet."),
 		wellnessLine("Steps", steps, rounded, "No steps logged yet.", " steps"),
-		weightLine(weight),
 		"",
 		"## Estimated 1RM (Epley)",
 		"",
@@ -124,7 +114,7 @@ export function renderStatsMd(view: StatsView): string {
 		"",
 		"## Weekly tonnage",
 		"",
-		tonnageLine,
+		tonnageLine(tonnage),
 		"",
 	].join("\n")
 }
@@ -141,7 +131,6 @@ export async function GET(context: APIContext): Promise<Response> {
 			strength: strengthAttendance(entries, WEEKLY_PLAN, today),
 			sleep: dailyWellnessTrend(entries, "sleepHours", today),
 			steps: dailyWellnessTrend(entries, "steps", today),
-			weight: weightTrend(entries, today),
 			trends: oneRepMaxTrends(entries, EXERCISES, today),
 			tonnage: weeklyTonnage(entries, EXERCISES, today),
 		})

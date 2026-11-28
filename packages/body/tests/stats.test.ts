@@ -106,8 +106,10 @@ describe("oneRepMaxTrends", () => {
 
 describe("weeklyTonnage", () => {
 	it("sums load × reps per week and zero-fills quiet weeks", () => {
-		const points = weeklyTonnage(
+		const { points } = weeklyTonnage(
 			[
+				// Opens the log in 2026-W32, so the two weeks after it count.
+				conditioning({ date: "2026-08-07" }),
 				strength({ set: 1, kg: 80, reps: 5 }),
 				strength({ set: 2, kg: 60, reps: 10 }),
 				// Counterweight, not load moved: excluded.
@@ -124,6 +126,42 @@ describe("weeklyTonnage", () => {
 			{ week: "2026-W33", value: 0 },
 			{ week: "2026-W34", value: 1000 },
 		])
+	})
+
+	it("leaves the weeks before the log's first record out of the count", () => {
+		expect(
+			weeklyTonnage(
+				[strength({ date: "2026-08-12" }), strength({ date: "2026-08-18" })],
+				CATALOGUE,
+				TODAY,
+				3,
+			),
+		).toEqual({
+			points: [
+				{ week: "2026-W32", value: null },
+				{ week: "2026-W33", value: 400 },
+				{ week: "2026-W34", value: 400 },
+			],
+			average: 400,
+		})
+		expect(weeklyTonnage([], CATALOGUE, TODAY, 2)).toEqual({
+			points: [
+				{ week: "2026-W33", value: null },
+				{ week: "2026-W34", value: null },
+			],
+			average: null,
+		})
+	})
+
+	it("averages the quiet weeks in", () => {
+		expect(
+			weeklyTonnage(
+				[strength({ date: "2026-08-03" }), strength({ date: "2026-08-17" })],
+				CATALOGUE,
+				TODAY,
+				3,
+			).average,
+		).toBe(800 / 3)
 	})
 })
 
@@ -293,7 +331,7 @@ describe("a slug deleted from the catalogue", () => {
 	}
 
 	it("silently removes its past tonnage", () => {
-		const week = (points: { week: string; value: number | null }[]) =>
+		const week = ({ points }: ReturnType<typeof weeklyTonnage>) =>
 			points.find((point) => point.week === "2026-W34")?.value
 		expect(week(weeklyTonnage(log, full, TODAY))).toBe(80 * 5 + 40 * 5)
 		expect(week(weeklyTonnage(log, CATALOGUE, TODAY))).toBe(80 * 5)

@@ -7,6 +7,18 @@ import {
 
 const SVG_NS = "http://www.w3.org/2000/svg"
 
+/** What was not measured: gaps across a trend, weeks before a log began. */
+export function dottedPath(d: string): SVGPathElement {
+	const dotted = document.createElementNS(SVG_NS, "path")
+	dotted.setAttribute("d", d)
+	dotted.setAttribute("fill", "none")
+	dotted.setAttribute("stroke", "currentColor")
+	dotted.setAttribute("stroke-width", "2")
+	dotted.setAttribute("stroke-linecap", "round")
+	dotted.setAttribute("stroke-dasharray", "1 5")
+	return dotted
+}
+
 export function trendChart(
 	values: readonly (number | null)[],
 	label: string,
@@ -29,16 +41,7 @@ export function trendChart(
 	line.setAttribute("stroke-linejoin", "round")
 	svg.append(line)
 
-	if (bridges) {
-		const dotted = document.createElementNS(SVG_NS, "path")
-		dotted.setAttribute("d", bridges)
-		dotted.setAttribute("fill", "none")
-		dotted.setAttribute("stroke", "currentColor")
-		dotted.setAttribute("stroke-width", "2")
-		dotted.setAttribute("stroke-linecap", "round")
-		dotted.setAttribute("stroke-dasharray", "1 5")
-		svg.append(dotted)
-	}
+	if (bridges) svg.append(dottedPath(bridges))
 
 	if (last) {
 		const dot = document.createElementNS(SVG_NS, "circle")

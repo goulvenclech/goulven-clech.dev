@@ -24,7 +24,7 @@ import { memoryStorage } from "./memoryStorage"
 /** Tuesday: the weekly plan schedules Cardio, after Monday's strength-a. */
 const TUESDAY = "2026-08-18"
 const MONDAY = "2026-08-17"
-/** Wednesday: Combat. Thursday: the plan's midweek day off. */
+/** Wednesday and Thursday: the plan's midweek days off. */
 const WEDNESDAY = "2026-08-19"
 const THURSDAY = "2026-08-20"
 const LAST_MONDAY = "2026-08-10"
@@ -268,7 +268,7 @@ describe("which days can be corrected", () => {
 				schemaVersion: LOG_SCHEMA_VERSION,
 				id: crypto.randomUUID(),
 				date: THURSDAY,
-				weightKg: 72,
+				sleepHours: 8,
 			},
 		])
 		const root = await render()
@@ -619,8 +619,9 @@ describe("a workout", () => {
 		const root = await render()
 		const labels = [...root.querySelectorAll<HTMLLabelElement>("dialog label")]
 
-		// Two cards, each a workout and a wellness dialog of three labelled fields.
-		expect(labels).toHaveLength(12)
+		// Two cards, each a workout dialog of three labelled fields and a
+		// wellness dialog of two.
+		expect(labels).toHaveLength(10)
 		for (const label of labels) {
 			const target = document.getElementById(label.htmlFor)
 			expect(target?.closest("dialog")).toBe(label.closest("dialog"))
@@ -636,7 +637,7 @@ describe("while the page's own sync lands", () => {
 			schemaVersion: LOG_SCHEMA_VERSION,
 			id: crypto.randomUUID(),
 			date: "2026-08-16",
-			weightKg: 72,
+			sleepHours: 7,
 		}
 		let release!: () => void
 		const page = new Promise<void>((resolve) => (release = resolve))
@@ -694,34 +695,21 @@ describe("when the page outlives its day", () => {
 })
 
 describe("wellness", () => {
-	const weighIn = (date: string, weightKg: number): WellnessEntry => ({
-		kind: "wellness",
-		schemaVersion: LOG_SCHEMA_VERSION,
-		id: crypto.randomUUID(),
-		date,
-		weightKg,
-	})
-
-	const night = (
+	const wellness = (
 		date: string,
-		sleepHours: number,
-		steps: number,
+		metrics: Pick<WellnessEntry, "sleepHours" | "steps">,
 	): WellnessEntry => ({
 		kind: "wellness",
 		schemaVersion: LOG_SCHEMA_VERSION,
 		id: crypto.randomUUID(),
 		date,
-		sleepHours,
-		steps,
+		...metrics,
 	})
 
 	const wellnessInputs = (dialog: HTMLDialogElement) =>
-		[
-			".wellness-sleep",
-			".wellness-sleep-minutes",
-			".wellness-steps",
-			".wellness-weight",
-		].map((field) => inputIn(dialog, field).value)
+		[".wellness-sleep", ".wellness-sleep-minutes", ".wellness-steps"].map(
+			(field) => inputIn(dialog, field).value,
+		)
 
 	const wellnessOn = async (date: string) =>
 		(await readLog()).filter(
@@ -730,32 +718,35 @@ describe("wellness", () => {
 		)
 
 	it("reopens the day's metrics, whichever entries carried them, as one", async () => {
-		const scale = weighIn(MONDAY, 72)
-		const sleep = night(MONDAY, 7.5, 4200)
-		await appendEntries([scale, sleep])
+		const sleep = wellness(MONDAY, { sleepHours: 7.5 })
+		const steps = wellness(MONDAY, { steps: 4200 })
+		await appendEntries([sleep, steps])
 		const root = await render()
 		const dialog = openCorrection(root, "Mon 17 Aug", "Edit wellness")
 
 		expect(submitButton(dialog).textContent).toBe("Save wellness")
-		expect(wellnessInputs(dialog)).toEqual(["7", "30", "4200", "72"])
+		expect(wellnessInputs(dialog)).toEqual(["7", "30", "4200"])
 
 		inputIn(dialog, ".wellness-steps").value = "5000"
 		submitButton(dialog).click()
 		await settle()
 
 		expect(await wellnessOn(MONDAY)).toEqual([
-			expect.objectContaining({ sleepHours: 7.5, steps: 5000, weightKg: 72 }),
+			expect.objectContaining({ sleepHours: 7.5, steps: 5000 }),
 		])
 		expect((await retractions()).map((entry) => entry.retracts).sort()).toEqual(
-			[scale.id, sleep.id].sort(),
+			[sleep.id, steps.id].sort(),
 		)
 		expect(linesOf(cardFor(root, "Mon 17 Aug"))).toContain(
-			"Wellness 7 h 30 sleep · 5000 steps · 72 kg body weight",
+			"Wellness 7 h 30 sleep · 5000 steps",
 		)
 	})
 
 	it("closes without a write when nothing changed", async () => {
-		await appendEntries([weighIn(MONDAY, 72), night(MONDAY, 7.5, 4200)])
+		await appendEntries([
+			wellness(MONDAY, { sleepHours: 7.5 }),
+			wellness(MONDAY, { steps: 4200 }),
+		])
 		const before = await readLog()
 		const root = await render()
 		const dialog = openCorrection(root, "Mon 17 Aug", "Edit wellness")
@@ -768,10 +759,10 @@ describe("wellness", () => {
 	})
 
 	it("refuses to clear the day's wellness", async () => {
-		await appendEntries([weighIn(MONDAY, 72)])
+		await appendEntries([wellness(MONDAY, { steps: 4200 })])
 		const root = await render()
 		const dialog = openCorrection(root, "Mon 17 Aug", "Edit wellness")
-		inputIn(dialog, ".wellness-weight").value = ""
+		inputIn(dialog, ".wellness-steps").value = ""
 		submitButton(dialog).click()
 		await settle()
 
@@ -785,7 +776,7 @@ describe("wellness", () => {
 		const root = await render()
 		const dialog = openCorrection(root, "Mon 17 Aug", "Log wellness")
 		expect(submitButton(dialog).textContent).toBe("Log wellness")
-		inputIn(dialog, ".wellness-weight").value = "71.2"
+		inputIn(dialog, ".wellness-steps").value = "5100"
 		submitButton(dialog).click()
 		await settle()
 
@@ -795,17 +786,20 @@ describe("wellness", () => {
 				schemaVersion: LOG_SCHEMA_VERSION,
 				id: expect.any(String),
 				date: MONDAY,
-				weightKg: 71.2,
+				steps: 5100,
 			},
 		])
 		expect(await retractions()).toEqual([])
 		expect(linesOf(cardFor(root, "Mon 17 Aug"))).toContain(
-			"71.2 kg body weight",
+			"Wellness 5100 steps",
 		)
 	})
 
 	it("drops a metric left blank, keeping the others", async () => {
-		await appendEntries([weighIn(MONDAY, 72), night(MONDAY, 7.5, 4200)])
+		await appendEntries([
+			wellness(MONDAY, { sleepHours: 7.5 }),
+			wellness(MONDAY, { steps: 4200 }),
+		])
 		const root = await render()
 		const dialog = openCorrection(root, "Mon 17 Aug", "Edit wellness")
 		inputIn(dialog, ".wellness-steps").value = ""
@@ -813,7 +807,7 @@ describe("wellness", () => {
 		await settle()
 
 		const [merged] = await wellnessOn(MONDAY)
-		expect(merged).toMatchObject({ sleepHours: 7.5, weightKg: 72 })
+		expect(merged).toMatchObject({ sleepHours: 7.5 })
 		expect(merged).not.toHaveProperty("steps")
 		expect(await retractions()).toHaveLength(2)
 	})

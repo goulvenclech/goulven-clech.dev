@@ -7,10 +7,10 @@ import { appendEntries, readLog } from "$src/logStore"
 import { LOG_SCHEMA_VERSION, type LogEntry } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
 
-/** Wednesday: the weekly plan schedules Combat. */
-const WEDNESDAY = "2026-08-19"
-const TUESDAY = "2026-08-18"
-/** Thursday: the plan's midweek day off. */
+/** Saturday: the weekly plan schedules Cardio. */
+const SATURDAY = "2026-08-22"
+const FRIDAY = "2026-08-21"
+/** Thursday: one of the plan's midweek days off. */
 const THURSDAY = "2026-08-20"
 /** Monday: the weekly plan schedules strength-a. */
 const MONDAY = "2026-08-17"
@@ -75,7 +75,7 @@ beforeEach(() => {
 	vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")))
 	// Fake only Date so IndexedDB's real timers still run.
 	vi.useFakeTimers({ toFake: ["Date"] })
-	vi.setSystemTime(new Date(`${WEDNESDAY}T10:00:00Z`))
+	vi.setSystemTime(new Date(`${SATURDAY}T10:00:00Z`))
 })
 
 afterEach(() => {
@@ -93,12 +93,12 @@ describe("skipping today's session", () => {
 		expect(await readLog()).toEqual([
 			expect.objectContaining({
 				kind: "skipped",
-				date: WEDNESDAY,
-				planned: "Combat",
+				date: SATURDAY,
+				planned: "Cardio",
 				reason: "sick in bed",
 			}),
 		])
-		expect(root.textContent).toContain("Combat skipped")
+		expect(root.textContent).toContain("Cardio skipped")
 		expect(root.textContent).toContain("sick in bed")
 	})
 
@@ -135,10 +135,10 @@ describe("skipping today's session", () => {
 		// The log comes back in id order, so the pair is asserted unordered.
 		expect(await readLog()).toEqual(
 			expect.arrayContaining([
-				expect.objectContaining({ kind: "skipped", date: WEDNESDAY }),
+				expect.objectContaining({ kind: "skipped", date: SATURDAY }),
 				expect.objectContaining({
 					kind: "wellness",
-					date: TUESDAY,
+					date: FRIDAY,
 					sleepHours: 9,
 					steps: 4200,
 				}),
@@ -153,14 +153,14 @@ describe("skipping today's session", () => {
 				kind: "skipped",
 				schemaVersion: LOG_SCHEMA_VERSION,
 				id: crypto.randomUUID(),
-				date: WEDNESDAY,
-				planned: "Combat",
+				date: SATURDAY,
+				planned: "Cardio",
 				reason: "ill",
 			},
 		])
 		const root = await render()
 
-		expect(root.textContent).toContain("Yesterday — Tue 18 Aug")
+		expect(root.textContent).toContain("Yesterday — Fri 21 Aug")
 		root.querySelector<HTMLInputElement>(".wellness-sleep")!.value = "8"
 		root.querySelector<HTMLButtonElement>("form button")!.click()
 		await settle()
@@ -168,7 +168,7 @@ describe("skipping today's session", () => {
 		expect(await readLog()).toContainEqual(
 			expect.objectContaining({
 				kind: "wellness",
-				date: TUESDAY,
+				date: FRIDAY,
 				sleepHours: 8,
 			}),
 		)
@@ -180,8 +180,8 @@ describe("skipping today's session", () => {
 				kind: "skipped",
 				schemaVersion: LOG_SCHEMA_VERSION,
 				id: crypto.randomUUID(),
-				date: WEDNESDAY,
-				planned: "Combat",
+				date: SATURDAY,
+				planned: "Cardio",
 				reason: "ill",
 			},
 			// Both metrics in: not even the wellness form is left.
@@ -189,7 +189,7 @@ describe("skipping today's session", () => {
 				kind: "wellness",
 				schemaVersion: LOG_SCHEMA_VERSION,
 				id: crypto.randomUUID(),
-				date: TUESDAY,
+				date: FRIDAY,
 				sleepHours: 8,
 				steps: 9000,
 			},
@@ -200,7 +200,7 @@ describe("skipping today's session", () => {
 		expect(root.querySelector("dialog")).toBeNull()
 	})
 
-	it("offers no gym weigh-in for a strength session that was skipped", async () => {
+	it("offers only yesterday's wellness for a strength session that was skipped", async () => {
 		vi.setSystemTime(new Date(`${MONDAY}T10:00:00Z`))
 		await appendEntries([
 			{
@@ -217,7 +217,6 @@ describe("skipping today's session", () => {
 		expect(
 			[...root.querySelectorAll("legend")].map((legend) => legend.textContent),
 		).toEqual(["Yesterday — Sun 16 Aug"])
-		expect(root.querySelector(".wellness-weight")).toBeNull()
 		expect(buttonsIn(root).map((button) => button.textContent)).toEqual([
 			"Log yesterday",
 		])
@@ -274,10 +273,7 @@ describe("catching up on missed days", () => {
 
 		expect(
 			skippedIn(await readLog()).map((entry) => [entry.date, entry.planned]),
-		).toEqual([
-			["2026-08-18", "Cardio"],
-			["2026-08-19", "Combat"],
-		])
+		).toEqual([["2026-08-18", "Cardio"]])
 	})
 
 	it("leaves the marking to the owner's device", async () => {
