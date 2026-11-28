@@ -528,7 +528,17 @@ describe("CatalogueClient.getTodoList", () => {
 		source: "TMDB_MOVIE",
 		url: null,
 		progress: { total: 2, doneCount: 1, percent: 50 },
+		// Unsorted on purpose: the client sorts.
 		items: [
+			{
+				id: 2,
+				name: "Aliens",
+				year: 1986,
+				poster: null,
+				done: false,
+				emoji: null,
+				href: "/y",
+			},
 			{
 				id: 1,
 				name: "Alien",
@@ -538,15 +548,6 @@ describe("CatalogueClient.getTodoList", () => {
 				emoji: "😍",
 				href: "/x",
 				meta: "Horror, Sci-Fi | Ridley Scott | Sigourney Weaver",
-			},
-			{
-				id: 2,
-				name: "Aliens",
-				year: 1986,
-				poster: null,
-				done: false,
-				emoji: null,
-				href: "/y",
 			},
 		],
 	}

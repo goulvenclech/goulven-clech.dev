@@ -246,6 +246,28 @@ export type TodoListSummary = Omit<TodoListDetail, "items">
 
 export type TodoStatus = "all" | "done" | "todo"
 
+/** Mirrors the website's default to-do view. Pinned by tests/catalogueMcpParity.test.ts. */
+export function selectTodoItems(
+	items: TodoItem[],
+	filter: { status?: TodoStatus; query?: string },
+): TodoItem[] {
+	const status = filter.status ?? "all"
+	const query = (filter.query ?? "").trim().toLowerCase()
+	return items
+		.filter((item) => {
+			if (status === "done" && !item.done) return false
+			if (status === "todo" && item.done) return false
+			if (query) {
+				const haystack = `${item.name} ${item.meta ?? ""}`.toLowerCase()
+				if (!haystack.includes(query)) return false
+			}
+			return true
+		})
+		.sort(
+			(a, b) => (a.year ?? 0) - (b.year ?? 0) || a.name.localeCompare(b.name),
+		)
+}
+
 /** A to-do entry as exposed to assistants; poster art is website-only. */
 export type TodoItemView = Omit<TodoItem, "poster">
 
@@ -395,19 +417,7 @@ export class CatalogueClient {
 				`Unknown to-do list "${id}". Available: ${lists.map((l) => l.id).join(", ")}.`,
 			)
 
-		const status = filter.status ?? "all"
-		const query = (filter.query ?? "").trim().toLowerCase()
-		const matching = list.items.filter((item) => {
-			if (status === "done" && !item.done) return false
-			if (status === "todo" && item.done) return false
-			// Search title and metadata together, as the website's filter does.
-			if (query) {
-				const haystack = `${item.name} ${item.meta ?? ""}`.toLowerCase()
-				if (!haystack.includes(query)) return false
-			}
-			return true
-		})
-
+		const matching = selectTodoItems(list.items, filter)
 		const limit = clampCount(filter.limit, DEFAULT_TODO_LIMIT, 1)
 		const offset = clampCount(filter.offset, 0, 0)
 		const { items: _items, ...summary } = list

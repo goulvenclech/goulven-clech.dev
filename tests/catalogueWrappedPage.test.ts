@@ -52,7 +52,9 @@ afterEach(() => {
 async function renderYear(year: number) {
 	const { default: WrappedPage } =
 		await import("../src/pages/catalogue/wrapped/[year].astro")
-	const container = await AstroContainer.create()
+	const container = await AstroContainer.create({
+		astroConfig: { site: "https://goulven-clech.dev" },
+	})
 	return container.renderToString(WrappedPage, { props: { year } })
 }
 
@@ -95,12 +97,22 @@ describe("catalogue wrapped page", () => {
 		expect(html).not.toContain("Board games</h2>")
 	})
 
+	it("points crawlers at its served URL and the year's Markdown reviews", async () => {
+		const html = await renderYear(2025)
+		expect(html).toContain(
+			'<link rel="canonical" href="https://goulven-clech.dev/catalogue/wrapped/2025/">',
+		)
+		expect(html).toMatch(
+			/<link rel="alternate" type="text\/markdown" href="\/catalogue\.md\?year=2025"/,
+		)
+	})
+
 	it("links the other open years, not its own", async () => {
 		vi.useFakeTimers({ toFake: ["Date"] })
 		vi.setSystemTime(new Date("2027-02-01T00:00:00.000Z"))
 		const html = await renderYear(2026)
-		expect(html).toContain('href="/catalogue/wrapped/2025"')
-		expect(html).not.toContain('href="/catalogue/wrapped/2026"')
+		expect(html).toContain('href="/catalogue/wrapped/2025/"')
+		expect(html).not.toContain('href="/catalogue/wrapped/2026/"')
 		expect(html).toContain('aria-current="page">2026<')
 	})
 })
@@ -114,6 +126,6 @@ describe("catalogue wrapped index", () => {
 		const container = await AstroContainer.create()
 		const response = await container.renderToResponse(WrappedIndex)
 		expect(response.status).toBe(307)
-		expect(response.headers.get("Location")).toBe("/catalogue/wrapped/2026")
+		expect(response.headers.get("Location")).toBe("/catalogue/wrapped/2026/")
 	})
 })

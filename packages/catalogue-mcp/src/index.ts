@@ -148,6 +148,7 @@ server.registerTool(
 	{
 		description:
 			"Get a single to-do list's entries with their done / to-do status. " +
+			"Entries come oldest first, as on the website. " +
 			"Lists run to hundreds of entries, so narrow with status or query. " +
 			"Entries are capped: when matched exceeds what came back, re-run with offset.",
 		inputSchema: {

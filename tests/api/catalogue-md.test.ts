@@ -480,8 +480,8 @@ describe("renderCatalogue", () => {
 				/https?:\/\/\S+\/catalogue\/wrapped\S*/g,
 			) ?? []
 		expect(wrapUrls).toEqual([
-			"https://example.com/catalogue/wrapped/2025",
-			"https://example.com/catalogue/wrapped/2026",
+			"https://example.com/catalogue/wrapped/2025/",
+			"https://example.com/catalogue/wrapped/2026/",
 		])
 	})
 

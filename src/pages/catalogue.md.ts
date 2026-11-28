@@ -260,7 +260,7 @@ export function renderCatalogue(view: CatalogueView): string {
 		...(wrapYears.length
 			? [
 					"",
-					`Yearly recaps: ${wrapYears.map((year) => `${site}/catalogue/wrapped/${year} (${year})`).join(", ")}.`,
+					`Yearly recaps: ${wrapYears.map((year) => `${site}/catalogue/wrapped/${year}/ (${year})`).join(", ")}.`,
 				]
 			: []),
 	].join("\n")

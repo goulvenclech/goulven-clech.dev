@@ -27,6 +27,8 @@ interface Props {
 const { year } = Astro.props
 const years = wrappedYears()
 const pageTitle = `My ${year} catalogue wrapped`
+// Served at the trailing-slash URL; the bare one 301s to it.
+const canonical = new URL(`/catalogue/wrapped/${year}/`, Astro.site).href
 
 const { stats, topEmotions, sections } = await loadWrappedYear(
 	getClient(),
@@ -40,6 +42,15 @@ const creditsBooks = wrappedSources(year).includes("OPENLIBRARY")
 	title={pageTitle}
 	description={`A look back at all the media I experienced in ${year}.`}
 >
+	<Fragment slot="head">
+		<link rel="canonical" href={canonical} />
+		<link
+			rel="alternate"
+			type="text/markdown"
+			href={`/catalogue.md?year=${year}`}
+			title={`${year} reviews (Markdown / LLM-friendly)`}
+		/>
+	</Fragment>
 	<section>
 		<h1>{pageTitle}</h1>
 		<p>
@@ -55,7 +66,7 @@ const creditsBooks = wrappedSources(year).includes("OPENLIBRARY")
 						{other === year ? (
 							<span aria-current="page">{other}</span>
 						) : (
-							<a href={`/catalogue/wrapped/${other}`}>{other}</a>
+							<a href={`/catalogue/wrapped/${other}/`}>{other}</a>
 						)}
 					</>
 				))}
