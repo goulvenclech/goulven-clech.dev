@@ -23,6 +23,8 @@ const RATING_EMOJI: Record<number, string> = { 6: "⭐", 5: "😍", 4: "😀" }
 		<img
 			src={r.source_img}
 			alt={r.source_name}
+			loading="lazy"
+			decoding="async"
 			class="h-full w-full object-cover"
 		/>
 		<span class="sr-only">{r.detail}</span>

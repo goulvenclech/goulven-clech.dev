@@ -46,7 +46,7 @@ export class ReviewCard extends HTMLElement {
 		this.innerHTML = `
       <a href="${url}" target="_blank" rel="noopener" class="card">
         <div class="card-image">
-          <img src="${image}" alt="Cover for ${this.review.source_name || this.review.source_id}" />
+          <img src="${image}" loading="lazy" decoding="async" alt="Cover for ${this.review.source_name || this.review.source_id}" />
         </div>
         <article>
           <h3>${this.review.source_name || this.review.source_id}</h3>

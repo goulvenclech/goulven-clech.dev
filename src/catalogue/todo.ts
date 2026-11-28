@@ -140,7 +140,7 @@ export function buildTodoItems(
 			emoji: emoji ?? null,
 			href:
 				emoji !== undefined
-					? `/catalogue?query=${encodeURIComponent(query)}&source=${list.source}`
+					? `/catalogue/?query=${encodeURIComponent(query)}&source=${list.source}`
 					: entry.link,
 			meta: entry.meta,
 		}

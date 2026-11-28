@@ -21,7 +21,7 @@ export class Card extends HTMLElement {
 
 		const template = document.createElement("template")
 		template.innerHTML = `
-      <a href="/${this.cardId}" class="card">
+      <a href="/${this.cardId}/" class="card">
         <article>
           <h3>
             ${this.cardTitle}

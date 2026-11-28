@@ -89,7 +89,7 @@ const blogEntriesFormatted: ClientBlogEntries = blogEntries.map(
 <div id="output" class="flex flex-col">
 	{
 		/* Default SSR output */
-		blogEntries.slice(0, 5).map((result) => <Block to={`/${result.id}`}>
+		blogEntries.slice(0, 5).map((result) => <Block to={`/${result.id}/`}>
 			<h3>{result.data.title}</h3>
 			<p class="line-clamp-4 text-ellipsis sm:line-clamp-3">
 				<span set:html={result.data.abstract} /> –

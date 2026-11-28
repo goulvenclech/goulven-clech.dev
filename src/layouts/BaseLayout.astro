@@ -36,8 +36,9 @@ const {
 		{img && <meta property="og:image" content={img} />}
 		<link rel="icon" href="/favicon.svg" />
 		<!-- Font declarations from Astro Fonts API -->
-		<Font cssVariable="--font-eb-garamond" preload />
-		<Font cssVariable="--font-monaspace" preload />
+		<!-- Preload only the body face: preloading every variant delays it on slow links -->
+		<Font cssVariable="--font-eb-garamond" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-monaspace" />
 		<Font cssVariable="--font-abby" />
 		<!-- Page-specific head additions -->
 		<slot name="head" />

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { renderBody } from "../../src/pages/llms.txt"
+import { htmlPageUrls } from "../helpers"
 
 const site = "https://example.com"
 
@@ -13,6 +14,12 @@ describe("llms.txt", () => {
 			"https://example.com/catalogue/wrapped/2025/",
 			"https://example.com/catalogue/wrapped/2026/",
 		])
+	})
+
+	it("links every HTML page at its served, trailing-slash URL", () => {
+		const pageUrls = htmlPageUrls(renderBody(site, [2025]), site)
+		expect(pageUrls).toContain("https://example.com/about/")
+		for (const url of pageUrls) expect(url).toMatch(/\/$/)
 	})
 
 	it("keeps the page list intact before any year is wrapped", () => {

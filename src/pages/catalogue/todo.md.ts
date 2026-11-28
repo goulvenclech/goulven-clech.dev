@@ -262,8 +262,8 @@ export function renderFilterSummary(
 export function renderTodoItemLine(item: TodoItem, site: string): string {
 	const label = formatTodoLabel(item)
 	if (!item.done) return `- ${label}: ${item.href}`
-	const href = item.href.startsWith("/catalogue?")
-		? `${site}/catalogue.md${item.href.slice("/catalogue".length)}`
+	const href = item.href.startsWith("/catalogue/?")
+		? `${site}/catalogue.md${item.href.slice("/catalogue/".length)}`
 		: item.href.startsWith("/")
 			? `${site}${item.href}`
 			: item.href
@@ -300,7 +300,7 @@ export function renderTodo(view: TodoView): string {
 		"",
 		"Curated lists I'm slowly working my way through for my catalogue — films to watch, games to play, books to read.",
 		"",
-		`Markdown twin of ${site}/catalogue/todo, optimized for crawlers, LLMs, and no-JS readers. See also ${site}/catalogue.md (the catalogue itself) and ${site}/index.md (blog index).`,
+		`Markdown twin of ${site}/catalogue/todo/, optimized for crawlers, LLMs, and no-JS readers. See also ${site}/catalogue.md (the catalogue itself) and ${site}/index.md (blog index).`,
 	].join("\n")
 
 	const apiDoc = showHelp
@@ -506,7 +506,7 @@ export async function GET(context: APIContext): Promise<Response> {
 			status: 200,
 			headers: {
 				"Content-Type": "text/markdown; charset=utf-8",
-				Link: `<${site}/catalogue/todo>; rel="canonical"`,
+				Link: `<${site}/catalogue/todo/>; rel="canonical"`,
 				...cacheHeaders,
 			},
 		})

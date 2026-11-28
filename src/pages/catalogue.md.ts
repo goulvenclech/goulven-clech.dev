@@ -256,7 +256,7 @@ export function renderCatalogue(view: CatalogueView): string {
 		"",
 		"Where I keep track of books, movies, songs, video games, and other media I consume. Keep in mind that this is a personal catalogue, incomplete and biased.",
 		"",
-		`Markdown twin of ${site}/catalogue, optimized for crawlers, LLMs, and no-JS readers. See also ${site}/index.md (blog index), ${site}/catalogue/todo.md (to-do lists), and ${site}/2025/catalogue-astro-turso (how this catalogue is built).`,
+		`Markdown twin of ${site}/catalogue/, optimized for crawlers, LLMs, and no-JS readers. See also ${site}/index.md (blog index), ${site}/catalogue/todo.md (to-do lists), and ${site}/2025/catalogue-astro-turso/ (how this catalogue is built).`,
 		...(wrapYears.length
 			? [
 					"",
@@ -359,7 +359,7 @@ export async function GET(context: APIContext): Promise<Response> {
 			headers: {
 				"Content-Type": "text/markdown; charset=utf-8",
 				"Cache-Control": "public, max-age=3600, stale-while-revalidate=1800",
-				Link: `<${site}/catalogue>; rel="canonical"`,
+				Link: `<${site}/catalogue/>; rel="canonical"`,
 				...cacheAtEdge(context, {
 					tags: [CATALOGUE_CACHE_TAG],
 					params: [...REVIEW_QUERY_PARAMS, "help"],

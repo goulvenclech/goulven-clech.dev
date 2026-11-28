@@ -12,6 +12,13 @@ import {
 
 const PAGE_SIZE = 5
 
+function option(label: string, value: string): HTMLOptionElement {
+	const opt = document.createElement("option")
+	opt.value = value
+	opt.textContent = label
+	return opt
+}
+
 export interface CatalogueController {
 	bootstrap: () => Promise<void>
 	loadReviews: (options?: { append?: boolean }) => Promise<void>
@@ -25,6 +32,8 @@ export function createCatalogueController(): CatalogueController {
 	let inflight: AbortController | null = null
 
 	const allEmotionsMap = new Map<number, Emotion>()
+	// Cards name their emotions, so every render waits for these to load.
+	let emotionsLoaded: Promise<void> = Promise.resolve()
 
 	function updateUrlNow(filters: ReturnType<typeof getFilterValues>) {
 		const params = buildReviewParams(filters)
@@ -49,10 +58,10 @@ export function createCatalogueController(): CatalogueController {
 	}
 
 	async function loadEmotions() {
-		const select = document.getElementById("emotions-filter")
+		const select = document.getElementById(
+			"emotions-filter",
+		) as HTMLSelectElement | null
 		if (!select) return
-
-		select.innerHTML = '<option value="" selected>🎭 all emotions</option>'
 
 		try {
 			const response = await fetch("/api/catalogue/emotions")
@@ -66,14 +75,23 @@ export function createCatalogueController(): CatalogueController {
 			const sortedEmotions = [...emotions].sort((a, b) =>
 				a.name.localeCompare(b.name),
 			)
-			sortedEmotions.forEach((emotion: Emotion) => {
-				allEmotionsMap.set(emotion.id, emotion)
-
-				const opt = document.createElement("option")
-				opt.value = String(emotion.id)
-				opt.textContent = `${emotion.emoji} ${emotion.name}`
-				select.appendChild(opt)
-			})
+			// Kept across the rebuild: the URL's emotion, held by a placeholder
+			// until now, or the reader's switch back to all emotions.
+			const selected = select.value
+			select.replaceChildren(
+				option("🎭 all emotions", ""),
+				...sortedEmotions.map((emotion) => {
+					allEmotionsMap.set(emotion.id, emotion)
+					return option(`${emotion.emoji} ${emotion.name}`, String(emotion.id))
+				}),
+			)
+			select.value = selected
+			// A stale or mistyped URL emotion matches no option: fall back to all
+			// emotions, and let the filter listener reload without it.
+			if (select.selectedIndex === -1) {
+				select.value = ""
+				select.dispatchEvent(new Event("change", { bubbles: true }))
+			}
 		} catch (err) {
 			console.error("Failed to load emotions:", err)
 			const fallback = document.createElement("option")
@@ -117,6 +135,7 @@ export function createCatalogueController(): CatalogueController {
 
 		inflight?.abort()
 		inflight = new AbortController()
+		const { signal } = inflight
 
 		const params = buildReviewParams(filters, {
 			limit: PAGE_SIZE,
@@ -125,7 +144,7 @@ export function createCatalogueController(): CatalogueController {
 		const url = `/api/catalogue/reviews${toQueryString(params)}`
 
 		try {
-			const response = await fetch(url, { signal: inflight.signal })
+			const response = await fetch(url, { signal })
 			if (!response.ok) {
 				const body = await response.text()
 				throw new Error(
@@ -136,6 +155,8 @@ export function createCatalogueController(): CatalogueController {
 				reviews: Review[]
 				hasMore: boolean
 			}
+			await emotionsLoaded
+			if (signal.aborted) return
 
 			if (!append) container.innerHTML = ""
 			else {
@@ -207,7 +228,9 @@ export function createCatalogueController(): CatalogueController {
 
 	async function bootstrap() {
 		try {
-			await loadEmotions()
+			emotionsLoaded = loadEmotions()
+			// loadEmotions logs the failure and loadReviews surfaces it.
+			emotionsLoaded.catch(() => {})
 
 			// Prevent form submission (which would reload the page)
 			const form = document.querySelector("form")
@@ -223,8 +246,12 @@ export function createCatalogueController(): CatalogueController {
 				elements.rating.value = urlFilters.rating
 			if (urlFilters.source !== undefined)
 				elements.source.value = urlFilters.source
-			if (urlFilters.emotion !== undefined)
+			// Its option is not loaded yet: a placeholder holds the value meanwhile,
+			// so the first request and the URL keep it.
+			if (urlFilters.emotion) {
+				elements.emotion.add(option("🎭 loading…", urlFilters.emotion))
 				elements.emotion.value = urlFilters.emotion
+			}
 			if (urlFilters.sort !== undefined) elements.sort.value = urlFilters.sort
 			// Programmatic .value= doesn't fire events, notify ResetButton
 			form?.dispatchEvent(new Event("change", { bubbles: true }))

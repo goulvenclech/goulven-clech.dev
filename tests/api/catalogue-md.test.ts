@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest"
 import type { Client } from "@libsql/client"
-import { createEndpointContext, createMockDbClient } from "../helpers"
+import {
+	createEndpointContext,
+	createMockDbClient,
+	htmlPageUrls,
+} from "../helpers"
 import { getClient } from "../../src/db"
 import {
 	buildSelectQuery,
@@ -451,6 +455,12 @@ describe("renderCatalogue", () => {
 		wrapYears: [2025, 2026],
 	}
 
+	it("links every HTML page at its served, trailing-slash URL", () => {
+		const pageUrls = htmlPageUrls(renderCatalogue(baseView), SITE)
+		expect(pageUrls).toContain("https://example.com/catalogue/")
+		for (const url of pageUrls) expect(url).toMatch(/\/$/)
+	})
+
 	it("collapses the API section to one line with an expand link", () => {
 		const lines = renderCatalogue(baseView).split("\n")
 		expect(lines).toContain(
@@ -626,6 +636,9 @@ describe("GET /catalogue.md", () => {
 		)
 		expect(res.headers.get("Netlify-Vary")).toBe(
 			"query=query|rating|emotion|source|sort|limit|offset|year|after|before|help",
+		)
+		expect(res.headers.get("Link")).toBe(
+			'<http://localhost:4321/catalogue/>; rel="canonical"',
 		)
 	})
 

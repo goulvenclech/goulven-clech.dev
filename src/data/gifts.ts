@@ -21,7 +21,7 @@ export const GIFT_IDEAS: GiftIdea[] = [
 		name: "A bag of speciality coffee",
 		price: { from: 12, to: 20 },
 		shop: "your local roaster",
-		link: "/2023/discovering-coffee-toulouse#roasters-recommendations-in-toulouse",
+		link: "/2023/discovering-coffee-toulouse/#roasters-recommendations-in-toulouse",
 		image: hayucoCounter,
 		details: [
 			"Light roast, single origin, fruity or floral, ideally washed or honey process, as whole beans for filter",

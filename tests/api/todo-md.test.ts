@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest"
-import { createEndpointContext, createMockDbClient } from "../helpers"
+import {
+	createEndpointContext,
+	createMockDbClient,
+	htmlPageUrls,
+} from "../helpers"
 import { getClient } from "../../src/db"
 import {
 	buildTodoItems,
@@ -51,7 +55,7 @@ const doneItem: TodoItem = {
 	poster: null,
 	done: true,
 	emoji: "😀",
-	href: "/catalogue?query=Psycho%20(1960)&source=TMDB_MOVIE",
+	href: "/catalogue/?query=Psycho%20(1960)&source=TMDB_MOVIE",
 	meta: "Horror, Thriller",
 }
 
@@ -268,7 +272,7 @@ describe("renderTodoItemLine", () => {
 
 describe("buildTodoItems → renderTodoItemLine coupling", () => {
 	// The consumer rewrites a done href only when it matches the producer's
-	// exact "/catalogue?" shape; a drift on either side (e.g. "/catalogue/?query=")
+	// exact "/catalogue/?" shape; a drift on either side (e.g. "/catalogue?query=")
 	// would silently print a relative URL in the twin.
 	it("prints an absolute catalogue.md URL for a done item built by the real producer", () => {
 		const list: TodoList = {
@@ -423,6 +427,12 @@ describe("renderTodo", () => {
 		},
 	}
 
+	it("links every HTML page at its served, trailing-slash URL", () => {
+		const pageUrls = htmlPageUrls(renderTodo(indexView), SITE)
+		expect(pageUrls).toContain("https://example.com/catalogue/todo/")
+		for (const url of pageUrls) expect(url).toMatch(/\/$/)
+	})
+
 	it("indexes every list with nature, activity, progress, and its URL", () => {
 		const lines = renderTodo(indexView).split("\n")
 		expect(lines).toContain(
@@ -547,6 +557,9 @@ describe("GET /catalogue/todo.md", () => {
 		)
 		expect(res.headers.get("Netlify-Vary")).toBe(
 			"query=list|query|status|sort|limit|offset|help",
+		)
+		expect(res.headers.get("Link")).toBe(
+			'<http://localhost:4321/catalogue/todo/>; rel="canonical"',
 		)
 	})
 

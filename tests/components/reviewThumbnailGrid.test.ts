@@ -25,6 +25,12 @@ describe("ReviewThumbnailGrid", () => {
 		expect(html).toContain("😍")
 	})
 
+	it("defers covers until they near the viewport", async () => {
+		const html = await renderGrid([review])
+		expect(html).toMatch(/<img[^>]*loading="lazy"/)
+		expect(html).toMatch(/<img[^>]*decoding="async"/)
+	})
+
 	it("exposes the detail to readers via a sr-only span", async () => {
 		const html = await renderGrid([review])
 		expect(html).toContain(

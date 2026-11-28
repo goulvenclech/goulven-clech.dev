@@ -132,3 +132,11 @@ export const sampleReview = {
 	inserted_at: "2025-01-01T00:00:00Z",
 	meta: "{}",
 } satisfies Review
+
+/** URLs on `site` in a Markdown twin that point at HTML pages, not files. */
+export function htmlPageUrls(markdown: string, site: string): string[] {
+	const onSite = new RegExp(`${site.replace(/\./g, "\\.")}[^)\\s,]*`, "g")
+	return (markdown.match(onSite) ?? []).filter(
+		(url) => !/\.\w+(\?|$)/.test(url),
+	)
+}

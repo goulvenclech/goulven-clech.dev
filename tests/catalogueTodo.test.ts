@@ -46,7 +46,7 @@ describe("buildTodoItems", () => {
 		const [done, todo] = buildTodoItems(movies, new Map([["1", "😍"]]))
 
 		expect(done).toMatchObject({ done: true, emoji: "😍" })
-		expect(done.href).toBe("/catalogue?query=Seen&source=TMDB_MOVIE")
+		expect(done.href).toBe("/catalogue/?query=Seen&source=TMDB_MOVIE")
 		expect(todo).toMatchObject({ done: false, emoji: null })
 		expect(todo.href).toBe("https://example.com/2")
 	})
@@ -61,20 +61,20 @@ describe("buildTodoItems", () => {
 			new Map([["1", "Rushmore (1998)"]]),
 		)
 		expect(movie.href).toBe(
-			"/catalogue?query=Rushmore%20(1998)&source=TMDB_MOVIE",
+			"/catalogue/?query=Rushmore%20(1998)&source=TMDB_MOVIE",
 		)
 	})
 
 	it("falls back to the entry title when no indexed name is given", () => {
 		const movies = list("TMDB_MOVIE", [entry(1, "Rushmore")])
 		const [movie] = buildTodoItems(movies, new Map([["1", "😍"]]))
-		expect(movie.href).toBe("/catalogue?query=Rushmore&source=TMDB_MOVIE")
+		expect(movie.href).toBe("/catalogue/?query=Rushmore&source=TMDB_MOVIE")
 	})
 
 	it("uses the list's own source in the catalogue deep-link", () => {
 		const games = list("IGDB", [entry(1029, "Ocarina of Time")])
 		const [game] = buildTodoItems(games, new Map([["1029", "⭐"]]))
-		expect(game.href).toBe("/catalogue?query=Ocarina%20of%20Time&source=IGDB")
+		expect(game.href).toBe("/catalogue/?query=Ocarina%20of%20Time&source=IGDB")
 	})
 
 	it("matches a book entry on its Open Library OLID string id", () => {
@@ -90,7 +90,7 @@ describe("buildTodoItems", () => {
 		const [book] = buildTodoItems(books, new Map([["OL9701864M", "😍"]]))
 		expect(book).toMatchObject({ done: true, emoji: "😍" })
 		expect(book.href).toBe(
-			"/catalogue?query=The%20Fate%20of%20Knowledge&source=OPENLIBRARY",
+			"/catalogue/?query=The%20Fate%20of%20Knowledge&source=OPENLIBRARY",
 		)
 	})
 

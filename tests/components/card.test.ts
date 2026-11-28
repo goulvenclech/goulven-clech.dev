@@ -26,7 +26,7 @@ describe("Card", () => {
 
 		const link = card.querySelector("a")
 		expect(link).not.toBeNull()
-		expect(link!.getAttribute("href")).toBe("/2025/my-post")
+		expect(link!.getAttribute("href")).toBe("/2025/my-post/")
 
 		card.remove()
 	})

@@ -122,6 +122,15 @@ describe("ReviewCard", () => {
 		card.remove()
 	})
 
+	it("defers the cover until it nears the viewport", () => {
+		const card = new ReviewCard()
+		card.setReviewData(mockReview(), testEmotionsMap)
+
+		const img = card.querySelector("img")
+		expect(img!.getAttribute("loading")).toBe("lazy")
+		expect(img!.getAttribute("decoding")).toBe("async")
+	})
+
 	it("falls back to picsum image when source_img is empty", () => {
 		const card = new ReviewCard()
 		card.setReviewData(mockReview({ source_img: "" }), testEmotionsMap)

@@ -243,7 +243,7 @@ export function renderEntryBlock(entry: EntryView, site: string): string {
 	// Collapse whitespace so a stray newline or "## " in the abstract can't fake a heading
 	const flatAbstract = entry.abstract.replace(/\s+/g, " ").trim()
 	const abstractClause = flatAbstract ? ` « ${flatAbstract} »` : ""
-	return `[${entry.title}](${site}/${entry.id}) published ${formatDate(entry.date)}${tagsClause}${abstractClause}`
+	return `[${entry.title}](${site}/${entry.id}/) published ${formatDate(entry.date)}${tagsClause}${abstractClause}`
 }
 
 // Paraphrased from src/pages/index.astro — keep in rough sync.
@@ -253,7 +253,7 @@ function renderIntro(site: string): string {
 		"",
 		`I'm Goulven Clec'h, a ${getMyAge()} yo software developer based in Toulouse, France.`,
 		"",
-		`Mainly working in Elixir, Rust, and TypeScript ecosystems, I'm currently a senior backend engineer at Remote, the global HR platform. I also co-founded Bruits, an open source collective building Sampo and Maudit. Learn more on my [résumé](${site}/resume).`,
+		`Mainly working in Elixir, Rust, and TypeScript ecosystems, I'm currently a senior backend engineer at Remote, the global HR platform. I also co-founded Bruits, an open source collective building Sampo and Maudit. Learn more on my [résumé](${site}/resume/).`,
 		"",
 		"Interested in software craftsmanship and systems reliability, I blog my journey to building maintainable, performant, and useful software. But I also love talking about game development and speciality coffee.",
 		"",

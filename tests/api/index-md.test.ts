@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { createEndpointContext } from "../helpers"
+import { createEndpointContext, htmlPageUrls } from "../helpers"
 import {
 	buildFacetUrl,
 	buildHomeQueryString,
@@ -338,6 +338,12 @@ describe("renderHome", () => {
 		years: ["2025"],
 	}
 
+	it("links every HTML page at its served, trailing-slash URL", () => {
+		const pageUrls = htmlPageUrls(renderHome(baseView), SITE)
+		expect(pageUrls).toContain("https://example.com/resume/")
+		for (const url of pageUrls) expect(url).toMatch(/\/$/)
+	})
+
 	it("collapses the API section to one line with an expand link", () => {
 		const lines = renderHome(baseView).split("\n")
 		expect(lines).toContain(
@@ -416,7 +422,7 @@ describe("renderEntryBlock", () => {
 
 	it("renders title (with link), date, primary tag, and abstract on a single line", () => {
 		expect(renderEntryBlock(base, site)).toBe(
-			"[Building a catalogue with Astro and Turso](https://example.test/2025/catalogue-astro-turso) published 12 April 2025 in software engineering « How and why I built this catalogue. »",
+			"[Building a catalogue with Astro and Turso](https://example.test/2025/catalogue-astro-turso/) published 12 April 2025 in software engineering « How and why I built this catalogue. »",
 		)
 	})
 
@@ -429,14 +435,14 @@ describe("renderEntryBlock", () => {
 	it("omits the tags clause when there are no tags", () => {
 		const entry = { ...base, tags: [] }
 		expect(renderEntryBlock(entry, site)).toBe(
-			"[Building a catalogue with Astro and Turso](https://example.test/2025/catalogue-astro-turso) published 12 April 2025 « How and why I built this catalogue. »",
+			"[Building a catalogue with Astro and Turso](https://example.test/2025/catalogue-astro-turso/) published 12 April 2025 « How and why I built this catalogue. »",
 		)
 	})
 
 	it("omits the abstract clause when abstract is empty", () => {
 		const entry = { ...base, abstract: "   " }
 		expect(renderEntryBlock(entry, site)).toBe(
-			"[Building a catalogue with Astro and Turso](https://example.test/2025/catalogue-astro-turso) published 12 April 2025 in software engineering",
+			"[Building a catalogue with Astro and Turso](https://example.test/2025/catalogue-astro-turso/) published 12 April 2025 in software engineering",
 		)
 	})
 
@@ -468,6 +474,9 @@ describe("GET /index.md", () => {
 		)
 		expect(res.headers.get("Netlify-Vary")).toBe(
 			"query=query|tag|year|limit|offset|help",
+		)
+		expect(res.headers.get("Link")).toBe(
+			'<http://localhost:4321/>; rel="canonical"',
 		)
 	})
 
