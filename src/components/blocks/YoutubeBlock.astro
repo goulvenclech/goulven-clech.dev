@@ -1,4 +1,6 @@
 ---
+import { YouTube } from "@astro-community/astro-embed-youtube"
+
 /**
  * Used to present a Youtube video.
  * @param {any} id - What's this exciting video's id?
@@ -11,10 +13,8 @@ interface Props {
 const { id, class: className = "" } = Astro.props
 ---
 
-<iframe
-	loading="lazy"
-	class={`my-5 aspect-video w-full ${className}`}
-	src={`https://www.youtube.com/embed/${id}`}
-	title="YouTube video player"
-	allowfullscreen
-></iframe>
+<YouTube
+	id={id}
+	playlabel="Play YouTube video"
+	class={`my-5 w-full ${className}`}
+/>

@@ -33,6 +33,7 @@
 	},
 	"dependencies": {
 		"@11ty/eleventy-fetch": "^6.0.1",
+		"@astro-community/astro-embed-youtube": "0.5.10",
 		"@astrojs/netlify": "^8.2.14",
 		"@astrojs/rss": "^4.0.19",
 		"@libsql/client": "^0.18.0",

@@ -14,6 +14,8 @@ export default getViteConfig({
 			exclude: ["src/**/*.astro", "src/content/**", "src/assets/**"],
 		},
 		globals: true,
+		// astro-embed imports this package's CSS, which Node cannot load unbundled.
+		server: { deps: { inline: ["lite-youtube-embed"] } },
 		alias: {
 			"$components/": new URL("./src/components/", import.meta.url).pathname,
 			"$layouts/": new URL("./src/layouts/", import.meta.url).pathname,
