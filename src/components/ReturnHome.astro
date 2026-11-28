@@ -6,14 +6,10 @@
 	@reference "$assets/base.css";
 
 	#return-home::before {
-		content: "\f060";
-		font-family: "Font Awesome 6 Free";
-		font-weight: 900;
+		@apply icon-mask;
 		font-size: 0.65rem;
-		padding-right: 0.2rem;
-		color: inherit;
-		display: inline-block;
-		line-height: 1;
-		@apply not-italic;
+		margin-right: 0.2rem;
+		mask-image: url("$assets/icons/arrow-left.svg");
+		aspect-ratio: 448 / 512;
 	}
 </style>

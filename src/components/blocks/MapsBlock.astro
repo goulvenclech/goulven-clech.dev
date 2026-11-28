@@ -2,6 +2,7 @@
 // @ts-ignore - Please EleventyFetch type your shit 🙏
 import EleventyFetch from "@11ty/eleventy-fetch"
 import Block from "../Block.astro"
+import StarRating from "./StarRating.astro"
 import { getClosedDays, scaleToMaxHeight } from "./mapsUtils"
 
 /**
@@ -98,9 +99,7 @@ try {
 			{openingHoursDisplay}
 		</li>
 		<li>
-			{[...Array(Math.round(place.rating || 0))].map(() => (
-				<i class="fas fa-star text-xs" />
-			))}{" "}
+			{place.rating && <StarRating rating={place.rating} />}
 			({place.userRatingCount} reviews)
 		</li>
 	</ul>

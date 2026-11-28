@@ -5,16 +5,8 @@
 	Print this page
 </button>
 <style>
-	@reference "$assets/base.css";
-
 	#print-button::before {
-		content: "\f02f";
-		font-family: "Font Awesome 6 Free";
-		font-weight: 900;
-		font-size: 0.65rem;
-		padding-right: 0.2rem;
-		color: inherit;
-		display: inline-block;
-		@apply not-italic;
+		mask-image: url("$assets/icons/print.svg");
+		aspect-ratio: 1;
 	}
 </style>

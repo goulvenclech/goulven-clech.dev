@@ -47,6 +47,28 @@
 	}
 }
 
+/* An inline SVG icon (src/assets/icons) set like a glyph. */
+@utility icon {
+	display: inline-block;
+	height: 1em;
+	width: auto;
+	flex-shrink: 0;
+	vertical-align: -0.125em;
+	fill: currentColor;
+}
+
+/* The same icon on a `::before`/`::after`, for links and buttons decorated by
+   selector (Markdown content included). Callers set `mask-image` and
+   `aspect-ratio` to the viewBox, square ones too, since an overridden rule may
+   carry another ratio. Gaps go in margins: padding would be painted. */
+@utility icon-mask {
+	@apply icon keep-colors;
+	content: "";
+	aspect-ratio: 1;
+	background-color: currentColor;
+	mask: center / contain no-repeat;
+}
+
 @theme {
 	--text-*: initial;
 	--text-xs: 14px;
@@ -410,7 +432,6 @@
 	a.card::before,
 	a.no-icon::before {
 		content: none !important;
-		padding-right: 0;
 	}
 
 	a[href^="http://"]::before,
@@ -424,26 +445,21 @@
 	footer a[href^="/resume"]::before,
 	a[href^="/feed.xml"]::before,
 	button::before {
-		content: "\f0c1";
-		font-family: "Font Awesome 6 Free";
-		font-weight: 900;
+		@apply icon-mask;
 		font-size: 0.65rem;
-		padding-right: 0.2rem;
-		display: inline-block;
-		line-height: 1;
-		@apply not-italic;
+		margin-right: 0.2rem;
+		mask-image: url("./icons/link.svg");
+		aspect-ratio: 640 / 512;
 	}
 
 	footer a[href="/"]::before {
-		content: "\f015";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
+		mask-image: url("./icons/house.svg");
+		aspect-ratio: 576 / 512;
 	}
 
 	a[href^="/about"]::before {
-		content: "\f05a";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
+		mask-image: url("./icons/circle-info.svg");
+		aspect-ratio: 1;
 	}
 
 	a[href^="/catalogue/wrapped"]::before,
@@ -451,95 +467,76 @@
 		content: none !important;
 	}
 
-	a[href^="/catalogue"]::before {
-		content: "\f02d";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
-	}
-
+	a[href^="/catalogue"]::before,
 	a[href^="/notes"]::before {
-		content: "\f02d";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
+		mask-image: url("./icons/book.svg");
+		aspect-ratio: 448 / 512;
 	}
 
 	a[href^="/friends"]::before {
-		content: "\f542";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
+		mask-image: url("./icons/diagram-project.svg");
+		aspect-ratio: 576 / 512;
 	}
 
 	a[href^="/health"]::before {
-		content: "\f004";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
+		mask-image: url("./icons/heart.svg");
+		aspect-ratio: 1;
 	}
 
 	footer a[href^="/resume"]::before {
-		content: "\f2bd";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
+		mask-image: url("./icons/circle-user.svg");
+		aspect-ratio: 1;
 	}
 
 	a[href^="/feed.xml"]::before {
-		content: "\f09e";
-		font-weight: 900;
-		font-family: "Font Awesome 6 Free";
+		mask-image: url("./icons/rss.svg");
+		aspect-ratio: 448 / 512;
 	}
 
 	a[href^="https://www.youtube.com/"]::before,
 	a[href^="https://youtu.be/"]::before {
-		content: "\f167";
-		font-weight: 400;
-		font-family: "Font Awesome 6 Brands";
+		mask-image: url("./icons/youtube.svg");
+		aspect-ratio: 576 / 512;
 	}
 
 	a[href^="https://en.wikipedia.org/"]::before,
 	a[href^="https://fr.wikipedia.org/"]::before {
-		content: "\f266";
-		font-weight: 400;
-		font-family: "Font Awesome 6 Brands";
+		mask-image: url("./icons/wikipedia-w.svg");
+		aspect-ratio: 640 / 512;
 	}
 
 	a[href^="https://www.instagram.com/"]::before {
-		content: "\f16d";
-		font-weight: 400;
-		font-family: "Font Awesome 6 Brands";
+		mask-image: url("./icons/instagram.svg");
+		aspect-ratio: 448 / 512;
 	}
 
 	a[href^="https://github.com/"]::before {
-		content: "\f09b";
-		font-weight: 400;
-		font-family: "Font Awesome 6 Brands";
+		mask-image: url("./icons/github.svg");
+		aspect-ratio: 496 / 512;
 	}
 
 	a[href^="https://www.linkedin.com/"]::before {
-		content: "\f08c";
-		font-weight: 400;
-		font-family: "Font Awesome 6 Brands";
+		mask-image: url("./icons/linkedin.svg");
+		aspect-ratio: 448 / 512;
 	}
 
 	a[href^="mailto"]::after {
-		content: "\f1d8";
-		font-family: "Font Awesome 6 Free";
-		font-weight: 900;
+		@apply icon-mask;
 		font-size: 0.65rem;
-		padding-left: 0.15rem;
-		color: inherit;
-		display: inline-block;
-		line-height: 1;
+		margin-left: 0.15rem;
+		mask-image: url("./icons/paper-plane.svg");
 	}
 
 	reset-button button::before {
-		content: "\f2ea";
 		font-size: 0.55rem;
+		mask-image: url("./icons/rotate-left.svg");
+		aspect-ratio: 1;
 	}
 
 	button#toTop::before {
-		content: "\f148";
-		font-family: "Font Awesome 6 Free";
-		font-weight: 900;
-		padding-left: 0.15rem;
+		margin-left: 0.15rem;
+		mask-image: url("./icons/turn-up.svg");
+		aspect-ratio: 384 / 512;
 		/* Flip horizontally */
 		transform: scaleX(-1);
 	}

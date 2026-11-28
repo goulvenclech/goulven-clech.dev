@@ -117,28 +117,18 @@
 		)
 </script>
 <style>
-	@reference "$assets/base.css";
-
-	.darkMode::before {
-		content: "";
-		font-family: "Font Awesome 6 Free";
-		font-weight: 900;
-		font-size: 0.65rem;
-		padding-right: 0.2rem;
-		color: inherit;
-		display: inline-block;
-		@apply not-italic;
-	}
-
 	.theme-light::before {
-		content: "\f185";
+		mask-image: url("$assets/icons/sun.svg");
+		aspect-ratio: 1;
 	}
 
 	.theme-dark::before {
-		content: "\f186";
+		mask-image: url("$assets/icons/moon.svg");
+		aspect-ratio: 384 / 512;
 	}
 
 	.theme-system::before {
-		content: "\f109";
+		mask-image: url("$assets/icons/laptop.svg");
+		aspect-ratio: 640 / 512;
 	}
 </style>

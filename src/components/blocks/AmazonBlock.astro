@@ -1,5 +1,6 @@
 ---
 import Block from "../Block.astro"
+import StarRating from "./StarRating.astro"
 import { parseAmazonImageSize } from "./amazonUtils"
 import { probeImageSize } from "../../imageUtils"
 
@@ -47,9 +48,7 @@ const AMAZON_FALLBACK_SIZE = 1500
 			{price}
 		</li>
 		<li>
-			{[...Array(Math.round(rating))].map(() => (
-				<i class="fas fa-star text-xs" />
-			))}
+			<StarRating rating={rating} />
 			({ratings_total} reviews)
 		</li>
 	</ul>

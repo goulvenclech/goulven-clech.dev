@@ -1,4 +1,5 @@
 ---
+import SearchIcon from "$assets/icons/magnifying-glass.svg"
 import ReturnHome from "$components/ReturnHome.astro"
 import Layout from "$layouts/Layout.astro"
 import { getClient } from "$src/db"
@@ -154,7 +155,10 @@ const inactiveOptions = listOptions.filter(({ view }) =>
 		<form class="mb-5 grid grid-cols-2 gap-5 text-xs sm:text-sm">
 			<div class="col-span-2 flex items-center gap-3">
 				<div class="group flex flex-1 items-center">
-					<i class="fas fa-search group-has-focus:text-primary mr-1.5"></i>
+					<SearchIcon
+						class="icon group-has-focus:text-primary mr-1.5"
+						aria-hidden="true"
+					/>
 					<input
 						id="query"
 						type="text"
