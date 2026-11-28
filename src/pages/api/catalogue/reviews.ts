@@ -2,6 +2,7 @@ import type { APIContext } from "astro"
 import type { Client } from "@libsql/client"
 import { getClient } from "$src/db"
 import { json } from "$src/apiResponse"
+import { safeEqual } from "$src/safeEqual"
 import { cacheAtEdge, CATALOGUE_CACHE_TAG } from "$src/cdnCache"
 import {
 	buildSelectQuery,
@@ -94,8 +95,11 @@ export async function POST(
 	}
 
 	try {
-		// Basic auth
-		if (body?.password !== import.meta.env.CATALOGUE_PASSWORD)
+		const password = (body as { password?: unknown })?.password
+		if (
+			typeof password !== "string" ||
+			!safeEqual(password, import.meta.env.CATALOGUE_PASSWORD)
+		)
 			return json({ error: "Unauthorized" }, 401)
 
 		// Validation

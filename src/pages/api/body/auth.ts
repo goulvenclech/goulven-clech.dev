@@ -1,11 +1,7 @@
 import type { APIContext } from "astro"
 import { json } from "$src/apiResponse"
-import {
-	corsHeaders,
-	deriveSyncToken,
-	preflight,
-	safeEqual,
-} from "$src/bodyLog"
+import { corsHeaders, deriveSyncToken, preflight } from "$src/bodyLog"
+import { safeEqual } from "$src/safeEqual"
 
 export const prerender = false // API routes should not be pre-rendered
 

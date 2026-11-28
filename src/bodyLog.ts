@@ -1,4 +1,4 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto"
+import { createHmac } from "node:crypto"
 
 /**
  * Sync backend for the workout tracker (body.goulven-clech.dev, packages/body).
@@ -41,12 +41,6 @@ export function deriveSyncToken(secret: string, password: string): string {
 	return createHmac("sha256", secret)
 		.update(`body-sync-v1:${password}`)
 		.digest("hex")
-}
-
-/** Length-independent comparison: hash both sides before timingSafeEqual. */
-export function safeEqual(a: string, b: string): boolean {
-	const digest = (value: string) => createHash("sha256").update(value).digest()
-	return timingSafeEqual(digest(a), digest(b))
 }
 
 export function bearerToken(request: Request): string | null {

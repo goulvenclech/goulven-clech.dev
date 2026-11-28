@@ -10,8 +10,8 @@ import {
 	deriveSyncToken,
 	parseIncomingEntries,
 	preflight,
-	safeEqual,
 } from "$src/bodyLog"
+import { safeEqual } from "$src/safeEqual"
 
 export const prerender = false // API routes should not be pre-rendered
 

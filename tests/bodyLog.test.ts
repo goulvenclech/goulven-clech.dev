@@ -6,7 +6,6 @@ import {
 	deriveSyncToken,
 	parseIncomingEntries,
 	preflight,
-	safeEqual,
 } from "../src/bodyLog"
 
 describe("deriveSyncToken", () => {
@@ -25,14 +24,6 @@ describe("deriveSyncToken", () => {
 
 	it("refuses to run without the server secret", () => {
 		expect(() => deriveSyncToken("", "secret")).toThrow(/BODY_SYNC_SECRET/)
-	})
-})
-
-describe("safeEqual", () => {
-	it("compares strings of any lengths without throwing", () => {
-		expect(safeEqual("abc", "abc")).toBe(true)
-		expect(safeEqual("abc", "abcd")).toBe(false)
-		expect(safeEqual("", "abc")).toBe(false)
 	})
 })
 

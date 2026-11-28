@@ -225,9 +225,13 @@ describe("POST /api/catalogue/reviews", () => {
 		expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
 	})
 
-	it("rejects a wrong password with 401 and writes nothing", async () => {
+	it.each([
+		{ name: "a wrong password", password: "nope" },
+		{ name: "a missing password", password: undefined },
+		{ name: "a non-string password", password: 42 },
+	])("rejects $name with 401 and writes nothing", async ({ password }) => {
 		const client = createMockDbClient()
-		const res = await POST(postCtx({ ...validBody, password: "nope" }), client)
+		const res = await POST(postCtx({ ...validBody, password }), client)
 		expect(res.status).toBe(401)
 		expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
 	})
