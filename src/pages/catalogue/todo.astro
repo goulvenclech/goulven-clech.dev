@@ -99,6 +99,7 @@ const inactiveOptions = listOptions.filter(({ view }) =>
 	</section>
 
 	<section>
+		<label for="list-select" class="sr-only">To-do list</label>
 		<select
 			id="list-select"
 			class="w-full border-b-[0.1rem] border-dotted text-sm"
@@ -164,6 +165,7 @@ const inactiveOptions = listOptions.filter(({ view }) =>
 						class="icon group-has-focus:text-primary mr-1.5"
 						aria-hidden="true"
 					/>
+					<label for="query" class="sr-only">Search list</label>
 					<input
 						id="query"
 						type="text"
@@ -176,11 +178,13 @@ const inactiveOptions = listOptions.filter(({ view }) =>
 				></reset-button>
 			</div>
 
+			<label for="sort-filter" class="sr-only">Sort order</label>
 			<select id="sort-filter" class="border-b-[0.1rem] border-dotted">
 				<option value="year-asc" selected>🗓️ oldest first</option>
 				<option value="year-desc">🗓️ newest first</option>
 			</select>
 
+			<label for="status-filter" class="sr-only">Status</label>
 			<select id="status-filter" class="border-b-[0.1rem] border-dotted">
 				<option value="all" selected>🎬 all</option>
 				<option value="done">✅ done</option>

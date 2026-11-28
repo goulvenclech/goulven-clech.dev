@@ -2,6 +2,7 @@
 import { beforeEach, describe, it, expect, vi } from "vitest"
 import { experimental_AstroContainer as AstroContainer } from "astro/container"
 import { DEFAULT_LIST_ID } from "$components/catalogue/todoFilters"
+import { unlabelledControls } from "./helpers"
 
 // Deliberately not the alphabetically-first list, so a regression to "first
 // list" is visible.
@@ -97,6 +98,10 @@ describe("catalogue to-do page", () => {
 		expect(html.indexOf("AAA other pile")).toBeLessThan(
 			html.indexOf("ZZZ default pile"),
 		)
+	})
+
+	it("gives every form control an accessible name", async () => {
+		expect(unlabelledControls(await render())).toEqual([])
 	})
 
 	it("fails the build when the Turso query fails, instead of shipping empty lists", async () => {

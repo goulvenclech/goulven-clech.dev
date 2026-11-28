@@ -15,6 +15,7 @@ beforeEach(async () => {
 	cacheDirectory = await mkdtemp(path.join(tmpdir(), "build-fetch-"))
 	vi.useFakeTimers({ toFake: ["Date"] })
 	vi.setSystemTime(new Date("2026-11-01T00:00:00Z"))
+	vi.spyOn(console, "info").mockImplementation(() => {})
 })
 
 afterEach(async () => {
@@ -64,15 +65,18 @@ describe("redactUrl", () => {
 })
 
 describe("fetchJsonWithBuildCache", () => {
-	it("returns the fresh response", async () => {
+	it("returns the fresh response and logs the fetch without the query", async () => {
 		respondWith({ id: "abc" })
 
 		await expect(fetchJsonWithBuildCache(request())).resolves.toEqual({
 			id: "abc",
 		})
+		expect(console.info).toHaveBeenCalledWith(
+			"Google Maps request from MapsBlock for https://places.googleapis.com/v1/places/abc fetched and cached.",
+		)
 	})
 
-	it("serves a response cached less than a day ago without fetching", async () => {
+	it("serves a response cached less than a day ago without fetching, and logs its age", async () => {
 		respondWith({ id: "abc" })
 		await fetchJsonWithBuildCache(request())
 		vi.setSystemTime(Date.now() + DAY_MS - 1)
@@ -82,6 +86,9 @@ describe("fetchJsonWithBuildCache", () => {
 			id: "abc",
 		})
 		expect(fetchSpy).not.toHaveBeenCalled()
+		expect(console.info).toHaveBeenLastCalledWith(
+			"Google Maps request from MapsBlock for https://places.googleapis.com/v1/places/abc served from the build cache, cached 1440 min ago.",
+		)
 	})
 
 	it("refetches once the cached response is a day old", async () => {

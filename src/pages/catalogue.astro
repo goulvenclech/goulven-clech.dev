@@ -44,6 +44,7 @@ const canonical = new URL("/catalogue/", Astro.site).href
 						class="icon group-has-focus:text-primary mr-1.5"
 						aria-hidden="true"
 					/>
+					<label for="query" class="sr-only">Search reviews</label>
 					<input
 						id="query"
 						type="text"
@@ -56,6 +57,7 @@ const canonical = new URL("/catalogue/", Astro.site).href
 				></reset-button>
 			</div>
 
+			<label for="source-filter" class="sr-only">Media type</label>
 			<select id="source-filter" class="border-b-[0.1rem] border-dotted">
 				<option value="" selected>⭐ everything</option>
 				<option value="IGDB">🎮 video games</option>
@@ -66,10 +68,12 @@ const canonical = new URL("/catalogue/", Astro.site).href
 				<option value="OPENLIBRARY">📚 books</option>
 			</select>
 
+			<label for="emotions-filter" class="sr-only">Emotion</label>
 			<select id="emotions-filter" class="border-b-[0.1rem] border-dotted">
 				<option value="" selected>🎭 all emotions</option>
 			</select>
 
+			<label for="sort-filter" class="sr-only">Sort order</label>
 			<select
 				id="sort-filter"
 				class="col-span-2 border-b-[0.1rem] border-dotted sm:col-span-1"
@@ -82,7 +86,11 @@ const canonical = new URL("/catalogue/", Astro.site).href
 			I'm not sure if I want this filter or not. It's useful, but I don't like the vibe.
 			So it's hidden for now, but I can still filter by rating using the URL parameter.
 			-->
-			<select id="rating-filter" class="hidden border-b-[0.1rem] border-dotted">
+			<select
+				id="rating-filter"
+				aria-label="Rating"
+				class="hidden border-b-[0.1rem] border-dotted"
+			>
 				<option value="" selected>⭐ all ratings</option>
 				<option value="6">⭐ favorites</option>
 				<option value="5">😍 loved it</option>

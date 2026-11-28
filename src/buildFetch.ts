@@ -55,8 +55,16 @@ export async function fetchJsonWithBuildCache<T>({
 		cacheDirectory,
 		`${createHash("sha256").update(displayUrl).digest("hex").slice(0, 32)}.json`,
 	)
+	// The query can carry request details, so info lines stop at the path.
+	const loggedUrl = displayUrl.split("?")[0]
 	const cached = await readCacheEntry<T>(cacheFile)
-	if (cached && Date.now() - cached.cachedAt < FRESH_FOR_MS) return cached.data
+	if (cached && Date.now() - cached.cachedAt < FRESH_FOR_MS) {
+		const ageMinutes = Math.round((Date.now() - cached.cachedAt) / 60_000)
+		console.info(
+			`${service} request from ${block} for ${loggedUrl} served from the build cache, cached ${ageMinutes} min ago.`,
+		)
+		return cached.data
+	}
 
 	try {
 		const response = await fetch(url, {
@@ -73,6 +81,9 @@ export async function fetchJsonWithBuildCache<T>({
 		await writeFile(
 			cacheFile,
 			JSON.stringify({ cachedAt: Date.now(), data } satisfies CacheEntry<T>),
+		)
+		console.info(
+			`${service} request from ${block} for ${loggedUrl} fetched and cached.`,
 		)
 		return data
 	} catch (error) {

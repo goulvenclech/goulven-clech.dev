@@ -17,6 +17,7 @@ const pageTitle = "Cataloguer"
 		</p>
 		<section>
 			<form class="grid grid-cols-2 gap-5">
+				<label for="password" class="sr-only">Password</label>
 				<input
 					id="password"
 					name="password"
@@ -24,7 +25,8 @@ const pageTitle = "Cataloguer"
 					placeholder="Password"
 					required
 				/>
-				<select id="date-mode" aria-label="Date mode">
+				<label for="date-mode" class="sr-only">Date mode</label>
+				<select id="date-mode">
 					<option value="custom" selected>📅 Custom date</option>
 					<option value="today">📌 Today</option>
 					<option value="post-covid">🦠 Post-covid (2020–2024)</option>
@@ -32,7 +34,9 @@ const pageTitle = "Cataloguer"
 					<option value="adolescence">🎒 Adolescence (2008–2014)</option>
 					<option value="jeunesse">🧸 Childhood (2003–2007)</option>
 				</select>
+				<label for="date" class="sr-only">Date</label>
 				<input id="date" name="date" type="date" required class="col-span-1" />
+				<label for="source" class="sr-only">Source</label>
 				<select id="source" name="source" required>
 					<option value="" disabled selected>Select a source</option>
 					<option value="IGDB">🎮 Video Game (IGDB)</option>
@@ -42,6 +46,7 @@ const pageTitle = "Cataloguer"
 					<option value="SPOTIFY">💿 Album (Spotify)</option>
 					<option value="OPENLIBRARY">📚 Book (Open Library)</option>
 				</select>
+				<label for="rating" class="sr-only">Rating</label>
 				<select
 					id="rating"
 					name="rating"
@@ -55,6 +60,7 @@ const pageTitle = "Cataloguer"
 					<option value="2">🙁 disliked it</option>
 					<option value="1">😡 hated it</option>
 				</select>
+				<label for="source-id" class="sr-only">Source ID</label>
 				<input
 					id="source-id"
 					name="source_id"
@@ -62,6 +68,7 @@ const pageTitle = "Cataloguer"
 					placeholder="Source ID"
 					required
 				/>
+				<label for="review" class="sr-only">Review</label>
 				<textarea
 					id="review"
 					name="comment"

@@ -61,6 +61,7 @@ const blogEntriesFormatted: ClientBlogEntries = blogEntries.map(
 				class="icon group-has-focus:text-primary mr-1.5"
 				aria-hidden="true"
 			/>
+			<label for="search-query" class="sr-only">Search blog entries</label>
 			<input
 				id="search-query"
 				class="focus:text-primary w-full truncate overflow-hidden border-b-[0.1rem] border-dotted whitespace-nowrap outline-hidden placeholder:truncate"
@@ -73,11 +74,13 @@ const blogEntriesFormatted: ClientBlogEntries = blogEntries.map(
 		></reset-button>
 	</div>
 
+	<label for="tag-filter" class="sr-only">Topic</label>
 	<select id="tag-filter" class="border-b-[0.1rem] border-dotted">
 		<option value="" selected>🏷️ All topics</option>
 		{importantTags.map((tag) => <option value={tag.value}>{tag.label}</option>)}
 	</select>
 
+	<label for="year-filter" class="sr-only">Year</label>
 	<select id="year-filter" class="border-b-[0.1rem] border-dotted">
 		<option value="" selected>🗂️ All years</option>
 		{sortedYears.map((year) => <option value={year.toString()}>

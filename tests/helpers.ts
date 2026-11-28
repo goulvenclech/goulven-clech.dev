@@ -1,3 +1,4 @@
+import { Window } from "happy-dom"
 import { vi } from "vitest"
 import type { APIContext } from "astro"
 import type { Client } from "@libsql/client"
@@ -139,4 +140,19 @@ export function htmlPageUrls(markdown: string, site: string): string[] {
 	return (markdown.match(onSite) ?? []).filter(
 		(url) => !/\.\w+(\?|$)/.test(url),
 	)
+}
+
+/** Ids of the form controls in `html` that no label or ARIA attribute names. */
+export function unlabelledControls(html: string): string[] {
+	const { document } = new Window()
+	document.body.innerHTML = html
+	return [...document.querySelectorAll("input, select, textarea")]
+		.filter(
+			(control) =>
+				!control.closest("label") &&
+				!control.hasAttribute("aria-label") &&
+				!control.hasAttribute("aria-labelledby") &&
+				!document.querySelector(`label[for="${control.id}"]`),
+		)
+		.map((control) => control.id)
 }
