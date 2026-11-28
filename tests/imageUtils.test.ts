@@ -24,6 +24,7 @@ describe("resolveRedirectChain", () => {
 		const url = "https://example.com/image.jpg"
 		vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
 			url,
+			ok: true,
 			body: { cancel: vi.fn() },
 		} as unknown as Response)
 
@@ -41,6 +42,7 @@ describe("resolveRedirectChain", () => {
 		const finalUrl = "https://ia800100.us.archive.org/image.jpg"
 		vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
 			url: finalUrl,
+			ok: true,
 			body: { cancel: vi.fn() },
 		} as unknown as Response)
 
@@ -54,6 +56,7 @@ describe("resolveRedirectChain", () => {
 		const finalUrl = "https://ia600200.us.archive.org/image.jpg"
 		const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
 			url: finalUrl,
+			ok: true,
 			body: { cancel: vi.fn() },
 		} as unknown as Response)
 
@@ -62,6 +65,23 @@ describe("resolveRedirectChain", () => {
 
 		expect(result).toBe(finalUrl)
 		expect(fetchSpy).toHaveBeenCalledTimes(1)
+	})
+
+	it("rejects an error status instead of returning it as an image URL, and does not cache it", async () => {
+		const url = "https://covers.openlibrary.org/b/isbn/789-L.jpg"
+		const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+			url,
+			ok: false,
+			status: 503,
+			statusText: "Service Unavailable",
+			body: { cancel: vi.fn() },
+		} as unknown as Response)
+
+		await expect(resolveRedirectChain(url)).rejects.toThrow(
+			"HTTP 503 Service Unavailable",
+		)
+		await expect(resolveRedirectChain(url)).rejects.toThrow()
+		expect(fetchSpy).toHaveBeenCalledTimes(2)
 	})
 })
 

@@ -1,7 +1,6 @@
 ---
-// @ts-ignore - Please EleventyFetch type your shit 🙏
-import EleventyFetch from "@11ty/eleventy-fetch"
 import Block from "../Block.astro"
+import { describeError, fetchJsonWithBuildCache } from "$src/buildFetch"
 import { probeImageSize, resolveRedirectChain } from "../../imageUtils"
 
 /**
@@ -18,27 +17,28 @@ interface Props {
 
 const { isbn, authors } = Astro.props
 
-/**
- * Await fetch function, to the Open Library Api
- * TO DO : handle errors !
- */
-const userData: any = EleventyFetch(
-	`https://openlibrary.org/api/books.json?bibkeys=ISBN:${isbn}&jscmd=details&format=json`,
-	{
-		duration: "1d",
-		type: "json",
-	},
-)
+const bibkey = `ISBN:${isbn}`
 
-// Got what what we needed 💰 See response format ->
-// https://openlibrary.org/dev/docs/api/books
-const result = await userData
+// Response format -> https://openlibrary.org/dev/docs/api/books
+// Open Library answers an unknown ISBN with `{}`, not an error status.
+const result = await fetchJsonWithBuildCache<Record<string, any>>({
+	url: `https://openlibrary.org/api/books.json?bibkeys=${bibkey}&jscmd=details&format=json`,
+	service: "Open Library",
+	block: "BookBlock",
+	isUsable: (data) => Boolean(data[bibkey]?.details),
+})
 
-const book = result[`ISBN:${isbn}`]
+const book = result[bibkey]
 
 // Cover URL for the book — resolve redirects so Astro's image pipeline gets a direct URL
-const coverUrl = await resolveRedirectChain(
-	`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`,
+const coverLookupUrl = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`
+const coverUrl = await resolveRedirectChain(coverLookupUrl).catch(
+	(error: unknown) => {
+		throw new Error(
+			`Open Library cover lookup from BookBlock failed for ${coverLookupUrl}: ${describeError(error)}`,
+			{ cause: error },
+		)
+	},
 )
 
 // Open Library covers vary in ratio, probe the real one so the layout doesn't

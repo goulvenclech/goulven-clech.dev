@@ -7,6 +7,7 @@ const redirectCache = new Map<string, string>()
 /**
  * Follows a URL's redirect chain and returns the final destination URL.
  * Results are cached in memory to avoid redundant network requests during build.
+ * Throws on an error status, which would otherwise pass for an image URL.
  */
 export async function resolveRedirectChain(url: string): Promise<string> {
 	const cached = redirectCache.get(url)
@@ -14,6 +15,8 @@ export async function resolveRedirectChain(url: string): Promise<string> {
 
 	const response = await fetch(url, { method: "HEAD", redirect: "follow" })
 	response.body?.cancel()
+	if (!response.ok)
+		throw new Error(`HTTP ${response.status} ${response.statusText}`.trimEnd())
 
 	const finalUrl = response.url
 	redirectCache.set(url, finalUrl)

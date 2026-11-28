@@ -1,11 +1,12 @@
 // @vitest-environment node
-import { describe, it, expect, vi } from "vitest"
+import { beforeEach, describe, it, expect, vi } from "vitest"
 import { experimental_AstroContainer as AstroContainer } from "astro/container"
 import { DEFAULT_LIST_ID } from "$components/catalogue/todoFilters"
 
 // Deliberately not the alphabetically-first list, so a regression to "first
 // list" is visible.
-const { LISTS } = vi.hoisted(() => ({
+const { LISTS, loadTodoReviews } = vi.hoisted(() => ({
+	loadTodoReviews: vi.fn(),
 	LISTS: [
 		{
 			id: "aaa-other-pile",
@@ -52,14 +53,18 @@ vi.mock("$src/db", () => ({ getClient: () => ({}) }))
 vi.mock("$src/catalogue/todoData", () => ({
 	todoLists: LISTS,
 	INACTIVE_LIST_IDS: new Set<string>(),
-	loadTodoReviews: async () => ({
+	loadTodoReviews,
+}))
+
+beforeEach(() => {
+	loadTodoReviews.mockResolvedValue({
 		doneBySource: new Map(),
 		reviewsBySource: new Map(),
 		namesBySource: new Map(),
 		postersBySource: new Map(),
 		emotionsById: new Map(),
-	}),
-}))
+	})
+})
 
 const render = async () => {
 	const { default: TodoPage } =
@@ -91,6 +96,14 @@ describe("catalogue to-do page", () => {
 		const html = await render()
 		expect(html.indexOf("AAA other pile")).toBeLessThan(
 			html.indexOf("ZZZ default pile"),
+		)
+	})
+
+	it("fails the build when the Turso query fails, instead of shipping empty lists", async () => {
+		loadTodoReviews.mockResolvedValue(null)
+
+		await expect(render()).rejects.toThrow(
+			"Turso query from the to-do page failed at build",
 		)
 	})
 

@@ -1,8 +1,7 @@
 ---
-// @ts-ignore - Please EleventyFetch type your shit 🙏
-import EleventyFetch from "@11ty/eleventy-fetch"
 import Block from "../Block.astro"
 import StarRating from "./StarRating.astro"
+import { fetchJsonWithBuildCache } from "$src/buildFetch"
 import { getClosedDays, scaleToMaxHeight } from "./mapsUtils"
 
 /**
@@ -14,20 +13,17 @@ interface Props {
 
 const { id } = Astro.props
 
-/**
- * See docs -> https://developers.google.com/maps/documentation/
- * TO DO : proper error handling 🙂
- */
-const place: any = await EleventyFetch(
-	`https://places.googleapis.com/v1/places/${id}` +
+// See docs -> https://developers.google.com/maps/documentation/places/web-service/place-details
+const place = await fetchJsonWithBuildCache<Record<string, any>>({
+	url:
+		`https://places.googleapis.com/v1/places/${id}` +
 		`?fields=id,displayName,formattedAddress,regularOpeningHours,photos,rating,` +
 		`userRatingCount,googleMapsUri,businessStatus` +
 		`&key=${import.meta.env.MAPS_TOKEN}`,
-	{
-		duration: "1d",
-		type: "json",
-	},
-)
+	service: "Google Maps",
+	block: "MapsBlock",
+	isUsable: (data) => typeof data.id === "string",
+})
 
 const isClosedPermanent = place.businessStatus === "CLOSED_PERMANENTLY"
 
@@ -37,7 +33,6 @@ const openingHoursDisplay = isClosedPermanent
 		? getClosedDays(place.regularOpeningHours.periods)
 		: "No opening hours available."
 
-// Build photo URL and compute served dimensions from API metadata.
 // The Places API response includes widthPx/heightPx for each photo.
 // We request maxHeightPx=750, so scale accordingly to avoid inferSize fetches.
 const MAX_HEIGHT = 750
@@ -46,31 +41,19 @@ let photoUrl: string | undefined
 let imageWidth: number | undefined
 let imageHeight: number | undefined
 
-try {
-	const photo = place.photos?.[0]
-	if (photo?.name) {
-		const photoResponse: any = await EleventyFetch(
-			`https://places.googleapis.com/v1/${photo.name}/media?maxHeightPx=${MAX_HEIGHT}&skipHttpRedirect=true&key=${import.meta.env.MAPS_TOKEN}`,
-			{ duration: "1d", type: "json" },
-		)
-		photoUrl = photoResponse.photoUri
-
-		const originalWidth: number | undefined = photo.widthPx
-		const originalHeight: number | undefined = photo.heightPx
-		if (originalWidth && originalHeight) {
-			const scaled = scaleToMaxHeight(originalWidth, originalHeight, MAX_HEIGHT)
-			imageWidth = scaled.width
-			imageHeight = scaled.height
-		} else {
-			// Never pass a remote URL without explicit dimensions
-			photoUrl = undefined
-		}
-	}
-} catch (error) {
-	console.warn(`Failed to build photo for place ${id}:`, error)
-	photoUrl = undefined
-	imageWidth = undefined
-	imageHeight = undefined
+const photo = place.photos?.[0]
+// Never pass a remote URL without explicit dimensions
+if (photo?.name && photo.widthPx && photo.heightPx) {
+	const photoMedia = await fetchJsonWithBuildCache<Record<string, any>>({
+		url: `https://places.googleapis.com/v1/${photo.name}/media?maxHeightPx=${MAX_HEIGHT}&skipHttpRedirect=true&key=${import.meta.env.MAPS_TOKEN}`,
+		service: "Google Maps",
+		block: "MapsBlock",
+		isUsable: (data) => typeof data.photoUri === "string",
+	})
+	photoUrl = photoMedia.photoUri
+	const scaled = scaleToMaxHeight(photo.widthPx, photo.heightPx, MAX_HEIGHT)
+	imageWidth = scaled.width
+	imageHeight = scaled.height
 }
 ---
 

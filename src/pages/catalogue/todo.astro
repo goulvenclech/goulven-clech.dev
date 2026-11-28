@@ -12,7 +12,6 @@ import {
 } from "$src/catalogue/todo"
 import { defaultTodoListId } from "$components/catalogue/todoFilters"
 import {
-	emptyTodoReviewIndex,
 	INACTIVE_LIST_IDS,
 	loadTodoReviews,
 	todoLists as lists,
@@ -22,14 +21,20 @@ const pageTitle = "To-do"
 
 // Prerendered: this query runs at build, so progress freezes until the next
 // deploy. Deliberate for this page; live data lives in /api/catalogue/todo
-// and /catalogue/todo.md.
+// and /catalogue/todo.md. Unlike those, a failed query fails the build: an
+// empty index would ship every list at 0% until the next deploy.
+const reviewIndex = await loadTodoReviews(getClient(), lists)
+if (!reviewIndex)
+	throw new Error(
+		"Turso query from the to-do page failed at build: no review data to render the lists with.",
+	)
 const {
 	doneBySource,
 	reviewsBySource,
 	namesBySource,
 	postersBySource,
 	emotionsById,
-} = (await loadTodoReviews(getClient(), lists)) ?? emptyTodoReviewIndex()
+} = reviewIndex
 
 const views = lists.map((list) => {
 	const items = buildTodoItems(
