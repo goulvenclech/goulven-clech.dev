@@ -5,6 +5,8 @@ import { XMLParser } from "fast-xml-parser"
  * Docs → https://boardgamegeek.com/wiki/page/BGG_XML_API2
  */
 const BGG_API = "https://api.geekdo.com/xmlapi2"
+const BGG_IMAGES_API = "https://api.geekdo.com/api/images"
+const BGG_IMAGES_TIMEOUT_MS = 5000
 
 const parser = new XMLParser({
 	ignoreAttributes: false,
@@ -44,7 +46,28 @@ export async function fetchBoardGame(id: number): Promise<BggGame | null> {
 	const res = await fetch(`${BGG_API}/thing?id=${id}&stats=1`, { headers })
 	if (!res.ok) return null
 	const data = parser.parse(await res.text())
-	return parseBggItem(data?.items?.item)
+	const game = parseBggItem(data?.items?.item)
+	if (!game?.image) return game
+	return { ...game, image: await resolveBggMediumImage(game.image) }
+}
+
+/**
+ * The XML API returns the original upload, often several MiB. The medium URL
+ * is signed, so it cannot be derived by rewriting the original's suffix.
+ */
+export async function resolveBggMediumImage(original: string): Promise<string> {
+	const picId = original.match(/\/pic(\d+)\.\w+$/)?.[1]
+	if (!picId) return original
+	try {
+		const res = await fetch(`${BGG_IMAGES_API}/${picId}`, {
+			signal: AbortSignal.timeout(BGG_IMAGES_TIMEOUT_MS),
+		})
+		if (!res.ok) return original
+		const medium = (await res.json())?.images?.medium?.src
+		return typeof medium === "string" ? medium : original
+	} catch {
+		return original
+	}
 }
 
 /** fast-xml-parser yields an object for one node and an array for many, hence the coercion. */

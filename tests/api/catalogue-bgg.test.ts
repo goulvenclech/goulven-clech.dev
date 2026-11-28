@@ -1,9 +1,22 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect, vi, afterEach } from "vitest"
 import {
 	buildBggMeta,
+	fetchBoardGame,
 	parseBggItem,
+	resolveBggMediumImage,
 	type BggGame,
 } from "../../src/catalogue/sources/bgg"
+
+afterEach(() => vi.unstubAllGlobals())
+
+const originalCover =
+	"https://cf.geekdo-images.com/abc__original/img/sig=/0x0/filters:format(png)/pic8303080.png"
+const mediumCover =
+	"https://cf.geekdo-images.com/abc__medium/img/sig=/fit-in/500x500/filters:no_upscale():strip_icc()/pic8303080.png"
+
+function imagesResponse(images: unknown) {
+	return { ok: true, json: async () => ({ images }) }
+}
 
 function makeGame(overrides: Partial<BggGame> = {}): BggGame {
 	return {
@@ -143,5 +156,58 @@ describe("parseBggItem", () => {
 			categories: [],
 			mechanics: [],
 		})
+	})
+})
+
+describe("resolveBggMediumImage", () => {
+	it("returns the medium variant from the images API", async () => {
+		const fetchMock = vi
+			.fn()
+			.mockResolvedValue(imagesResponse({ medium: { src: mediumCover } }))
+		vi.stubGlobal("fetch", fetchMock)
+
+		expect(await resolveBggMediumImage(originalCover)).toBe(mediumCover)
+		expect(fetchMock.mock.calls[0][0]).toBe(
+			"https://api.geekdo.com/api/images/8303080",
+		)
+	})
+
+	it.each([
+		["the API answers an error", { ok: false, json: async () => ({}) }],
+		["the response has no medium variant", imagesResponse({ small: {} })],
+	])("keeps the original when %s", async (_, response) => {
+		vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response))
+		expect(await resolveBggMediumImage(originalCover)).toBe(originalCover)
+	})
+
+	it("keeps the original when the request fails", async () => {
+		vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")))
+		expect(await resolveBggMediumImage(originalCover)).toBe(originalCover)
+	})
+
+	it("keeps a URL with no pic id without calling the API", async () => {
+		const fetchMock = vi.fn()
+		vi.stubGlobal("fetch", fetchMock)
+
+		const url = "https://example.com/catan.jpg"
+		expect(await resolveBggMediumImage(url)).toBe(url)
+		expect(fetchMock).not.toHaveBeenCalled()
+	})
+})
+
+describe("fetchBoardGame", () => {
+	it("stores the medium cover", async () => {
+		const xml = `<items><item id="13"><name type="primary" value="Catan"/><image>${originalCover}</image></item></items>`
+		vi.stubGlobal(
+			"fetch",
+			vi
+				.fn()
+				.mockResolvedValueOnce({ ok: true, text: async () => xml })
+				.mockResolvedValueOnce(
+					imagesResponse({ medium: { src: mediumCover } }),
+				),
+		)
+
+		expect((await fetchBoardGame(13))?.image).toBe(mediumCover)
 	})
 })
