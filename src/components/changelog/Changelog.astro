@@ -21,22 +21,23 @@ export interface ChangelogEntry {
 	name: string
 	description: string
 	is_deprecated?: boolean
-	render?(): any
 }
 
-// Import all changelog entries
-const changelogEntries: ChangelogEntry[] = changelogEntriesRaw.map((entry) => ({
-	type: entry.data.type,
-	date: new Date(entry.data.date),
-	url: entry.data.url || undefined,
-	url_caption: entry.data.url_caption,
-	name: entry.data.name,
-	description: entry.data.description,
-	is_deprecated: entry.data.is_deprecated || false,
-	render(): any {
-		return render(entry)
-	},
-}))
+// Import all changelog entries. Bodies render here, not in ChangelogCard: Astro
+// only hoists an entry's styles into the <head> when <Content /> sits in a
+// component that imports astro:content.
+const changelogEntries = await Promise.all(
+	changelogEntriesRaw.map(async (entry) => ({
+		type: entry.data.type,
+		date: new Date(entry.data.date),
+		url: entry.data.url || undefined,
+		url_caption: entry.data.url_caption,
+		name: entry.data.name,
+		description: entry.data.description,
+		is_deprecated: entry.data.is_deprecated || false,
+		Content: (await render(entry)).Content,
+	})),
+)
 
 // Sort by date, and reduce into array of years, each containing an array of months, each containing an array of entries
 const changelogEntriesSorted = changelogEntries.reduce(
@@ -51,7 +52,7 @@ const changelogEntriesSorted = changelogEntries.reduce(
 		acc[year][month].push(entry)
 		return acc
 	},
-	{} as Record<number, Record<number, ChangelogEntry[]>>,
+	{} as Record<number, Record<number, typeof changelogEntries>>,
 )
 
 // Sort by date (year → month) and flatten into consecutive months
@@ -83,9 +84,9 @@ const changelogMonthsSorted = Object.entries(changelogEntriesSorted)
 				<ul class="my-5">
 					{entries
 						.sort((a, b) => b.date.getTime() - a.date.getTime())
-						.map((entry) => (
-							<ChangelogCard entry={entry} />
-						))}
+						.map((entry) => <ChangelogCard entry={entry}>
+							<entry.Content />
+						</ChangelogCard>)}
 				</ul>
 			</>
 		)

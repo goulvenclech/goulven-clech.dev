@@ -2,9 +2,11 @@
 import { describe, it, expect } from "vitest"
 import { experimental_AstroContainer as AstroContainer } from "astro/container"
 import ChangelogCard from "../../src/components/changelog/ChangelogCard.astro"
-import Asterism from "../../src/components/typography/Asterism.astro"
 
-async function renderCard(overrides: Record<string, unknown> = {}) {
+async function renderCard(
+	overrides: Record<string, unknown> = {},
+	slots?: Record<string, string>,
+) {
 	const entry = {
 		date: new Date("2024-07-04"),
 		name: "Drop caps",
@@ -12,7 +14,7 @@ async function renderCard(overrides: Record<string, unknown> = {}) {
 		...overrides,
 	}
 	const container = await AstroContainer.create()
-	return container.renderToString(ChangelogCard, { props: { entry } })
+	return container.renderToString(ChangelogCard, { props: { entry }, slots })
 }
 
 describe("ChangelogCard", () => {
@@ -45,9 +47,7 @@ describe("ChangelogCard", () => {
 	})
 
 	it("renders the entry's own content after its description", async () => {
-		const html = await renderCard({
-			render: async () => ({ Content: Asterism }),
-		})
+		const html = await renderCard({}, { default: "<p>⁂</p>" })
 		expect(html.indexOf("⁂")).toBeGreaterThan(html.indexOf("initial letter"))
 	})
 })
