@@ -94,6 +94,23 @@ describe("groupByDay", () => {
 		])
 		expect(day.labels).toEqual(["Strength", "Cardio"])
 	})
+
+	it("keeps the dates asked for, typed as their plan, even with nothing logged", () => {
+		const days = groupByDay(
+			[strength("2026-08-17", 1)],
+			// Sunday, a day off; Tuesday, a Cardio day; Monday, already logged.
+			["2026-08-23", "2026-08-18", "2026-08-17"],
+		)
+		expect(days.map(({ date, labels }) => ({ date, labels }))).toEqual([
+			{ date: "2026-08-23", labels: ["Rest"] },
+			{ date: "2026-08-18", labels: [] },
+			{ date: "2026-08-17", labels: ["Strength"] },
+		])
+		expect(days[0].wellness).toEqual([])
+		expect(days[2].strength).toEqual([
+			{ ref: "back-squat", sets: [expect.objectContaining({ set: 1 })] },
+		])
+	})
 })
 
 describe("rest days", () => {

@@ -124,8 +124,13 @@ const plannedOrder = (entry: StrengthEntry) => {
 }
 
 /** Days newest first — ISO dates sort lexicographically. */
-export function groupByDay(log: LogEntry[]): DayLog[] {
-	const byDate = new Map<string, LogEntry[]>()
+export function groupByDay(
+	log: LogEntry[],
+	alsoEmpty: readonly string[] = [],
+): DayLog[] {
+	const byDate = new Map<string, LogEntry[]>(
+		alsoEmpty.map((date) => [date, []]),
+	)
 	for (const entry of log) {
 		const day = byDate.get(entry.date) ?? []
 		day.push(entry)

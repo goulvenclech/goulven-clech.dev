@@ -86,7 +86,12 @@ export async function renderLog(
 		el(
 			"ul",
 			{ class: "mt-4 space-y-3" },
-			groupByDay(log).map((day) =>
+			// Empty past days still get a card to take wellness. Today stays on
+			// the Today page until something is logged.
+			groupByDay(
+				log,
+				correctable.filter((date) => date !== today),
+			).map((day) =>
 				dayPanel(
 					day,
 					correctable.includes(day.date)

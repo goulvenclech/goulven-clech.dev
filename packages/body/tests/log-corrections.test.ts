@@ -241,6 +241,33 @@ describe("which days can be corrected", () => {
 
 		expect(root.querySelector("button")).toBeNull()
 		expect(root.querySelector("dialog")).toBeNull()
+		expect(() => cardFor(root, "Sun 16 Aug")).toThrow()
+	})
+
+	it("gives the past days with nothing logged a card that takes wellness", async () => {
+		await appendEntries([strengthSet(LAST_MONDAY, 1, 55, 5)])
+		const root = await render()
+
+		// Sunday, a day off two days back; today and Saturday get no card.
+		const sunday = cardFor(root, "Sun 16 Aug")
+		expect(typeOf(sunday)).toBe("Rest")
+		expect(labelsIn(sunday)).toEqual(["Log wellness"])
+		expect(labelsIn(cardFor(root, "Mon 17 Aug"))).toEqual([
+			"Log session",
+			"Log wellness",
+		])
+		expect(() => cardFor(root, "Tue 18 Aug")).toThrow()
+		expect(() => cardFor(root, "Sat 15 Aug")).toThrow()
+
+		const dialog = openCorrection(root, "Sun 16 Aug", "Log wellness")
+		inputIn(dialog, ".wellness-sleep").value = "8"
+		submitButton(dialog).click()
+		await settle()
+
+		expect(
+			(await readLog()).filter((entry) => entry.date === "2026-08-16"),
+		).toEqual([expect.objectContaining({ kind: "wellness", sleepHours: 8 })])
+		expect(labelsIn(cardFor(root, "Sun 16 Aug"))).toEqual(["Edit wellness"])
 	})
 
 	it("offers to log a session the catch-up marked missed", async () => {
@@ -619,9 +646,9 @@ describe("a workout", () => {
 		const root = await render()
 		const labels = [...root.querySelectorAll<HTMLLabelElement>("dialog label")]
 
-		// Two cards, each a workout dialog of three labelled fields and a
-		// wellness dialog of two.
-		expect(labels).toHaveLength(10)
+		// Three cards, each with a wellness dialog of two labelled fields; the
+		// two workout days add a workout dialog of three, empty Monday none.
+		expect(labels).toHaveLength(12)
 		for (const label of labels) {
 			const target = document.getElementById(label.htmlFor)
 			expect(target?.closest("dialog")).toBe(label.closest("dialog"))
