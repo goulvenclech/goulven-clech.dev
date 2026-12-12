@@ -18,13 +18,13 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@astrojs/netlify": "^8.2.11",
-		"@tailwindcss/vite": "^4.3.4",
-		"astro": "^7.4.5",
-		"fake-indexeddb": "^6.2.7",
+		"@astrojs/netlify": "^8.2.15",
+		"@tailwindcss/vite": "^4.3.5",
+		"astro": "^7.5.1",
+		"fake-indexeddb": "^6.2.9",
 		"happy-dom": "^21.0.4",
-		"tailwindcss": "^4.3.4",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
-		"vitest": "^5.1.0"
+		"vitest": "^5.1.2"
 	}
 }
