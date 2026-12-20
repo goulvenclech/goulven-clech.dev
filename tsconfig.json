@@ -11,5 +11,11 @@
 			"$layouts/*": ["./src/layouts/*"],
 			"$assets/*": ["./src/assets/*"]
 		}
-	}
+	},
+	"contentMappers": [
+		{
+			"package": "@astrojs/ts-content-mapper",
+			"extensions": [".astro"]
+		}
+	]
 }

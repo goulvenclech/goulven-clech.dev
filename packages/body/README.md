@@ -15,7 +15,7 @@ Personal workout tracker at [body.goulven-clech.dev](https://body.goulven-clech.
 ```sh
 pnpm install          # from the repository root
 pnpm dev              # from packages/body
-pnpm typecheck        # astro check + tsc
+pnpm typecheck        # astro sync + tsc (checks .astro files too)
 pnpm test             # vitest
 ```
 
