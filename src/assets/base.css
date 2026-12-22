@@ -165,7 +165,7 @@
 
 	abbr,
 	strong {
-		@apply font-normal not-italic no-underline;
+		@apply font-normal no-underline;
 	}
 
 	abbr {
@@ -173,13 +173,9 @@
 		@apply uppercase;
 	}
 
-	i abbr {
-		font-feature-settings: "c2sc";
-		@apply uppercase italic;
-	}
-
 	strong {
 		font-feature-settings: "smcp";
+		@apply not-italic;
 	}
 
 	u {
