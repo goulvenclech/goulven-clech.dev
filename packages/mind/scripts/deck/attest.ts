@@ -31,6 +31,7 @@ import {
 	readOmorfi,
 	readVoikko,
 	readWiktionary,
+	wiktionaryFile,
 	type VoikkoAnalysis,
 } from "./morphology.ts"
 import { TRAPS } from "./traps.ts"
@@ -223,7 +224,7 @@ async function wiktionaryTable(
 ): Promise<Record<string, string[]>> {
 	const cache = join(TOOLS, "wiktionary")
 	mkdirSync(cache, { recursive: true })
-	const file = join(cache, `${lemma}.jsonl`)
+	const file = join(cache, wiktionaryFile(lemma))
 	if (!existsSync(file)) {
 		const path = [lemma.slice(0, 1), lemma.slice(0, 2), `${lemma}.jsonl`]
 		const response = await fetch(

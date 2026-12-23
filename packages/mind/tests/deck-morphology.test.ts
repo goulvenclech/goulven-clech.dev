@@ -4,6 +4,7 @@ import {
 	readVoikko,
 	readWiktionary,
 	readingKey,
+	wiktionaryFile,
 } from "../scripts/deck/morphology"
 
 const key = (lemma: string, form: string) => readingKey({ lemma, form })
@@ -184,5 +185,12 @@ describe("readWiktionary", () => {
 		["ambiguous", ["accusative", "genitive", "singular"]],
 	])("skips a %s cell", (_case, tags) => {
 		expect(readWiktionary(tags)).toBeNull()
+	})
+})
+
+describe("wiktionaryFile", () => {
+	it("keeps words apart on a disk that ignores case", () => {
+		const files = ["Suomi", "suomi"].map(wiktionaryFile)
+		expect(files[0].toLowerCase()).not.toBe(files[1].toLowerCase())
 	})
 })

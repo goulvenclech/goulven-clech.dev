@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto"
+
 /**
  * One notation for the readings of every source, so that a form declared in
  * the deck can be looked up in any of them. A form is a set of marks:
@@ -279,6 +281,15 @@ function negatedForm(
 	if (!has("indicative") || has("passive")) return null
 	if (has("present")) return "neg"
 	return has("past") && number ? `nut ${number}` : null
+}
+
+/**
+ * File a word's Wiktionary page is cached in. On a disk that ignores case,
+ * `Suomi` and `suomi` would otherwise share one page.
+ */
+export function wiktionaryFile(lemma: string): string {
+	const hash = createHash("sha256").update(lemma).digest("hex").slice(0, 8)
+	return `${lemma}-${hash}.jsonl`
 }
 
 /** `null` for the cells of an inflection table that the deck never uses. */
