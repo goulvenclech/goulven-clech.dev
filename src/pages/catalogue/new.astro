@@ -36,6 +36,11 @@ const pageTitle = "Cataloguer"
 				</select>
 				<label for="date" class="sr-only">Date</label>
 				<input id="date" name="date" type="date" required class="col-span-1" />
+				<p
+					id="date-message"
+					role="status"
+					class="col-span-2 my-0 empty:sr-only"
+				></p>
 				<label for="source" class="sr-only">Source</label>
 				<select id="source" name="source" required>
 					<option value="" disabled selected>Select a source</option>
@@ -78,153 +83,26 @@ const pageTitle = "Cataloguer"
 				></textarea>
 				<fieldset class="col-span-2">
 					<legend>I felt...</legend>
-					<div class="flex flex-wrap gap-2.5">
-						<p>waiting...</p>
+					<div id="emotions" class="flex flex-wrap gap-2.5">
+						<p id="emotions-message" role="status">waiting...</p>
 					</div>
 				</fieldset>
-				<button type="submit" class="button col-span-2">Submit Review</button>
+				{/* Enabled by the script: a submit it can't catch would reload the
+					page with the password in its address. */}
+				<button type="submit" class="button col-span-2" disabled>
+					Submit Review
+				</button>
+				<p
+					id="form-message"
+					role="status"
+					class="col-span-2 my-0 text-center empty:sr-only"
+				></p>
 			</form>
 		</section>
 	</section>
 	<script>
-		import type { Emotion } from "$src/catalogue/apiTypes"
-		import {
-			ERA_RANGES,
-			pickRandomFreeDate,
-			todayIsoDay,
-			type DateMode,
-		} from "$src/catalogue/date"
+		import { initReviewForm } from "$components/catalogue/reviewForm"
 
-		async function loadEmotions() {
-			try {
-				const response = await fetch("/api/catalogue/emotions")
-				if (!response.ok)
-					throw new Error(
-						`HTTP ${response.status} ${response.statusText}: ${await response.text()}`,
-					)
-
-				const emotions: Emotion[] = await response.json()
-				const emotionsContainer = document.querySelector("fieldset div")
-				if (emotionsContainer) {
-					emotionsContainer.innerHTML = ""
-
-					emotions
-						.sort((a, b) => a.name.localeCompare(b.name))
-						.forEach((emotion) => {
-							const wrapper = document.createElement("label")
-							wrapper.innerHTML = `
-																<input type="checkbox" name="emotions" value=${emotion.id} class="hidden" />
-																${emotion.emoji} ${emotion.name}
-                                `
-							emotionsContainer.appendChild(wrapper)
-						})
-				}
-			} catch (error) {
-				console.error("Failed to load emotions:", error)
-			}
-		}
-
-		document.addEventListener("DOMContentLoaded", loadEmotions)
-
-		// Date mode: lock the picker to "today" or a random unused era day.
-		const dateInput = document.querySelector<HTMLInputElement>("#date")
-		const dateMode = document.querySelector<HTMLSelectElement>("#date-mode")
-
-		// Days that already have a review, refetched each pick so a just-saved
-		// day is excluded. `null` if the fetch fails, so era modes can fall back.
-		async function usedDays(): Promise<Set<string> | null> {
-			try {
-				const res = await fetch("/api/catalogue/dates")
-				if (!res.ok) throw new Error(`HTTP ${res.status}`)
-				return new Set<string>(await res.json())
-			} catch (error) {
-				console.error("Failed to fetch used dates:", error)
-				return null
-			}
-		}
-
-		// readonly (not disabled) so the value is still submitted with the form.
-		function setDateLocked(locked: boolean) {
-			if (!dateInput) return
-			dateInput.readOnly = locked
-			dateInput.classList.toggle("pointer-events-none", locked)
-			dateInput.classList.toggle("opacity-50", locked)
-		}
-
-		async function applyDateMode(mode: DateMode) {
-			if (!dateInput || !dateMode) return
-
-			if (mode === "custom") {
-				setDateLocked(false)
-				return
-			}
-
-			if (mode === "today") {
-				dateInput.value = todayIsoDay()
-				setDateLocked(true)
-				return
-			}
-
-			const used = await usedDays()
-			const day = used && pickRandomFreeDate(ERA_RANGES[mode], used)
-			if (!day) {
-				alert("Couldn't pick a free date — choose one manually.")
-				dateMode.value = "custom"
-				setDateLocked(false)
-				return
-			}
-			dateInput.value = day
-			setDateLocked(true)
-		}
-
-		dateMode?.addEventListener("change", () => {
-			applyDateMode(dateMode.value as DateMode)
-		})
-
-		// Form validation
-		const form = document.querySelector("form")
-		form?.addEventListener("submit", async (event) => {
-			event.preventDefault() // stay on page
-
-			// Check if the form is valid
-			const data = new FormData(form)
-
-			const emotions = [
-				...form.querySelectorAll('input[name="emotions"]:checked'),
-			].map((c) => Number((c as HTMLInputElement).value))
-
-			if (emotions.length === 0 || emotions.length > 3) {
-				alert("Choose between 1 and 3 emotions")
-				return
-			}
-
-			const payload = {
-				password: data.get("password"),
-				date: data.get("date"),
-				source: data.get("source"),
-				source_id: data.get("source_id"),
-				rating: Number(data.get("rating")),
-				emotions,
-				comment: data.get("comment") ?? "",
-			}
-
-			try {
-				const res = await fetch("/api/catalogue/reviews", {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify(payload),
-				})
-
-				if (!res.ok) {
-					const { error } = await res.json()
-					throw new Error(error ?? "Unknown error")
-				}
-
-				alert("Review saved ✔️")
-				form.reset() // resets the mode select to "custom"; unlock to match
-				setDateLocked(false)
-			} catch (e) {
-				alert(`❌ Cannot save review: ${(e as Error).message}`)
-			}
-		})
-	</script></Layout>
+		initReviewForm(document.querySelector("form")!)
+	</script>
+</Layout>
