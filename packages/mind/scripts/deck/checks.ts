@@ -6,7 +6,12 @@ import {
 } from "../../src/deck/compile.ts"
 import { generatedClozes } from "../../src/deck/compiled.ts"
 import type { ClozeExercise } from "../../src/deck/exercise.ts"
-import type { DeckSources, NounSource, Role } from "../../src/deck/schema.ts"
+import type {
+	DeckSources,
+	NoteSource,
+	NounSource,
+	Role,
+} from "../../src/deck/schema.ts"
 import { compareAnswer } from "../../src/engine/answer.ts"
 import { readingKey, type Reading } from "./morphology.ts"
 
@@ -76,18 +81,34 @@ export interface Sentence {
  * so only texts with the same letters, accents aside, reach the engine. An
  * engine that forgave a different letter would need a wider group.
  */
-export function sameAnswers(texts: readonly string[]): [string, string][] {
-	const groups = new Map<string, string[]>()
-	const pairs: [string, string][] = []
-	for (const text of texts) {
+export function sameAnswers<T>(
+	items: readonly T[],
+	textOf: (item: T) => string,
+): [T, T][] {
+	const groups = new Map<string, T[]>()
+	const pairs: [T, T][] = []
+	for (const item of items) {
+		const text = textOf(item)
 		const letters = text.normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "")
 		const key = letters.toLowerCase()
 		const group = groups.get(key) ?? []
 		for (const other of group)
-			if (compareAnswer(text, other).correct) pairs.push([other, text])
-		groups.set(key, [...group, text])
+			if (compareAnswer(text, textOf(other)).correct) pairs.push([other, item])
+		groups.set(key, [...group, item])
 	}
 	return pairs
+}
+
+/**
+ * Notes a writer cannot tell apart. Both need a cue: the other note's answer
+ * fits a prompt without one, and the app would mark it wrong.
+ */
+export function samePrompts(
+	notes: readonly NoteSource[],
+): [NoteSource, NoteSource][] {
+	return sameAnswers(notes, ({ en }) => en).filter(
+		([one, other]) => !one.cue || !other.cue || one.cue === other.cue,
+	)
 }
 
 export const wordsOf = (text: string): string[] =>

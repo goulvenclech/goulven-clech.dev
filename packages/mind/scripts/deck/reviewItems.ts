@@ -5,7 +5,7 @@ import type { DeckSources } from "../../src/deck/schema.ts"
 
 /**
  * `finnish`: the Finnish alone is correct and natural. `english`: the English
- * says the same thing, and leaves one right answer for the blank.
+ * says the same thing, and with its cue leaves one right answer to write.
  */
 export const REVIEW_PASSES = ["finnish", "english"] as const
 export type ReviewPass = (typeof REVIEW_PASSES)[number]
@@ -23,7 +23,8 @@ export interface ReviewItem {
 
 /** One item per note, and one per pattern with everything it produces. */
 export function reviewItems(deck: DeckSources, pass: ReviewPass): ReviewItem[] {
-	const gloss = (en: string): string => (pass === "english" ? ` = ${en}` : "")
+	const gloss: Gloss = (en, cue) =>
+		pass === "english" ? ` = ${en}${cue ? ` [cue: ${cue}]` : ""}` : ""
 	return [...noteItems(deck, gloss), ...patternItems(deck, gloss)].map(
 		({ key, text }) => ({
 			key,
@@ -46,7 +47,7 @@ export function pendingReviews(
 	)
 }
 
-type Gloss = (en: string) => string
+type Gloss = (en: string, cue?: string) => string
 
 function noteItems(
 	{ notes }: DeckSources,
@@ -55,10 +56,10 @@ function noteItems(
 	return notes.map((note) => ({
 		key: note.id,
 		text: [
-			`${note.kind}: ${note.fi}${gloss(note.en)}`,
+			`${note.kind}: ${note.fi}${gloss(note.en, note.cue)}`,
 			...note.sentences.map((sentence) => {
 				const reading = `${lemmaOf(note, sentence)}, ${sentence.form}`
-				return `${sentence.id}: ${sentence.fi} [${clozeOf(sentence).answer}: ${reading}]${gloss(sentence.en)}`
+				return `${sentence.id}: ${sentence.fi} [${clozeOf(sentence).answer}: ${reading}]${gloss(sentence.en, sentence.cue)}`
 			}),
 		].join("\n"),
 	}))

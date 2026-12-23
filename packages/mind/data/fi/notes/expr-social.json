@@ -663,7 +663,8 @@
 		"id": "kauniita-unia",
 		"kind": "expression",
 		"fi": "Kauniita unia!",
-		"en": "Sweet dreams! (literally beautiful)",
+		"en": "Sweet dreams!",
+		"cue": "literally beautiful",
 		"sentences": [
 			{
 				"id": "s1",
@@ -675,7 +676,8 @@
 			{
 				"id": "s2",
 				"fi": "{Kauniita} unia, pikku Mikko!",
-				"en": "Sweet dreams, little Mikko! (literally beautiful)",
+				"en": "Sweet dreams, little Mikko!",
+				"cue": "literally beautiful",
 				"lemma": "kaunis",
 				"form": "pl par"
 			}
@@ -1059,7 +1061,8 @@
 		"id": "olen-toissa-pankissa",
 		"kind": "expression",
 		"fi": "Olen töissä pankissa.",
-		"en": "I work at a bank. (starting with olen, ending with the bank)",
+		"en": "I work at a bank.",
+		"cue": "starting with olen, ending with the bank",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1191,7 +1194,8 @@
 		"id": "tama-on-vaimoni",
 		"kind": "expression",
 		"fi": "Tämä on vaimoni.",
-		"en": "This is my wife. (with the word for this)",
+		"en": "This is my wife.",
+		"cue": "with the word for this",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1213,7 +1217,8 @@
 		"id": "tama-on-mieheni",
 		"kind": "expression",
 		"fi": "Tämä on mieheni.",
-		"en": "This is my husband. (with the word for this)",
+		"en": "This is my husband.",
+		"cue": "with the word for this",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1279,7 +1284,8 @@
 		"id": "onko-sinulla-lemmikkia",
 		"kind": "expression",
 		"fi": "Onko sinulla lemmikkiä?",
-		"en": "Do you (singular) have a pet? (pet in the partitive)",
+		"en": "Do you (singular) have a pet?",
+		"cue": "pet in the partitive",
 		"sentences": [
 			{
 				"id": "s1",

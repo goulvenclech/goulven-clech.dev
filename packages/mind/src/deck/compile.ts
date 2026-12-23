@@ -117,6 +117,7 @@ function compileNote(
 		kind,
 		fi,
 		en: curlyApostrophes(note.en),
+		cue: note.cue,
 		rank,
 		audio: clip(fi)!,
 		sentences: note.sentences.map((sentence) => {
@@ -128,6 +129,7 @@ function compileNote(
 				after,
 				hint: hintFor(answer, lemmaOf(note, sentence)),
 				en: curlyApostrophes(sentence.en),
+				cue: sentence.cue,
 				audio: clip(plain),
 			}
 		}),
@@ -173,13 +175,13 @@ function noteProblems({ notes, order }: DeckSources): string[] {
 		...order
 			.filter((id) => !ids.includes(id))
 			.map((id) => `${id} is ranked but does not exist`),
-		// Exact repeats only: `sameAnswers` applies the app's rule in the tests.
+		// Exact repeats only: the tests apply the app's rule.
 		...duplicates(notes.map((note) => note.fi)).map(
 			(fi) => `two notes teach "${fi}"`,
 		),
-		...duplicates(notes.map((note) => note.en)).map(
-			(en) => `two notes ask for "${en}"`,
-		),
+		...duplicates(
+			notes.map(({ en, cue }) => (cue ? `${en} [${cue}]` : en)),
+		).map((prompt) => `two notes ask for "${prompt}"`),
 		...duplicates(clipTexts(notes).sentences).map(
 			(fi) => `"${fi}" appears twice`,
 		),

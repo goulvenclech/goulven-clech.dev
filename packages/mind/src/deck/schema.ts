@@ -85,6 +85,12 @@ const markedText = plainText(/^[a-zåäöšž0-9 ,.!?:{}-]+$/i)
 const englishText = plainText(/^[a-zé0-9 ,.!?:;'()-]+$/i)
 const markedEnglish = plainText(/^[a-zé0-9 ,.!?:;'(){}-]+$/i)
 
+/**
+ * How to word the answer, kept apart from the English because listen cards
+ * show the English and nobody writes there.
+ */
+const cueText = plainText(/^[a-zåäö ,-]+$/)
+
 const word = finnishText.refine((text) => !/[ ,.!?]/.test(text), {
 	error: "more than one word",
 })
@@ -109,6 +115,7 @@ const sentenceSchema = z.strictObject({
 		{ error: "needs exactly one marked word" },
 	),
 	en: englishText,
+	cue: cueText.optional(),
 	/** Dictionary form of the blank; a word note's own entry by default. */
 	lemma: word.optional(),
 	form,
@@ -121,6 +128,7 @@ const noteSchema = z.strictObject({
 	kind: z.enum(["word", "expression"]),
 	fi: finnishText,
 	en: englishText,
+	cue: cueText.optional(),
 	sentences: z.array(sentenceSchema).min(2).max(3),
 })
 export type NoteSource = z.infer<typeof noteSchema>

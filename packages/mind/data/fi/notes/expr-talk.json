@@ -47,7 +47,8 @@
 		"id": "en-osaa-sanoa",
 		"kind": "expression",
 		"fi": "En osaa sanoa.",
-		"en": "I can't say. (with the verb to know how)",
+		"en": "I can't say.",
+		"cue": "with the verb to know how",
 		"sentences": [
 			{
 				"id": "s1",
@@ -157,7 +158,8 @@
 		"id": "voitko-toistaa",
 		"kind": "expression",
 		"fi": "Voitko toistaa?",
-		"en": "Can you (singular) repeat that? (two words)",
+		"en": "Can you (singular) repeat that?",
+		"cue": "two words",
 		"sentences": [
 			{
 				"id": "s1",
@@ -531,7 +533,8 @@
 		"id": "totta-kai",
 		"kind": "expression",
 		"fi": "Totta kai!",
-		"en": "Of course! (two words)",
+		"en": "Of course!",
+		"cue": "two words",
 		"sentences": [
 			{
 				"id": "s1",

@@ -26,6 +26,8 @@ export interface CompiledDeck {
 }
 
 export interface CompiledNote extends DeckNote {
+	/** For the write card alone, so `DeckNote` does not have it. */
+	cue?: string
 	audio: string
 	sentences: CompiledSentence[]
 }
@@ -37,6 +39,7 @@ export interface CompiledSentence {
 	after: string
 	hint?: string
 	en: string
+	cue?: string
 	audio?: string
 }
 
@@ -107,7 +110,14 @@ function exercisesOf(
 		}
 		case "write":
 			return [
-				{ ...entry, type, en: note.en, answer: note.fi, audio: note.audio },
+				{
+					...entry,
+					type,
+					en: note.en,
+					cue: note.cue,
+					answer: note.fi,
+					audio: note.audio,
+				},
 			]
 		case "cloze":
 			return [

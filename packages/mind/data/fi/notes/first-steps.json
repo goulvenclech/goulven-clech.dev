@@ -241,7 +241,8 @@
 		"id": "iso",
 		"kind": "word",
 		"fi": "iso",
-		"en": "big (everyday word)",
+		"en": "big",
+		"cue": "everyday word",
 		"sentences": [
 			{
 				"id": "s1",
@@ -447,7 +448,8 @@
 		"id": "minulla-on-nalka",
 		"kind": "expression",
 		"fi": "Minulla on nälkä.",
-		"en": "I'm hungry. (starting with minulla)",
+		"en": "I'm hungry.",
+		"cue": "starting with minulla",
 		"sentences": [
 			{
 				"id": "s1",
@@ -535,7 +537,8 @@
 		"id": "missa-vessa-on",
 		"kind": "expression",
 		"fi": "Missä vessa on?",
-		"en": "Where's the toilet? (ending in on)",
+		"en": "Where's the toilet?",
+		"cue": "with the verb at the end",
 		"sentences": [
 			{
 				"id": "s1",

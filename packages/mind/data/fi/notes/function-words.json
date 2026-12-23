@@ -520,7 +520,8 @@
 		"id": "joka",
 		"kind": "word",
 		"fi": "joka",
-		"en": "every (never changes form)",
+		"en": "every",
+		"cue": "never changes form",
 		"sentences": [
 			{
 				"id": "s1",
@@ -2036,7 +2037,8 @@
 		"id": "tietysti",
 		"kind": "word",
 		"fi": "tietysti",
-		"en": "of course (one word)",
+		"en": "of course",
+		"cue": "one word, ending in sti",
 		"sentences": [
 			{
 				"id": "s1",

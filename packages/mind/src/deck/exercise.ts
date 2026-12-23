@@ -32,6 +32,8 @@ export interface ListenExercise extends ExerciseBase {
 export interface WriteExercise extends ExerciseBase {
 	type: "write"
 	en: string
+	/** What to write, when the English allows more than one answer. */
+	cue?: string
 	answer: string
 	audio?: string
 }
@@ -45,6 +47,8 @@ export interface ClozeExercise extends ExerciseBase {
 	hint?: string
 	answer: string
 	en: string
+	/** What to write, when the English allows more than one answer. */
+	cue?: string
 	/** Absent for generated sentences: only fixed ones are recorded. */
 	audio?: string
 }

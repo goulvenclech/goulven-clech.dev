@@ -3,7 +3,8 @@
 		"id": "minulla-on-jano",
 		"kind": "expression",
 		"fi": "Minulla on jano.",
-		"en": "I'm thirsty. (starting with minulla)",
+		"en": "I'm thirsty.",
+		"cue": "starting with minulla",
 		"sentences": [
 			{
 				"id": "s1",
@@ -25,7 +26,8 @@
 		"id": "minulla-on-kylma",
 		"kind": "expression",
 		"fi": "Minulla on kylmä.",
-		"en": "I'm cold. (starting with minulla)",
+		"en": "I'm cold.",
+		"cue": "starting with minulla",
 		"sentences": [
 			{
 				"id": "s1",
@@ -47,7 +49,8 @@
 		"id": "minulla-on-kuuma",
 		"kind": "expression",
 		"fi": "Minulla on kuuma.",
-		"en": "I'm hot. (starting with minulla)",
+		"en": "I'm hot.",
+		"cue": "starting with minulla",
 		"sentences": [
 			{
 				"id": "s1",
@@ -69,7 +72,8 @@
 		"id": "minulla-on-kiire",
 		"kind": "expression",
 		"fi": "Minulla on kiire.",
-		"en": "I'm in a hurry. (starting with minulla)",
+		"en": "I'm in a hurry.",
+		"cue": "starting with minulla",
 		"sentences": [
 			{
 				"id": "s1",
@@ -157,7 +161,8 @@
 		"id": "minulla-on-kuumetta",
 		"kind": "expression",
 		"fi": "Minulla on kuumetta.",
-		"en": "I have a temperature. (temperature in the partitive)",
+		"en": "I have a temperature.",
+		"cue": "temperature in the partitive",
 		"sentences": [
 			{
 				"id": "s1",
@@ -377,7 +382,8 @@
 		"id": "minua-vasyttaa",
 		"kind": "expression",
 		"fi": "Minua väsyttää.",
-		"en": "I feel tired. (starting with minua)",
+		"en": "I feel tired.",
+		"cue": "starting with minua",
 		"sentences": [
 			{
 				"id": "s1",
@@ -421,7 +427,8 @@
 		"id": "minulla-on-ikava-sinua",
 		"kind": "expression",
 		"fi": "Minulla on ikävä sinua.",
-		"en": "I miss you (singular). (starting with minulla, ending with you)",
+		"en": "I miss you (singular).",
+		"cue": "starting with minulla, ending with you",
 		"sentences": [
 			{
 				"id": "s1",
@@ -531,7 +538,8 @@
 		"id": "minulla-on-tylsaa",
 		"kind": "expression",
 		"fi": "Minulla on tylsää.",
-		"en": "I'm bored. (starting with minulla)",
+		"en": "I'm bored.",
+		"cue": "starting with minulla",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1081,7 +1089,8 @@
 		"id": "lahdetko-mukaan",
 		"kind": "expression",
 		"fi": "Lähdetkö mukaan?",
-		"en": "Are you (singular) coming along? (with the verb to leave)",
+		"en": "Are you (singular) coming along?",
+		"cue": "with the verb to leave",
 		"sentences": [
 			{
 				"id": "s1",

@@ -959,7 +959,8 @@
 		"id": "juhla",
 		"kind": "word",
 		"fi": "juhla",
-		"en": "celebration, party (singular word)",
+		"en": "celebration, party",
+		"cue": "singular word",
 		"sentences": [
 			{
 				"id": "s1",

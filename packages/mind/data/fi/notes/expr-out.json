@@ -201,7 +201,8 @@
 		"id": "voinko-sovittaa-tata",
 		"kind": "expression",
 		"fi": "Voinko sovittaa tätä?",
-		"en": "Can I try this on? (clothes, this in the partitive)",
+		"en": "Can I try this on? (clothes)",
+		"cue": "this in the partitive",
 		"sentences": [
 			{
 				"id": "s1",
@@ -223,7 +224,8 @@
 		"id": "mika-koko-tama-on",
 		"kind": "expression",
 		"fi": "Mikä koko tämä on?",
-		"en": "What size is this? (what in its basic form)",
+		"en": "What size is this?",
+		"cue": "what in its basic form",
 		"sentences": [
 			{
 				"id": "s1",
@@ -883,7 +885,8 @@
 		"id": "onko-lahella-hotellia",
 		"kind": "expression",
 		"fi": "Onko tässä lähellä hotellia?",
-		"en": "Is there a hotel near here? (hotel in the partitive, at the end)",
+		"en": "Is there a hotel near here?",
+		"cue": "with tässä, ending with hotel in the partitive",
 		"sentences": [
 			{
 				"id": "s1",
@@ -927,7 +930,8 @@
 		"id": "huone-yhdelle-hengelle",
 		"kind": "expression",
 		"fi": "Huone yhdelle hengelle.",
-		"en": "A room for one person. (starting with huone)",
+		"en": "A room for one person.",
+		"cue": "starting with huone",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1147,7 +1151,8 @@
 		"id": "saako-tahan-pysakoida",
 		"kind": "expression",
 		"fi": "Saako tähän pysäköidä?",
-		"en": "Is parking allowed here? (literally to here)",
+		"en": "Is parking allowed here?",
+		"cue": "literally to this",
 		"sentences": [
 			{
 				"id": "s1",

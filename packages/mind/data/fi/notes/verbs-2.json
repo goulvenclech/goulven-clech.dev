@@ -534,13 +534,15 @@
 			{
 				"id": "s1",
 				"fi": "{Synnyin} Helsingissä.",
-				"en": "I was born in Helsinki. (simple past)",
+				"en": "I was born in Helsinki.",
+				"cue": "simple past",
 				"form": "pst sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Milloin sinä {synnyit}?",
-				"en": "When were you (singular) born? (simple past)",
+				"en": "When were you (singular) born?",
+				"cue": "simple past",
 				"form": "pst sg2"
 			}
 		]

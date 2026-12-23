@@ -9,6 +9,7 @@ import {
 	claimsOf,
 	generatedExercises,
 	sameAnswers,
+	samePrompts,
 	unknownWords,
 	type Attestation,
 	type Claim,
@@ -215,16 +216,31 @@ describe("the Finnish deck", () => {
 		).toEqual([])
 	})
 
-	it.each(["fi", "en"] as const)(
-		"gives no two notes the same %s for the app",
-		(side) => {
-			expect(sameAnswers(sources.notes.map((note) => note[side]))).toEqual([])
-		},
-	)
+	it("gives no two notes the same entry for the app", () => {
+		expect(sameAnswers(sources.notes, ({ fi }) => fi)).toEqual([])
+	})
+
+	it("gives no two notes the same prompt for the app", () => {
+		expect(samePrompts(sources.notes)).toEqual([])
+	})
 
 	it("compares answers as the app does", () => {
 		const texts = ["Kiitos!", "tuli", "tuuli", "kiitos", "väri", "vari"]
-		expect(sameAnswers(texts)).toEqual([["Kiitos!", "kiitos"]])
+		expect(sameAnswers(texts, (text) => text)).toEqual([["Kiitos!", "kiitos"]])
+	})
+
+	it.each([
+		["a cue on the first only", "two words", undefined, 1],
+		["a cue on the second only", undefined, "two words", 1],
+		["the same cue", "two words", "two words", 1],
+		["two cues", "two words", "one word", 0],
+	])("judges notes that share their English with %s", (_case, a, b, same) => {
+		const [note] = sources.notes
+		const notes = [
+			{ ...note, en: "Of course!", cue: a },
+			{ ...note, en: "of course", cue: b },
+		]
+		expect(samePrompts(notes)).toHaveLength(same)
 	})
 
 	it("opens every card on its easiest exercise", () => {

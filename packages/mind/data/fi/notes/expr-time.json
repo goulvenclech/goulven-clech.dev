@@ -179,7 +179,8 @@
 		"id": "kello-kahdeksan-aamulla",
 		"kind": "expression",
 		"fi": "Kello kahdeksan aamulla.",
-		"en": "At eight o'clock in the morning. (starting with kello)",
+		"en": "At eight o'clock in the morning.",
+		"cue": "starting with kello",
 		"sentences": [
 			{
 				"id": "s1",
@@ -619,7 +620,8 @@
 		"id": "tanaan-on-kylma",
 		"kind": "expression",
 		"fi": "Tänään on kylmä.",
-		"en": "It's cold today. (dictionary form of cold)",
+		"en": "It's cold today.",
+		"cue": "dictionary form of cold",
 		"sentences": [
 			{
 				"id": "s1",
@@ -641,7 +643,8 @@
 		"id": "ulkona-on-lammin",
 		"kind": "expression",
 		"fi": "Ulkona on lämmin.",
-		"en": "It's warm outside. (dictionary form of warm)",
+		"en": "It's warm outside.",
+		"cue": "dictionary form of warm",
 		"sentences": [
 			{
 				"id": "s1",
@@ -663,7 +666,8 @@
 		"id": "sataa-vetta",
 		"kind": "expression",
 		"fi": "Sataa vettä.",
-		"en": "It's raining. (two words)",
+		"en": "It's raining.",
+		"cue": "two words",
 		"sentences": [
 			{
 				"id": "s1",
@@ -751,7 +755,8 @@
 		"id": "ulkona-on-pakkasta",
 		"kind": "expression",
 		"fi": "Ulkona on pakkasta.",
-		"en": "It's freezing outside. (frost in the partitive)",
+		"en": "It's freezing outside.",
+		"cue": "frost in the partitive",
 		"sentences": [
 			{
 				"id": "s1",
@@ -773,7 +778,8 @@
 		"id": "on-kaunis-ilma",
 		"kind": "expression",
 		"fi": "On kaunis ilma.",
-		"en": "It's beautiful weather. (use the word for air)",
+		"en": "It's beautiful weather.",
+		"cue": "verb first, with the word for air",
 		"sentences": [
 			{
 				"id": "s1",

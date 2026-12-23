@@ -135,6 +135,27 @@ describe("a compiled deck", () => {
 		])
 	})
 
+	it("tells how to word an answer only on the cards one writes", () => {
+		const [kahvi, laskun] = sources.notes
+		const [sentence, ...others] = kahvi.sentences
+		const cued = {
+			...kahvi,
+			cue: "one word",
+			sentences: [{ ...sentence, cue: "in the partitive" }, ...others],
+		}
+		const { notes, exercises } = open(
+			compileDeck("fi", { ...sources, notes: [cued, laskun] }, manifest),
+		)
+		expect(exercises("kahvi", "write")[0]).toHaveProperty("cue", "one word")
+		const [first, second] = exercises("kahvi", "cloze")
+		expect(first).toHaveProperty("cue", "in the partitive")
+		expect(second).not.toHaveProperty("cue")
+		expect(exercises("kahvi", "listen")).toEqual(
+			deck.exercises("kahvi", "listen"),
+		)
+		expect(notes).toEqual(deck.notes)
+	})
+
 	it("blanks fixed sentences first, then generated ones by tier", () => {
 		const clozes = deck.exercises("kahvi", "cloze")
 		expect(clozes.map(({ variant, tier }) => [variant, tier])).toEqual([
@@ -233,6 +254,8 @@ describe("parseDeckSources", () => {
 		["a curly apostrophe", withKahvi({ en: "a cup o\u2019 tea" })],
 		["braces outside a pattern", withKahvi({ en: "{coffee}" })],
 		["a trailing space", withKahvi({ fi: "kahvi " })],
+		["a cue in parentheses", withKahvi({ cue: "(one word)" })],
+		["a cue with a capital", withSentence({ cue: "One word" })],
 		["a word note of two words", withKahvi({ fi: "kuuma kahvi" })],
 		["a sentence without a blank", withSentence({ fi: "Juon kahvia." })],
 		["a blank of two words", withSentence({ fi: "{Juon kahvia}." })],
@@ -250,6 +273,17 @@ describe("parseDeckSources", () => {
 			},
 		],
 		["the same English prompt", withKahvi({ en: "Could I have the bill?" })],
+		[
+			"the same English prompt with the same cue",
+			{
+				...sources,
+				notes: sources.notes.map((note) => ({
+					...note,
+					en: "the bill",
+					cue: "one word",
+				})),
+			},
+		],
 		["an unranked note", { ...sources, order: ["kahvi"] }],
 		["a rank without a note", { ...sources, order: [...sources.order, "tee"] }],
 		[
@@ -292,5 +326,13 @@ describe("parseDeckSources", () => {
 	])("refuses %s", (_case, broken) => {
 		expect(() => parseDeckSources(sources)).not.toThrow()
 		expect(() => parseDeckSources(broken)).toThrow()
+	})
+
+	it("accepts the same English prompt with another cue", () => {
+		const notes = [
+			{ ...kahvi, en: "the bill", cue: "one word" },
+			{ ...laskun, en: "the bill", cue: "two words" },
+		]
+		expect(() => parseDeckSources({ ...sources, notes })).not.toThrow()
 	})
 })
