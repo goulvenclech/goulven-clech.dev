@@ -14,7 +14,8 @@
 		"test:watch": "vitest",
 		"audio:calibrate": "node scripts/audio/calibrate.ts",
 		"audio:check": "node scripts/audio/check.ts",
-		"audio:generate": "node scripts/audio/generate.ts"
+		"audio:generate": "node scripts/audio/generate.ts",
+		"audio:test": "python3 -B -m unittest discover -s scripts/audio"
 	},
 	"dependencies": {
 		"zod": "^4.6.7"
