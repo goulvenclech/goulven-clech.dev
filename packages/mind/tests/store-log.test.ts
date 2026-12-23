@@ -1,7 +1,11 @@
 import "fake-indexeddb/auto"
 import { IDBFactory } from "fake-indexeddb"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { logEntrySchema, type LogEntry } from "$src/log/schema"
+import {
+	LOG_WIRE_VERSION,
+	logEntrySchema,
+	type LogEntry,
+} from "$src/log/schema"
 import {
 	appendEntries,
 	clearOutbox,
@@ -80,21 +84,27 @@ describe("mergeEntries", () => {
 	})
 })
 
-it("keeps the log and the queue of a database made before the cursor", async () => {
-	const request = indexedDB.open("mind", 1)
-	request.onupgradeneeded = () => {
-		request.result.createObjectStore("log", { keyPath: "id" }).add(first)
-		request.result.createObjectStore("outbox").add(0, first.id)
-	}
-	await new Promise((resolve) => (request.onsuccess = resolve))
-	request.result.close()
+it.each([1, 2])(
+	"keeps the log and the queue of a version %i database, not its cursor",
+	async (version) => {
+		const request = indexedDB.open("mind", version)
+		request.onupgradeneeded = () => {
+			const db = request.result
+			db.createObjectStore("log", { keyPath: "id" }).add(first)
+			db.createObjectStore("outbox").add(0, first.id)
+			if (version === 2) db.createObjectStore("cursor").add(7, LOG_WIRE_VERSION)
+		}
+		await new Promise((resolve) => (request.onsuccess = resolve))
+		request.result.close()
 
-	expect(await readLog()).toEqual([first])
-	expect(await outboxEntries()).toEqual([first])
-	expect(await readCursor()).toBe(0)
-	await mergeEntries([second], 7)
-	expect(await readCursor()).toBe(7)
-})
+		expect(await readLog()).toEqual([first])
+		expect(await outboxEntries()).toEqual([first])
+		expect(await readCursor()).toBeNull()
+		const cursor = { rowid: 7, id: second.id }
+		await mergeEntries([second], cursor)
+		expect(await readCursor()).toEqual(cursor)
+	},
+)
 
 describe("outbox", () => {
 	it("gives up after the last refusal, keeping the entry in the log", async () => {

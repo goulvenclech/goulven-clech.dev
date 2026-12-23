@@ -1,9 +1,11 @@
+import { z } from "zod"
 import { apiBase, LOG_PAGE } from "./api"
 import {
 	clearOutbox,
 	mergeEntries,
 	outboxEntries,
 	pendingCount,
+	queueLogWithoutCursor,
 	readCursor,
 	recordRefusal,
 	restartSync,
@@ -133,6 +135,7 @@ async function push(
 	token: string,
 	outcome: SyncResult,
 ): Promise<void> {
+	await queueLogWithoutCursor()
 	const entries = await outboxEntries()
 	for (let start = 0; start < entries.length; start += LOG_PAGE) {
 		const batch = entries.slice(start, start + LOG_PAGE)
@@ -164,14 +167,32 @@ async function push(
 	}
 }
 
+/**
+ * What the next pull depends on, checked before anything is stored. A missing
+ * `anchor` is an error, not a changed log: it would restart every sync.
+ */
+const pageSchema = z.object({
+	entries: z.array(z.unknown()),
+	/** Row of the last entry of the page. */
+	cursor: z.int(),
+	/** Last row of the log: where to stop, without asking for an empty page. */
+	max: z.int(),
+	/** Id of the entry at the row the pull started from. */
+	anchor: z.string().nullable(),
+})
+/** An entry this version cannot read still marks how far the pull went. */
+const lastEntrySchema = z.object({ id: z.string() })
+
 async function pull(
 	url: string,
 	token: string,
 	outcome: SyncResult,
 ): Promise<void> {
 	let cursor = await readCursor()
+	let restarted = false
 	for (;;) {
-		const response = await fetch(`${url}?since=${cursor}`, {
+		const since = cursor?.rowid ?? 0
+		const response = await fetch(`${url}?since=${since}`, {
 			headers: { authorization: `Bearer ${token}` },
 		})
 		if (response.status === 401) {
@@ -180,28 +201,23 @@ async function pull(
 			return
 		}
 		if (!response.ok) throw new Error(`pull failed (${response.status})`)
-		const page = (await response.json()) as {
-			entries: unknown[]
-			cursor: number
-			max: number
-		}
-		// The cursor is stored: a broken one would break every later pull.
-		if (![page.cursor, page.max].every(Number.isSafeInteger))
-			throw new Error("malformed pull")
-		if (page.entries.length === 0 && cursor > 0 && cursor > page.max) {
-			// The server log was rebuilt and rowids restarted below the cursor.
-			// Both ways are unions by id, so sending it all again converges.
+		const page = pageSchema.parse(await response.json())
+		if (cursor && page.anchor !== cursor.id) {
+			// The server log was emptied or restored since the last pull. Both
+			// ways are unions by id, so exchanging everything again converges.
+			if (restarted) throw new Error("the server log keeps changing")
+			restarted = true
 			await restartSync()
-			cursor = 0
+			cursor = null
 			continue
 		}
 		// A cursor that stops advancing must end the loop.
-		const advances = page.cursor > cursor
-		outcome.pulled += await mergeEntries(
-			page.entries,
-			advances ? page.cursor : undefined,
-		)
-		if (!advances || page.cursor >= page.max) return
-		cursor = page.cursor
+		const next =
+			page.cursor > since
+				? { rowid: page.cursor, ...lastEntrySchema.parse(page.entries.at(-1)) }
+				: undefined
+		outcome.pulled += await mergeEntries(page.entries, next)
+		if (!next || page.cursor >= page.max) return
+		cursor = next
 	}
 }
