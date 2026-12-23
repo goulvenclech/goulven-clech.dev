@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto"
 import { IDBFactory } from "fake-indexeddb"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { LOG_WIRE_VERSION } from "$src/log/schema"
+import { LOG_WIRE_VERSION, type LogEntry } from "$src/log/schema"
 import {
 	appendEntries,
 	pendingCount,
@@ -301,6 +301,38 @@ describe("pull cursor", () => {
 		expect(pulls()).toEqual(["1", "0", "0"])
 	})
 
+	it("still owes the whole log when that push fails and the pull does not", async () => {
+		await appendEntries([local])
+		failWith(503, "GET")
+		await sync()
+		worker.rows.length = 0
+		worker.insert(remote)
+		failWith(503, "POST")
+		expect(await sync()).toMatchObject({ pulled: 1, pending: 1 })
+		worker.answer = undefined
+		expect(await sync()).toMatchObject({ pushed: 1, pending: 0 })
+		expect(worker.rows.map(({ entry }) => entry)).toEqual([remote, local])
+	})
+
+	it("starts over once per sync, even if the server never agrees", async () => {
+		await appendEntries([local])
+		await sync()
+		worker.requests.length = 0
+		worker.answer = (method, url) =>
+			method === "GET"
+				? new Response(
+						JSON.stringify({
+							entries: [remote],
+							cursor: Number(url.searchParams.get("since")) + 1,
+							max: 99,
+							anchor: "another entry",
+						}),
+					)
+				: undefined
+		expect(await sync()).toMatchObject({ offline: true })
+		expect(pulls()).toEqual(["1", "0", "1"])
+	})
+
 	it("starts over under a new wire version, to recover dropped entries", async () => {
 		worker.insert(remote)
 		await sync()
@@ -311,8 +343,22 @@ describe("pull cursor", () => {
 		}))
 		const updated = await import("$src/store")
 		vi.doUnmock("$src/log/schema")
-		await updated.sync()
+		// Meanwhile the server lost everything, and no cursor is left to tell.
+		worker.rows.length = 0
+		expect(await updated.sync()).toMatchObject({ pushed: 1, pending: 0 })
 		expect(pulls()).toEqual(["0", "0"])
+		expect(worker.rows.map(({ entry }) => entry)).toEqual([remote])
+	})
+
+	it("sends everything again until a first pull went through", async () => {
+		await appendEntries([local])
+		failWith(503, "GET")
+		expect(await sync()).toMatchObject({ pushed: 1, offline: true })
+		worker.answer = undefined
+		worker.rows.length = 0
+		expect(await sync()).toMatchObject({ pushed: 1, pending: 0 })
+		expect(worker.rows.map(({ entry }) => entry)).toEqual([local])
+		expect(await sync()).toMatchObject({ pushed: 0 })
 	})
 
 	it("moves past an entry this version cannot read", async () => {
@@ -323,21 +369,113 @@ describe("pull cursor", () => {
 	})
 
 	it.each([
-		["no cursor", { entries: [], max: 5 }],
-		["no max", { entries: [], cursor: 5 }],
-		["an empty max", { entries: [], cursor: 5, max: null }],
-		["a cursor between two rows", { entries: [], cursor: 5.5, max: 5.5 }],
-		["a cursor that stands still", { entries: [], cursor: 1, max: 5 }],
-		["no entries", { cursor: 5, max: 5 }],
-	])("changes nothing on a malformed page: %s", async (_case, body) => {
+		["no cursor", { cursor: undefined }],
+		["no max", { max: undefined }],
+		["an empty max", { max: null }],
+		["a cursor between two rows", { cursor: 5.5, max: 5.5 }],
+		["a cursor that stands still", { entries: [], cursor: 1 }],
+		["no entries", { entries: undefined }],
+		["a cursor without its entry", { entries: [] }],
+		["an entry without an id", { entries: [{}] }],
+		["no anchor", { anchor: undefined }],
+	])("changes nothing on a malformed page: %s", async (_case, part) => {
 		await appendEntries([local])
 		await sync()
 		worker.requests.length = 0
-		worker.answer = () => new Response(JSON.stringify(body))
+		const page = { entries: [remote], cursor: 5, max: 5, anchor: local.id }
+		worker.answer = () => new Response(JSON.stringify({ ...page, ...part }))
 		expect(await sync()).toMatchObject({ pulled: 0, pending: 0 })
 		worker.answer = undefined
 		await sync()
 		expect(pulls()).toEqual(["1", "1"])
+	})
+})
+
+describe("two devices, after the server lost entries", () => {
+	/** Another browser: what runs in it sees its own storage only. */
+	async function newDevice() {
+		const database = new IDBFactory()
+		const storage = memoryStorage()
+		const use = <T>(action: () => Promise<T>): Promise<T> => {
+			globalThis.indexedDB = database
+			vi.stubGlobal("localStorage", storage)
+			return action()
+		}
+		await use(() => requestSyncToken("secret"))
+		return {
+			answer: (entries: LogEntry[]) => use(() => appendEntries(entries)),
+			sync: () => use(sync),
+			ids: async () => (await use(readLog)).map(({ id }) => id).sort(),
+		}
+	}
+	type Device = Awaited<ReturnType<typeof newDevice>>
+	const idsOf = (entries: { id: string }[]) =>
+		entries.map(({ id }) => id).sort()
+	const serverIds = () => idsOf(worker.rows.map(({ entry }) => entry))
+
+	const old = many(50)
+	let a: Device
+	let b: Device
+	/** Both devices hold the same fifty entries, and have pulled them all. */
+	beforeEach(async () => {
+		a = await newDevice()
+		b = await newDevice()
+		await a.answer(old)
+		await a.sync()
+		await b.sync()
+	})
+
+	async function expectAllToHold(entries: LogEntry[]) {
+		const expected = idsOf(entries)
+		expect(serverIds()).toEqual(expected)
+		expect(await a.ids()).toEqual(expected)
+		expect(await b.ids()).toEqual(expected)
+	}
+
+	it("agree again when one filled the server past the other's cursor", async () => {
+		const answers = many(10, 500)
+		worker.rows.length = 0
+		await b.answer(answers)
+		await b.sync()
+		await b.sync()
+		expect(worker.rows).toHaveLength(60)
+
+		await a.sync()
+		await expectAllToHold([...old, ...answers])
+	})
+
+	it("bring back an entry only the device that comes last still has", async () => {
+		const [unseen] = many(1, 700)
+		await a.answer([unseen])
+		await a.sync()
+		const answers = many(10, 500)
+		worker.rows.length = 0
+		await b.answer(answers)
+		await b.sync()
+		await b.sync()
+
+		await a.sync()
+		await a.sync()
+		await b.sync()
+		await expectAllToHold([...old, unseen, ...answers])
+	})
+
+	it("fill a restored server that new answers hide the gap of", async () => {
+		const answers = many(5, 500)
+		worker.rows.length = 47
+		await a.answer(answers)
+		await a.sync()
+		expect(await a.sync()).toMatchObject({ pending: 0 })
+		await b.sync()
+		await expectAllToHold([...old, ...answers])
+	})
+
+	it("settle: once they agree, nothing is sent again", async () => {
+		worker.rows.length = 0
+		for (const device of [b, a, b, a, b]) await device.sync()
+		await expectAllToHold(old)
+		for (const device of [a, b])
+			expect(await device.sync()).toMatchObject({ pushed: 0, pulled: 0 })
 	})
 })
 

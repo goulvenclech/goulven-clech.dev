@@ -214,7 +214,12 @@ describe("GET /log", () => {
 		const response = await pull()
 		expect(response.status).toBe(200)
 		expect(response.headers.get("Cache-Control")).toBe("no-store")
-		expect(await response.json()).toEqual({ entries: [], cursor: 0, max: 0 })
+		expect(await response.json()).toEqual({
+			entries: [],
+			cursor: 0,
+			max: 0,
+			anchor: null,
+		})
 	})
 
 	it("pages through the log in push order until the cursor reaches max", async () => {
@@ -222,20 +227,38 @@ describe("GET /log", () => {
 		await push([review("last")])
 
 		const first = (await (await pull(0)).json()) as Record<string, unknown>
-		expect(first).toEqual({ entries: reviews(500), cursor: 500, max: 501 })
+		expect(first).toEqual({
+			entries: reviews(500),
+			cursor: 500,
+			max: 501,
+			anchor: null,
+		})
 		expect(await (await pull(500)).json()).toEqual({
 			entries: [review("last")],
 			cursor: 501,
 			max: 501,
+			anchor: "id-499",
 		})
 	})
 
-	it("keeps a cursor beyond a rebuilt table, with the lower max", async () => {
-		await push([review("a")])
-		expect(await (await pull(40)).json()).toEqual({
+	it("names the entry at the cursor, so that a client notices another log", async () => {
+		await push(reviews(3))
+		expect(await (await pull(2)).json()).toMatchObject({ anchor: "id-1" })
+
+		await db.execute("DELETE FROM mind_log")
+		expect(await (await pull(2)).json()).toEqual({
 			entries: [],
-			cursor: 40,
-			max: 1,
+			cursor: 2,
+			max: 0,
+			anchor: null,
+		})
+
+		await push([review("x"), review("y"), review("z")])
+		expect(await (await pull(2)).json()).toEqual({
+			entries: [review("z")],
+			cursor: 3,
+			max: 3,
+			anchor: "y",
 		})
 	})
 
@@ -264,6 +287,7 @@ describe("POST /log", () => {
 			entries: [review("a"), review("b")],
 			cursor: 2,
 			max: 2,
+			anchor: null,
 		})
 	})
 

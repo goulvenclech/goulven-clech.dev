@@ -11,15 +11,21 @@ import {
  */
 
 const DB_NAME = "mind"
-const DB_VERSION = 2
+const DB_VERSION = 3
 const STORE = "log"
 /** Entry id → how many times the server refused it. */
 const OUTBOX = "outbox"
 /**
- * Wire version → how far the server log was pulled. Next to the entries it
- * accounts for: kept elsewhere, it would outlive them and hide them for good.
+ * Wire version → `Cursor`. Next to the entries it accounts for: kept
+ * elsewhere, it would outlive them and hide them for good.
  */
 const CURSOR = "cursor"
+
+/** The last server row pulled, and the entry it held. */
+export interface Cursor {
+	rowid: number
+	id: string
+}
 
 function result<T>(request: IDBRequest<T>): Promise<T> {
 	return new Promise((resolve, reject) => {
@@ -46,6 +52,8 @@ async function withDatabase<T>(
 			request.result.createObjectStore(STORE, { keyPath: "id" })
 			request.result.createObjectStore(OUTBOX)
 		}
+		// Version 2 kept a rowid without its entry: pull again, do not trust it.
+		if (oldVersion === 2) request.result.deleteObjectStore(CURSOR)
 		request.result.createObjectStore(CURSOR)
 	}
 	const db = await result(request)
@@ -91,7 +99,7 @@ export async function appendEntries(
  */
 export async function mergeEntries(
 	candidates: readonly unknown[],
-	cursor?: number,
+	cursor?: Cursor,
 ): Promise<number> {
 	const valid = candidates.flatMap((candidate) => {
 		const parsed = logEntrySchema.safeParse(candidate)
@@ -115,25 +123,52 @@ export async function mergeEntries(
 	})
 }
 
-export function readCursor(): Promise<number> {
+/** `null` before the first pull. */
+export function readCursor(): Promise<Cursor | null> {
 	return withDatabase(async (db) => {
 		const store = db.transaction(CURSOR).objectStore(CURSOR)
-		return (await result<number | undefined>(store.get(LOG_WIRE_VERSION))) ?? 0
+		const cursor = await result<Cursor | undefined>(store.get(LOG_WIRE_VERSION))
+		return cursor ?? null
 	})
 }
 
 /**
- * For a server log that was rebuilt: pull it from the start, and push back
- * all this device holds, since the server may have lost any of it.
+ * For a server log that is not the one this device pulled: pull it from the
+ * start, and push back all this device holds, since any of it may be lost.
  */
 export function restartSync(): Promise<void> {
 	return withDatabase(async (db) => {
 		const transaction = db.transaction([STORE, OUTBOX, CURSOR], "readwrite")
-		const ids = await result(transaction.objectStore(STORE).getAllKeys())
-		for (const id of ids) transaction.objectStore(OUTBOX).put(0, id)
+		await queueWholeLog(transaction)
 		transaction.objectStore(CURSOR).delete(LOG_WIRE_VERSION)
 		await settled(transaction)
 	})
+}
+
+/**
+ * Without a cursor, nothing tells whether the server still holds what this
+ * device sent before: send it all, the server skips what it has. Queued rather
+ * than sent directly, or a pull that follows a failed push would hide the gap.
+ */
+export function queueLogWithoutCursor(): Promise<void> {
+	return withDatabase(async (db) => {
+		const transaction = db.transaction([STORE, OUTBOX, CURSOR], "readwrite")
+		const cursors = transaction.objectStore(CURSOR)
+		if ((await result(cursors.count(LOG_WIRE_VERSION))) === 0)
+			await queueWholeLog(transaction)
+		await settled(transaction)
+	})
+}
+
+/** Entries already waiting keep their count of refusals. */
+async function queueWholeLog(transaction: IDBTransaction): Promise<void> {
+	const outbox = transaction.objectStore(OUTBOX)
+	const [ids, queued] = await Promise.all([
+		result(transaction.objectStore(STORE).getAllKeys()),
+		result(outbox.getAllKeys()),
+	])
+	const waiting = new Set(queued)
+	for (const id of ids) if (!waiting.has(id)) outbox.add(0, id)
 }
 
 /** Every entry, corrections included, in no particular order. */

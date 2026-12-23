@@ -55,6 +55,7 @@ export function fakeWorker({
 				entries: after.map(({ entry }) => entry),
 				cursor: after.at(-1)?.rowid ?? since,
 				max: rows.at(-1)?.rowid ?? 0,
+				anchor: rows.find(({ rowid }) => rowid === since)?.entry.id ?? null,
 			})
 		},
 	}

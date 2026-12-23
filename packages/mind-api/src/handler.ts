@@ -110,20 +110,22 @@ async function pullEntries(
 	const since = parseSince(new URL(request.url).searchParams.get("since"))
 	if (since === null) return failure(400, "Bad Request")
 
-	const [, page, newest] = await connect(env).batch([
+	const [, page, newest, atCursor] = await connect(env).batch([
 		CREATE_LOG,
 		{
 			sql: "SELECT rowid, entry FROM mind_log WHERE rowid > ? ORDER BY rowid LIMIT ?",
 			args: [since, LOG_PAGE],
 		},
-		// `max` lets a client detect a rebuilt table (rowids restarted below
-		// its cursor) and re-pull from scratch.
 		"SELECT COALESCE(MAX(rowid), 0) AS max FROM mind_log",
+		// Another entry at the client's cursor, or none, means that this log is
+		// not the one it pulled: it was emptied or restored since.
+		{ sql: "SELECT id FROM mind_log WHERE rowid = ?", args: [since] },
 	])
 	return Response.json({
 		entries: page.rows.map((row) => JSON.parse(String(row.entry)) as unknown),
 		cursor: Number(page.rows.at(-1)?.rowid ?? since),
 		max: Number(newest.rows[0].max),
+		anchor: atCursor.rows.at(0)?.id ?? null,
 	})
 }
 
