@@ -278,6 +278,22 @@ describe("a lesson", () => {
 		},
 	)
 
+	it("keeps a correction without a sound on screen when Space is pressed", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		// At home, Space opens the pack like any button.
+		expect(press(" ")).toBe(true)
+		button("Finnish").click()
+		await settle()
+		answer("x")
+		expect(document.activeElement).toBe(button("Next"))
+		expect(press(" ")).toBe(false)
+		expect(live()).toContain("You wrote x.")
+		press("Tab")
+		expect(press(" ")).toBe(true)
+	})
+
 	it("hides nothing when a clip is missing, and can go on without it", async () => {
 		signIn()
 		const audio = await open()
@@ -293,6 +309,7 @@ describe("a lesson", () => {
 		expect(page()).toContain("Try again, or read it instead.")
 		await settle()
 		button("Read it instead").click()
+		expect(press(" ")).toBe(false)
 		expect($(".stage")!.textContent).toBe("tuuli")
 		await settle()
 		button("Show the answer").click()
@@ -313,6 +330,7 @@ describe("a lesson", () => {
 		await vi.waitFor(() =>
 			expect(page()).toContain("This answer wasn’t saved."),
 		)
+		expect(press(" ")).toBe(false)
 		button("Try again").click()
 		await settle()
 		expect(page()).toContain("This answer wasn’t saved.")
