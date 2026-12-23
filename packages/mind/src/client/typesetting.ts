@@ -1,9 +1,11 @@
 /** Where a text starts to wrap: big answers sooner than prompts. */
 export const ANSWER_LINE = 16
+/** A sentence with a blank, which also needs room for the marks. */
+export const SENTENCE_LINE = 20
 const PROMPT_LINE = 22
 
 const SHORT = 9
-const TWO_LINES = 46
+const TWO_LINES = 43
 
 /** A word, a phrase, a sentence on two lines, a long one. */
 export function sizeClass(text: string, line = PROMPT_LINE): string {

@@ -629,6 +629,12 @@ dialog .field {
 	.answer.is-full {
 		font-size: 16px;
 	}
+	.given.is-wrap {
+		font-size: 19px;
+	}
+	.given.is-full {
+		font-size: 17px;
+	}
 	.given.has-audio.is-wrap {
 		font-size: 18px;
 	}
@@ -730,11 +736,12 @@ dialog .field {
 @media (max-width: 719px) {
 	.short .sheet {
 		grid-template-rows: 40px 30px 50px 94px 1fr 50px;
-		height: 364px;
+		height: auto;
+		min-height: 364px;
 		padding: 4px var(--in) 12px;
 	}
 	.short .more {
-		padding-top: 10px;
+		padding-block: 10px 8px;
 	}
 	.short .btn {
 		min-height: 50px;

@@ -18,7 +18,7 @@ import {
 	withAsides,
 } from "./sheet"
 import { strings } from "./strings"
-import { ANSWER_LINE, sizeClass } from "./typesetting"
+import { ANSWER_LINE, SENTENCE_LINE, sizeClass } from "./typesetting"
 
 const text = strings.lesson
 const PROMPT_ID = "prompt"
@@ -322,7 +322,10 @@ function answerSize(exercise: TypedExercise, typed = ""): string {
 		typed.length > exercise.answer.length ? typed : exercise.answer
 	if (exercise.type === "write") return sizeClass(longest, ANSWER_LINE)
 	const hint = exercise.hint ? ` (${exercise.hint})` : ""
-	const size = sizeClass(exercise.before + longest + exercise.after + hint)
+	const size = sizeClass(
+		exercise.before + longest + exercise.after + hint,
+		SENTENCE_LINE,
+	)
 	return `is-line ${size === "is-long" ? "" : size}`
 }
 
