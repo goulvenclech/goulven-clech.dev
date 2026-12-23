@@ -27,12 +27,8 @@ const stamp = (day = TODAY) => {
 	}
 }
 
-const start = (
-	log: LogEntry[] = [],
-	deck: Deck = deckOf(3),
-	type: CardType = "write",
-	today = TODAY,
-) => startSession({ deck, progress: replayLog(log), type, today })
+const start = (log: LogEntry[] = [], deck: Deck = deckOf(3), today = TODAY) =>
+	startSession({ deck, progress: replayLog(log), today })
 
 /** Notes 1 to `count`, passed long enough ago to be due. */
 const dueCards = (count: number, type: CardType = "write"): LogEntry[] =>
@@ -48,10 +44,14 @@ const feedbackOf = ({ phase }: Session) => {
 	return phase.feedback
 }
 
-/** Types the right answer (the note's id) or a wrong one, then moves on. */
+/** Grades or types the right answer (the note's id), or fails; moves on. */
 function answer(session: Session, right = true): Session {
 	const { phase } = session
 	if (phase.kind !== "test") throw new Error(`in ${phase.kind}`)
+	if (phase.exercise.type === "listen") {
+		const grade = right ? "good" : "again"
+		return gradeAnswer(session, { grade, stamp: stamp() }).session
+	}
 	const typed = right ? phase.exercise.noteId : "väärin"
 	return continueSession(
 		submitAnswer(session, { typed, stamp: stamp() }).session,
@@ -71,26 +71,22 @@ function playThrough(session: Session): string[] {
 	return seen
 }
 
-describe("a new card", () => {
+describe("a note's first card", () => {
 	it("is shown with its answer, then tested once others went by", () => {
-		expect(playThrough(start([], deckOf(6)))).toEqual([
+		expect(playThrough(start([], deckOf(4)))).toEqual([
 			"learn note-1",
 			"learn note-2",
 			"learn note-3",
 			"learn note-4",
-			"learn note-5",
 			"test note-1",
 			"test note-2",
 			"test note-3",
 			"test note-4",
-			"test note-5",
-			"learn note-6",
-			"test note-6",
 		])
 	})
 
 	it("is tested on the very exercise it was shown with", () => {
-		const session = start([], deckOf(1, { cloze: [1, 1, 1] }), "cloze")
+		const session = start([], deckOf(1, { listen: [1, 1, 1] }))
 		const tested = continueSession(session)
 		expect(tested.phase).toEqual({ ...session.phase, kind: "test" })
 	})
@@ -103,9 +99,23 @@ describe("a new card", () => {
 	})
 })
 
+describe("a note's writing and sentence cards", () => {
+	const heard = review(addDays(TODAY, -1), { note: "note-1", type: "listen" })
+	const written = review(addDays(TODAY, -1), { note: "note-1", type: "write" })
+
+	it.each([
+		["write", [heard]],
+		["cloze", [heard, written]],
+	])("are tested cold: %s", (type, log) => {
+		const { phase, total } = start(log, deckOf(1))
+		expect(total).toBe(1)
+		expect(phase).toMatchObject({ kind: "test", exercise: { type } })
+	})
+})
+
 describe("a failed card", () => {
-	it("returns a few cards later, until it is passed once", () => {
-		let session = start(dueCards(7), deckOf(7))
+	it("returns three cards later, until it is passed once", () => {
+		let session = start(dueCards(6), deckOf(6))
 		const seen = [shown(session)]
 		session = answer(session, false)
 		while (session.phase.kind !== "done") {
@@ -117,11 +127,28 @@ describe("a failed card", () => {
 			"test note-2",
 			"test note-3",
 			"test note-4",
-			"test note-5",
 			"test note-1",
+			"test note-5",
 			"test note-6",
-			"test note-7",
 		])
+	})
+
+	it("returns where it keeps the types mixed", () => {
+		const log = [
+			...dueCards(12, "listen").slice(0, 6),
+			...dueCards(12, "write").slice(6),
+		]
+		let session = start(log, deckOf(12))
+		const types: string[] = []
+		let answers = 0
+		while (session.phase.kind !== "done") {
+			if (session.phase.kind === "test") types.push(session.phase.exercise.type)
+			session = answer(session, ++answers % 4 !== 0)
+		}
+		expect(types.length).toBeGreaterThan(12)
+		expect(types.join(" ")).not.toMatch(
+			/listen listen listen|write write write/,
+		)
 	})
 
 	it("returns at once when it is the last one, as often as it takes", () => {
@@ -137,11 +164,7 @@ describe("a failed card", () => {
 	})
 
 	it("returns with another variant when the note has one", () => {
-		let session = start(
-			dueCards(1, "cloze"),
-			deckOf(1, { cloze: [1, 1] }),
-			"cloze",
-		)
+		let session = start(dueCards(1, "cloze"), deckOf(1, { cloze: [1, 1] }))
 		const variants: string[] = []
 		for (let attempt = 0; attempt < 4; attempt++) {
 			if (session.phase.kind !== "test") throw new Error("not testing")
@@ -159,9 +182,9 @@ describe("a failed card", () => {
 			typed: "väärin",
 			stamp: stamp(),
 		})
-		const reopened = start([...log, entry], deck)
-		expect(reopened.total).toBe(30)
-		expect(playThrough(reopened).at(-1)).toBe("test note-1")
+		const reopened = playThrough(start([...log, entry], deck))
+		expect(reopened).toHaveLength(30)
+		expect(reopened).toContain(`test ${entry.note}`)
 	})
 })
 
@@ -178,7 +201,7 @@ describe("harder variants", () => {
 			),
 		).flat()
 		const deck = deckOf(20, { cloze: [1, 1, 1, 2, 2, 3, 3] })
-		let session = start(log, deck, "cloze")
+		let session = start(log, deck)
 		const tiers = new Set<number>()
 		while (session.phase.kind !== "done") {
 			if (session.phase.kind === "test") tiers.add(session.phase.exercise.tier)
@@ -309,7 +332,7 @@ describe("I was right", () => {
 
 describe("self-graded answers", () => {
 	const listening = (count: number) =>
-		start(dueCards(count, "listen"), deckOf(count), "listen")
+		start(dueCards(count, "listen"), deckOf(count))
 
 	it("log the grade and go straight to the next card", () => {
 		const { session, entry } = gradeAnswer(listening(2), {
@@ -329,9 +352,9 @@ describe("self-graded answers", () => {
 
 describe("a session", () => {
 	it("is done from the start when nothing is left today", () => {
-		expect(start([review(TODAY, { note: "note-1" })], deckOf(1))).toMatchObject(
-			{ total: 0, phase: { kind: "done" } },
-		)
+		expect(
+			start([review(TODAY, { note: "note-1", type: "listen" })], deckOf(1)),
+		).toMatchObject({ total: 0, phase: { kind: "done" } })
 	})
 
 	it("never changes the state it is given", () => {
@@ -342,15 +365,17 @@ describe("a session", () => {
 	})
 
 	it("refuses actions that do not fit the phase", () => {
+		const grade = (session: Session) => () =>
+			gradeAnswer(session, { grade: "good", stamp: stamp() })
+		const type = (session: Session) => () =>
+			submitAnswer(session, { typed: "x", stamp: stamp() })
+
 		const learning = start([], deckOf(1))
-		expect(() =>
-			submitAnswer(learning, { typed: "x", stamp: stamp() }),
-		).toThrow()
-		const testing = continueSession(learning)
-		expect(() => continueSession(testing)).toThrow()
-		expect(() =>
-			gradeAnswer(testing, { grade: "good", stamp: stamp() }),
-		).toThrow()
+		expect(grade(learning)).toThrow()
+		const listening = continueSession(learning)
+		expect(() => continueSession(listening)).toThrow()
+		expect(type(listening)).toThrow()
+		expect(grade(start(dueCards(1), deckOf(1)))).toThrow()
 	})
 })
 

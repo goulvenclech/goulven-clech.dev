@@ -5,9 +5,9 @@
  * ```ts
  * const today = localDay(new Date())
  * const progress = replayLog(await readLog())
- * const home = homeSummary({ deck, progress, today })
+ * const home = homeSummary({ decks, progress, today })
  *
- * let session = startSession({ deck, progress, type: "write", today })
+ * let session = startSession({ deck, progress, today })
  * // Render `session.phase`, then on each action:
  * const answered = submitAnswer(session, { typed, ms, stamp: createStamp() })
  * await appendEntries([answered.entry])

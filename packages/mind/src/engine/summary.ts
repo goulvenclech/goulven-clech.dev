@@ -1,39 +1,43 @@
-import { CARD_TYPES, type CardType, type Deck } from "$src/deck/exercise"
+import type { Deck } from "$src/deck/exercise"
 import { daysSinceLesson, flameOf, type Flame } from "./flame"
 import type { Progress } from "./progress"
 import { buildQueue } from "./queue"
 
 export interface LessonSummary {
-	type: CardType
-	/** Cards still to see today, interrupted ones included. */
+	/** The pack's `Deck.id`. */
+	deck: string
+	/** Cards still to see today, those failed and not passed since included. */
 	cardsLeft: number
-	/** Nothing left to do today for this type. */
+	/** Nothing left to do today in this pack. */
 	done: boolean
-	/** `null` when there was never a lesson of this type. */
+	/** `null` when there was never a lesson of this pack. */
 	daysSinceLesson: number | null
 }
 
 export interface HomeSummary {
 	flame: Flame
-	/** One per type, in `CARD_TYPES` order. */
+	/** One lesson per pack, in the order of `decks`. */
 	lessons: readonly LessonSummary[]
 }
 
-export function homeSummary(input: {
-	deck: Deck
+export function homeSummary({
+	decks,
+	progress,
+	today,
+}: {
+	decks: readonly Deck[]
 	progress: Progress
 	today: string
 }): HomeSummary {
-	const { progress, today } = input
 	return {
 		flame: flameOf(progress, today),
-		lessons: CARD_TYPES.map((type) => {
-			const cardsLeft = buildQueue({ ...input, type }).length
+		lessons: decks.map((deck) => {
+			const cardsLeft = buildQueue({ deck, progress, today }).length
 			return {
-				type,
+				deck: deck.id,
 				cardsLeft,
 				done: cardsLeft === 0,
-				daysSinceLesson: daysSinceLesson(progress, type, today),
+				daysSinceLesson: daysSinceLesson(progress, deck.id, today),
 			}
 		}),
 	}

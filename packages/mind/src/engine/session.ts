@@ -1,5 +1,5 @@
 import { localDay } from "$src/dates"
-import type { CardType, Exercise } from "$src/deck/exercise"
+import type { Deck, Exercise } from "$src/deck/exercise"
 import {
 	LOG_SCHEMA_VERSION,
 	type CorrectionEntry,
@@ -7,12 +7,10 @@ import {
 	type ReviewEntry,
 } from "$src/log/schema"
 import { compareAnswer, type Comparison } from "./answer"
+import { arrangeLesson, returnIndex } from "./order"
 import { cardKey } from "./progress"
-import { buildQueue, type QueueInput } from "./queue"
+import { buildQueue, type QueuedCard, type QueueInput } from "./queue"
 import { chooseExercise, type VariantHistory } from "./variants"
-
-/** Cards shown before a new or failed one comes back, when there are enough. */
-const RETURN_AFTER = 4
 
 const MAX_ANSWER_LENGTH = 200
 const MAX_DURATION_MS = 3_600_000
@@ -35,7 +33,7 @@ export interface Feedback {
 
 /** What the screen shows now. */
 export type Phase =
-	/** A new card with its answer; `continueSession` moves on. */
+	/** A note's first card, with its answer; `continueSession` moves on. */
 	| { kind: "learn"; exercise: Exercise }
 	/** Awaiting `gradeAnswer` (listen) or `submitAnswer` (write, cloze). */
 	| { kind: "test"; exercise: Exercise }
@@ -44,8 +42,8 @@ export type Phase =
 	| { kind: "done" }
 
 export interface Session {
+	/** The pack's `Deck.id`. */
 	readonly deck: string
-	readonly type: CardType
 	/** Cards in this session, and how many are behind the learner. */
 	readonly total: number
 	readonly passed: number
@@ -72,30 +70,33 @@ export function createStamp(now = new Date()): Stamp {
 
 /** Resumes an interrupted lesson too: the log alone says what is left. */
 export function startSession(input: QueueInput): Session {
-	const { deck, type } = input
-	const steps = buildQueue(input).map(({ note, track }): Step => {
-		const exercises = deck.exercises(note.id, type)
-		const history = {
-			key: cardKey(deck.id, note.id, type),
-			passes: track?.passes ?? 0,
-			variants: track?.variants ?? [],
-		}
-		return {
-			kind: track ? "test" : "learn",
-			exercise: chooseExercise(exercises, history),
-			exercises,
-			history,
-		}
-	})
-	return moveTo({ deck: deck.id, type, total: steps.length, passed: 0 }, steps)
+	const { deck, today } = input
+	const cards = buildQueue(input)
+	const steps = arrangeLesson(cards, today).map(({ kind, card }): Step => ({
+		kind,
+		...prepare(card, deck),
+	}))
+	return moveTo({ deck: deck.id, total: cards.length, passed: 0 }, steps)
 }
 
-/** Leaves a card being learnt, or the feedback on a typed answer. */
+/** Deterministic: a card is tested on the exercise that presented it. */
+function prepare(
+	{ note, type, track }: QueuedCard,
+	deck: Deck,
+): Omit<Step, "kind"> {
+	const exercises = deck.exercises(note.id, type)
+	const history = {
+		key: cardKey(deck.id, note.id, type),
+		passes: track?.passes ?? 0,
+		variants: track?.variants ?? [],
+	}
+	return { exercise: chooseExercise(exercises, history), exercises, history }
+}
+
+/** Leaves a card being presented, or the feedback on a typed answer. */
 export function continueSession(session: Session): Session {
-	const [step, ...rest] = session.steps
-	const { phase } = session
-	if (phase.kind === "learn")
-		return moveTo(session, comeBack(rest, { ...step, kind: "test" }))
+	const { phase, steps } = session
+	if (phase.kind === "learn") return moveTo(session, steps.slice(1))
 	if (phase.kind === "feedback")
 		return leaveCard(session, phase.feedback.passed)
 	throw new Error(`nothing to continue from: ${phase.kind}`)
@@ -209,17 +210,18 @@ function leaveCard(session: Session, passed: boolean): Session {
 		variants: [...step.history.variants, step.exercise.variant],
 	}
 	const exercise = chooseExercise(step.exercises, history)
-	return moveTo(session, comeBack(rest, { ...step, exercise, history }))
+	const index = returnIndex(
+		rest.map((other) => other.exercise.type),
+		exercise.type,
+	)
+	return moveTo(
+		session,
+		rest.toSpliced(index, 0, { ...step, exercise, history }),
+	)
 }
 
-const comeBack = (steps: readonly Step[], step: Step): Step[] => [
-	...steps.slice(0, RETURN_AFTER),
-	step,
-	...steps.slice(RETURN_AFTER),
-]
-
 function moveTo(
-	session: Pick<Session, "deck" | "type" | "total" | "passed">,
+	session: Pick<Session, "deck" | "total" | "passed">,
 	steps: readonly Step[],
 ): Session {
 	const [current] = steps

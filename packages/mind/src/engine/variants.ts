@@ -1,18 +1,11 @@
 import type { Exercise } from "$src/deck/exercise"
+import { hash } from "./hash"
 
 export interface VariantHistory {
 	key: string
 	passes: number
 	/** Every variant reviewed, oldest first. */
 	variants: readonly string[]
-}
-
-/** FNV-1a: spreads neighbouring cards over different variants. */
-function hash(text: string): number {
-	let value = 0x811c9dc5
-	for (let index = 0; index < text.length; index++)
-		value = Math.imul(value ^ text.charCodeAt(index), 0x01000193)
-	return value >>> 0
 }
 
 /**

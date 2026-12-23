@@ -9,15 +9,15 @@ export function exercisesOf(
 	return tiers.map((tier, index): Exercise => {
 		const base = { noteId, variant: `v${index + 1}`, tier }
 		if (type === "listen")
-			return { ...base, type, audio: "/a.m4a", fi: noteId, fr: "mot" }
-		if (type === "write") return { ...base, type, fr: "mot", answer: noteId }
+			return { ...base, type, audio: "/a.m4a", fi: noteId, en: "word" }
+		if (type === "write") return { ...base, type, en: "word", answer: noteId }
 		return {
 			...base,
 			type,
 			before: "Olen ",
 			after: ".",
 			answer: noteId,
-			fr: "phrase",
+			en: "sentence",
 		}
 	})
 }
@@ -26,16 +26,18 @@ export function exercisesOf(
 export function deckOf(
 	size: number,
 	tiers: Partial<Record<CardType, readonly number[]>> = {},
+	id = "fi",
 ): Deck {
 	const notes = Array.from({ length: size }, (_, index) => ({
 		id: `note-${index + 1}`,
 		kind: "word" as const,
 		fi: `note-${index + 1}`,
-		fr: "mot",
+		en: "word",
 		rank: index + 1,
 	}))
 	return {
-		id: "fi",
+		id,
+		title: "Pack",
 		notes,
 		exercises: (noteId, type) => exercisesOf(noteId, type, tiers[type]),
 	}

@@ -1,5 +1,4 @@
 import { daysBetween } from "$src/dates"
-import type { CardType } from "$src/deck/exercise"
 import type { Progress } from "./progress"
 
 export type FlameState = "full" | "weakened" | "embers" | "out"
@@ -17,20 +16,20 @@ const STATES: readonly FlameState[] = ["full", "full", "weakened", "embers"]
 const daysSince = (day: string, today: string): number =>
 	Math.max(0, daysBetween(day, today))
 
-/** `null` when there was never a lesson of this type. */
+/** `null` when there was never a lesson of this pack. */
 export function daysSinceLesson(
 	{ reviews }: Progress,
-	type: CardType,
+	deck: string,
 	today: string,
 ): number | null {
 	let last: string | null = null
 	for (const review of reviews)
-		if (review.type === type && (last === null || review.day > last))
+		if (review.deck === deck && (last === null || review.day > last))
 			last = review.day
 	return last === null ? null : daysSince(last, today)
 }
 
-/** One flame for all of Mind: any review of any type feeds it. */
+/** One flame for all of Mind: any review of any pack feeds it. */
 export function flameOf({ reviews }: Progress, today: string): Flame {
 	const days = [...new Set(reviews.map(({ day }) => day))].sort().reverse()
 	if (days.length === 0) return { state: "out", streak: 0 }

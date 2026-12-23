@@ -12,6 +12,8 @@ export interface Track {
 	lastDay: string
 	lastGrade: Grade
 	passes: number
+	/** `null` until the card is passed once. */
+	firstPassDay: string | null
 	/** Every variant reviewed, oldest first. */
 	variants: readonly string[]
 }
@@ -57,13 +59,15 @@ function trackOf(history: readonly ReviewEntry[]): Track {
 		;({ memory, interval } = schedule(memory, grade, elapsed))
 		scheduledDay = day
 	}
+	const passed = history.filter(({ grade }) => grade === "good")
 	return {
 		memory,
 		dueDay: addDays(scheduledDay, interval),
 		firstDay: first.day,
 		lastDay: last.day,
 		lastGrade: last.grade,
-		passes: history.filter(({ grade }) => grade === "good").length,
+		passes: passed.length,
+		firstPassDay: passed.length > 0 ? passed[0].day : null,
 		variants: history.map(({ variant }) => variant),
 	}
 }

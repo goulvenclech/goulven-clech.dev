@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { localDay } from "$src/dates"
 import { daysSinceLesson, flameOf } from "$src/engine/flame"
 import { replayLog } from "$src/engine/progress"
-import type { CardType } from "$src/deck/exercise"
 import { correctionOf, review } from "./helpers/log"
 
 afterEach(() => vi.unstubAllEnvs())
@@ -11,9 +10,9 @@ const flameAfter = (days: string[], today: string) =>
 	flameOf(replayLog(days.map((day) => review(day))), today)
 
 /** A review written by a device in `timeZone` at that instant. */
-function reviewIn(timeZone: string, at: string, type: CardType = "write") {
+function reviewIn(timeZone: string, at: string) {
 	vi.stubEnv("TZ", timeZone)
-	return review(localDay(new Date(at)), { at, type })
+	return review(localDay(new Date(at)), { at })
 }
 
 describe("flame", () => {
@@ -50,11 +49,11 @@ describe("flame", () => {
 		expect(flameAfter(days, "2026-01-02").streak).toBe(2)
 	})
 
-	it("is fed by every type, and by failures", () => {
+	it("is fed by every pack and type, and by failures", () => {
 		const progress = replayLog([
 			review("2026-01-01", { type: "listen" }),
 			review("2026-01-02", { type: "cloze", grade: "again" }),
-			review("2026-01-03", { type: "write" }),
+			review("2026-01-03", { deck: "sv" }),
 		])
 		expect(flameOf(progress, "2026-01-03").streak).toBe(3)
 	})
@@ -96,7 +95,7 @@ describe("days as the learner lived them", () => {
 		expect(today).toBe("2026-01-05")
 		const progress = replayLog([review("2026-01-05"), tokyo])
 		expect(flameOf(progress, today)).toEqual({ state: "full", streak: 2 })
-		expect(daysSinceLesson(progress, "write", today)).toBe(0)
+		expect(daysSinceLesson(progress, "fi", today)).toBe(0)
 	})
 
 	it.each([
@@ -117,19 +116,19 @@ describe("days as the learner lived them", () => {
 	})
 })
 
-describe("days since a type's last lesson", () => {
+describe("days since a pack's last lesson", () => {
 	const progress = replayLog([
-		review("2026-01-05", { type: "listen" }),
+		review("2026-01-05", { type: "cloze" }),
 		review("2026-01-02", { type: "listen" }),
-		review("2026-01-08", { type: "write" }),
+		review("2026-01-08", { deck: "sv" }),
 	])
 
-	it("looks at that type alone", () => {
-		expect(daysSinceLesson(progress, "listen", "2026-01-08")).toBe(3)
-		expect(daysSinceLesson(progress, "write", "2026-01-08")).toBe(0)
+	it("looks at that pack alone, whatever the card type", () => {
+		expect(daysSinceLesson(progress, "fi", "2026-01-08")).toBe(3)
+		expect(daysSinceLesson(progress, "sv", "2026-01-08")).toBe(0)
 	})
 
 	it("tells never from today", () => {
-		expect(daysSinceLesson(progress, "cloze", "2026-01-08")).toBeNull()
+		expect(daysSinceLesson(progress, "et", "2026-01-08")).toBeNull()
 	})
 })
