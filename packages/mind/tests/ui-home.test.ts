@@ -108,6 +108,17 @@ describe("the fire", () => {
 		expect($("[role=img]")!.getAttribute("aria-label")).toBe(name)
 		expect($(".brazier svg")!.getAttribute("data-state")).toBe(fire)
 	})
+
+	it.each([
+		["full", ["full"]],
+		["weakened", ["weakened"]],
+		["embers", ["embers"]],
+		["out", []],
+	] as const)("draws only what belongs to %s", (fire, parts) => {
+		homeOf([pack()], { fire })
+		const drawn = [...document.querySelectorAll(".brazier [data-on]")]
+		expect(drawn.map((part) => part.getAttribute("data-on"))).toEqual(parts)
+	})
 })
 
 describe("the notice", () => {
