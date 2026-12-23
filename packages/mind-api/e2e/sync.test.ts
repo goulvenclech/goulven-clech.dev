@@ -90,13 +90,23 @@ it("pulls back what was pushed", async () => {
 	expect(await pushed.json()).toEqual({ inserted: 2 })
 
 	const pulled = await fetch(`${API}/log?since=0`, { headers })
-	expect(await pulled.json()).toEqual({ entries, cursor: 2, max: 2 })
+	expect(await pulled.json()).toEqual({
+		entries,
+		cursor: 2,
+		max: 2,
+		anchor: null,
+	})
 })
 
 it("inserts nothing on a replayed push", async () => {
 	expect(await (await push()).json()).toEqual({ inserted: 0 })
 	const pulled = await fetch(`${API}/log?since=2`, { headers })
-	expect(await pulled.json()).toEqual({ entries: [], cursor: 2, max: 2 })
+	expect(await pulled.json()).toEqual({
+		entries: [],
+		cursor: 2,
+		max: 2,
+		anchor: "b",
+	})
 })
 
 it("limits the eleventh password attempt of the minute", async () => {
