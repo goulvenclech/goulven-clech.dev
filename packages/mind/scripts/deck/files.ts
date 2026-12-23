@@ -23,12 +23,14 @@ export function writeData(
 
 /** The whole deck, or one file of notes on its own while it is written. */
 export function readDeck(onlyFile?: string): DeckSources {
+	const deck = readData<object>("deck.json")
 	if (onlyFile) {
 		const notes = JSON.parse(readFileSync(onlyFile, "utf8")) as { id: string }[]
 		const order = notes.map((note) => note.id)
-		return parseDeckSources({ notes, order, patterns: [], nouns: [] })
+		return parseDeckSources({ ...deck, notes, order, patterns: [], nouns: [] })
 	}
 	return parseDeckSources({
+		...deck,
 		notes: readdirSync(new URL("notes/", DATA))
 			.filter((name) => name.endsWith(".json"))
 			.flatMap((name) => readData<unknown[]>(`notes/${name}`)),

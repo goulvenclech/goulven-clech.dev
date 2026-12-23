@@ -3,19 +3,19 @@
 		"id": "paljonko-tama-maksaa",
 		"kind": "expression",
 		"fi": "Paljonko tämä maksaa?",
-		"fr": "Combien ça coûte ?",
+		"en": "How much does this cost?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Paljonko nämä kengät {maksavat}?",
-				"fr": "Combien coûtent ces chaussures ?",
+				"en": "How much do these shoes cost?",
 				"lemma": "maksaa",
 				"form": "prs pl3"
 			},
 			{
 				"id": "s2",
 				"fi": "Paljonko {tämä} takki maksaa?",
-				"fr": "Combien coûte ce manteau-ci ?",
+				"en": "How much does this coat cost?",
 				"lemma": "tämä",
 				"form": "sg nom"
 			}
@@ -25,19 +25,19 @@
 		"id": "haluaisin-kahvin",
 		"kind": "expression",
 		"fi": "Haluaisin kahvin.",
-		"fr": "Je voudrais un café.",
+		"en": "I'd like a coffee.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Haluaisin} kahvin ja pullan.",
-				"fr": "Je voudrais un café et une brioche.",
+				"en": "I'd like a coffee and a bun.",
 				"lemma": "haluta",
 				"form": "cnd sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Haluaisin mustan {kahvin}.",
-				"fr": "Je voudrais un café noir.",
+				"en": "I'd like a black coffee.",
 				"lemma": "kahvi",
 				"form": "sg gen"
 			}
@@ -47,19 +47,19 @@
 		"id": "otan-taman",
 		"kind": "expression",
 		"fi": "Otan tämän.",
-		"fr": "Je prends celui-ci.",
+		"en": "I'll take this one.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Otan} tämän punaisen.",
-				"fr": "Je prends celui-ci, le rouge.",
+				"en": "I'll take this red one.",
 				"lemma": "ottaa",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Minä otan {tämän} takin.",
-				"fr": "Moi, je prends ce manteau.",
+				"en": "I'll take this coat.",
 				"lemma": "tämä",
 				"form": "sg gen"
 			}
@@ -69,19 +69,19 @@
 		"id": "se-on-liian-kallis",
 		"kind": "expression",
 		"fi": "Se on liian kallis.",
-		"fr": "C'est trop cher.",
+		"en": "It's too expensive.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Se hotelli on {liian} kallis meille.",
-				"fr": "Cet hôtel est trop cher pour nous.",
+				"en": "That hotel is too expensive for us.",
 				"lemma": "liian",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä takki on liian {kallis}.",
-				"fr": "Ce manteau est trop cher.",
+				"en": "This coat is too expensive.",
 				"lemma": "kallis",
 				"form": "sg nom"
 			}
@@ -91,19 +91,19 @@
 		"id": "voinko-maksaa-kortilla",
 		"kind": "expression",
 		"fi": "Voinko maksaa kortilla?",
-		"fr": "Je peux payer par carte ?",
+		"en": "Can I pay by card?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Voinko {maksaa} täällä kortilla?",
-				"fr": "Je peux payer par carte ici ?",
+				"en": "Can I pay by card here?",
 				"lemma": "maksaa",
 				"form": "inf"
 			},
 			{
 				"id": "s2",
 				"fi": "Voiko teillä maksaa {kortilla}?",
-				"fr": "On peut payer par carte chez vous ?",
+				"en": "Is it possible to pay by card here?",
 				"lemma": "kortti",
 				"form": "sg ade"
 			}
@@ -113,19 +113,19 @@
 		"id": "maksan-kateisella",
 		"kind": "expression",
 		"fi": "Maksan käteisellä.",
-		"fr": "Je paie en espèces.",
+		"en": "I'll pay in cash.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Maksan laskun {käteisellä}.",
-				"fr": "Je paie l'addition en espèces.",
+				"en": "I'll pay the bill in cash.",
 				"lemma": "käteinen",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Tänään {maksamme} käteisellä.",
-				"fr": "Aujourd'hui, nous payons en espèces.",
+				"en": "Today we're paying in cash.",
 				"lemma": "maksaa",
 				"form": "prs pl1"
 			}
@@ -135,19 +135,19 @@
 		"id": "haluatteko-kuitin",
 		"kind": "expression",
 		"fi": "Haluatteko kuitin?",
-		"fr": "Voulez-vous le ticket de caisse ?",
+		"en": "Do you (polite) want the receipt?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Haluatteko} kuitin mukaan?",
-				"fr": "Voulez-vous emporter le ticket de caisse ?",
+				"en": "Do you (polite) want to take the receipt with you?",
 				"lemma": "haluta",
 				"form": "prs pl2 ko"
 			},
 			{
 				"id": "s2",
 				"fi": "Saisinko {kuitin}?",
-				"fr": "Je pourrais avoir le ticket de caisse ?",
+				"en": "Could I have the receipt?",
 				"lemma": "kuitti",
 				"form": "sg gen"
 			}
@@ -157,19 +157,19 @@
 		"id": "en-tarvitse-pussia",
 		"kind": "expression",
 		"fi": "En tarvitse pussia.",
-		"fr": "Je n'ai pas besoin de sachet.",
+		"en": "I don't need a bag.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kiitos, en tarvitse {pussia}.",
-				"fr": "Merci, je n'ai pas besoin de sachet.",
+				"en": "Thanks, I don't need a bag.",
 				"lemma": "pussi",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "En {tarvitse} muovipussia.",
-				"fr": "Je n'ai pas besoin de sac en plastique.",
+				"en": "I don't need a plastic bag.",
 				"lemma": "tarvita",
 				"form": "neg"
 			}
@@ -179,19 +179,19 @@
 		"id": "mina-vain-katselen",
 		"kind": "expression",
 		"fi": "Minä vain katselen.",
-		"fr": "Je regarde seulement.",
+		"en": "I'm just looking.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kiitos, minä vain {katselen}.",
-				"fr": "Merci, je regarde seulement.",
+				"en": "Thanks, I'm just looking.",
 				"lemma": "katsella",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Minä {vain} katselen näitä kenkiä.",
-				"fr": "Je regarde seulement ces chaussures.",
+				"en": "I'm just looking at these shoes.",
 				"lemma": "vain",
 				"form": "inv"
 			}
@@ -201,19 +201,19 @@
 		"id": "voinko-sovittaa-tata",
 		"kind": "expression",
 		"fi": "Voinko sovittaa tätä?",
-		"fr": "Je peux essayer ça ? (un vêtement)",
+		"en": "Can I try this on? (clothes)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Voinko} sovittaa tätä takkia?",
-				"fr": "Je peux essayer ce manteau ?",
+				"en": "Can I try this coat on?",
 				"lemma": "voida",
 				"form": "prs sg1 ko"
 			},
 			{
 				"id": "s2",
 				"fi": "Haluaisin sovittaa {tätä} mekkoa.",
-				"fr": "Je voudrais essayer cette robe.",
+				"en": "I'd like to try this dress on.",
 				"lemma": "tämä",
 				"form": "sg par"
 			}
@@ -223,19 +223,19 @@
 		"id": "mika-koko-tama-on",
 		"kind": "expression",
 		"fi": "Mikä koko tämä on?",
-		"fr": "C'est quelle taille ?",
+		"en": "What size is this?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikä {koko} tämä paita on?",
-				"fr": "C'est quelle taille, cette chemise ?",
+				"en": "What size is this shirt?",
 				"lemma": "koko",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Mitä} kokoa nämä kengät ovat?",
-				"fr": "Quelle pointure font ces chaussures ?",
+				"en": "What size are these shoes?",
 				"lemma": "mikä",
 				"form": "sg par"
 			}
@@ -245,19 +245,19 @@
 		"id": "se-sopii-minulle",
 		"kind": "expression",
 		"fi": "Se sopii minulle.",
-		"fr": "Ça me va.",
+		"en": "That suits me.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä aika {sopii} minulle hyvin.",
-				"fr": "Cette heure me va bien.",
+				"en": "This time suits me well.",
 				"lemma": "sopia",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "Sopiiko se {sinulle}?",
-				"fr": "Ça te va ?",
+				"en": "Does it suit you (singular)?",
 				"lemma": "sinä",
 				"form": "sg all"
 			}
@@ -267,19 +267,19 @@
 		"id": "haluaisin-varata-poydan",
 		"kind": "expression",
 		"fi": "Haluaisin varata pöydän.",
-		"fr": "Je voudrais réserver une table.",
+		"en": "I'd like to book a table.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Haluaisin {varata} pöydän illaksi.",
-				"fr": "Je voudrais réserver une table pour ce soir.",
+				"en": "I'd like to book a table for this evening.",
 				"lemma": "varata",
 				"form": "inf"
 			},
 			{
 				"id": "s2",
 				"fi": "Haluaisimme varata {pöydän} kolmelle.",
-				"fr": "Nous voudrions réserver une table pour trois.",
+				"en": "We'd like to book a table for three.",
 				"lemma": "pöytä",
 				"form": "sg gen"
 			}
@@ -289,19 +289,19 @@
 		"id": "poyta-kahdelle",
 		"kind": "expression",
 		"fi": "Pöytä kahdelle.",
-		"fr": "Une table pour deux.",
+		"en": "A table for two.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä {pöytä} on kahdelle.",
-				"fr": "Cette table est pour deux.",
+				"en": "This table is for two.",
 				"lemma": "pöytä",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Onko teillä pöytää {kahdelle}?",
-				"fr": "Avez-vous une table pour deux ?",
+				"en": "Do you have a table for two?",
 				"lemma": "kaksi",
 				"form": "sg all"
 			}
@@ -311,19 +311,19 @@
 		"id": "onko-tama-paikka-vapaa",
 		"kind": "expression",
 		"fi": "Onko tämä paikka vapaa?",
-		"fr": "Cette place est libre ?",
+		"en": "Is this seat free?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Anteeksi, onko tämä {paikka} vapaa?",
-				"fr": "Excusez-moi, cette place est libre ?",
+				"en": "Excuse me, is this seat free?",
 				"lemma": "paikka",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Onko} tuo tuoli vapaa?",
-				"fr": "Cette chaise-là est libre ?",
+				"en": "Is that chair free?",
 				"lemma": "olla",
 				"form": "prs sg3 ko"
 			}
@@ -333,19 +333,19 @@
 		"id": "mita-haluat-juoda",
 		"kind": "expression",
 		"fi": "Mitä haluat juoda?",
-		"fr": "Que veux-tu boire ?",
+		"en": "What do you (singular) want to drink?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mitä {haluat} juoda, Anna?",
-				"fr": "Que veux-tu boire, Anna ?",
+				"en": "What do you (singular) want to drink, Anna?",
 				"lemma": "haluta",
 				"form": "prs sg2"
 			},
 			{
 				"id": "s2",
 				"fi": "Mitä te haluatte {juoda}?",
-				"fr": "Que voulez-vous boire ?",
+				"en": "What do you want to drink?",
 				"lemma": "juoda",
 				"form": "inf"
 			}
@@ -355,19 +355,19 @@
 		"id": "mita-suosittelette",
 		"kind": "expression",
 		"fi": "Mitä suosittelette?",
-		"fr": "Que recommandez-vous ?",
+		"en": "What do you (polite) recommend?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mitä {suosittelette} jälkiruoaksi?",
-				"fr": "Que recommandez-vous comme dessert ?",
+				"en": "What do you (polite) recommend for dessert?",
 				"lemma": "suositella",
 				"form": "prs pl2"
 			},
 			{
 				"id": "s2",
 				"fi": "{Mitä} ruokaa suosittelette?",
-				"fr": "Quel plat recommandez-vous ?",
+				"en": "What food do you recommend?",
 				"lemma": "mikä",
 				"form": "sg par"
 			}
@@ -377,19 +377,19 @@
 		"id": "olen-kasvissyoja",
 		"kind": "expression",
 		"fi": "Olen kasvissyöjä.",
-		"fr": "Je suis végétarien.",
+		"en": "I'm a vegetarian.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minä olen {kasvissyöjä}.",
-				"fr": "Moi, je suis végétarien.",
+				"en": "I'm a vegetarian.",
 				"lemma": "kasvissyöjä",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Oletko} sinäkin kasvissyöjä?",
-				"fr": "Toi aussi, tu es végétarien ?",
+				"en": "Are you (singular) a vegetarian too?",
 				"lemma": "olla",
 				"form": "prs sg2 ko"
 			}
@@ -399,19 +399,19 @@
 		"id": "en-syo-lihaa",
 		"kind": "expression",
 		"fi": "En syö lihaa.",
-		"fr": "Je ne mange pas de viande.",
+		"en": "I don't eat meat.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "En {syö} lihaa enkä kalaa.",
-				"fr": "Je ne mange ni viande ni poisson.",
+				"en": "I don't eat meat or fish.",
 				"lemma": "syödä",
 				"form": "neg"
 			},
 			{
 				"id": "s2",
 				"fi": "Anna ei syö {lihaa}.",
-				"fr": "Anna ne mange pas de viande.",
+				"en": "Anna doesn't eat meat.",
 				"lemma": "liha",
 				"form": "sg par"
 			}
@@ -421,19 +421,19 @@
 		"id": "olen-allerginen-pahkinoille",
 		"kind": "expression",
 		"fi": "Olen allerginen pähkinöille.",
-		"fr": "Je suis allergique aux noix.",
+		"en": "I'm allergic to nuts.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olen {allerginen} pähkinöille ja kalalle.",
-				"fr": "Je suis allergique aux noix et au poisson.",
+				"en": "I'm allergic to nuts and fish.",
 				"lemma": "allerginen",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Ostan pussin {pähkinöitä}.",
-				"fr": "J'achète un sachet de noix.",
+				"en": "I'll buy a bag of nuts.",
 				"lemma": "pähkinä",
 				"form": "pl par"
 			}
@@ -443,19 +443,19 @@
 		"id": "se-maistuu-hyvalta",
 		"kind": "expression",
 		"fi": "Se maistuu hyvältä.",
-		"fr": "Ça a bon goût.",
+		"en": "It tastes good.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä keitto {maistuu} hyvältä.",
-				"fr": "Cette soupe a bon goût.",
+				"en": "This soup tastes good.",
 				"lemma": "maistua",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kala} maistuu todella hyvältä.",
-				"fr": "Le poisson a vraiment bon goût.",
+				"en": "The fish tastes really good.",
 				"lemma": "kala",
 				"form": "sg nom"
 			}
@@ -465,19 +465,19 @@
 		"id": "lasi-vetta",
 		"kind": "expression",
 		"fi": "Lasi vettä.",
-		"fr": "Un verre d'eau.",
+		"en": "A glass of water.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Saanko lasin {vettä}?",
-				"fr": "Je peux avoir un verre d'eau ?",
+				"en": "Can I have a glass of water?",
 				"lemma": "vesi",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Otan {lasin} kylmää vettä.",
-				"fr": "Je prends un verre d'eau froide.",
+				"en": "I'll have a glass of cold water.",
 				"lemma": "lasi",
 				"form": "sg gen"
 			}
@@ -487,19 +487,19 @@
 		"id": "kuppi-kahvia",
 		"kind": "expression",
 		"fi": "Kuppi kahvia.",
-		"fr": "Une tasse de café.",
+		"en": "A cup of coffee.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Haluatko kupin {kahvia}?",
-				"fr": "Tu veux une tasse de café ?",
+				"en": "Do you want a cup of coffee?",
 				"lemma": "kahvi",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Juon aamulla {kupin} kahvia.",
-				"fr": "Le matin, je bois une tasse de café.",
+				"en": "In the morning I drink a cup of coffee.",
 				"lemma": "kuppi",
 				"form": "sg gen"
 			}
@@ -509,19 +509,19 @@
 		"id": "pala-kakkua",
 		"kind": "expression",
 		"fi": "Pala kakkua.",
-		"fr": "Un morceau de gâteau.",
+		"en": "A piece of cake.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Otatko palan {kakkua}?",
-				"fr": "Tu prends un morceau de gâteau ?",
+				"en": "Will you have a piece of cake?",
 				"lemma": "kakku",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Haluaisin pienen {palan} kakkua.",
-				"fr": "Je voudrais un petit morceau de gâteau.",
+				"en": "I'd like a small piece of cake.",
 				"lemma": "pala",
 				"form": "sg gen"
 			}
@@ -531,19 +531,19 @@
 		"id": "missa-on-lahin-kauppa",
 		"kind": "expression",
 		"fi": "Missä on lähin kauppa?",
-		"fr": "Où est le magasin le plus proche ?",
+		"en": "Where is the nearest shop?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Anteeksi, missä on lähin {kauppa}?",
-				"fr": "Excusez-moi, où est le magasin le plus proche ?",
+				"en": "Excuse me, where is the nearest shop?",
 				"lemma": "kauppa",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Missä on {lähin} apteekki?",
-				"fr": "Où est la pharmacie la plus proche ?",
+				"en": "Where is the nearest chemist's?",
 				"lemma": "lähin",
 				"form": "sg nom sup"
 			}
@@ -553,19 +553,19 @@
 		"id": "milloin-kauppa-aukeaa",
 		"kind": "expression",
 		"fi": "Milloin kauppa aukeaa?",
-		"fr": "Quand ouvre le magasin ?",
+		"en": "When does the shop open?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Milloin} tämä kauppa aukeaa?",
-				"fr": "Quand ouvre ce magasin ?",
+				"en": "When does this shop open?",
 				"lemma": "milloin",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Kauppa aukeaa {kello} yhdeksän.",
-				"fr": "Le magasin ouvre à neuf heures.",
+				"en": "The shop opens at nine o'clock.",
 				"lemma": "kello",
 				"form": "sg nom"
 			}
@@ -575,19 +575,19 @@
 		"id": "kauppa-on-kiinni",
 		"kind": "expression",
 		"fi": "Kauppa on kiinni.",
-		"fr": "Le magasin est fermé.",
+		"en": "The shop is closed.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kauppa on jo {kiinni}.",
-				"fr": "Le magasin est déjà fermé.",
+				"en": "The shop is already closed.",
 				"lemma": "kiinni",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Sunnuntaina {kaupat} ovat kiinni.",
-				"fr": "Dimanche, les magasins sont fermés.",
+				"en": "On Sunday the shops are closed.",
 				"lemma": "kauppa",
 				"form": "pl nom"
 			}
@@ -597,19 +597,19 @@
 		"id": "jotain-muuta",
 		"kind": "expression",
 		"fi": "Jotain muuta?",
-		"fr": "Autre chose ?",
+		"en": "Anything else?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Haluatko jotain {muuta}?",
-				"fr": "Tu veux autre chose ?",
+				"en": "Do you want something else?",
 				"lemma": "muu",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Otan {jonkin} muun.",
-				"fr": "Je prends autre chose.",
+				"en": "I'll take something else.",
 				"lemma": "jokin",
 				"form": "sg gen"
 			}
@@ -619,19 +619,19 @@
 		"id": "siina-kaikki",
 		"kind": "expression",
 		"fi": "Siinä kaikki.",
-		"fr": "C'est tout.",
+		"en": "That's all.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Siinä} kaikki, kiitos.",
-				"fr": "C'est tout, merci.",
+				"en": "That's all, thanks.",
 				"lemma": "se",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Oliko siinä {kaikki}?",
-				"fr": "C'est tout ?",
+				"en": "Was that everything?",
 				"lemma": "kaikki",
 				"form": "sg nom"
 			}
@@ -641,19 +641,19 @@
 		"id": "missa-bussipysakki-on",
 		"kind": "expression",
 		"fi": "Missä bussipysäkki on?",
-		"fr": "Où est l'arrêt de bus ?",
+		"en": "Where is the bus stop?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Anteeksi, missä {bussipysäkki} on?",
-				"fr": "Excusez-moi, où est l'arrêt de bus ?",
+				"en": "Excuse me, where is the bus stop?",
 				"lemma": "bussipysäkki",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Missä} lähin bussipysäkki on?",
-				"fr": "Où est l'arrêt de bus le plus proche ?",
+				"en": "Where is the nearest bus stop?",
 				"lemma": "missä",
 				"form": "inv"
 			}
@@ -663,19 +663,19 @@
 		"id": "miten-paasen-keskustaan",
 		"kind": "expression",
 		"fi": "Miten pääsen keskustaan?",
-		"fr": "Comment puis-je aller au centre-ville ?",
+		"en": "How do I get to the town centre?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Miten {pääsen} täältä keskustaan?",
-				"fr": "Comment puis-je aller d'ici au centre-ville ?",
+				"en": "How do I get from here to the town centre?",
 				"lemma": "päästä",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Miten pääsemme {keskustaan}?",
-				"fr": "Comment pouvons-nous aller au centre-ville ?",
+				"en": "How do we get to the town centre?",
 				"lemma": "keskusta",
 				"form": "sg ill"
 			}
@@ -685,19 +685,19 @@
 		"id": "mihin-tama-bussi-menee",
 		"kind": "expression",
 		"fi": "Mihin tämä bussi menee?",
-		"fr": "Où va ce bus ?",
+		"en": "Where does this bus go?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Mihin} tuo bussi menee?",
-				"fr": "Où va ce bus-là ?",
+				"en": "Where does that bus go?",
 				"lemma": "mikä",
 				"form": "sg ill"
 			},
 			{
 				"id": "s2",
 				"fi": "Meneekö tämä {bussi} asemalle?",
-				"fr": "Est-ce que ce bus va à la gare ?",
+				"en": "Does this bus go to the station?",
 				"lemma": "bussi",
 				"form": "sg nom"
 			}
@@ -707,19 +707,19 @@
 		"id": "milloin-juna-lahtee",
 		"kind": "expression",
 		"fi": "Milloin juna lähtee?",
-		"fr": "Quand part le train ?",
+		"en": "When does the train leave?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Milloin juna {lähtee} Tampereelle?",
-				"fr": "Quand part le train pour Tampere ?",
+				"en": "When does the train leave for Tampere?",
 				"lemma": "lähteä",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Milloin} seuraava juna lähtee?",
-				"fr": "Quand part le prochain train ?",
+				"en": "When does the next train leave?",
 				"lemma": "milloin",
 				"form": "inv"
 			}
@@ -729,19 +729,19 @@
 		"id": "milloin-juna-saapuu",
 		"kind": "expression",
 		"fi": "Milloin juna saapuu?",
-		"fr": "Quand arrive le train ?",
+		"en": "When does the train arrive?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Milloin juna {saapuu} Helsinkiin?",
-				"fr": "Quand arrive le train à Helsinki ?",
+				"en": "When does the train arrive in Helsinki?",
 				"lemma": "saapua",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "Milloin Turun {juna} saapuu?",
-				"fr": "Quand arrive le train de Turku ?",
+				"en": "When does the Turku train arrive?",
 				"lemma": "juna",
 				"form": "sg nom"
 			}
@@ -751,19 +751,19 @@
 		"id": "juna-on-myohassa",
 		"kind": "expression",
 		"fi": "Juna on myöhässä.",
-		"fr": "Le train est en retard.",
+		"en": "The train is late.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Juna on taas {myöhässä}.",
-				"fr": "Le train est encore en retard.",
+				"en": "The train is late again.",
 				"lemma": "myöhässä",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Tampereen {juna} on myöhässä.",
-				"fr": "Le train de Tampere est en retard.",
+				"en": "The Tampere train is late.",
 				"lemma": "juna",
 				"form": "sg nom"
 			}
@@ -773,19 +773,19 @@
 		"id": "yksi-lippu-turkuun",
 		"kind": "expression",
 		"fi": "Yksi lippu Turkuun.",
-		"fr": "Un billet pour Turku.",
+		"en": "One ticket to Turku.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Yksi {lippu} Turkuun, kiitos.",
-				"fr": "Un billet pour Turku, s'il vous plaît.",
+				"en": "One ticket to Turku, please.",
 				"lemma": "lippu",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kaksi lippua {Turkuun}, kiitos.",
-				"fr": "Deux billets pour Turku, s'il vous plaît.",
+				"en": "Two tickets to Turku, please.",
 				"lemma": "Turku",
 				"form": "sg ill"
 			}
@@ -795,19 +795,19 @@
 		"id": "kaanny-oikealle",
 		"kind": "expression",
 		"fi": "Käänny oikealle!",
-		"fr": "Tourne à droite !",
+		"en": "Turn right! (singular)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Käänny} tässä oikealle!",
-				"fr": "Tourne à droite ici !",
+				"en": "Turn right here! (singular)",
 				"lemma": "kääntyä",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s2",
 				"fi": "Käänny kaupan jälkeen {oikealle}!",
-				"fr": "Tourne à droite après le magasin !",
+				"en": "Turn right after the shop!",
 				"lemma": "oikea",
 				"form": "sg all"
 			}
@@ -817,19 +817,19 @@
 		"id": "kaanny-vasemmalle",
 		"kind": "expression",
 		"fi": "Käänny vasemmalle!",
-		"fr": "Tourne à gauche !",
+		"en": "Turn left! (singular)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Käänny} nyt vasemmalle!",
-				"fr": "Tourne à gauche maintenant !",
+				"en": "Turn left now! (singular)",
 				"lemma": "kääntyä",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s2",
 				"fi": "Pankki on {vasemmalla}.",
-				"fr": "La banque est à gauche.",
+				"en": "The bank is on the left.",
 				"lemma": "vasen",
 				"form": "sg ade"
 			}
@@ -839,19 +839,19 @@
 		"id": "mene-suoraan",
 		"kind": "expression",
 		"fi": "Mene suoraan!",
-		"fr": "Va tout droit !",
+		"en": "Go straight on! (singular)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Mene} ensin suoraan!",
-				"fr": "Va d'abord tout droit !",
+				"en": "First go straight on! (singular)",
 				"lemma": "mennä",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s2",
 				"fi": "Mene {suoraan} asemalle asti!",
-				"fr": "Va tout droit jusqu'à la gare !",
+				"en": "Go straight on as far as the station!",
 				"lemma": "suoraan",
 				"form": "inv"
 			}
@@ -861,19 +861,19 @@
 		"id": "se-on-lahella",
 		"kind": "expression",
 		"fi": "Se on lähellä.",
-		"fr": "C'est tout près.",
+		"en": "It's nearby.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Asema on aivan {lähellä}.",
-				"fr": "La gare est tout près.",
+				"en": "The station is very close.",
 				"lemma": "lähellä",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Uimaranta {on} tosi lähellä.",
-				"fr": "La plage est vraiment près.",
+				"en": "The beach is really close.",
 				"lemma": "olla",
 				"form": "prs sg3"
 			}
@@ -883,19 +883,19 @@
 		"id": "se-on-kaukana",
 		"kind": "expression",
 		"fi": "Se on kaukana.",
-		"fr": "C'est loin.",
+		"en": "It's far away.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Lentokenttä on aika {kaukana}.",
-				"fr": "L'aéroport est assez loin.",
+				"en": "The airport is quite far.",
 				"lemma": "kaukana",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Mökki {on} todella kaukana.",
-				"fr": "Le chalet est vraiment loin.",
+				"en": "The cottage is really far.",
 				"lemma": "olla",
 				"form": "prs sg3"
 			}
@@ -905,19 +905,19 @@
 		"id": "olen-eksyksissa",
 		"kind": "expression",
 		"fi": "Olen eksyksissä.",
-		"fr": "Je suis perdu.",
+		"en": "I'm lost.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Anteeksi, {olen} eksyksissä.",
-				"fr": "Excusez-moi, je suis perdu.",
+				"en": "Excuse me, I'm lost.",
 				"lemma": "olla",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Nyt {olemme} eksyksissä.",
-				"fr": "Maintenant, nous sommes perdus.",
+				"en": "Now we're lost.",
 				"lemma": "olla",
 				"form": "prs pl1"
 			}
@@ -927,19 +927,19 @@
 		"id": "olen-matkalla-kotiin",
 		"kind": "expression",
 		"fi": "Olen matkalla kotiin.",
-		"fr": "Je suis en chemin vers la maison.",
+		"en": "I'm on my way home.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olen jo {matkalla} kotiin.",
-				"fr": "Je suis déjà en chemin vers la maison.",
+				"en": "I'm already on my way home.",
 				"lemma": "matka",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Olemme matkalla {kotiin}.",
-				"fr": "Nous sommes en chemin vers la maison.",
+				"en": "We're on our way home.",
 				"lemma": "koti",
 				"form": "sg ill"
 			}
@@ -949,19 +949,19 @@
 		"id": "onko-lahella-hotellia",
 		"kind": "expression",
 		"fi": "Onko tässä lähellä hotellia?",
-		"fr": "Y a-t-il un hôtel près d'ici ?",
+		"en": "Is there a hotel near here?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tässä lähellä ei ole {hotellia}.",
-				"fr": "Il n'y a pas d'hôtel près d'ici.",
+				"en": "There is no hotel near here.",
 				"lemma": "hotelli",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Onko {tässä} lähellä kauppaa?",
-				"fr": "Y a-t-il un magasin près d'ici ?",
+				"en": "Is there a shop near here?",
 				"lemma": "tämä",
 				"form": "sg ine"
 			}
@@ -971,19 +971,19 @@
 		"id": "minulla-on-varaus",
 		"kind": "expression",
 		"fi": "Minulla on varaus.",
-		"fr": "J'ai une réservation.",
+		"en": "I have a reservation.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on {varaus} täksi illaksi.",
-				"fr": "J'ai une réservation pour ce soir.",
+				"en": "I have a reservation for this evening.",
 				"lemma": "varaus",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Minulla} on varaus kahdeksi yöksi.",
-				"fr": "J'ai une réservation pour deux nuits.",
+				"en": "I have a reservation for two nights.",
 				"lemma": "minä",
 				"form": "sg ade"
 			}
@@ -993,19 +993,19 @@
 		"id": "huone-yhdelle-hengelle",
 		"kind": "expression",
 		"fi": "Huone yhdelle hengelle.",
-		"fr": "Une chambre pour une personne.",
+		"en": "A room for one person.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Haluaisin huoneen yhdelle {hengelle}.",
-				"fr": "Je voudrais une chambre pour une personne.",
+				"en": "I'd like a room for one person.",
 				"lemma": "henki",
 				"form": "sg all"
 			},
 			{
 				"id": "s2",
 				"fi": "Meillä ei ole {huonetta} yhdelle hengelle.",
-				"fr": "Nous n'avons pas de chambre pour une personne.",
+				"en": "We don't have a room for one person.",
 				"lemma": "huone",
 				"form": "sg par"
 			}
@@ -1015,19 +1015,19 @@
 		"id": "kuinka-kauan-se-kestaa",
 		"kind": "expression",
 		"fi": "Kuinka kauan se kestää?",
-		"fr": "Combien de temps ça prend ?",
+		"en": "How long does it take?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kuinka {kauan} matka kestää?",
-				"fr": "Combien de temps dure le voyage ?",
+				"en": "How long does the journey take?",
 				"lemma": "kauan",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Kuinka kauan elokuva {kestää}?",
-				"fr": "Combien de temps dure le film ?",
+				"en": "How long does the film last?",
 				"lemma": "kestää",
 				"form": "prs sg3"
 			}
@@ -1037,19 +1037,19 @@
 		"id": "kuinka-kaukana-se-on",
 		"kind": "expression",
 		"fi": "Kuinka kaukana se on?",
-		"fr": "C'est à quelle distance ?",
+		"en": "How far is it?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kuinka {kaukana} asema on?",
-				"fr": "À quelle distance est la gare ?",
+				"en": "How far is the station?",
 				"lemma": "kaukana",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Kuinka kaukana te {olette}?",
-				"fr": "À quelle distance êtes-vous ?",
+				"en": "How far away are you (plural)?",
 				"lemma": "olla",
 				"form": "prs pl2"
 			}
@@ -1059,19 +1059,19 @@
 		"id": "menen-bussilla",
 		"kind": "expression",
 		"fi": "Menen bussilla.",
-		"fr": "J'y vais en bus.",
+		"en": "I'm going by bus.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Anna menee kotiin {bussilla}.",
-				"fr": "Anna rentre à la maison en bus.",
+				"en": "Anna goes home by bus.",
 				"lemma": "bussi",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "{Menemme} kaupunkiin bussilla.",
-				"fr": "Nous allons en ville en bus.",
+				"en": "We're going to town by bus.",
 				"lemma": "mennä",
 				"form": "prs pl1"
 			}
@@ -1081,19 +1081,19 @@
 		"id": "menen-kavellen",
 		"kind": "expression",
 		"fi": "Menen kävellen.",
-		"fr": "J'y vais à pied.",
+		"en": "I'm going on foot.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Menen kouluun {kävellen}.",
-				"fr": "Je vais à l'école à pied.",
+				"en": "I go to school on foot.",
 				"lemma": "kävellä",
 				"form": "e"
 			},
 			{
 				"id": "s2",
 				"fi": "{Menetkö} sinne kävellen?",
-				"fr": "Tu y vas à pied ?",
+				"en": "Are you (singular) going there on foot?",
 				"lemma": "mennä",
 				"form": "prs sg2 ko"
 			}
@@ -1103,19 +1103,19 @@
 		"id": "jaan-tassa-pois",
 		"kind": "expression",
 		"fi": "Jään tässä pois.",
-		"fr": "Je descends ici. (du bus)",
+		"en": "I'm getting off here. (bus)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Jään} tässä pois, kiitos.",
-				"fr": "Je descends ici, merci.",
+				"en": "I'm getting off here, thanks.",
 				"lemma": "jäädä",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Jäätkö {tässä} pois?",
-				"fr": "Tu descends ici ?",
+				"en": "Are you getting off here?",
 				"lemma": "tämä",
 				"form": "sg ine"
 			}
@@ -1125,19 +1125,19 @@
 		"id": "voisitteko-ottaa-kuvan",
 		"kind": "expression",
 		"fi": "Voisitteko ottaa kuvan?",
-		"fr": "Pourriez-vous prendre une photo ?",
+		"en": "Could you (polite) take a photo?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Voisitteko ottaa yhden {kuvan}?",
-				"fr": "Pourriez-vous prendre une photo ?",
+				"en": "Could you take one photo?",
 				"lemma": "kuva",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Voisitko {ottaa} yhden kuvan?",
-				"fr": "Pourrais-tu prendre une photo ?",
+				"en": "Could you take one photo?",
 				"lemma": "ottaa",
 				"form": "inf"
 			}
@@ -1147,19 +1147,19 @@
 		"id": "voitteko-tilata-taksin",
 		"kind": "expression",
 		"fi": "Voitteko tilata taksin?",
-		"fr": "Pouvez-vous appeler un taxi ?",
+		"en": "Can you (polite) order a taxi?",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Voitteko} tilata minulle taksin?",
-				"fr": "Pouvez-vous m'appeler un taxi ?",
+				"en": "Can you (polite) order me a taxi?",
 				"lemma": "voida",
 				"form": "prs pl2 ko"
 			},
 			{
 				"id": "s2",
 				"fi": "Voitteko tilata meille {taksin}?",
-				"fr": "Pouvez-vous nous appeler un taxi ?",
+				"en": "Can you order us a taxi?",
 				"lemma": "taksi",
 				"form": "sg gen"
 			}
@@ -1169,19 +1169,19 @@
 		"id": "soita-poliisille",
 		"kind": "expression",
 		"fi": "Soita poliisille!",
-		"fr": "Appelle la police !",
+		"en": "Call the police! (singular)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Soita} heti poliisille!",
-				"fr": "Appelle tout de suite la police !",
+				"en": "Call the police at once! (singular)",
 				"lemma": "soittaa",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s2",
 				"fi": "Soita nopeasti {poliisille}!",
-				"fr": "Appelle vite la police !",
+				"en": "Call the police quickly!",
 				"lemma": "poliisi",
 				"form": "sg all"
 			}
@@ -1191,19 +1191,19 @@
 		"id": "olen-lomalla",
 		"kind": "expression",
 		"fi": "Olen lomalla.",
-		"fr": "Je suis en vacances.",
+		"en": "I'm on holiday.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olen ensi viikolla {lomalla}.",
-				"fr": "Je suis en vacances la semaine prochaine.",
+				"en": "I'm on holiday next week.",
 				"lemma": "loma",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "{Oletteko} jo lomalla?",
-				"fr": "Vous êtes déjà en vacances ?",
+				"en": "Are you (plural) on holiday already?",
 				"lemma": "olla",
 				"form": "prs pl2 ko"
 			}
@@ -1213,19 +1213,19 @@
 		"id": "olen-kadottanut-passini",
 		"kind": "expression",
 		"fi": "Olen kadottanut passini.",
-		"fr": "J'ai perdu mon passeport.",
+		"en": "I've lost my passport.",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Apua, olen {kadottanut} passini!",
-				"fr": "Au secours, j'ai perdu mon passeport !",
+				"en": "Help, I've lost my passport!",
 				"lemma": "kadottaa",
 				"form": "nut sg"
 			},
 			{
 				"id": "s2",
 				"fi": "Mikko on kadottanut {passinsa}.",
-				"fr": "Mikko a perdu son passeport.",
+				"en": "Mikko has lost his passport.",
 				"lemma": "passi",
 				"form": "sg gen poss3"
 			}
@@ -1235,19 +1235,19 @@
 		"id": "saako-tahan-pysakoida",
 		"kind": "expression",
 		"fi": "Saako tähän pysäköidä?",
-		"fr": "On peut se garer ici ?",
+		"en": "Is parking allowed here? (literally to here)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Saako} tähän pysäköidä auton?",
-				"fr": "On peut garer sa voiture ici ?",
+				"en": "Is parking a car allowed here?",
 				"lemma": "saada",
 				"form": "prs sg3 ko"
 			},
 			{
 				"id": "s2",
 				"fi": "Tähän ei saa {pysäköidä}.",
-				"fr": "Il est interdit de se garer ici.",
+				"en": "Parking is not allowed here.",
 				"lemma": "pysäköidä",
 				"form": "inf"
 			}

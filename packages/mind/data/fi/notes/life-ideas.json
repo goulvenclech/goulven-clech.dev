@@ -3,24 +3,24 @@
 		"id": "tyo",
 		"kind": "word",
 		"fi": "työ",
-		"fr": "le travail",
+		"en": "work, job",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "En pidä tästä {työstä}.",
-				"fr": "Je n'aime pas ce travail.",
+				"en": "I don't like this job.",
 				"form": "sg ela"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä {työ} on vaikea.",
-				"fr": "Ce travail est difficile.",
+				"en": "This work is difficult.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Etsin uutta {työtä}.",
-				"fr": "Je cherche un nouveau travail.",
+				"en": "I'm looking for a new job.",
 				"form": "sg par"
 			}
 		]
@@ -29,24 +29,24 @@
 		"id": "kurssi",
 		"kind": "word",
 		"fi": "kurssi",
-		"fr": "le cours (la formation)",
+		"en": "course (a series of lessons)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Suomen {kurssi} alkaa tänään.",
-				"fr": "Le cours de finnois commence aujourd'hui.",
+				"en": "The Finnish course starts today.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Olen ranskan {kurssilla}.",
-				"fr": "Je suis au cours de français.",
+				"en": "I'm on a French course.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s3",
 				"fi": "Aloitan uuden {kurssin} maanantaina.",
-				"fr": "Je commence un nouveau cours lundi.",
+				"en": "I'll start a new course on Monday.",
 				"form": "sg gen"
 			}
 		]
@@ -55,18 +55,18 @@
 		"id": "luokka",
 		"kind": "word",
 		"fi": "luokka",
-		"fr": "la classe",
+		"en": "class, classroom",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Opettaja on jo {luokassa}.",
-				"fr": "Le professeur est déjà dans la classe.",
+				"en": "The teacher is already in the classroom.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Lapset menevät {luokkaan}.",
-				"fr": "Les enfants entrent dans la classe.",
+				"en": "The children are going into the classroom.",
 				"form": "sg ill"
 			}
 		]
@@ -75,18 +75,18 @@
 		"id": "koe",
 		"kind": "word",
 		"fi": "koe",
-		"fr": "l'examen",
+		"en": "test, exam",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Huomenna on vaikea {koe}.",
-				"fr": "Demain, il y a un examen difficile.",
+				"en": "There is a difficult test tomorrow.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Luen illalla {kokeeseen}.",
-				"fr": "Ce soir, je révise pour l'examen.",
+				"en": "This evening I'm studying for the test.",
 				"form": "sg ill"
 			}
 		]
@@ -95,18 +95,18 @@
 		"id": "laksy",
 		"kind": "word",
 		"fi": "läksy",
-		"fr": "le devoir (scolaire)",
+		"en": "homework",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Läksyt} ovat tänään vaikeita.",
-				"fr": "Les devoirs sont difficiles aujourd'hui.",
+				"en": "The homework is difficult today.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Minulla on kolme {läksyä}.",
-				"fr": "J'ai trois devoirs.",
+				"en": "I have three pieces of homework.",
 				"form": "sg par"
 			}
 		]
@@ -115,24 +115,24 @@
 		"id": "kysymys",
 		"kind": "word",
 		"fi": "kysymys",
-		"fr": "la question",
+		"en": "question",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Onko sinulla {kysymys}?",
-				"fr": "As-tu une question ?",
+				"en": "Do you have a question?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän vastaa {kysymykseen}.",
-				"fr": "Il répond à la question.",
+				"en": "He answers the question.",
 				"form": "sg ill"
 			},
 			{
 				"id": "s3",
 				"fi": "Minulla on monta {kysymystä}.",
-				"fr": "J'ai plusieurs questions.",
+				"en": "I have many questions.",
 				"form": "sg par"
 			}
 		]
@@ -141,24 +141,24 @@
 		"id": "vastaus",
 		"kind": "word",
 		"fi": "vastaus",
-		"fr": "la réponse",
+		"en": "answer",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Se on oikea {vastaus}.",
-				"fr": "C'est la bonne réponse.",
+				"en": "It's the right answer.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "En tiedä {vastausta}.",
-				"fr": "Je ne connais pas la réponse.",
+				"en": "I don't know the answer.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Odotan Annan {vastausta} tänään.",
-				"fr": "J'attends la réponse d'Anna aujourd'hui.",
+				"en": "I'm waiting for Anna's answer today.",
 				"form": "sg par"
 			}
 		]
@@ -167,24 +167,24 @@
 		"id": "sana",
 		"kind": "word",
 		"fi": "sana",
-		"fr": "le mot",
+		"en": "word",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä {sana} on vaikea.",
-				"fr": "Ce mot est difficile.",
+				"en": "This word is difficult.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Opin kymmenen uutta {sanaa}.",
-				"fr": "J'apprends dix nouveaux mots.",
+				"en": "I'm learning ten new words.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "En muista tätä {sanaa}.",
-				"fr": "Je ne me souviens pas de ce mot.",
+				"en": "I don't remember this word.",
 				"form": "sg par"
 			}
 		]
@@ -193,18 +193,18 @@
 		"id": "lause",
 		"kind": "word",
 		"fi": "lause",
-		"fr": "la phrase",
+		"en": "sentence",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kirjoitan lyhyen {lauseen}.",
-				"fr": "J'écris une phrase courte.",
+				"en": "I'll write a short sentence.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä {lause} on liian pitkä.",
-				"fr": "Cette phrase est trop longue.",
+				"en": "This sentence is too long.",
 				"form": "sg nom"
 			}
 		]
@@ -213,24 +213,24 @@
 		"id": "kieli",
 		"kind": "word",
 		"fi": "kieli",
-		"fr": "la langue",
+		"en": "language",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Suomi on kaunis {kieli}.",
-				"fr": "Le finnois est une belle langue.",
+				"en": "Finnish is a beautiful language.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Opiskelen uutta {kieltä}.",
-				"fr": "J'étudie une nouvelle langue.",
+				"en": "I'm studying a new language.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Puhun kolmea {kieltä}.",
-				"fr": "Je parle trois langues.",
+				"en": "I speak three languages.",
 				"form": "sg par"
 			}
 		]
@@ -239,24 +239,24 @@
 		"id": "numero",
 		"kind": "word",
 		"fi": "numero",
-		"fr": "le numéro",
+		"en": "number (of a phone, a room)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikä on sinun {numerosi}?",
-				"fr": "Quel est ton numéro ?",
+				"en": "What is your (singular) number?",
 				"form": "sg nom poss2sg"
 			},
 			{
 				"id": "s2",
 				"fi": "En muista Pekan {numeroa}.",
-				"fr": "Je ne me souviens pas du numéro de Pekka.",
+				"en": "I don't remember Pekka's number.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Annan sinulle uuden {numeron}.",
-				"fr": "Je te donne un nouveau numéro.",
+				"en": "I'll give you a new number.",
 				"form": "sg gen"
 			}
 		]
@@ -265,18 +265,18 @@
 		"id": "sivu",
 		"kind": "word",
 		"fi": "sivu",
-		"fr": "la page",
+		"en": "page",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kuva on {sivulla} kymmenen.",
-				"fr": "La photo est à la page dix.",
+				"en": "The picture is on page ten.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Luen vielä yhden {sivun}.",
-				"fr": "Je lis encore une page.",
+				"en": "I'll read one more page.",
 				"form": "sg gen"
 			}
 		]
@@ -285,24 +285,24 @@
 		"id": "ongelma",
 		"kind": "word",
 		"fi": "ongelma",
-		"fr": "le problème",
+		"en": "problem",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Meillä on pieni {ongelma}.",
-				"fr": "Nous avons un petit problème.",
+				"en": "We have a small problem.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Se ei ole {ongelma}.",
-				"fr": "Ce n'est pas un problème.",
+				"en": "It's not a problem.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Hänellä on paljon {ongelmia}.",
-				"fr": "Elle a beaucoup de problèmes.",
+				"en": "She has a lot of problems.",
 				"form": "pl par"
 			}
 		]
@@ -311,24 +311,24 @@
 		"id": "apu",
 		"kind": "word",
 		"fi": "apu",
-		"fr": "l'aide",
+		"en": "help (noun)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tarvitsen vähän {apua}.",
-				"fr": "J'ai besoin d'un peu d'aide.",
+				"en": "I need a bit of help.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Kiitos {avusta} eilen!",
-				"fr": "Merci pour l'aide d'hier !",
+				"en": "Thanks for the help yesterday!",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "Pyydän naapurilta {apua}.",
-				"fr": "Je demande de l'aide au voisin.",
+				"en": "I'm asking the neighbour for help.",
 				"form": "sg par"
 			}
 		]
@@ -337,18 +337,18 @@
 		"id": "virhe",
 		"kind": "word",
 		"fi": "virhe",
-		"fr": "l'erreur",
+		"en": "mistake, error",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tässä lauseessa on {virhe}.",
-				"fr": "Il y a une erreur dans cette phrase.",
+				"en": "There is a mistake in this sentence.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Löysin yhden {virheen}.",
-				"fr": "J'ai trouvé une erreur.",
+				"en": "I found one mistake.",
 				"form": "sg gen"
 			}
 		]
@@ -357,18 +357,18 @@
 		"id": "idea",
 		"kind": "word",
 		"fi": "idea",
-		"fr": "l'idée",
+		"en": "idea",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Se on hyvä {idea}!",
-				"fr": "C'est une bonne idée !",
+				"en": "That's a good idea!",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Minulla ei ole yhtään {ideaa}.",
-				"fr": "Je n'ai pas une seule idée.",
+				"en": "I don't have a single idea.",
 				"form": "sg par"
 			}
 		]
@@ -377,24 +377,24 @@
 		"id": "elama",
 		"kind": "word",
 		"fi": "elämä",
-		"fr": "la vie",
+		"en": "life",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Elämä} on nyt helppoa.",
-				"fr": "La vie est facile maintenant.",
+				"en": "Life is easy now.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Rakastan {elämää} maalla.",
-				"fr": "J'aime la vie à la campagne.",
+				"en": "I love life in the countryside.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Hän kertoo {elämästä} Turussa.",
-				"fr": "Il parle de la vie à Turku.",
+				"en": "He talks about life in Turku.",
 				"form": "sg ela"
 			}
 		]
@@ -403,18 +403,18 @@
 		"id": "rakkaus",
 		"kind": "word",
 		"fi": "rakkaus",
-		"fr": "l'amour",
+		"en": "love",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Rakkaus} on kaunis asia.",
-				"fr": "L'amour est une belle chose.",
+				"en": "Love is a beautiful thing.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Laulu kertoo {rakkaudesta}.",
-				"fr": "La chanson parle d'amour.",
+				"en": "The song is about love.",
 				"form": "sg ela"
 			}
 		]
@@ -423,18 +423,18 @@
 		"id": "onni",
 		"kind": "word",
 		"fi": "onni",
-		"fr": "le bonheur, la chance",
+		"en": "happiness, luck",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Raha ei tuo {onnea}.",
-				"fr": "L'argent n'apporte pas le bonheur.",
+				"en": "Money doesn't bring happiness.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "{Onnea} uuteen työhön!",
-				"fr": "Bonne chance pour ton nouveau travail !",
+				"en": "Good luck in the new job!",
 				"form": "sg par"
 			}
 		]
@@ -443,18 +443,18 @@
 		"id": "uutinen",
 		"kind": "word",
 		"fi": "uutinen",
-		"fr": "la nouvelle (information)",
+		"en": "news, piece of news",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on hyviä {uutisia}.",
-				"fr": "J'ai de bonnes nouvelles.",
+				"en": "I have some good news.",
 				"form": "pl par"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä on iloinen {uutinen}.",
-				"fr": "C'est une joyeuse nouvelle.",
+				"en": "This is a happy piece of news.",
 				"form": "sg nom"
 			}
 		]
@@ -463,18 +463,18 @@
 		"id": "historia",
 		"kind": "word",
 		"fi": "historia",
-		"fr": "l'histoire (le passé)",
+		"en": "history",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Opiskelen Suomen {historiaa}.",
-				"fr": "J'étudie l'histoire de la Finlande.",
+				"en": "I'm studying the history of Finland.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidän koulussa {historiasta}.",
-				"fr": "À l'école, j'aime l'histoire.",
+				"en": "I like history at school.",
 				"form": "sg ela"
 			}
 		]
@@ -483,24 +483,24 @@
 		"id": "musiikki",
 		"kind": "word",
 		"fi": "musiikki",
-		"fr": "la musique",
+		"en": "music",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kuuntelen {musiikkia} bussissa.",
-				"fr": "J'écoute de la musique dans le bus.",
+				"en": "I listen to music on the bus.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidätkö tästä {musiikista}?",
-				"fr": "Tu aimes cette musique ?",
+				"en": "Do you like this music?",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "{Musiikki} on liian kovalla.",
-				"fr": "La musique est trop forte.",
+				"en": "The music is too loud.",
 				"form": "sg nom"
 			}
 		]
@@ -509,18 +509,18 @@
 		"id": "laulu",
 		"kind": "word",
 		"fi": "laulu",
-		"fr": "la chanson",
+		"en": "song",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä {laulu} on tosi kaunis.",
-				"fr": "Cette chanson est vraiment belle.",
+				"en": "This song is really beautiful.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Liisa laulaa vanhaa {laulua}.",
-				"fr": "Liisa chante une vieille chanson.",
+				"en": "Liisa is singing an old song.",
 				"form": "sg par"
 			}
 		]
@@ -529,24 +529,24 @@
 		"id": "elokuva",
 		"kind": "word",
 		"fi": "elokuva",
-		"fr": "le film",
+		"en": "film",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Katsomme illalla yhden {elokuvan}.",
-				"fr": "Ce soir, nous regardons un film.",
+				"en": "We'll watch one film this evening.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidän suomalaisista {elokuvista}.",
-				"fr": "J'aime les films finlandais.",
+				"en": "I like Finnish films.",
 				"form": "pl ela"
 			},
 			{
 				"id": "s3",
 				"fi": "{Elokuva} alkaa kello seitsemän.",
-				"fr": "Le film commence à sept heures.",
+				"en": "The film starts at seven o'clock.",
 				"form": "sg nom"
 			}
 		]
@@ -555,18 +555,18 @@
 		"id": "urheilu",
 		"kind": "word",
 		"fi": "urheilu",
-		"fr": "le sport",
+		"en": "sport",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Urheilu} on hyväksi terveydelle.",
-				"fr": "Le sport est bon pour la santé.",
+				"en": "Sport is good for health.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "En katso {urheilua} televisiosta.",
-				"fr": "Je ne regarde pas le sport à la télévision.",
+				"en": "I don't watch sport on television.",
 				"form": "sg par"
 			}
 		]
@@ -575,18 +575,18 @@
 		"id": "jalkapallo",
 		"kind": "word",
 		"fi": "jalkapallo",
-		"fr": "le football",
+		"en": "football",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pojat pelaavat {jalkapalloa} pihalla.",
-				"fr": "Les garçons jouent au football dans la cour.",
+				"en": "The boys are playing football in the yard.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidän paljon {jalkapallosta}.",
-				"fr": "J'aime beaucoup le football.",
+				"en": "I like football a lot.",
 				"form": "sg ela"
 			}
 		]
@@ -595,18 +595,18 @@
 		"id": "jaakiekko",
 		"kind": "word",
 		"fi": "jääkiekko",
-		"fr": "le hockey sur glace",
+		"en": "ice hockey",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikko pelaa {jääkiekkoa} talvella.",
-				"fr": "Mikko joue au hockey sur glace en hiver.",
+				"en": "Mikko plays ice hockey in winter.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "{Jääkiekko} on Suomessa suosittua.",
-				"fr": "Le hockey sur glace est populaire en Finlande.",
+				"en": "Ice hockey is popular in Finland.",
 				"form": "sg nom"
 			}
 		]
@@ -615,18 +615,18 @@
 		"id": "harrastus",
 		"kind": "word",
 		"fi": "harrastus",
-		"fr": "le loisir",
+		"en": "hobby",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on uusi {harrastus}.",
-				"fr": "J'ai un nouveau loisir.",
+				"en": "I have a new hobby.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Uinti on mukava {harrastus}.",
-				"fr": "La natation est un loisir agréable.",
+				"en": "Swimming is a nice hobby.",
 				"form": "sg nom"
 			}
 		]
@@ -635,18 +635,18 @@
 		"id": "joukkue",
 		"kind": "word",
 		"fi": "joukkue",
-		"fr": "l'équipe",
+		"en": "team",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Meidän {joukkueemme} voitti eilen.",
-				"fr": "Notre équipe a gagné hier.",
+				"en": "Our team won yesterday.",
 				"form": "sg nom poss1pl"
 			},
 			{
 				"id": "s2",
 				"fi": "Pelaan hyvässä {joukkueessa}.",
-				"fr": "Je joue dans une bonne équipe.",
+				"en": "I play in a good team.",
 				"form": "sg ine"
 			}
 		]
@@ -655,18 +655,18 @@
 		"id": "osoite",
 		"kind": "word",
 		"fi": "osoite",
-		"fr": "l'adresse",
+		"en": "address",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikä on sinun {osoitteesi}?",
-				"fr": "Quelle est ton adresse ?",
+				"en": "What is your (singular) address?",
 				"form": "sg nom poss2sg"
 			},
 			{
 				"id": "s2",
 				"fi": "En tiedä Liisan {osoitetta}.",
-				"fr": "Je ne connais pas l'adresse de Liisa.",
+				"en": "I don't know Liisa's address.",
 				"form": "sg par"
 			}
 		]
@@ -675,18 +675,18 @@
 		"id": "sahkoposti",
 		"kind": "word",
 		"fi": "sähköposti",
-		"fr": "le courriel",
+		"en": "email",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "En saanut {sähköpostia}.",
-				"fr": "Je n'ai pas reçu de courriel.",
+				"en": "I didn't get an email.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Luen ensin kaikki {sähköpostit}.",
-				"fr": "Je lis d'abord tous les courriels.",
+				"en": "First I'll read all the emails.",
 				"form": "pl nom"
 			}
 		]
@@ -695,18 +695,18 @@
 		"id": "viesti",
 		"kind": "word",
 		"fi": "viesti",
-		"fr": "le message",
+		"en": "message",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä {viesti} on sinulle.",
-				"fr": "Ce message est pour toi.",
+				"en": "This message is for you.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kirjoitan äidille lyhyttä {viestiä}.",
-				"fr": "Je suis en train d'écrire un court message à maman.",
+				"en": "I'm writing a short message to Mum.",
 				"form": "sg par"
 			}
 		]
@@ -715,18 +715,18 @@
 		"id": "palkka",
 		"kind": "word",
 		"fi": "palkka",
-		"fr": "le salaire",
+		"en": "salary, wages",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on hyvä {palkka}.",
-				"fr": "J'ai un bon salaire.",
+				"en": "I have a good salary.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän saa hyvää {palkkaa}.",
-				"fr": "Elle touche un bon salaire.",
+				"en": "She gets a good salary.",
 				"form": "sg par"
 			}
 		]
@@ -735,18 +735,18 @@
 		"id": "alku",
 		"kind": "word",
 		"fi": "alku",
-		"fr": "le début",
+		"en": "beginning, start",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Elokuvan {alku} on tylsä.",
-				"fr": "Le début du film est ennuyeux.",
+				"en": "The beginning of the film is boring.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Olen lomalla kesäkuun {alussa}.",
-				"fr": "Je suis en vacances début juin.",
+				"en": "I'm on holiday at the beginning of June.",
 				"form": "sg ine"
 			}
 		]
@@ -755,18 +755,18 @@
 		"id": "loppu",
 		"kind": "word",
 		"fi": "loppu",
-		"fr": "la fin",
+		"en": "end, ending",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kirjan {loppu} on surullinen.",
-				"fr": "La fin du livre est triste.",
+				"en": "The end of the book is sad.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "En pidä kirjan {lopusta}.",
-				"fr": "Je n'aime pas la fin du livre.",
+				"en": "I don't like the ending of the book.",
 				"form": "sg ela"
 			}
 		]
@@ -775,18 +775,18 @@
 		"id": "osa",
 		"kind": "word",
 		"fi": "osa",
-		"fr": "la partie",
+		"en": "part",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä on kirjan toinen {osa}.",
-				"fr": "C'est la deuxième partie du livre.",
+				"en": "This is the second part of the book.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Luen nyt ensimmäistä {osaa}.",
-				"fr": "Je lis maintenant la première partie.",
+				"en": "I'm reading the first part now.",
 				"form": "sg par"
 			}
 		]
@@ -795,18 +795,18 @@
 		"id": "tapa",
 		"kind": "word",
 		"fi": "tapa",
-		"fr": "la manière, l'habitude",
+		"en": "way, habit",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on huono {tapa}.",
-				"fr": "J'ai une mauvaise habitude.",
+				"en": "I have a bad habit.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Minulla on huonoja {tapoja}.",
-				"fr": "J'ai de mauvaises habitudes.",
+				"en": "I have bad habits.",
 				"form": "pl par"
 			}
 		]
@@ -815,18 +815,18 @@
 		"id": "syy",
 		"kind": "word",
 		"fi": "syy",
-		"fr": "la raison (la cause)",
+		"en": "reason, cause",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikä on {syy}?",
-				"fr": "Quelle est la raison ?",
+				"en": "What is the reason?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "En tiedä {syytä} siihen.",
-				"fr": "Je n'en connais pas la raison.",
+				"en": "I don't know the reason for it.",
 				"form": "sg par"
 			}
 		]
@@ -835,24 +835,24 @@
 		"id": "vari",
 		"kind": "word",
 		"fi": "väri",
-		"fr": "la couleur",
+		"en": "colour",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikä {väri} tämä on?",
-				"fr": "Quelle est cette couleur ?",
+				"en": "What colour is this?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidän tästä {väristä}.",
-				"fr": "J'aime cette couleur.",
+				"en": "I like this colour.",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "Tässä kuvassa on monta {väriä}.",
-				"fr": "Il y a plusieurs couleurs dans cette image.",
+				"en": "There are many colours in this picture.",
 				"form": "sg par"
 			}
 		]
@@ -861,18 +861,18 @@
 		"id": "koko",
 		"kind": "word",
 		"fi": "koko",
-		"fr": "la taille (dimension)",
+		"en": "size",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikä on teidän {kokonne}?",
-				"fr": "Quelle est votre taille ?",
+				"en": "What is your (polite) size?",
 				"form": "sg nom poss2pl"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä {koko} on minulle liian pieni.",
-				"fr": "Cette taille est trop petite pour moi.",
+				"en": "This size is too small for me.",
 				"form": "sg nom"
 			}
 		]
@@ -881,18 +881,18 @@
 		"id": "aani",
 		"kind": "word",
 		"fi": "ääni",
-		"fr": "la voix, le son",
+		"en": "voice, sound",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Liisalla on kaunis {ääni}.",
-				"fr": "Liisa a une belle voix.",
+				"en": "Liisa has a beautiful voice.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kuulen oudon {äänen}.",
-				"fr": "J'entends un son étrange.",
+				"en": "I hear a strange sound.",
 				"form": "sg gen"
 			}
 		]
@@ -901,18 +901,18 @@
 		"id": "valo",
 		"kind": "word",
 		"fi": "valo",
-		"fr": "la lumière",
+		"en": "light (noun)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Keittiön {valo} on vielä päällä.",
-				"fr": "La lumière de la cuisine est encore allumée.",
+				"en": "The kitchen light is still on.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Sammutan {valot} illalla.",
-				"fr": "J'éteins les lumières le soir.",
+				"en": "I turn off the lights in the evening.",
 				"form": "pl nom"
 			}
 		]

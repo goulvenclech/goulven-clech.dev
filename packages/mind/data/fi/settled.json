@@ -364,13 +364,13 @@
 		{
 			"item": "kerros",
 			"question": "Which floor is toinen kerros?",
-			"ruling": "The French premier étage: Finnish counts the ground floor.",
-			"source": "Finnish and French reviews, 2026-12-23"
+			"ruling": "The British first floor: Finnish counts the ground floor.",
+			"source": "Finnish and translation reviews, 2026-12-23"
 		},
 		{
 			"item": "sisko, äiti, vaimo",
-			"question": "Does \"ma sœur\" call for siskoni or sisko?",
-			"ruling": "For siskoni. A blank without the ending gets a French without the possessive: maman, papa.",
+			"question": "Does \"my sister\" call for siskoni or sisko?",
+			"ruling": "For siskoni. A blank without the ending gets an English without the possessive: Mum, Dad.",
 			"source": "Finnish review, 2026-12-23"
 		},
 		{
@@ -399,9 +399,21 @@
 		},
 		{
 			"item": "bussi, laiva, laukku",
-			"question": "linja-auto, vene or kassi could answer the same French.",
-			"ruling": "The sentence belongs to the card of the noun, and the deck teaches one Finnish word per French entry.",
+			"question": "linja-auto, vene or kassi could answer the same English.",
+			"ruling": "The sentence belongs to the card of the noun, and the deck teaches one Finnish word per English entry.",
 			"source": "Finnish review, 2026-12-23"
+		},
+		{
+			"item": "synonyms of an entry",
+			"question": "päivällinen or illallinen for dinner, kuitenkin or silti for however?",
+			"ruling": "Both, but the prompt only sets apart the words the deck teaches. For the others there is the \"I was right\" button.",
+			"source": "English review, 2026-12-23"
+		},
+		{
+			"item": "onko-lahella-hotellia",
+			"question": "Onko tässä lähellä pankkia or pankki?",
+			"ruling": "Both, so the generated sentence is negative, where only the partitive is right.",
+			"source": "English review, 2026-12-23"
 		}
 	]
 }

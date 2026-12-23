@@ -10,12 +10,12 @@
 			"to": "kauppaan",
 			"from": "kaupasta"
 		},
-		"fr": {
-			"at": "au magasin",
-			"to": "au magasin",
-			"from": "du magasin",
-			"def": "le magasin",
-			"indef": "un magasin"
+		"en": {
+			"at": "at the shop",
+			"to": "to the shop",
+			"from": "from the shop",
+			"def": "the shop",
+			"indef": "a shop"
 		}
 	},
 	{
@@ -29,12 +29,12 @@
 			"to": "ravintolaan",
 			"from": "ravintolasta"
 		},
-		"fr": {
-			"at": "au restaurant",
-			"to": "au restaurant",
-			"from": "du restaurant",
-			"def": "le restaurant",
-			"indef": "un restaurant"
+		"en": {
+			"at": "at the restaurant",
+			"to": "to the restaurant",
+			"from": "from the restaurant",
+			"def": "the restaurant",
+			"indef": "a restaurant"
 		}
 	},
 	{
@@ -46,10 +46,10 @@
 			"to": "kahvilaan",
 			"from": "kahvilasta"
 		},
-		"fr": {
-			"at": "au café",
-			"to": "au café",
-			"from": "du café"
+		"en": {
+			"at": "at the café",
+			"to": "to the café",
+			"from": "from the café"
 		}
 	},
 	{
@@ -63,12 +63,12 @@
 			"to": "kouluun",
 			"from": "koulusta"
 		},
-		"fr": {
-			"at": "à l'école",
-			"to": "à l'école",
-			"from": "de l'école",
-			"def": "l'école",
-			"indef": "une école"
+		"en": {
+			"at": "at school",
+			"to": "to school",
+			"from": "from school",
+			"def": "the school",
+			"indef": "a school"
 		}
 	},
 	{
@@ -82,12 +82,12 @@
 			"to": "kirjastoon",
 			"from": "kirjastosta"
 		},
-		"fr": {
-			"at": "à la bibliothèque",
-			"to": "à la bibliothèque",
-			"from": "de la bibliothèque",
-			"def": "la bibliothèque",
-			"indef": "une bibliothèque"
+		"en": {
+			"at": "at the library",
+			"to": "to the library",
+			"from": "from the library",
+			"def": "the library",
+			"indef": "a library"
 		}
 	},
 	{
@@ -101,12 +101,12 @@
 			"to": "pankkiin",
 			"from": "pankista"
 		},
-		"fr": {
-			"at": "à la banque",
-			"to": "à la banque",
-			"from": "de la banque",
-			"def": "la banque",
-			"indef": "une banque"
+		"en": {
+			"at": "at the bank",
+			"to": "to the bank",
+			"from": "from the bank",
+			"def": "the bank",
+			"indef": "a bank"
 		}
 	},
 	{
@@ -120,12 +120,12 @@
 			"to": "sairaalaan",
 			"from": "sairaalasta"
 		},
-		"fr": {
-			"at": "à l'hôpital",
-			"to": "à l'hôpital",
-			"from": "de l'hôpital",
-			"def": "l'hôpital",
-			"indef": "un hôpital"
+		"en": {
+			"at": "at the hospital",
+			"to": "to the hospital",
+			"from": "from the hospital",
+			"def": "the hospital",
+			"indef": "a hospital"
 		}
 	},
 	{
@@ -139,12 +139,12 @@
 			"to": "apteekkiin",
 			"from": "apteekista"
 		},
-		"fr": {
-			"at": "à la pharmacie",
-			"to": "à la pharmacie",
-			"from": "de la pharmacie",
-			"def": "la pharmacie",
-			"indef": "une pharmacie"
+		"en": {
+			"at": "at the pharmacy",
+			"to": "to the pharmacy",
+			"from": "from the pharmacy",
+			"def": "the pharmacy",
+			"indef": "a pharmacy"
 		}
 	},
 	{
@@ -158,12 +158,12 @@
 			"to": "museoon",
 			"from": "museosta"
 		},
-		"fr": {
-			"at": "au musée",
-			"to": "au musée",
-			"from": "du musée",
-			"def": "le musée",
-			"indef": "un musée"
+		"en": {
+			"at": "at the museum",
+			"to": "to the museum",
+			"from": "from the museum",
+			"def": "the museum",
+			"indef": "a museum"
 		}
 	},
 	{
@@ -177,12 +177,12 @@
 			"to": "kirkkoon",
 			"from": "kirkosta"
 		},
-		"fr": {
-			"at": "à l'église",
-			"to": "à l'église",
-			"from": "de l'église",
-			"def": "l'église",
-			"indef": "une église"
+		"en": {
+			"at": "at church",
+			"to": "to church",
+			"from": "from church",
+			"def": "the church",
+			"indef": "a church"
 		}
 	},
 	{
@@ -196,12 +196,12 @@
 			"to": "puistoon",
 			"from": "puistosta"
 		},
-		"fr": {
-			"at": "au parc",
-			"to": "au parc",
-			"from": "du parc",
-			"def": "le parc",
-			"indef": "un parc"
+		"en": {
+			"at": "in the park",
+			"to": "to the park",
+			"from": "from the park",
+			"def": "the park",
+			"indef": "a park"
 		}
 	},
 	{
@@ -211,9 +211,9 @@
 			"nom": "hotelli",
 			"par": "hotellia"
 		},
-		"fr": {
-			"def": "l'hôtel",
-			"indef": "un hôtel"
+		"en": {
+			"def": "the hotel",
+			"indef": "a hotel"
 		}
 	},
 	{
@@ -227,12 +227,12 @@
 			"to": "baariin",
 			"from": "baarista"
 		},
-		"fr": {
-			"at": "au bar",
-			"to": "au bar",
-			"from": "du bar",
-			"def": "le bar",
-			"indef": "un bar"
+		"en": {
+			"at": "at the bar",
+			"to": "to the bar",
+			"from": "from the bar",
+			"def": "the bar",
+			"indef": "a bar"
 		}
 	},
 	{
@@ -246,12 +246,12 @@
 			"to": "asemalle",
 			"from": "asemalta"
 		},
-		"fr": {
-			"at": "à la gare",
-			"to": "à la gare",
-			"from": "de la gare",
-			"def": "la gare",
-			"indef": "une gare"
+		"en": {
+			"at": "at the station",
+			"to": "to the station",
+			"from": "from the station",
+			"def": "the station",
+			"indef": "a station"
 		}
 	},
 	{
@@ -265,12 +265,12 @@
 			"to": "lentokentälle",
 			"from": "lentokentältä"
 		},
-		"fr": {
-			"at": "à l'aéroport",
-			"to": "à l'aéroport",
-			"from": "de l'aéroport",
-			"def": "l'aéroport",
-			"indef": "un aéroport"
+		"en": {
+			"at": "at the airport",
+			"to": "to the airport",
+			"from": "from the airport",
+			"def": "the airport",
+			"indef": "an airport"
 		}
 	},
 	{
@@ -282,10 +282,10 @@
 			"to": "keskustaan",
 			"from": "keskustasta"
 		},
-		"fr": {
-			"at": "au centre-ville",
-			"to": "au centre-ville",
-			"from": "du centre-ville"
+		"en": {
+			"at": "in the town centre",
+			"to": "to the town centre",
+			"from": "from the town centre"
 		}
 	},
 	{
@@ -297,10 +297,10 @@
 			"to": "metsään",
 			"from": "metsästä"
 		},
-		"fr": {
-			"at": "dans la forêt",
-			"to": "dans la forêt",
-			"from": "de la forêt"
+		"en": {
+			"at": "in the forest",
+			"to": "to the forest",
+			"from": "from the forest"
 		}
 	},
 	{
@@ -312,10 +312,10 @@
 			"to": "puutarhaan",
 			"from": "puutarhasta"
 		},
-		"fr": {
-			"at": "dans le jardin",
-			"to": "dans le jardin",
-			"from": "du jardin"
+		"en": {
+			"at": "in the garden",
+			"to": "to the garden",
+			"from": "from the garden"
 		}
 	},
 	{
@@ -327,10 +327,10 @@
 			"to": "saunaan",
 			"from": "saunasta"
 		},
-		"fr": {
-			"at": "au sauna",
-			"to": "au sauna",
-			"from": "du sauna"
+		"en": {
+			"at": "in the sauna",
+			"to": "to the sauna",
+			"from": "from the sauna"
 		}
 	},
 	{
@@ -342,10 +342,10 @@
 			"to": "rannalle",
 			"from": "rannalta"
 		},
-		"fr": {
-			"at": "à la plage",
-			"to": "à la plage",
-			"from": "de la plage"
+		"en": {
+			"at": "at the beach",
+			"to": "to the beach",
+			"from": "from the beach"
 		}
 	},
 	{
@@ -357,10 +357,10 @@
 			"to": "torille",
 			"from": "torilta"
 		},
-		"fr": {
-			"at": "sur la place du marché",
-			"to": "sur la place du marché",
-			"from": "de la place du marché"
+		"en": {
+			"at": "at the market square",
+			"to": "to the market square",
+			"from": "from the market square"
 		}
 	},
 	{
@@ -371,9 +371,9 @@
 			"nom": "bussi",
 			"par": "bussia"
 		},
-		"fr": {
-			"by": "en bus",
-			"def": "le bus"
+		"en": {
+			"bare": "bus",
+			"def": "the bus"
 		}
 	},
 	{
@@ -384,9 +384,9 @@
 			"nom": "juna",
 			"par": "junaa"
 		},
-		"fr": {
-			"by": "en train",
-			"def": "le train"
+		"en": {
+			"bare": "train",
+			"def": "the train"
 		}
 	},
 	{
@@ -397,9 +397,9 @@
 			"nom": "metro",
 			"par": "metroa"
 		},
-		"fr": {
-			"by": "en métro",
-			"def": "le métro"
+		"en": {
+			"bare": "metro",
+			"def": "the metro"
 		}
 	},
 	{
@@ -410,9 +410,9 @@
 			"nom": "raitiovaunu",
 			"par": "raitiovaunua"
 		},
-		"fr": {
-			"by": "en tramway",
-			"def": "le tramway"
+		"en": {
+			"bare": "tram",
+			"def": "the tram"
 		}
 	},
 	{
@@ -423,9 +423,9 @@
 			"nom": "laiva",
 			"par": "laivaa"
 		},
-		"fr": {
-			"by": "en bateau",
-			"def": "le bateau"
+		"en": {
+			"bare": "ship",
+			"def": "the ship"
 		}
 	},
 	{
@@ -436,9 +436,9 @@
 			"nom": "lentokone",
 			"par": "lentokonetta"
 		},
-		"fr": {
-			"by": "en avion",
-			"def": "l'avion"
+		"en": {
+			"bare": "plane",
+			"def": "the plane"
 		}
 	},
 	{
@@ -447,8 +447,8 @@
 		"fi": {
 			"ade": "taksilla"
 		},
-		"fr": {
-			"by": "en taxi"
+		"en": {
+			"bare": "taxi"
 		}
 	},
 	{
@@ -457,8 +457,8 @@
 		"fi": {
 			"ade": "autolla"
 		},
-		"fr": {
-			"by": "en voiture"
+		"en": {
+			"bare": "car"
 		}
 	},
 	{
@@ -467,8 +467,8 @@
 		"fi": {
 			"ade": "polkupyörällä"
 		},
-		"fr": {
-			"by": "à vélo"
+		"en": {
+			"bare": "bicycle"
 		}
 	},
 	{
@@ -480,12 +480,11 @@
 			"gen": "kahvin",
 			"nom": "kahvi"
 		},
-		"fr": {
-			"some": "du café",
-			"of": "de café",
-			"def": "le café",
-			"indef": "un café",
-			"plural": "cafés"
+		"en": {
+			"bare": "coffee",
+			"indef": "a coffee",
+			"plural": "coffees",
+			"def": "the coffee"
 		}
 	},
 	{
@@ -497,12 +496,11 @@
 			"gen": "teen",
 			"nom": "tee"
 		},
-		"fr": {
-			"some": "du thé",
-			"of": "de thé",
-			"def": "le thé",
-			"indef": "un thé",
-			"plural": "thés"
+		"en": {
+			"bare": "tea",
+			"indef": "a tea",
+			"plural": "teas",
+			"def": "the tea"
 		}
 	},
 	{
@@ -514,12 +512,11 @@
 			"gen": "oluen",
 			"nom": "olut"
 		},
-		"fr": {
-			"some": "de la bière",
-			"of": "de bière",
-			"def": "la bière",
-			"indef": "une bière",
-			"plural": "bières"
+		"en": {
+			"bare": "beer",
+			"indef": "a beer",
+			"plural": "beers",
+			"def": "the beer"
 		}
 	},
 	{
@@ -531,12 +528,11 @@
 			"gen": "mehun",
 			"nom": "mehu"
 		},
-		"fr": {
-			"some": "du jus",
-			"of": "de jus",
-			"def": "le jus",
-			"indef": "un jus",
-			"plural": "jus"
+		"en": {
+			"bare": "juice",
+			"indef": "a juice",
+			"plural": "juices",
+			"def": "the juice"
 		}
 	},
 	{
@@ -546,10 +542,8 @@
 			"par": "vettä",
 			"ela": "vedestä"
 		},
-		"fr": {
-			"some": "de l'eau",
-			"of": "d'eau",
-			"def": "l'eau"
+		"en": {
+			"bare": "water"
 		}
 	},
 	{
@@ -559,10 +553,8 @@
 			"par": "maitoa",
 			"ela": "maidosta"
 		},
-		"fr": {
-			"some": "du lait",
-			"of": "de lait",
-			"def": "le lait"
+		"en": {
+			"bare": "milk"
 		}
 	},
 	{
@@ -572,10 +564,8 @@
 			"par": "viiniä",
 			"ela": "viinistä"
 		},
-		"fr": {
-			"some": "du vin",
-			"of": "de vin",
-			"def": "le vin"
+		"en": {
+			"bare": "wine"
 		}
 	},
 	{
@@ -585,10 +575,8 @@
 			"par": "leipää",
 			"ela": "leivästä"
 		},
-		"fr": {
-			"some": "du pain",
-			"of": "de pain",
-			"def": "le pain"
+		"en": {
+			"bare": "bread"
 		}
 	},
 	{
@@ -598,10 +586,8 @@
 			"par": "juustoa",
 			"ela": "juustosta"
 		},
-		"fr": {
-			"some": "du fromage",
-			"of": "de fromage",
-			"def": "le fromage"
+		"en": {
+			"bare": "cheese"
 		}
 	},
 	{
@@ -611,10 +597,8 @@
 			"par": "lihaa",
 			"ela": "lihasta"
 		},
-		"fr": {
-			"some": "de la viande",
-			"of": "de viande",
-			"def": "la viande"
+		"en": {
+			"bare": "meat"
 		}
 	},
 	{
@@ -624,10 +608,8 @@
 			"par": "kalaa",
 			"ela": "kalasta"
 		},
-		"fr": {
-			"some": "du poisson",
-			"of": "de poisson",
-			"def": "le poisson"
+		"en": {
+			"bare": "fish"
 		}
 	},
 	{
@@ -637,10 +619,8 @@
 			"par": "riisiä",
 			"ela": "riisistä"
 		},
-		"fr": {
-			"some": "du riz",
-			"of": "de riz",
-			"def": "le riz"
+		"en": {
+			"bare": "rice"
 		}
 	},
 	{
@@ -650,10 +630,8 @@
 			"par": "suklaata",
 			"ela": "suklaasta"
 		},
-		"fr": {
-			"some": "du chocolat",
-			"of": "de chocolat",
-			"def": "le chocolat"
+		"en": {
+			"bare": "chocolate"
 		}
 	},
 	{
@@ -663,10 +641,8 @@
 			"par": "lohta",
 			"ela": "lohesta"
 		},
-		"fr": {
-			"some": "du saumon",
-			"of": "de saumon",
-			"def": "le saumon"
+		"en": {
+			"bare": "salmon"
 		}
 	},
 	{
@@ -676,10 +652,8 @@
 			"par": "kakkua",
 			"ela": "kakusta"
 		},
-		"fr": {
-			"some": "du gâteau",
-			"of": "de gâteau",
-			"def": "le gâteau"
+		"en": {
+			"bare": "cake"
 		}
 	},
 	{
@@ -691,12 +665,11 @@
 			"gen": "salaatin",
 			"nom": "salaatti"
 		},
-		"fr": {
-			"some": "de la salade",
-			"of": "de salade",
-			"def": "la salade",
-			"indef": "une salade",
-			"plural": "salades"
+		"en": {
+			"bare": "salad",
+			"indef": "a salad",
+			"plural": "salads",
+			"def": "the salad"
 		}
 	},
 	{
@@ -708,12 +681,11 @@
 			"gen": "keiton",
 			"nom": "keitto"
 		},
-		"fr": {
-			"some": "de la soupe",
-			"of": "de soupe",
-			"def": "la soupe",
-			"indef": "une soupe",
-			"plural": "soupes"
+		"en": {
+			"bare": "soup",
+			"indef": "a soup",
+			"plural": "soups",
+			"def": "the soup"
 		}
 	},
 	{
@@ -725,12 +697,11 @@
 			"gen": "pizzan",
 			"nom": "pizza"
 		},
-		"fr": {
-			"some": "de la pizza",
-			"of": "de pizza",
-			"def": "la pizza",
-			"indef": "une pizza",
-			"plural": "pizzas"
+		"en": {
+			"bare": "pizza",
+			"indef": "a pizza",
+			"plural": "pizzas",
+			"def": "the pizza"
 		}
 	},
 	{
@@ -742,12 +713,11 @@
 			"gen": "jäätelön",
 			"nom": "jäätelö"
 		},
-		"fr": {
-			"some": "de la glace",
-			"of": "de glace",
-			"def": "la glace",
-			"indef": "une glace",
-			"plural": "glaces"
+		"en": {
+			"bare": "ice cream",
+			"indef": "an ice cream",
+			"plural": "ice creams",
+			"def": "the ice cream"
 		}
 	},
 	{
@@ -758,10 +728,10 @@
 			"par": "voileipää",
 			"nom": "voileipä"
 		},
-		"fr": {
-			"indef": "un sandwich",
-			"plural": "sandwichs",
-			"def": "le sandwich"
+		"en": {
+			"indef": "a sandwich",
+			"plural": "sandwiches",
+			"def": "the sandwich"
 		}
 	},
 	{
@@ -772,10 +742,10 @@
 			"par": "pullaa",
 			"nom": "pulla"
 		},
-		"fr": {
-			"indef": "une brioche",
-			"plural": "brioches",
-			"def": "la brioche"
+		"en": {
+			"indef": "a bun",
+			"plural": "buns",
+			"def": "the bun"
 		}
 	},
 	{
@@ -784,8 +754,8 @@
 		"fi": {
 			"par": "voita"
 		},
-		"fr": {
-			"some": "du beurre"
+		"en": {
+			"bare": "butter"
 		}
 	},
 	{
@@ -794,8 +764,8 @@
 		"fi": {
 			"par": "sokeria"
 		},
-		"fr": {
-			"some": "du sucre"
+		"en": {
+			"bare": "sugar"
 		}
 	},
 	{
@@ -804,8 +774,8 @@
 		"fi": {
 			"par": "suolaa"
 		},
-		"fr": {
-			"some": "du sel"
+		"en": {
+			"bare": "salt"
 		}
 	},
 	{
@@ -814,8 +784,8 @@
 		"fi": {
 			"par": "omenaa"
 		},
-		"fr": {
-			"plural": "pommes"
+		"en": {
+			"plural": "apples"
 		}
 	},
 	{
@@ -824,8 +794,8 @@
 		"fi": {
 			"par": "banaania"
 		},
-		"fr": {
-			"plural": "bananes"
+		"en": {
+			"plural": "bananas"
 		}
 	},
 	{
@@ -834,7 +804,7 @@
 		"fi": {
 			"par": "appelsiinia"
 		},
-		"fr": {
+		"en": {
 			"plural": "oranges"
 		}
 	},
@@ -844,8 +814,8 @@
 		"fi": {
 			"par": "perunaa"
 		},
-		"fr": {
-			"plural": "pommes de terre"
+		"en": {
+			"plural": "potatoes"
 		}
 	},
 	{
@@ -854,8 +824,8 @@
 		"fi": {
 			"par": "tomaattia"
 		},
-		"fr": {
-			"plural": "tomates"
+		"en": {
+			"plural": "tomatoes"
 		}
 	},
 	{
@@ -866,11 +836,11 @@
 			"par": "kirjaa",
 			"gen": "kirjan"
 		},
-		"fr": {
-			"def": "le livre",
-			"indef": "un livre",
-			"of": "de livre",
-			"plural": "livres"
+		"en": {
+			"def": "the book",
+			"indef": "a book",
+			"plural": "books",
+			"bare": "book"
 		}
 	},
 	{
@@ -881,11 +851,11 @@
 			"par": "kynää",
 			"gen": "kynän"
 		},
-		"fr": {
-			"def": "le stylo",
-			"indef": "un stylo",
-			"of": "de stylo",
-			"plural": "stylos"
+		"en": {
+			"def": "the pen",
+			"indef": "a pen",
+			"plural": "pens",
+			"bare": "pen"
 		}
 	},
 	{
@@ -896,11 +866,11 @@
 			"par": "laukkua",
 			"gen": "laukun"
 		},
-		"fr": {
-			"def": "le sac",
-			"indef": "un sac",
-			"of": "de sac",
-			"plural": "sacs"
+		"en": {
+			"def": "the bag",
+			"indef": "a bag",
+			"plural": "bags",
+			"bare": "bag"
 		}
 	},
 	{
@@ -911,11 +881,11 @@
 			"par": "reppua",
 			"gen": "repun"
 		},
-		"fr": {
-			"def": "le sac à dos",
-			"indef": "un sac à dos",
-			"of": "de sac à dos",
-			"plural": "sacs à dos"
+		"en": {
+			"def": "the backpack",
+			"indef": "a backpack",
+			"plural": "backpacks",
+			"bare": "backpack"
 		}
 	},
 	{
@@ -926,11 +896,11 @@
 			"par": "lompakkoa",
 			"gen": "lompakon"
 		},
-		"fr": {
-			"def": "le portefeuille",
-			"indef": "un portefeuille",
-			"of": "de portefeuille",
-			"plural": "portefeuilles"
+		"en": {
+			"def": "the wallet",
+			"indef": "a wallet",
+			"plural": "wallets",
+			"bare": "wallet"
 		}
 	},
 	{
@@ -941,11 +911,11 @@
 			"par": "puhelinta",
 			"gen": "puhelimen"
 		},
-		"fr": {
-			"def": "le téléphone",
-			"indef": "un téléphone",
-			"of": "de téléphone",
-			"plural": "téléphones"
+		"en": {
+			"def": "the phone",
+			"indef": "a phone",
+			"plural": "phones",
+			"bare": "phone"
 		}
 	},
 	{
@@ -956,11 +926,11 @@
 			"par": "tietokonetta",
 			"gen": "tietokoneen"
 		},
-		"fr": {
-			"def": "l'ordinateur",
-			"indef": "un ordinateur",
-			"of": "d'ordinateur",
-			"plural": "ordinateurs"
+		"en": {
+			"def": "the computer",
+			"indef": "a computer",
+			"plural": "computers",
+			"bare": "computer"
 		}
 	},
 	{
@@ -971,11 +941,11 @@
 			"par": "avainta",
 			"gen": "avaimen"
 		},
-		"fr": {
-			"def": "la clé",
-			"indef": "une clé",
-			"of": "de clé",
-			"plural": "clés"
+		"en": {
+			"def": "the key",
+			"indef": "a key",
+			"plural": "keys",
+			"bare": "key"
 		}
 	},
 	{
@@ -986,11 +956,11 @@
 			"par": "takkia",
 			"gen": "takin"
 		},
-		"fr": {
-			"def": "le manteau",
-			"indef": "un manteau",
-			"of": "de manteau",
-			"plural": "manteaux"
+		"en": {
+			"def": "the coat",
+			"indef": "a coat",
+			"plural": "coats",
+			"bare": "coat"
 		}
 	},
 	{
@@ -1001,11 +971,11 @@
 			"par": "sateenvarjoa",
 			"gen": "sateenvarjon"
 		},
-		"fr": {
-			"def": "le parapluie",
-			"indef": "un parapluie",
-			"of": "de parapluie",
-			"plural": "parapluies"
+		"en": {
+			"def": "the umbrella",
+			"indef": "an umbrella",
+			"plural": "umbrellas",
+			"bare": "umbrella"
 		}
 	},
 	{
@@ -1016,11 +986,11 @@
 			"par": "lahjaa",
 			"gen": "lahjan"
 		},
-		"fr": {
-			"def": "le cadeau",
-			"indef": "un cadeau",
-			"of": "de cadeau",
-			"plural": "cadeaux"
+		"en": {
+			"def": "the present",
+			"indef": "a present",
+			"plural": "presents",
+			"bare": "present"
 		}
 	},
 	{
@@ -1031,11 +1001,11 @@
 			"par": "lippua",
 			"gen": "lipun"
 		},
-		"fr": {
-			"def": "le billet",
-			"indef": "un billet",
-			"of": "de billet",
-			"plural": "billets"
+		"en": {
+			"def": "the ticket",
+			"indef": "a ticket",
+			"plural": "tickets",
+			"bare": "ticket"
 		}
 	},
 	{
@@ -1046,11 +1016,11 @@
 			"par": "lamppua",
 			"gen": "lampun"
 		},
-		"fr": {
-			"def": "la lampe",
-			"indef": "une lampe",
-			"of": "de lampe",
-			"plural": "lampes"
+		"en": {
+			"def": "the lamp",
+			"indef": "a lamp",
+			"plural": "lamps",
+			"bare": "lamp"
 		}
 	},
 	{
@@ -1061,11 +1031,11 @@
 			"par": "tuolia",
 			"gen": "tuolin"
 		},
-		"fr": {
-			"def": "la chaise",
-			"indef": "une chaise",
-			"of": "de chaise",
-			"plural": "chaises"
+		"en": {
+			"def": "the chair",
+			"indef": "a chair",
+			"plural": "chairs",
+			"bare": "chair"
 		}
 	},
 	{
@@ -1076,11 +1046,11 @@
 			"par": "pöytää",
 			"gen": "pöydän"
 		},
-		"fr": {
-			"def": "la table",
-			"indef": "une table",
-			"of": "de table",
-			"plural": "tables"
+		"en": {
+			"def": "the table",
+			"indef": "a table",
+			"plural": "tables",
+			"bare": "table"
 		}
 	},
 	{
@@ -1091,11 +1061,11 @@
 			"par": "sohvaa",
 			"gen": "sohvan"
 		},
-		"fr": {
-			"def": "le canapé",
-			"indef": "un canapé",
-			"of": "de canapé",
-			"plural": "canapés"
+		"en": {
+			"def": "the sofa",
+			"indef": "a sofa",
+			"plural": "sofas",
+			"bare": "sofa"
 		}
 	},
 	{
@@ -1106,11 +1076,11 @@
 			"par": "peliä",
 			"gen": "pelin"
 		},
-		"fr": {
-			"def": "le jeu",
-			"indef": "un jeu",
-			"of": "de jeu",
-			"plural": "jeux"
+		"en": {
+			"def": "the game",
+			"indef": "a game",
+			"plural": "games",
+			"bare": "game"
 		}
 	},
 	{
@@ -1121,11 +1091,11 @@
 			"par": "palloa",
 			"gen": "pallon"
 		},
-		"fr": {
-			"def": "le ballon",
-			"indef": "un ballon",
-			"of": "de ballon",
-			"plural": "ballons"
+		"en": {
+			"def": "the ball",
+			"indef": "a ball",
+			"plural": "balls",
+			"bare": "ball"
 		}
 	},
 	{
@@ -1136,11 +1106,11 @@
 			"par": "kuppia",
 			"gen": "kupin"
 		},
-		"fr": {
-			"def": "la tasse",
-			"indef": "une tasse",
-			"of": "de tasse",
-			"plural": "tasses"
+		"en": {
+			"def": "the cup",
+			"indef": "a cup",
+			"plural": "cups",
+			"bare": "cup"
 		}
 	},
 	{
@@ -1151,11 +1121,11 @@
 			"par": "lautasta",
 			"gen": "lautasen"
 		},
-		"fr": {
-			"def": "l'assiette",
-			"indef": "une assiette",
-			"of": "d'assiette",
-			"plural": "assiettes"
+		"en": {
+			"def": "the plate",
+			"indef": "a plate",
+			"plural": "plates",
+			"bare": "plate"
 		}
 	},
 	{
@@ -1166,11 +1136,11 @@
 			"par": "veistä",
 			"gen": "veitsen"
 		},
-		"fr": {
-			"def": "le couteau",
-			"indef": "un couteau",
-			"of": "de couteau",
-			"plural": "couteaux"
+		"en": {
+			"def": "the knife",
+			"indef": "a knife",
+			"plural": "knives",
+			"bare": "knife"
 		}
 	},
 	{
@@ -1181,11 +1151,11 @@
 			"par": "lusikkaa",
 			"gen": "lusikan"
 		},
-		"fr": {
-			"def": "la cuillère",
-			"indef": "une cuillère",
-			"of": "de cuillère",
-			"plural": "cuillères"
+		"en": {
+			"def": "the spoon",
+			"indef": "a spoon",
+			"plural": "spoons",
+			"bare": "spoon"
 		}
 	},
 	{
@@ -1196,11 +1166,11 @@
 			"par": "mekkoa",
 			"gen": "mekon"
 		},
-		"fr": {
-			"def": "la robe",
-			"indef": "une robe",
-			"of": "de robe",
-			"plural": "robes"
+		"en": {
+			"def": "the dress",
+			"indef": "a dress",
+			"plural": "dresses",
+			"bare": "dress"
 		}
 	},
 	{
@@ -1210,10 +1180,9 @@
 			"nom": "koira",
 			"par": "koiraa"
 		},
-		"fr": {
-			"indef": "un chien",
-			"of": "de chien",
-			"def": "le chien"
+		"en": {
+			"indef": "a dog",
+			"bare": "dog"
 		}
 	},
 	{
@@ -1223,10 +1192,9 @@
 			"nom": "kissa",
 			"par": "kissaa"
 		},
-		"fr": {
-			"indef": "un chat",
-			"of": "de chat",
-			"def": "le chat"
+		"en": {
+			"indef": "a cat",
+			"bare": "cat"
 		}
 	},
 	{
@@ -1236,10 +1204,9 @@
 			"nom": "hevonen",
 			"par": "hevosta"
 		},
-		"fr": {
-			"indef": "un cheval",
-			"of": "de cheval",
-			"def": "le cheval"
+		"en": {
+			"indef": "a horse",
+			"bare": "horse"
 		}
 	},
 	{
@@ -1251,9 +1218,9 @@
 			"all": "lääkärille",
 			"gen": "lääkärin"
 		},
-		"fr": {
-			"indef": "un médecin",
-			"def": "le médecin"
+		"en": {
+			"indef": "a doctor",
+			"def": "the doctor"
 		}
 	},
 	{
@@ -1265,9 +1232,9 @@
 			"all": "opettajalle",
 			"gen": "opettajan"
 		},
-		"fr": {
-			"indef": "un professeur",
-			"def": "le professeur"
+		"en": {
+			"indef": "a teacher",
+			"def": "the teacher"
 		}
 	},
 	{
@@ -1279,9 +1246,9 @@
 			"all": "naapurille",
 			"gen": "naapurin"
 		},
-		"fr": {
-			"indef": "un voisin",
-			"def": "le voisin"
+		"en": {
+			"indef": "a neighbour",
+			"def": "the neighbour"
 		}
 	},
 	{
@@ -1293,9 +1260,9 @@
 			"all": "asiakkaalle",
 			"gen": "asiakkaan"
 		},
-		"fr": {
-			"indef": "un client",
-			"def": "le client"
+		"en": {
+			"indef": "a customer",
+			"def": "the customer"
 		}
 	},
 	{
@@ -1307,9 +1274,9 @@
 			"all": "myyjälle",
 			"gen": "myyjän"
 		},
-		"fr": {
-			"indef": "un vendeur",
-			"def": "le vendeur"
+		"en": {
+			"indef": "a shop assistant",
+			"def": "the shop assistant"
 		}
 	},
 	{
@@ -1321,37 +1288,33 @@
 			"all": "lapselle",
 			"gen": "lapsen"
 		},
-		"fr": {
-			"indef": "un enfant",
-			"def": "l'enfant"
+		"en": {
+			"indef": "a child",
+			"def": "the child"
 		}
 	},
 	{
 		"note": "nainen",
-		"classes": ["person", "known"],
+		"classes": ["known"],
 		"fi": {
-			"nom": "nainen",
 			"par": "naista",
 			"all": "naiselle",
 			"gen": "naisen"
 		},
-		"fr": {
-			"indef": "une femme",
-			"def": "la femme"
+		"en": {
+			"def": "the woman"
 		}
 	},
 	{
 		"note": "mies",
-		"classes": ["person", "known"],
+		"classes": ["known"],
 		"fi": {
-			"nom": "mies",
 			"par": "miestä",
 			"all": "miehelle",
 			"gen": "miehen"
 		},
-		"fr": {
-			"indef": "un homme",
-			"def": "l'homme"
+		"en": {
+			"def": "the man"
 		}
 	},
 	{
@@ -1360,8 +1323,8 @@
 		"fi": {
 			"nom": "opiskelija"
 		},
-		"fr": {
-			"indef": "un étudiant"
+		"en": {
+			"indef": "a student"
 		}
 	},
 	{
@@ -1370,8 +1333,8 @@
 		"fi": {
 			"nom": "ystävä"
 		},
-		"fr": {
-			"indef": "un ami"
+		"en": {
+			"indef": "a friend"
 		}
 	},
 	{
@@ -1380,8 +1343,8 @@
 		"fi": {
 			"ess": "maanantaina"
 		},
-		"fr": {
-			"when": "lundi"
+		"en": {
+			"bare": "Monday"
 		}
 	},
 	{
@@ -1390,8 +1353,8 @@
 		"fi": {
 			"ess": "tiistaina"
 		},
-		"fr": {
-			"when": "mardi"
+		"en": {
+			"bare": "Tuesday"
 		}
 	},
 	{
@@ -1400,8 +1363,8 @@
 		"fi": {
 			"ess": "keskiviikkona"
 		},
-		"fr": {
-			"when": "mercredi"
+		"en": {
+			"bare": "Wednesday"
 		}
 	},
 	{
@@ -1410,8 +1373,8 @@
 		"fi": {
 			"ess": "torstaina"
 		},
-		"fr": {
-			"when": "jeudi"
+		"en": {
+			"bare": "Thursday"
 		}
 	},
 	{
@@ -1420,8 +1383,8 @@
 		"fi": {
 			"ess": "perjantaina"
 		},
-		"fr": {
-			"when": "vendredi"
+		"en": {
+			"bare": "Friday"
 		}
 	},
 	{
@@ -1430,8 +1393,8 @@
 		"fi": {
 			"ess": "lauantaina"
 		},
-		"fr": {
-			"when": "samedi"
+		"en": {
+			"bare": "Saturday"
 		}
 	},
 	{
@@ -1440,8 +1403,8 @@
 		"fi": {
 			"ess": "sunnuntaina"
 		},
-		"fr": {
-			"when": "dimanche"
+		"en": {
+			"bare": "Sunday"
 		}
 	},
 	{
@@ -1450,8 +1413,8 @@
 		"fi": {
 			"ine": "tammikuussa"
 		},
-		"fr": {
-			"when": "en janvier"
+		"en": {
+			"bare": "January"
 		}
 	},
 	{
@@ -1460,8 +1423,8 @@
 		"fi": {
 			"ine": "helmikuussa"
 		},
-		"fr": {
-			"when": "en février"
+		"en": {
+			"bare": "February"
 		}
 	},
 	{
@@ -1470,8 +1433,8 @@
 		"fi": {
 			"ine": "maaliskuussa"
 		},
-		"fr": {
-			"when": "en mars"
+		"en": {
+			"bare": "March"
 		}
 	},
 	{
@@ -1480,8 +1443,8 @@
 		"fi": {
 			"ine": "huhtikuussa"
 		},
-		"fr": {
-			"when": "en avril"
+		"en": {
+			"bare": "April"
 		}
 	},
 	{
@@ -1490,8 +1453,8 @@
 		"fi": {
 			"ine": "toukokuussa"
 		},
-		"fr": {
-			"when": "en mai"
+		"en": {
+			"bare": "May"
 		}
 	},
 	{
@@ -1500,8 +1463,8 @@
 		"fi": {
 			"ine": "kesäkuussa"
 		},
-		"fr": {
-			"when": "en juin"
+		"en": {
+			"bare": "June"
 		}
 	},
 	{
@@ -1510,8 +1473,8 @@
 		"fi": {
 			"ine": "heinäkuussa"
 		},
-		"fr": {
-			"when": "en juillet"
+		"en": {
+			"bare": "July"
 		}
 	},
 	{
@@ -1520,8 +1483,8 @@
 		"fi": {
 			"ine": "elokuussa"
 		},
-		"fr": {
-			"when": "en août"
+		"en": {
+			"bare": "August"
 		}
 	},
 	{
@@ -1530,8 +1493,8 @@
 		"fi": {
 			"ine": "syyskuussa"
 		},
-		"fr": {
-			"when": "en septembre"
+		"en": {
+			"bare": "September"
 		}
 	},
 	{
@@ -1540,8 +1503,8 @@
 		"fi": {
 			"ine": "lokakuussa"
 		},
-		"fr": {
-			"when": "en octobre"
+		"en": {
+			"bare": "October"
 		}
 	},
 	{
@@ -1550,8 +1513,8 @@
 		"fi": {
 			"ine": "marraskuussa"
 		},
-		"fr": {
-			"when": "en novembre"
+		"en": {
+			"bare": "November"
 		}
 	},
 	{
@@ -1560,8 +1523,8 @@
 		"fi": {
 			"ine": "joulukuussa"
 		},
-		"fr": {
-			"when": "en décembre"
+		"en": {
+			"bare": "December"
 		}
 	}
 ]

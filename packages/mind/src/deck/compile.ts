@@ -10,7 +10,7 @@ import type {
 import {
 	deckSourcesSchema,
 	type DeckSources,
-	type FrenchSlot,
+	type EnglishSlot,
 	type NoteSource,
 	type NounSource,
 	type PatternSource,
@@ -41,6 +41,7 @@ export function compileDeck(
 	const byId = new Map(deck.notes.map((note) => [note.id, note]))
 	return {
 		id,
+		title: deck.title,
 		notes: deck.order.map((noteId, index) =>
 			compileNote(byId.get(noteId)!, index + 1, clip),
 		),
@@ -98,7 +99,7 @@ export function compileGenerator({
 					classes: noun.classes,
 					lemma: entries.get(noun.note)!,
 					fi: noun.fi,
-					fr: mapValues(noun.fr, frenchTypography),
+					en: mapValues(noun.en, curlyApostrophes),
 				},
 			]),
 		),
@@ -115,7 +116,7 @@ function compileNote(
 		id,
 		kind,
 		fi,
-		fr: frenchTypography(note.fr),
+		en: curlyApostrophes(note.en),
 		rank,
 		audio: clip(fi)!,
 		sentences: note.sentences.map((sentence) => {
@@ -126,7 +127,7 @@ function compileNote(
 				answer,
 				after,
 				hint: hintFor(answer, lemmaOf(note, sentence)),
-				fr: frenchTypography(sentence.fr),
+				en: curlyApostrophes(sentence.en),
 				audio: clip(plain),
 			}
 		}),
@@ -136,16 +137,16 @@ function compileNote(
 function compilePattern(pattern: PatternSource): CompiledPattern {
 	const { id, tier, accepts, expression } = pattern
 	const finnish = parseCloze(pattern.fi)!
-	const french = parseCloze(pattern.fr)!
+	const english = parseCloze(pattern.en)!
 	return {
 		id,
 		tier,
 		before: finnish.before,
 		role: finnish.answer as Role,
 		after: finnish.after,
-		frBefore: frenchTypography(french.before),
-		frSlot: french.answer as FrenchSlot,
-		frAfter: frenchTypography(french.after),
+		enBefore: curlyApostrophes(english.before),
+		enSlot: english.answer as EnglishSlot,
+		enAfter: curlyApostrophes(english.after),
 		accepts,
 		expression: expression && {
 			note: expression.note,
@@ -160,13 +161,8 @@ function hintFor(answer: string, lemma: string): string | undefined {
 	return answer.toLowerCase() === lemma.toLowerCase() ? undefined : lemma
 }
 
-/** Curly apostrophes, and no line break before `?` or inside `« »`. */
-function frenchTypography(text: string): string {
-	return text
-		.replaceAll("'", "\u2019")
-		.replace(/ (?=[?!:;»])/g, "\u00a0")
-		.replace(/(?<=«) /g, "\u00a0")
-}
+const curlyApostrophes = (text: string): string =>
+	text.replaceAll("'", "\u2019")
 
 function noteProblems({ notes, order }: DeckSources): string[] {
 	const ids = notes.map((note) => note.id)
@@ -181,8 +177,8 @@ function noteProblems({ notes, order }: DeckSources): string[] {
 		...duplicates(notes.map((note) => comparable(note.fi))).map(
 			(fi) => `two notes teach "${fi}"`,
 		),
-		...duplicates(notes.map((note) => comparable(note.fr))).map(
-			(fr) => `two notes ask for "${fr}"`,
+		...duplicates(notes.map((note) => comparable(note.en))).map(
+			(en) => `two notes ask for "${en}"`,
 		),
 		...duplicates(clipTexts(notes).sentences).map(
 			(fi) => `"${fi}" appears twice`,
@@ -246,12 +242,12 @@ function missingForms(
 	nouns: readonly NounSource[],
 ): string[] {
 	const role = parseCloze(pattern.fi)!.answer as Role
-	const slot = parseCloze(pattern.fr)!.answer as FrenchSlot
+	const slot = parseCloze(pattern.en)!.answer as EnglishSlot
 	return nouns
 		.filter((noun) =>
 			noun.classes.some((name) => pattern.accepts.includes(name)),
 		)
-		.filter((noun) => !noun.fi[role] || !noun.fr[slot])
+		.filter((noun) => !noun.fi[role] || !noun.en[slot])
 		.map(
 			(noun) =>
 				`noun ${noun.note} needs ${role} and "${slot}" for ${pattern.id}`,

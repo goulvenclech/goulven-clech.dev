@@ -3,24 +3,24 @@
 		"id": "saa",
 		"kind": "word",
 		"fi": "sää",
-		"fr": "le temps (la météo)",
+		"en": "weather",
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "{Sää} oli eilen kaunis.",
-				"fr": "Le temps était beau hier.",
-				"form": "sg nom"
+				"fi": "Puhumme {säästä}.",
+				"en": "We're talking about the weather.",
+				"form": "sg ela"
 			},
 			{
 				"id": "s2",
-				"fi": "Kesällä {sää} on lämmin.",
-				"fr": "L'été, le temps est chaud.",
-				"form": "sg nom"
+				"fi": "Matka riippuu {säästä}.",
+				"en": "The trip depends on the weather.",
+				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "En pidä tästä {säästä}.",
-				"fr": "Je n'aime pas ce temps.",
+				"en": "I don't like this weather.",
 				"form": "sg ela"
 			}
 		]
@@ -29,24 +29,24 @@
 		"id": "aurinko",
 		"kind": "word",
 		"fi": "aurinko",
-		"fr": "le soleil",
+		"en": "sun",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Aurinko} paistaa tänään.",
-				"fr": "Le soleil brille aujourd'hui.",
+				"en": "The sun is shining today.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Istumme {auringossa}.",
-				"fr": "Nous sommes assis au soleil.",
+				"en": "We're sitting in the sun.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "En näe {aurinkoa}.",
-				"fr": "Je ne vois pas le soleil.",
+				"en": "I can't see the sun.",
 				"form": "sg par"
 			}
 		]
@@ -55,18 +55,18 @@
 		"id": "kuu",
 		"kind": "word",
 		"fi": "kuu",
-		"fr": "la lune",
+		"en": "moon",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kuu} paistaa yöllä.",
-				"fr": "La lune brille la nuit.",
+				"en": "The moon shines at night.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Katson {kuuta} ikkunasta.",
-				"fr": "Je regarde la lune par la fenêtre.",
+				"en": "I'm looking at the moon through the window.",
 				"form": "sg par"
 			}
 		]
@@ -75,18 +75,18 @@
 		"id": "tahti",
 		"kind": "word",
 		"fi": "tähti",
-		"fr": "l'étoile",
+		"en": "star",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Taivaalla näkyy yksi {tähti}.",
-				"fr": "On voit une étoile dans le ciel.",
+				"en": "One star can be seen in the sky.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Yöllä näkyy paljon {tähtiä}.",
-				"fr": "La nuit, on voit beaucoup d'étoiles.",
+				"en": "Lots of stars can be seen at night.",
 				"form": "pl par"
 			}
 		]
@@ -95,18 +95,18 @@
 		"id": "taivas",
 		"kind": "word",
 		"fi": "taivas",
-		"fr": "le ciel",
+		"en": "sky",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Taivas} on sininen.",
-				"fr": "Le ciel est bleu.",
+				"en": "The sky is blue.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Taivaalla} ei ole pilviä.",
-				"fr": "Il n'y a pas de nuages dans le ciel.",
+				"en": "There are no clouds in the sky.",
 				"form": "sg ade"
 			}
 		]
@@ -115,25 +115,25 @@
 		"id": "sade",
 		"kind": "word",
 		"fi": "sade",
-		"fr": "la pluie",
+		"en": "rain",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Sade} alkaa pian.",
-				"fr": "La pluie va bientôt commencer.",
+				"en": "The rain will start soon.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "En pidä {sateesta}.",
-				"fr": "Je n'aime pas la pluie.",
+				"en": "I don't like rain.",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
-				"fi": "Kävelemme {sateessa}.",
-				"fr": "Nous marchons sous la pluie.",
-				"form": "sg ine"
+				"fi": "Lähdemme {sateen} jälkeen.",
+				"en": "We'll leave after the rain.",
+				"form": "sg gen"
 			}
 		]
 	},
@@ -141,24 +141,24 @@
 		"id": "lumi",
 		"kind": "word",
 		"fi": "lumi",
-		"fr": "la neige",
+		"en": "snow",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Lumi} on valkoista.",
-				"fr": "La neige est blanche.",
+				"en": "Snow is white.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidän {lumesta}.",
-				"fr": "J'aime la neige.",
+				"en": "I like snow.",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "Lapset leikkivät {lumessa}.",
-				"fr": "Les enfants jouent dans la neige.",
+				"en": "The children are playing in the snow.",
 				"form": "sg ine"
 			}
 		]
@@ -167,18 +167,18 @@
 		"id": "jaa",
 		"kind": "word",
 		"fi": "jää",
-		"fr": "la glace (eau gelée)",
+		"en": "ice",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Jää} on vielä ohutta.",
-				"fr": "La glace est encore mince.",
+				"en": "The ice is still thin.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä on puhdasta {jäätä}.",
-				"fr": "C'est de la glace pure.",
+				"en": "This is pure ice.",
 				"form": "sg par"
 			}
 		]
@@ -187,24 +187,24 @@
 		"id": "tuuli",
 		"kind": "word",
 		"fi": "tuuli",
-		"fr": "le vent",
+		"en": "wind",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Tuuli} on kylmä.",
-				"fr": "Le vent est froid.",
+				"en": "The wind is cold.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Tänään ei ole {tuulta}.",
-				"fr": "Il n'y a pas de vent aujourd'hui.",
+				"en": "There is no wind today.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Lehdet liikkuvat {tuulessa}.",
-				"fr": "Les feuilles bougent dans le vent.",
+				"en": "The leaves are moving in the wind.",
 				"form": "sg ine"
 			}
 		]
@@ -213,24 +213,24 @@
 		"id": "metsa",
 		"kind": "word",
 		"fi": "metsä",
-		"fr": "la forêt",
+		"en": "forest",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Metsä} on hiljainen.",
-				"fr": "La forêt est silencieuse.",
+				"en": "The forest is quiet.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kävelemme {metsässä}.",
-				"fr": "Nous marchons dans la forêt.",
+				"en": "We're walking in the forest.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "Menen {metsään} poimimaan marjoja.",
-				"fr": "Je vais dans la forêt cueillir des baies.",
+				"en": "I'm going into the forest to pick berries.",
 				"form": "sg ill"
 			}
 		]
@@ -239,24 +239,24 @@
 		"id": "puu",
 		"kind": "word",
 		"fi": "puu",
-		"fr": "l'arbre",
+		"en": "tree",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tuo {puu} on vanha.",
-				"fr": "Cet arbre est vieux.",
+				"en": "That tree is old.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kissa on {puussa}.",
-				"fr": "Le chat est dans l'arbre.",
+				"en": "The cat is in the tree.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "Pihalla kasvaa kaksi {puuta}.",
-				"fr": "Deux arbres poussent dans la cour.",
+				"en": "Two trees grow in the yard.",
 				"form": "sg par"
 			}
 		]
@@ -265,24 +265,24 @@
 		"id": "kukka",
 		"kind": "word",
 		"fi": "kukka",
-		"fr": "la fleur",
+		"en": "flower",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä {kukka} on keltainen.",
-				"fr": "Cette fleur est jaune.",
+				"en": "This flower is yellow.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Ostan äidille {kukkia}.",
-				"fr": "J'achète des fleurs pour maman.",
+				"en": "I'm buying flowers for Mum.",
 				"form": "pl par"
 			},
 			{
 				"id": "s3",
 				"fi": "Pidän tästä {kukasta}.",
-				"fr": "J'aime cette fleur.",
+				"en": "I like this flower.",
 				"form": "sg ela"
 			}
 		]
@@ -291,18 +291,18 @@
 		"id": "lehti",
 		"kind": "word",
 		"fi": "lehti",
-		"fr": "la feuille",
+		"en": "leaf (of a plant)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Puusta putoaa {lehti}.",
-				"fr": "Une feuille tombe de l'arbre.",
+				"en": "A leaf is falling from the tree.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Syksyllä {lehdet} ovat keltaisia.",
-				"fr": "En automne, les feuilles sont jaunes.",
+				"en": "In autumn the leaves are yellow.",
 				"form": "pl nom"
 			}
 		]
@@ -311,24 +311,24 @@
 		"id": "jarvi",
 		"kind": "word",
 		"fi": "järvi",
-		"fr": "le lac",
+		"en": "lake",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Järvi} on syvä.",
-				"fr": "Le lac est profond.",
+				"en": "The lake is deep.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Uin {järvessä}.",
-				"fr": "Je nage dans le lac.",
+				"en": "I swim in the lake.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "Mökki on {järven} rannalla.",
-				"fr": "Le chalet est au bord du lac.",
+				"en": "The cottage is on the shore of the lake.",
 				"form": "sg gen"
 			}
 		]
@@ -337,24 +337,24 @@
 		"id": "meri",
 		"kind": "word",
 		"fi": "meri",
-		"fr": "la mer",
+		"en": "sea",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Meri} on tänään tyyni.",
-				"fr": "La mer est calme aujourd'hui.",
+				"en": "The sea is calm today.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Rakastan {merta}.",
-				"fr": "J'adore la mer.",
+				"en": "I love the sea.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Laiva on {merellä}.",
-				"fr": "Le navire est en mer.",
+				"en": "The ship is at sea.",
 				"form": "sg ade"
 			}
 		]
@@ -363,18 +363,18 @@
 		"id": "joki",
 		"kind": "word",
 		"fi": "joki",
-		"fr": "la rivière",
+		"en": "river",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Joki} virtaa kaupungin läpi.",
-				"fr": "La rivière traverse la ville.",
+				"en": "The river flows through the town.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Uimme {joessa}.",
-				"fr": "Nous nageons dans la rivière.",
+				"en": "We swim in the river.",
 				"form": "sg ine"
 			}
 		]
@@ -383,18 +383,18 @@
 		"id": "saari",
 		"kind": "word",
 		"fi": "saari",
-		"fr": "l'île",
+		"en": "island",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tuo {saari} on pieni.",
-				"fr": "Cette île est petite.",
+				"en": "That island is small.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Järvessä on kolme {saarta}.",
-				"fr": "Il y a trois îles dans le lac.",
+				"en": "There are three islands in the lake.",
 				"form": "sg par"
 			}
 		]
@@ -403,18 +403,18 @@
 		"id": "luonto",
 		"kind": "word",
 		"fi": "luonto",
-		"fr": "la nature",
+		"en": "nature",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Suomen {luonto} on kaunis.",
-				"fr": "La nature finlandaise est belle.",
+				"en": "Finnish nature is beautiful.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidämme huolta {luonnosta}.",
-				"fr": "Nous prenons soin de la nature.",
+				"en": "We take care of nature.",
 				"form": "sg ela"
 			}
 		]
@@ -423,24 +423,24 @@
 		"id": "elain",
 		"kind": "word",
 		"fi": "eläin",
-		"fr": "l'animal",
+		"en": "animal",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mikä {eläin} tuo on?",
-				"fr": "Quel est cet animal ?",
+				"en": "What animal is that?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidätkö {eläimistä}?",
-				"fr": "Aimes-tu les animaux ?",
+				"en": "Do you like animals?",
 				"form": "pl ela"
 			},
 			{
 				"id": "s3",
 				"fi": "Metsässä asuu monta {eläintä}.",
-				"fr": "Beaucoup d'animaux vivent dans la forêt.",
+				"en": "Many animals live in the forest.",
 				"form": "sg par"
 			}
 		]
@@ -449,24 +449,24 @@
 		"id": "koira",
 		"kind": "word",
 		"fi": "koira",
-		"fr": "le chien",
+		"en": "dog",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Koira} haukkuu pihalla.",
-				"fr": "Le chien aboie dans la cour.",
+				"en": "The dog is barking in the yard.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pelkään tuota {koiraa}.",
-				"fr": "J'ai peur de ce chien-là.",
+				"en": "I'm afraid of that dog.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Vien {koiran} ulos.",
-				"fr": "Je sors le chien.",
+				"en": "I'll take the dog out.",
 				"form": "sg gen"
 			}
 		]
@@ -475,24 +475,24 @@
 		"id": "kissa",
 		"kind": "word",
 		"fi": "kissa",
-		"fr": "le chat",
+		"en": "cat",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kissa} nukkuu sohvalla.",
-				"fr": "Le chat dort sur le canapé.",
+				"en": "The cat is sleeping on the sofa.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Meillä on kaksi {kissaa}.",
-				"fr": "Nous avons deux chats.",
+				"en": "We have two cats.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Annan {kissalle} ruokaa.",
-				"fr": "Je donne à manger au chat.",
+				"en": "I give the cat some food.",
 				"form": "sg all"
 			}
 		]
@@ -501,18 +501,18 @@
 		"id": "lintu",
 		"kind": "word",
 		"fi": "lintu",
-		"fr": "l'oiseau",
+		"en": "bird",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Lintu} laulaa puussa.",
-				"fr": "L'oiseau chante dans l'arbre.",
+				"en": "A bird is singing in the tree.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Näen ikkunasta {linnun}.",
-				"fr": "Je vois un oiseau par la fenêtre.",
+				"en": "I can see a bird through the window.",
 				"form": "sg gen"
 			}
 		]
@@ -521,18 +521,18 @@
 		"id": "hevonen",
 		"kind": "word",
 		"fi": "hevonen",
-		"fr": "le cheval",
+		"en": "horse",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Hevonen} juoksee pellolla.",
-				"fr": "Le cheval court dans le champ.",
+				"en": "The horse is running in the field.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Liisa ratsastaa ruskealla {hevosella}.",
-				"fr": "Liisa monte un cheval brun.",
+				"en": "Liisa is riding a brown horse.",
 				"form": "sg ade"
 			}
 		]
@@ -541,18 +541,18 @@
 		"id": "karhu",
 		"kind": "word",
 		"fi": "karhu",
-		"fr": "l'ours",
+		"en": "bear",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Karhu} nukkuu koko talven.",
-				"fr": "L'ours dort tout l'hiver.",
+				"en": "The bear sleeps all winter.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pelkään {karhua}.",
-				"fr": "J'ai peur de l'ours.",
+				"en": "I'm afraid of the bear.",
 				"form": "sg par"
 			}
 		]
@@ -561,24 +561,24 @@
 		"id": "tuli",
 		"kind": "word",
 		"fi": "tuli",
-		"fr": "le feu",
+		"en": "fire (flames)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Tuli} on kuuma.",
-				"fr": "Le feu est chaud.",
+				"en": "Fire is hot.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Sytytän {tulen}.",
-				"fr": "J'allume le feu.",
+				"en": "I'll light the fire.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Älä leiki {tulella}!",
-				"fr": "Ne joue pas avec le feu !",
+				"en": "Don't play with fire!",
 				"form": "sg ade"
 			}
 		]
@@ -587,18 +587,18 @@
 		"id": "ilma",
 		"kind": "word",
 		"fi": "ilma",
-		"fr": "l'air",
+		"en": "air",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Ilma} on täällä raikasta.",
-				"fr": "L'air est frais ici.",
+				"en": "The air is fresh here.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Heitän pallon {ilmaan}.",
-				"fr": "Je lance le ballon en l'air.",
+				"en": "I throw the ball into the air.",
 				"form": "sg ill"
 			}
 		]
@@ -607,24 +607,24 @@
 		"id": "maailma",
 		"kind": "word",
 		"fi": "maailma",
-		"fr": "le monde",
+		"en": "world",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Maailma} on suuri.",
-				"fr": "Le monde est grand.",
+				"en": "The world is big.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Haluan matkustaa {maailman} ympäri.",
-				"fr": "Je veux faire le tour du monde.",
+				"en": "I want to travel around the world.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Koko {maailma} tuntee hänet.",
-				"fr": "Le monde entier le connaît.",
+				"en": "The whole world knows him.",
 				"form": "sg nom"
 			}
 		]

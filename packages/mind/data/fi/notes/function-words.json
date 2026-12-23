@@ -3,24 +3,24 @@
 		"id": "sina",
 		"kind": "word",
 		"fi": "sinä",
-		"fr": "tu, toi",
+		"en": "you (singular)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Sinä} puhut hyvin suomea.",
-				"fr": "Tu parles bien finnois.",
+				"en": "You (singular) speak Finnish well.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Rakastan {sinua} todella paljon.",
-				"fr": "Je t'aime vraiment beaucoup.",
+				"en": "I really love you (singular) very much.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Onko {sinulla} jo nälkä?",
-				"fr": "Est-ce que tu as déjà faim ?",
+				"en": "Are you (singular) hungry already?",
 				"form": "sg ade"
 			}
 		]
@@ -29,24 +29,24 @@
 		"id": "han",
 		"kind": "word",
 		"fi": "hän",
-		"fr": "il, elle (une personne)",
+		"en": "he, she",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Hän} asuu Turussa.",
-				"fr": "Elle habite à Turku.",
+				"en": "She lives in Turku.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Soitan {hänelle} illalla.",
-				"fr": "Je lui téléphone ce soir.",
+				"en": "I'll phone him this evening.",
 				"form": "sg all"
 			},
 			{
 				"id": "s3",
 				"fi": "En tunne {häntä} hyvin.",
-				"fr": "Je ne le connais pas bien.",
+				"en": "I don't know him well.",
 				"form": "sg par"
 			}
 		]
@@ -55,24 +55,24 @@
 		"id": "me",
 		"kind": "word",
 		"fi": "me",
-		"fr": "nous",
+		"en": "we",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Me} asumme nyt Turussa.",
-				"fr": "Nous habitons maintenant à Turku.",
+				"en": "We live in Turku now.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Meillä} on kaksi lasta.",
-				"fr": "Nous avons deux enfants.",
+				"en": "We have two children.",
 				"form": "pl ade"
 			},
 			{
 				"id": "s3",
 				"fi": "Tule {meille} huomenna!",
-				"fr": "Viens chez nous demain !",
+				"en": "Come to our place tomorrow!",
 				"form": "pl all"
 			}
 		]
@@ -81,24 +81,24 @@
 		"id": "te",
 		"kind": "word",
 		"fi": "te",
-		"fr": "vous",
+		"en": "you (plural)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Oletteko {te} suomalaisia?",
-				"fr": "Est-ce que vous êtes finlandais, vous ?",
+				"en": "Are you (plural) Finnish?",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Onko {teillä} koira?",
-				"fr": "Est-ce que vous avez un chien ?",
+				"en": "Do you (plural) have a dog?",
 				"form": "pl ade"
 			},
 			{
 				"id": "s3",
 				"fi": "Odotan {teitä} asemalla.",
-				"fr": "Je vous attends à la gare.",
+				"en": "I'm waiting for you (plural) at the station.",
 				"form": "pl par"
 			}
 		]
@@ -107,24 +107,24 @@
 		"id": "he",
 		"kind": "word",
 		"fi": "he",
-		"fr": "ils, elles (des personnes)",
+		"en": "they (people)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{He} ovat vielä töissä.",
-				"fr": "Ils sont encore au travail.",
+				"en": "They are still at work.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Heillä} on iso talo.",
-				"fr": "Ils ont une grande maison.",
+				"en": "They have a big house.",
 				"form": "pl ade"
 			},
 			{
 				"id": "s3",
 				"fi": "{Heidän} poikansa on lääkäri.",
-				"fr": "Leur fils est médecin.",
+				"en": "Their son is a doctor.",
 				"form": "pl gen"
 			}
 		]
@@ -133,24 +133,24 @@
 		"id": "se",
 		"kind": "word",
 		"fi": "se",
-		"fr": "ça, il (une chose)",
+		"en": "it",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Se} maksaa liian paljon.",
-				"fr": "Ça coûte trop cher.",
+				"en": "It costs too much.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pidän {siitä} todella paljon.",
-				"fr": "J'aime vraiment beaucoup ça.",
+				"en": "I really like it a lot.",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "En tarvitse {sitä} enää.",
-				"fr": "Je n'ai plus besoin de ça.",
+				"en": "I don't need it any more.",
 				"form": "sg par"
 			}
 		]
@@ -159,24 +159,24 @@
 		"id": "tuo",
 		"kind": "word",
 		"fi": "tuo",
-		"fr": "ce (là-bas, qu'on montre)",
+		"en": "that (over there)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Tuo} talo on vanha.",
-				"fr": "Cette maison là-bas est vieille.",
+				"en": "That house over there is old.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kuka {tuo} nainen on?",
-				"fr": "Qui est cette femme là-bas ?",
+				"en": "Who is that woman over there?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Ostan {tuon} punaisen takin.",
-				"fr": "J'achète ce manteau rouge là-bas.",
+				"en": "I'll buy that red coat over there.",
 				"form": "sg gen"
 			}
 		]
@@ -185,24 +185,24 @@
 		"id": "nama",
 		"kind": "word",
 		"fi": "nämä",
-		"fr": "ceux-ci",
+		"en": "these",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Nämä} ovat minun avaimeni.",
-				"fr": "Celles-ci, ce sont mes clés.",
+				"en": "These are my keys.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Nämä} kengät ovat uudet.",
-				"fr": "Ces chaussures-ci sont neuves.",
+				"en": "These shoes are new.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Pidän {näistä} kukista.",
-				"fr": "J'aime ces fleurs-ci.",
+				"en": "I like these flowers.",
 				"form": "pl ela"
 			}
 		]
@@ -211,24 +211,24 @@
 		"id": "mika",
 		"kind": "word",
 		"fi": "mikä",
-		"fr": "quoi, quel",
+		"en": "what, which",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Mikä} tämän kadun nimi on?",
-				"fr": "Quel est le nom de cette rue ?",
+				"en": "What is the name of this street?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Mitä} sinä teet täällä?",
-				"fr": "Qu'est-ce que tu fais ici ?",
+				"en": "What are you doing here?",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "{Minkä} värinen auto on?",
-				"fr": "De quelle couleur est la voiture ?",
+				"en": "What colour is the car?",
 				"form": "sg gen"
 			}
 		]
@@ -237,24 +237,24 @@
 		"id": "kuka",
 		"kind": "word",
 		"fi": "kuka",
-		"fr": "qui",
+		"en": "who",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kuka} soitti sinulle?",
-				"fr": "Qui t'a téléphoné ?",
+				"en": "Who phoned you?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kenen} laukku tämä on?",
-				"fr": "À qui est ce sac ?",
+				"en": "Whose bag is this?",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "{Ketä} sinä odotat?",
-				"fr": "Qui est-ce que tu attends ?",
+				"en": "Who are you waiting for?",
 				"form": "sg par"
 			}
 		]
@@ -263,26 +263,26 @@
 		"id": "mihin",
 		"kind": "word",
 		"fi": "mihin",
-		"fr": "où (vers quel endroit)",
+		"en": "where to",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Mihin} sinä menet?",
-				"fr": "Où vas-tu ?",
+				"en": "Where are you going?",
 				"lemma": "mikä",
 				"form": "sg ill"
 			},
 			{
 				"id": "s2",
 				"fi": "{Mihin} laitoit minun avaimeni?",
-				"fr": "Où as-tu mis mes clés ?",
+				"en": "Where did you put my keys?",
 				"lemma": "mikä",
 				"form": "sg ill"
 			},
 			{
 				"id": "s3",
 				"fi": "{Mihin} tämä juna menee?",
-				"fr": "Où va ce train ?",
+				"en": "Where is this train going?",
 				"lemma": "mikä",
 				"form": "sg ill"
 			}
@@ -292,26 +292,26 @@
 		"id": "mista",
 		"kind": "word",
 		"fi": "mistä",
-		"fr": "d'où",
+		"en": "where from",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Mistä} sinä olet kotoisin?",
-				"fr": "D'où viens-tu ?",
+				"en": "Where are you from?",
 				"lemma": "mikä",
 				"form": "sg ela"
 			},
 			{
 				"id": "s2",
 				"fi": "{Mistä} tiedät sen?",
-				"fr": "D'où le sais-tu ?",
+				"en": "Where do you know that from?",
 				"lemma": "mikä",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "{Mistä} tämä bussi tulee?",
-				"fr": "D'où vient ce bus ?",
+				"en": "Where does this bus come from?",
 				"lemma": "mikä",
 				"form": "sg ela"
 			}
@@ -321,24 +321,24 @@
 		"id": "milloin",
 		"kind": "word",
 		"fi": "milloin",
-		"fr": "quand (question)",
+		"en": "when (question)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Milloin} juna lähtee?",
-				"fr": "Quand part le train ?",
+				"en": "When does the train leave?",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Milloin} tulet kotiin?",
-				"fr": "Quand est-ce que tu rentres à la maison ?",
+				"en": "When are you coming home?",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Milloin} teillä on koe?",
-				"fr": "Quand avez-vous un examen ?",
+				"en": "When do you have an exam?",
 				"form": "inv"
 			}
 		]
@@ -347,26 +347,26 @@
 		"id": "miksi",
 		"kind": "word",
 		"fi": "miksi",
-		"fr": "pourquoi",
+		"en": "why",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Miksi} sinä itket?",
-				"fr": "Pourquoi pleures-tu ?",
+				"en": "Why are you crying?",
 				"lemma": "mikä",
 				"form": "sg tra"
 			},
 			{
 				"id": "s2",
 				"fi": "{Miksi} et syö mitään?",
-				"fr": "Pourquoi ne manges-tu rien ?",
+				"en": "Why aren't you eating anything?",
 				"lemma": "mikä",
 				"form": "sg tra"
 			},
 			{
 				"id": "s3",
 				"fi": "{Miksi} kauppa on kiinni?",
-				"fr": "Pourquoi le magasin est-il fermé ?",
+				"en": "Why is the shop closed?",
 				"lemma": "mikä",
 				"form": "sg tra"
 			}
@@ -376,24 +376,24 @@
 		"id": "miten",
 		"kind": "word",
 		"fi": "miten",
-		"fr": "comment",
+		"en": "how",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Miten} menee?",
-				"fr": "Comment ça va ?",
+				"en": "How's it going?",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Miten} tämä sana kirjoitetaan?",
-				"fr": "Comment s'écrit ce mot ?",
+				"en": "How is this word spelt?",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Miten} matka meni?",
-				"fr": "Comment s'est passé le voyage ?",
+				"en": "How did the journey go?",
 				"form": "inv"
 			}
 		]
@@ -402,24 +402,24 @@
 		"id": "paljonko",
 		"kind": "word",
 		"fi": "paljonko",
-		"fr": "combien",
+		"en": "how much",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Paljonko} rahaa sinulla on?",
-				"fr": "Combien d'argent as-tu ?",
+				"en": "How much money do you have?",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Paljonko} maitoa tarvitset?",
-				"fr": "Combien de lait te faut-il ?",
+				"en": "How much milk do you need?",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Paljonko} kahvia sinä juot?",
-				"fr": "Combien de café bois-tu ?",
+				"en": "How much coffee do you drink?",
 				"form": "inv"
 			}
 		]
@@ -428,18 +428,18 @@
 		"id": "millainen",
 		"kind": "word",
 		"fi": "millainen",
-		"fr": "quel genre de",
+		"en": "what kind of",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Millainen} sää siellä on?",
-				"fr": "Quel temps fait-il là-bas ?",
+				"en": "What is the weather like there?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Millainen} uusi opettaja on?",
-				"fr": "Quel genre de personne est le nouveau professeur ?",
+				"en": "What is the new teacher like?",
 				"form": "sg nom"
 			}
 		]
@@ -448,18 +448,18 @@
 		"id": "kumpi",
 		"kind": "word",
 		"fi": "kumpi",
-		"fr": "lequel (des deux)",
+		"en": "which (of two)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kumpi} on parempi, tee vai kahvi?",
-				"fr": "Lequel des deux est le meilleur, le thé ou le café ?",
+				"en": "Which is better, tea or coffee?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kumman} otat, punaisen vai sinisen?",
-				"fr": "Lequel des deux prends-tu, le rouge ou le bleu ?",
+				"en": "Which one will you take, the red one or the blue one?",
 				"form": "sg gen"
 			}
 		]
@@ -468,24 +468,24 @@
 		"id": "joku",
 		"kind": "word",
 		"fi": "joku",
-		"fr": "quelqu'un",
+		"en": "someone",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Joku} koputtaa oveen.",
-				"fr": "Quelqu'un frappe à la porte.",
+				"en": "Someone is knocking on the door.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä on {jonkun} laukku.",
-				"fr": "C'est le sac de quelqu'un.",
+				"en": "This is someone's bag.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Odotatko {jotakuta}?",
-				"fr": "Est-ce que tu attends quelqu'un ?",
+				"en": "Are you waiting for someone?",
 				"form": "sg par"
 			}
 		]
@@ -494,24 +494,24 @@
 		"id": "jokin",
 		"kind": "word",
 		"fi": "jokin",
-		"fr": "quelque chose",
+		"en": "something",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Jokin} herätti minut yöllä.",
-				"fr": "Quelque chose m'a réveillé dans la nuit.",
+				"en": "Something woke me in the night.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "{Jokin} häiritsee minua.",
-				"fr": "Quelque chose me dérange.",
+				"en": "Something is bothering me.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "{Jokin} pelotti koiraa.",
-				"fr": "Quelque chose faisait peur au chien.",
+				"en": "Something scared the dog.",
 				"form": "sg nom"
 			}
 		]
@@ -520,24 +520,24 @@
 		"id": "kaikki",
 		"kind": "word",
 		"fi": "kaikki",
-		"fr": "tout",
+		"en": "everything, all",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kaikki} on hyvin.",
-				"fr": "Tout va bien.",
+				"en": "Everything is fine.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Koira söi {kaiken}.",
-				"fr": "Le chien a tout mangé.",
+				"en": "The dog ate everything.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Kiitos {kaikesta}!",
-				"fr": "Merci pour tout !",
+				"en": "Thank you for everything!",
 				"form": "sg ela"
 			}
 		]
@@ -546,24 +546,24 @@
 		"id": "joka",
 		"kind": "word",
 		"fi": "joka",
-		"fr": "chaque",
+		"en": "every (never changes form)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Käyn kaupassa {joka} päivä.",
-				"fr": "Je vais au magasin chaque jour.",
+				"en": "I go to the shop every day.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Juoksen puistossa {joka} aamu.",
-				"fr": "Je cours au parc chaque matin.",
+				"en": "I run in the park every morning.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "{Joka} lapsi saa lahjan.",
-				"fr": "Chaque enfant reçoit un cadeau.",
+				"en": "Every child gets a present.",
 				"form": "sg nom"
 			}
 		]
@@ -572,24 +572,24 @@
 		"id": "sama",
 		"kind": "word",
 		"fi": "sama",
-		"fr": "même (identique)",
+		"en": "same",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Meillä on {sama} opettaja.",
-				"fr": "Nous avons le même professeur.",
+				"en": "We have the same teacher.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Asumme {samassa} talossa.",
-				"fr": "Nous habitons dans la même maison.",
+				"en": "We live in the same house.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "Ostin {saman} kirjan.",
-				"fr": "J'ai acheté le même livre.",
+				"en": "I bought the same book.",
 				"form": "sg gen"
 			}
 		]
@@ -598,24 +598,24 @@
 		"id": "oma",
 		"kind": "word",
 		"fi": "oma",
-		"fr": "propre (à soi)",
+		"en": "own",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on {oma} huone.",
-				"fr": "J'ai ma propre chambre.",
+				"en": "I have my own room.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Haluan {oman} koiran.",
-				"fr": "Je veux mon propre chien.",
+				"en": "I want my own dog.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Hän asuu {omassa} asunnossaan.",
-				"fr": "Elle habite dans son propre appartement.",
+				"en": "She lives in her own flat.",
 				"form": "sg ine"
 			}
 		]
@@ -624,18 +624,18 @@
 		"id": "itse",
 		"kind": "word",
 		"fi": "itse",
-		"fr": "soi-même",
+		"en": "self (myself, himself)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Teen ruoan {itse}.",
-				"fr": "Je prépare le repas moi-même.",
+				"en": "I'll make the food myself.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pekka korjasi pyörän {itse}.",
-				"fr": "Pekka a réparé le vélo lui-même.",
+				"en": "Pekka repaired the bike himself.",
 				"form": "sg nom"
 			}
 		]
@@ -644,24 +644,24 @@
 		"id": "tai",
 		"kind": "word",
 		"fi": "tai",
-		"fr": "ou (dans une affirmation)",
+		"en": "or (in a statement)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Juon aamulla teetä {tai} kahvia.",
-				"fr": "Le matin, je bois du thé ou du café.",
+				"en": "In the morning I drink tea or coffee.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Voit tulla tänään {tai} huomenna.",
-				"fr": "Tu peux venir aujourd'hui ou demain.",
+				"en": "You can come today or tomorrow.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Syön illalla keittoa {tai} salaattia.",
-				"fr": "Le soir, je mange de la soupe ou de la salade.",
+				"en": "In the evening I eat soup or salad.",
 				"form": "inv"
 			}
 		]
@@ -670,24 +670,24 @@
 		"id": "mutta",
 		"kind": "word",
 		"fi": "mutta",
-		"fr": "mais",
+		"en": "but",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olen väsynyt, {mutta} onnellinen.",
-				"fr": "Je suis fatigué, mais heureux.",
+				"en": "I'm tired, but happy.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Asunto on pieni {mutta} kaunis.",
-				"fr": "L'appartement est petit mais beau.",
+				"en": "The flat is small but beautiful.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Haluan tulla, {mutta} en voi.",
-				"fr": "Je veux venir, mais je ne peux pas.",
+				"en": "I want to come, but I can't.",
 				"form": "inv"
 			}
 		]
@@ -696,24 +696,24 @@
 		"id": "jos",
 		"kind": "word",
 		"fi": "jos",
-		"fr": "si (condition)",
+		"en": "if",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Jos} sataa, jään kotiin.",
-				"fr": "S'il pleut, je reste à la maison.",
+				"en": "If it rains, I'll stay at home.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Soita, {jos} tarvitset apua.",
-				"fr": "Appelle si tu as besoin d'aide.",
+				"en": "Call if you need help.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Jos} haluat, voimme kävellä.",
-				"fr": "Si tu veux, nous pouvons marcher.",
+				"en": "If you like, we can walk.",
 				"form": "inv"
 			}
 		]
@@ -722,24 +722,24 @@
 		"id": "koska",
 		"kind": "word",
 		"fi": "koska",
-		"fr": "parce que",
+		"en": "because",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Jään kotiin, {koska} olen sairas.",
-				"fr": "Je reste à la maison parce que je suis malade.",
+				"en": "I'm staying at home because I'm ill.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Syön, {koska} minulla on nälkä.",
-				"fr": "Je mange parce que j'ai faim.",
+				"en": "I'm eating because I'm hungry.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "En osta autoa, {koska} olen köyhä.",
-				"fr": "Je n'achète pas de voiture parce que je suis pauvre.",
+				"en": "I'm not buying a car because I'm poor.",
 				"form": "inv"
 			}
 		]
@@ -748,24 +748,24 @@
 		"id": "etta",
 		"kind": "word",
 		"fi": "että",
-		"fr": "que (après un verbe)",
+		"en": "that (after a verb)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tiedän, {että} olet kiireinen.",
-				"fr": "Je sais que tu es occupé.",
+				"en": "I know that you're busy.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Luulen, {että} hän nukkuu.",
-				"fr": "Je crois qu'il dort.",
+				"en": "I think that he's asleep.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Toivon, {että} sää on hyvä.",
-				"fr": "J'espère que le temps est beau.",
+				"en": "I hope that the weather is good.",
 				"form": "inv"
 			}
 		]
@@ -774,24 +774,24 @@
 		"id": "kun",
 		"kind": "word",
 		"fi": "kun",
-		"fr": "quand (au moment où)",
+		"en": "when (at the time that)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Soitan, {kun} olen kotona.",
-				"fr": "J'appellerai quand je serai à la maison.",
+				"en": "I'll call when I'm at home.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kun} heräsin, satoi lunta.",
-				"fr": "Quand je me suis réveillé, il neigeait.",
+				"en": "When I woke up, it was snowing.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Anna laulaa, {kun} hän siivoaa.",
-				"fr": "Anna chante quand elle fait le ménage.",
+				"en": "Anna sings when she cleans.",
 				"form": "inv"
 			}
 		]
@@ -800,24 +800,24 @@
 		"id": "kuin",
 		"kind": "word",
 		"fi": "kuin",
-		"fr": "que (dans une comparaison)",
+		"en": "than, as (in comparisons)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olet pidempi {kuin} minä.",
-				"fr": "Tu es plus grand que moi.",
+				"en": "You are taller than me.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Juna on nopeampi {kuin} bussi.",
-				"fr": "Le train est plus rapide que le bus.",
+				"en": "The train is faster than the bus.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Liisa on yhtä vanha {kuin} minä.",
-				"fr": "Liisa est aussi âgée que moi.",
+				"en": "Liisa is as old as me.",
 				"form": "inv"
 			}
 		]
@@ -826,24 +826,24 @@
 		"id": "kylla",
 		"kind": "word",
 		"fi": "kyllä",
-		"fr": "oui",
+		"en": "yes",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kyllä}, haluan kahvia.",
-				"fr": "Oui, je veux du café.",
+				"en": "Yes, I want coffee.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kyllä}, olen jo valmis.",
-				"fr": "Oui, je suis déjà prêt.",
+				"en": "Yes, I'm ready already.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Kyllä}, tulen mielelläni.",
-				"fr": "Oui, je viens avec plaisir.",
+				"en": "Yes, I'll be happy to come.",
 				"form": "inv"
 			}
 		]
@@ -852,24 +852,24 @@
 		"id": "kiitos",
 		"kind": "word",
 		"fi": "kiitos",
-		"fr": "merci",
+		"en": "thank you, thanks",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kiitos} avusta!",
-				"fr": "Merci pour l'aide !",
+				"en": "Thanks for the help!",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Ei {kiitos}, olen täynnä.",
-				"fr": "Non merci, je n'ai plus faim.",
+				"en": "No thank you, I'm full.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "{Kiitos}, hyvää kuuluu.",
-				"fr": "Merci, ça va bien.",
+				"en": "Thank you, I'm fine.",
 				"form": "sg nom"
 			}
 		]
@@ -878,24 +878,24 @@
 		"id": "anteeksi",
 		"kind": "word",
 		"fi": "anteeksi",
-		"fr": "pardon",
+		"en": "sorry, excuse me",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Anteeksi}, missä asema on?",
-				"fr": "Pardon, où est la gare ?",
+				"en": "Excuse me, where is the station?",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Anteeksi}, olen myöhässä.",
-				"fr": "Pardon, je suis en retard.",
+				"en": "Sorry, I'm late.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Anteeksi}, oletko sinä Mikko?",
-				"fr": "Pardon, est-ce que tu es Mikko ?",
+				"en": "Excuse me, are you Mikko?",
 				"form": "inv"
 			}
 		]
@@ -904,24 +904,24 @@
 		"id": "hei",
 		"kind": "word",
 		"fi": "hei",
-		"fr": "salut",
+		"en": "hi, hello",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Hei}, mitä kuuluu?",
-				"fr": "Salut, comment ça va ?",
+				"en": "Hi, how are you?",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Hei}, minä olen Mikko.",
-				"fr": "Salut, moi c'est Mikko.",
+				"en": "Hi, I'm Mikko.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Hei} Anna, kiva nähdä!",
-				"fr": "Salut Anna, ça fait plaisir de te voir !",
+				"en": "Hi Anna, nice to see you!",
 				"form": "inv"
 			}
 		]
@@ -930,24 +930,24 @@
 		"id": "nakemiin",
 		"kind": "word",
 		"fi": "näkemiin",
-		"fr": "au revoir (formel)",
+		"en": "goodbye (formal)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Näkemiin} ja hyvää viikonloppua!",
-				"fr": "Au revoir et bon week-end !",
+				"en": "Goodbye and have a nice weekend!",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Näkemiin}, herra Virtanen!",
-				"fr": "Au revoir, monsieur Virtanen !",
+				"en": "Goodbye, Mr Virtanen!",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Kiitos käynnistä ja {näkemiin}!",
-				"fr": "Merci de votre visite et au revoir !",
+				"en": "Thank you for the visit and goodbye!",
 				"form": "inv"
 			}
 		]
@@ -956,24 +956,24 @@
 		"id": "myos",
 		"kind": "word",
 		"fi": "myös",
-		"fr": "aussi",
+		"en": "also, too",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Myös} minä asun Helsingissä.",
-				"fr": "Moi aussi, j'habite à Helsinki.",
+				"en": "I also live in Helsinki.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Otan {myös} salaatin.",
-				"fr": "Je prends aussi une salade.",
+				"en": "I'll have a salad too.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Liisa puhuu {myös} ranskaa.",
-				"fr": "Liisa parle aussi français.",
+				"en": "Liisa also speaks French.",
 				"form": "inv"
 			}
 		]
@@ -982,24 +982,24 @@
 		"id": "vain",
 		"kind": "word",
 		"fi": "vain",
-		"fr": "seulement",
+		"en": "only",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on {vain} viisi euroa.",
-				"fr": "J'ai seulement cinq euros.",
+				"en": "I only have five euros.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Juon {vain} vettä.",
-				"fr": "Je bois seulement de l'eau.",
+				"en": "I only drink water.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Olen Turussa {vain} päivän.",
-				"fr": "Je suis à Turku seulement pour une journée.",
+				"en": "I'm only in Turku for a day.",
 				"form": "inv"
 			}
 		]
@@ -1008,24 +1008,24 @@
 		"id": "ehka",
 		"kind": "word",
 		"fi": "ehkä",
-		"fr": "peut-être",
+		"en": "maybe, perhaps",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Ehkä} huomenna sataa.",
-				"fr": "Peut-être qu'il pleuvra demain.",
+				"en": "Maybe it will rain tomorrow.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän on {ehkä} sairas.",
-				"fr": "Il est peut-être malade.",
+				"en": "He is perhaps ill.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "{Ehkä} tulen myöhemmin.",
-				"fr": "Je viendrai peut-être plus tard.",
+				"en": "Maybe I'll come later.",
 				"form": "inv"
 			}
 		]
@@ -1034,24 +1034,24 @@
 		"id": "sitten",
 		"kind": "word",
 		"fi": "sitten",
-		"fr": "ensuite, puis",
+		"en": "then (next)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Ensin syön, {sitten} lähden.",
-				"fr": "D'abord je mange, ensuite je pars.",
+				"en": "First I eat, then I leave.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Käyn suihkussa ja {sitten} nukun.",
-				"fr": "Je prends une douche et puis je dors.",
+				"en": "I take a shower and then I sleep.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Mene suoraan, {sitten} vasemmalle.",
-				"fr": "Va tout droit, puis à gauche.",
+				"en": "Go straight on, then left.",
 				"form": "inv"
 			}
 		]
@@ -1060,24 +1060,24 @@
 		"id": "jo",
 		"kind": "word",
 		"fi": "jo",
-		"fr": "déjà",
+		"en": "already",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olen {jo} kotona.",
-				"fr": "Je suis déjà à la maison.",
+				"en": "I'm already at home.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Söitkö {jo} aamiaista?",
-				"fr": "As-tu déjà pris ton petit-déjeuner ?",
+				"en": "Have you already had breakfast?",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Kello on {jo} kymmenen.",
-				"fr": "Il est déjà dix heures.",
+				"en": "It's already ten o'clock.",
 				"form": "inv"
 			}
 		]
@@ -1086,24 +1086,24 @@
 		"id": "viela",
 		"kind": "word",
 		"fi": "vielä",
-		"fr": "encore (toujours en cours)",
+		"en": "still, yet",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Lapsi nukkuu {vielä}.",
-				"fr": "L'enfant dort encore.",
+				"en": "The child is still asleep.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "En ole {vielä} valmis.",
-				"fr": "Je ne suis pas encore prêt.",
+				"en": "I'm not ready yet.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Sataako {vielä} lunta?",
-				"fr": "Est-ce qu'il neige encore ?",
+				"en": "Is it still snowing?",
 				"form": "inv"
 			}
 		]
@@ -1112,24 +1112,24 @@
 		"id": "taas",
 		"kind": "word",
 		"fi": "taas",
-		"fr": "de nouveau",
+		"en": "again",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tänään sataa {taas}.",
-				"fr": "Aujourd'hui, il pleut de nouveau.",
+				"en": "It's raining again today.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Olet {taas} myöhässä.",
-				"fr": "Tu es de nouveau en retard.",
+				"en": "You're late again.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Pekka on {taas} sairas.",
-				"fr": "Pekka est de nouveau malade.",
+				"en": "Pekka is ill again.",
 				"form": "inv"
 			}
 		]
@@ -1138,24 +1138,24 @@
 		"id": "aina",
 		"kind": "word",
 		"fi": "aina",
-		"fr": "toujours",
+		"en": "always",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pekka tulee {aina} myöhässä.",
-				"fr": "Pekka arrive toujours en retard.",
+				"en": "Pekka always arrives late.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Juon {aina} aamulla kahvia.",
-				"fr": "Je bois toujours du café le matin.",
+				"en": "I always drink coffee in the morning.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Anna on {aina} iloinen.",
-				"fr": "Anna est toujours joyeuse.",
+				"en": "Anna is always cheerful.",
 				"form": "inv"
 			}
 		]
@@ -1164,24 +1164,24 @@
 		"id": "usein",
 		"kind": "word",
 		"fi": "usein",
-		"fr": "souvent",
+		"en": "often",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Käyn {usein} kirjastossa.",
-				"fr": "Je vais souvent à la bibliothèque.",
+				"en": "I often go to the library.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Syömme {usein} kalaa.",
-				"fr": "Nous mangeons souvent du poisson.",
+				"en": "We often eat fish.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Sataako täällä {usein}?",
-				"fr": "Est-ce qu'il pleut souvent ici ?",
+				"en": "Does it often rain here?",
 				"form": "inv"
 			}
 		]
@@ -1190,24 +1190,24 @@
 		"id": "joskus",
 		"kind": "word",
 		"fi": "joskus",
-		"fr": "parfois",
+		"en": "sometimes",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Joskus} kävelen töihin.",
-				"fr": "Parfois, je vais au travail à pied.",
+				"en": "Sometimes I walk to work.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Olen {joskus} surullinen.",
-				"fr": "Je suis parfois triste.",
+				"en": "I'm sometimes sad.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Käymme {joskus} elokuvissa.",
-				"fr": "Nous allons parfois au cinéma.",
+				"en": "We sometimes go to the cinema.",
 				"form": "inv"
 			}
 		]
@@ -1216,18 +1216,18 @@
 		"id": "harvoin",
 		"kind": "word",
 		"fi": "harvoin",
-		"fr": "rarement",
+		"en": "rarely, seldom",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Katson {harvoin} televisiota.",
-				"fr": "Je regarde rarement la télévision.",
+				"en": "I rarely watch television.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän käy {harvoin} saunassa.",
-				"fr": "Elle va rarement au sauna.",
+				"en": "She rarely goes to the sauna.",
 				"form": "inv"
 			}
 		]
@@ -1236,24 +1236,24 @@
 		"id": "pian",
 		"kind": "word",
 		"fi": "pian",
-		"fr": "bientôt",
+		"en": "soon",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Juna tulee {pian}.",
-				"fr": "Le train arrive bientôt.",
+				"en": "The train is coming soon.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Nähdään {pian}!",
-				"fr": "À bientôt !",
+				"en": "See you soon!",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Ruoka on {pian} valmis.",
-				"fr": "Le repas sera bientôt prêt.",
+				"en": "The food will soon be ready.",
 				"form": "inv"
 			}
 		]
@@ -1262,24 +1262,24 @@
 		"id": "heti",
 		"kind": "word",
 		"fi": "heti",
-		"fr": "tout de suite",
+		"en": "immediately, at once",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tule {heti} kotiin!",
-				"fr": "Rentre tout de suite à la maison !",
+				"en": "Come home at once!",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Soitan hänelle {heti}.",
-				"fr": "Je l'appelle tout de suite.",
+				"en": "I'll phone him immediately.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Voitko auttaa {heti}?",
-				"fr": "Peux-tu aider tout de suite ?",
+				"en": "Can you help immediately?",
 				"form": "inv"
 			}
 		]
@@ -1288,24 +1288,24 @@
 		"id": "hyvin",
 		"kind": "word",
 		"fi": "hyvin",
-		"fr": "bien",
+		"en": "well",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Nukuin yöllä {hyvin}.",
-				"fr": "J'ai bien dormi cette nuit.",
+				"en": "I slept well last night.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Anna laulaa {hyvin}.",
-				"fr": "Anna chante bien.",
+				"en": "Anna sings well.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "En kuule sinua {hyvin}.",
-				"fr": "Je ne t'entends pas bien.",
+				"en": "I can't hear you well.",
 				"form": "inv"
 			}
 		]
@@ -1314,18 +1314,18 @@
 		"id": "huonosti",
 		"kind": "word",
 		"fi": "huonosti",
-		"fr": "mal",
+		"en": "badly",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Nukuin viime yönä {huonosti}.",
-				"fr": "J'ai mal dormi la nuit dernière.",
+				"en": "I slept badly last night.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Puhun ruotsia {huonosti}.",
-				"fr": "Je parle mal le suédois.",
+				"en": "I speak Swedish badly.",
 				"form": "inv"
 			}
 		]
@@ -1334,24 +1334,24 @@
 		"id": "paljon",
 		"kind": "word",
 		"fi": "paljon",
-		"fr": "beaucoup",
+		"en": "a lot, much",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Luen {paljon} kirjoja.",
-				"fr": "Je lis beaucoup de livres.",
+				"en": "I read a lot of books.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Talvella sataa {paljon} lunta.",
-				"fr": "En hiver, il neige beaucoup.",
+				"en": "In winter it snows a lot.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Liisa puhuu {paljon}.",
-				"fr": "Liisa parle beaucoup.",
+				"en": "Liisa talks a lot.",
 				"form": "inv"
 			}
 		]
@@ -1360,24 +1360,24 @@
 		"id": "vahan",
 		"kind": "word",
 		"fi": "vähän",
-		"fr": "un peu",
+		"en": "a little, a bit",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Puhun {vähän} suomea.",
-				"fr": "Je parle un peu finnois.",
+				"en": "I speak a little Finnish.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Olen {vähän} väsynyt.",
-				"fr": "Je suis un peu fatigué.",
+				"en": "I'm a bit tired.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Otan {vähän} maitoa.",
-				"fr": "Je prends un peu de lait.",
+				"en": "I'll have a little milk.",
 				"form": "inv"
 			}
 		]
@@ -1386,24 +1386,24 @@
 		"id": "liian",
 		"kind": "word",
 		"fi": "liian",
-		"fr": "trop",
+		"en": "too (excessively)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kahvi on {liian} kuumaa.",
-				"fr": "Le café est trop chaud.",
+				"en": "The coffee is too hot.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä takki on {liian} iso.",
-				"fr": "Ce manteau est trop grand.",
+				"en": "This coat is too big.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Puhut {liian} nopeasti.",
-				"fr": "Tu parles trop vite.",
+				"en": "You speak too fast.",
 				"form": "inv"
 			}
 		]
@@ -1412,18 +1412,18 @@
 		"id": "melko",
 		"kind": "word",
 		"fi": "melko",
-		"fr": "plutôt (assez)",
+		"en": "quite, fairly",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Koe oli {melko} helppo.",
-				"fr": "L'examen était plutôt facile.",
+				"en": "The exam was fairly easy.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Asun {melko} lähellä.",
-				"fr": "J'habite assez près.",
+				"en": "I live quite close.",
 				"form": "inv"
 			}
 		]
@@ -1432,24 +1432,24 @@
 		"id": "todella",
 		"kind": "word",
 		"fi": "todella",
-		"fr": "vraiment",
+		"en": "really",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Ruoka on {todella} hyvää.",
-				"fr": "La nourriture est vraiment bonne.",
+				"en": "The food is really good.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Olen {todella} iloinen.",
-				"fr": "Je suis vraiment content.",
+				"en": "I'm really happy.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Järvi on {todella} kaunis.",
-				"fr": "Le lac est vraiment beau.",
+				"en": "The lake is really beautiful.",
 				"form": "inv"
 			}
 		]
@@ -1458,18 +1458,18 @@
 		"id": "noin",
 		"kind": "word",
 		"fi": "noin",
-		"fr": "environ",
+		"en": "about, approximately",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Matka kestää {noin} tunnin.",
-				"fr": "Le trajet dure environ une heure.",
+				"en": "The journey takes about an hour.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Lippu maksaa {noin} kymmenen euroa.",
-				"fr": "Le billet coûte environ dix euros.",
+				"en": "The ticket costs about ten euros.",
 				"form": "inv"
 			}
 		]
@@ -1478,18 +1478,18 @@
 		"id": "melkein",
 		"kind": "word",
 		"fi": "melkein",
-		"fr": "presque",
+		"en": "almost, nearly",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kello on {melkein} kaksitoista.",
-				"fr": "Il est presque midi.",
+				"en": "It's almost twelve o'clock.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Olen {melkein} valmis.",
-				"fr": "Je suis presque prêt.",
+				"en": "I'm almost ready.",
 				"form": "inv"
 			}
 		]
@@ -1498,24 +1498,24 @@
 		"id": "yhdessa",
 		"kind": "word",
 		"fi": "yhdessä",
-		"fr": "ensemble",
+		"en": "together",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Asumme nyt {yhdessä}.",
-				"fr": "Nous habitons maintenant ensemble.",
+				"en": "We live together now.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Teemme läksyt {yhdessä}.",
-				"fr": "Nous faisons les devoirs ensemble.",
+				"en": "We do the homework together.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Syödään tänään {yhdessä}!",
-				"fr": "Mangeons ensemble aujourd'hui !",
+				"en": "Let's eat together today!",
 				"form": "inv"
 			}
 		]
@@ -1524,24 +1524,24 @@
 		"id": "yksin",
 		"kind": "word",
 		"fi": "yksin",
-		"fr": "tout seul",
+		"en": "alone",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Asun {yksin}.",
-				"fr": "J'habite tout seul.",
+				"en": "I live alone.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän matkustaa usein {yksin}.",
-				"fr": "Elle voyage souvent toute seule.",
+				"en": "She often travels alone.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Lapsi on {yksin} kotona.",
-				"fr": "L'enfant est tout seul à la maison.",
+				"en": "The child is at home alone.",
 				"form": "inv"
 			}
 		]
@@ -1550,24 +1550,24 @@
 		"id": "taalla",
 		"kind": "word",
 		"fi": "täällä",
-		"fr": "ici",
+		"en": "here (in this place)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Täällä} on kylmä.",
-				"fr": "Il fait froid ici.",
+				"en": "It's cold here.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Onko {täällä} vessaa?",
-				"fr": "Est-ce qu'il y a des toilettes ici ?",
+				"en": "Is there a toilet here?",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Odotan sinua {täällä}.",
-				"fr": "Je t'attends ici.",
+				"en": "I'm waiting for you here.",
 				"form": "inv"
 			}
 		]
@@ -1576,24 +1576,24 @@
 		"id": "tuolla",
 		"kind": "word",
 		"fi": "tuolla",
-		"fr": "là-bas",
+		"en": "over there (location)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pysäkki on {tuolla}.",
-				"fr": "L'arrêt est là-bas.",
+				"en": "The stop is over there.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Tuolla} on kaunis lintu.",
-				"fr": "Il y a un bel oiseau là-bas.",
+				"en": "There is a beautiful bird over there.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Kuka {tuolla} seisoo?",
-				"fr": "Qui est debout là-bas ?",
+				"en": "Who is standing over there?",
 				"form": "inv"
 			}
 		]
@@ -1602,24 +1602,24 @@
 		"id": "ulkona",
 		"kind": "word",
 		"fi": "ulkona",
-		"fr": "dehors",
+		"en": "outside (location)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Lapset leikkivät {ulkona}.",
-				"fr": "Les enfants jouent dehors.",
+				"en": "The children are playing outside.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Ulkona} on jo pimeää.",
-				"fr": "Il fait déjà nuit dehors.",
+				"en": "It's already dark outside.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Koira nukkuu {ulkona}.",
-				"fr": "Le chien dort dehors.",
+				"en": "The dog is sleeping outside.",
 				"form": "inv"
 			}
 		]
@@ -1628,18 +1628,18 @@
 		"id": "sisalla",
 		"kind": "word",
 		"fi": "sisällä",
-		"fr": "à l'intérieur",
+		"en": "inside (location)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Odotan sinua {sisällä}.",
-				"fr": "Je t'attends à l'intérieur.",
+				"en": "I'm waiting for you inside.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Sisällä} on lämmintä.",
-				"fr": "Il fait chaud à l'intérieur.",
+				"en": "It's warm inside.",
 				"form": "inv"
 			}
 		]
@@ -1648,24 +1648,24 @@
 		"id": "lahella",
 		"kind": "word",
 		"fi": "lähellä",
-		"fr": "près",
+		"en": "near, close by",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Koulu on aivan {lähellä}.",
-				"fr": "L'école est tout près.",
+				"en": "The school is very close.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Asun {lähellä} asemaa.",
-				"fr": "J'habite près de la gare.",
+				"en": "I live near the station.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Onko pankki {lähellä}?",
-				"fr": "Est-ce que la banque est près d'ici ?",
+				"en": "Is the bank nearby?",
 				"form": "inv"
 			}
 		]
@@ -1674,24 +1674,24 @@
 		"id": "kaukana",
 		"kind": "word",
 		"fi": "kaukana",
-		"fr": "loin",
+		"en": "far away",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Lentokenttä on {kaukana}.",
-				"fr": "L'aéroport est loin.",
+				"en": "The airport is far away.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Asutko {kaukana} täältä?",
-				"fr": "Habites-tu loin d'ici ?",
+				"en": "Do you live far from here?",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Koulu ei ole {kaukana}.",
-				"fr": "L'école n'est pas loin.",
+				"en": "The school isn't far.",
 				"form": "inv"
 			}
 		]
@@ -1700,24 +1700,24 @@
 		"id": "oikealla",
 		"kind": "word",
 		"fi": "oikealla",
-		"fr": "à droite",
+		"en": "on the right",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Posti on {oikealla}.",
-				"fr": "La poste est à droite.",
+				"en": "The post office is on the right.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Oikealla} näkyy järvi.",
-				"fr": "À droite, on voit un lac.",
+				"en": "A lake can be seen on the right.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Istun Mikon {oikealla} puolella.",
-				"fr": "Je suis assis à droite de Mikko.",
+				"en": "I'm sitting on Mikko's right side.",
 				"form": "inv"
 			}
 		]
@@ -1726,24 +1726,24 @@
 		"id": "vasemmalla",
 		"kind": "word",
 		"fi": "vasemmalla",
-		"fr": "à gauche",
+		"en": "on the left",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Vessa on {vasemmalla}.",
-				"fr": "Les toilettes sont à gauche.",
+				"en": "The toilet is on the left.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Vasemmalla} on vanha kirkko.",
-				"fr": "À gauche, il y a une vieille église.",
+				"en": "There is an old church on the left.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Istun Annan {vasemmalla} puolella.",
-				"fr": "Je suis assis à gauche d'Anna.",
+				"en": "I'm sitting on Anna's left side.",
 				"form": "inv"
 			}
 		]
@@ -1752,18 +1752,18 @@
 		"id": "edessa",
 		"kind": "word",
 		"fi": "edessä",
-		"fr": "devant",
+		"en": "in front of (location)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Auto on talon {edessä}.",
-				"fr": "La voiture est devant la maison.",
+				"en": "The car is in front of the house.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Odotan sinua koulun {edessä}.",
-				"fr": "Je t'attends devant l'école.",
+				"en": "I'm waiting for you in front of the school.",
 				"form": "inv"
 			}
 		]
@@ -1772,18 +1772,18 @@
 		"id": "takana",
 		"kind": "word",
 		"fi": "takana",
-		"fr": "derrière",
+		"en": "behind",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Puutarha on talon {takana}.",
-				"fr": "Le jardin est derrière la maison.",
+				"en": "The garden is behind the house.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Koira on oven {takana}.",
-				"fr": "Le chien est derrière la porte.",
+				"en": "The dog is behind the door.",
 				"form": "inv"
 			}
 		]
@@ -1792,18 +1792,18 @@
 		"id": "vieressa",
 		"kind": "word",
 		"fi": "vieressä",
-		"fr": "à côté",
+		"en": "next to, beside",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Istun ikkunan {vieressä}.",
-				"fr": "Je suis assis à côté de la fenêtre.",
+				"en": "I'm sitting next to the window.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Hotelli on aseman {vieressä}.",
-				"fr": "L'hôtel est à côté de la gare.",
+				"en": "The hotel is next to the station.",
 				"form": "inv"
 			}
 		]
@@ -1812,18 +1812,18 @@
 		"id": "alla",
 		"kind": "word",
 		"fi": "alla",
-		"fr": "en dessous",
+		"en": "under",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kissa nukkuu pöydän {alla}.",
-				"fr": "Le chat dort sous la table.",
+				"en": "The cat is sleeping under the table.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Kengät ovat sängyn {alla}.",
-				"fr": "Les chaussures sont sous le lit.",
+				"en": "The shoes are under the bed.",
 				"form": "inv"
 			}
 		]
@@ -1832,18 +1832,18 @@
 		"id": "paalla",
 		"kind": "word",
 		"fi": "päällä",
-		"fr": "sur, dessus",
+		"en": "on top of",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kirja on pöydän {päällä}.",
-				"fr": "Le livre est sur la table.",
+				"en": "The book is on the table.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Kissa nukkuu television {päällä}.",
-				"fr": "Le chat dort sur la télévision.",
+				"en": "The cat is sleeping on top of the television.",
 				"form": "inv"
 			}
 		]
@@ -1852,24 +1852,24 @@
 		"id": "kanssa",
 		"kind": "word",
 		"fi": "kanssa",
-		"fr": "avec",
+		"en": "with",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Asun siskoni {kanssa}.",
-				"fr": "J'habite avec ma sœur.",
+				"en": "I live with my sister.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Juon kahvia ystävän {kanssa}.",
-				"fr": "Je bois un café avec un ami.",
+				"en": "I'm drinking coffee with a friend.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Haluatko tulla {kanssani}?",
-				"fr": "Veux-tu venir avec moi ?",
+				"en": "Do you want to come with me?",
 				"form": "poss1sg"
 			}
 		]
@@ -1878,24 +1878,24 @@
 		"id": "ilman",
 		"kind": "word",
 		"fi": "ilman",
-		"fr": "sans",
+		"en": "without",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Juon kahvia {ilman} sokeria.",
-				"fr": "Je bois du café sans sucre.",
+				"en": "I drink coffee without sugar.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "En voi elää {ilman} sinua.",
-				"fr": "Je ne peux pas vivre sans toi.",
+				"en": "I can't live without you.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Älä mene ulos {ilman} takkia!",
-				"fr": "Ne sors pas sans manteau !",
+				"en": "Don't go out without a coat!",
 				"form": "inv"
 			}
 		]
@@ -1904,24 +1904,24 @@
 		"id": "ennen",
 		"kind": "word",
 		"fi": "ennen",
-		"fr": "avant",
+		"en": "before",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pese kädet {ennen} ruokaa!",
-				"fr": "Lave-toi les mains avant le repas !",
+				"en": "Wash your hands before the meal!",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Tulen kotiin {ennen} iltaa.",
-				"fr": "Je rentre à la maison avant le soir.",
+				"en": "I'll come home before the evening.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Soita minulle {ennen} lähtöä.",
-				"fr": "Appelle-moi avant le départ.",
+				"en": "Call me before leaving.",
 				"form": "inv"
 			}
 		]
@@ -1930,24 +1930,24 @@
 		"id": "jalkeen",
 		"kind": "word",
 		"fi": "jälkeen",
-		"fr": "après",
+		"en": "after",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Menen saunaan työn {jälkeen}.",
-				"fr": "Je vais au sauna après le travail.",
+				"en": "I'm going to the sauna after work.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Nähdään lounaan {jälkeen}!",
-				"fr": "On se voit après le déjeuner !",
+				"en": "See you after lunch!",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Koulun {jälkeen} pelaan jalkapalloa.",
-				"fr": "Après l'école, je joue au football.",
+				"en": "After school I play football.",
 				"form": "inv"
 			}
 		]
@@ -1956,24 +1956,24 @@
 		"id": "niin",
 		"kind": "word",
 		"fi": "niin",
-		"fr": "tellement",
+		"en": "so (to such a degree)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olen {niin} väsynyt!",
-				"fr": "Je suis tellement fatigué !",
+				"en": "I'm so tired!",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Järvi on {niin} kaunis!",
-				"fr": "Le lac est tellement beau !",
+				"en": "The lake is so beautiful!",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Miksi olet {niin} surullinen?",
-				"fr": "Pourquoi es-tu tellement triste ?",
+				"en": "Why are you so sad?",
 				"form": "inv"
 			}
 		]
@@ -1982,18 +1982,18 @@
 		"id": "siis",
 		"kind": "word",
 		"fi": "siis",
-		"fr": "donc",
+		"en": "so, therefore",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olet {siis} opettaja?",
-				"fr": "Tu es donc professeur ?",
+				"en": "So you're a teacher?",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Tulet {siis} huomenna?",
-				"fr": "Tu viens donc demain ?",
+				"en": "So you're coming tomorrow?",
 				"form": "inv"
 			}
 		]
@@ -2002,18 +2002,18 @@
 		"id": "ensin",
 		"kind": "word",
 		"fi": "ensin",
-		"fr": "d'abord",
+		"en": "first (before anything else)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Syön {ensin} keiton.",
-				"fr": "Je mange d'abord la soupe.",
+				"en": "I'll eat the soup first.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Ensin} teen läksyt.",
-				"fr": "D'abord, je fais mes devoirs.",
+				"en": "First I'll do the homework.",
 				"form": "inv"
 			}
 		]
@@ -2022,18 +2022,18 @@
 		"id": "silloin",
 		"kind": "word",
 		"fi": "silloin",
-		"fr": "à ce moment-là",
+		"en": "then (at that time)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olin {silloin} vielä lapsi.",
-				"fr": "À ce moment-là, j'étais encore un enfant.",
+				"en": "At that time I was still a child.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Asuin {silloin} Tampereella.",
-				"fr": "J'habitais à Tampere à ce moment-là.",
+				"en": "I lived in Tampere at that time.",
 				"form": "inv"
 			}
 		]
@@ -2042,18 +2042,18 @@
 		"id": "esimerkiksi",
 		"kind": "word",
 		"fi": "esimerkiksi",
-		"fr": "par exemple",
+		"en": "for example",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Syön hedelmiä, {esimerkiksi} banaaneja.",
-				"fr": "Je mange des fruits, par exemple des bananes.",
+				"en": "I eat fruit, for example bananas.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Voimme tavata {esimerkiksi} perjantaina.",
-				"fr": "Nous pouvons nous voir par exemple vendredi.",
+				"en": "We can meet on Friday, for example.",
 				"form": "inv"
 			}
 		]
@@ -2062,18 +2062,18 @@
 		"id": "tietysti",
 		"kind": "word",
 		"fi": "tietysti",
-		"fr": "évidemment",
+		"en": "of course (one word)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Tietysti} voin auttaa sinua.",
-				"fr": "Évidemment, je peux t'aider.",
+				"en": "Of course I can help you.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Tulen {tietysti} juhliin.",
-				"fr": "Je viens évidemment à la fête.",
+				"en": "Of course I'm coming to the party.",
 				"form": "inv"
 			}
 		]
@@ -2082,18 +2082,18 @@
 		"id": "ainakin",
 		"kind": "word",
 		"fi": "ainakin",
-		"fr": "au moins",
+		"en": "at least",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Ainakin} sää on hyvä.",
-				"fr": "Au moins, il fait beau.",
+				"en": "At least the weather is good.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "{Ainakin} ruoka oli hyvää.",
-				"fr": "Au moins, le repas était bon.",
+				"en": "At least the food was good.",
 				"form": "inv"
 			}
 		]
@@ -2102,18 +2102,18 @@
 		"id": "yhteensa",
 		"kind": "word",
 		"fi": "yhteensä",
-		"fr": "au total",
+		"en": "in total, altogether",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Se maksaa {yhteensä} kaksikymmentä euroa.",
-				"fr": "Ça coûte vingt euros au total.",
+				"en": "It costs twenty euros in total.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Meitä on {yhteensä} viisi.",
-				"fr": "Nous sommes cinq au total.",
+				"en": "There are five of us in total.",
 				"form": "inv"
 			}
 		]
@@ -2122,18 +2122,18 @@
 		"id": "kuitenkin",
 		"kind": "word",
 		"fi": "kuitenkin",
-		"fr": "pourtant",
+		"en": "anyway, nevertheless",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Hän tuli {kuitenkin} töihin.",
-				"fr": "Il est pourtant venu au travail.",
+				"en": "He came to work anyway.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Sataa, mutta lähden {kuitenkin}.",
-				"fr": "Il pleut, mais je pars quand même.",
+				"en": "It's raining, but I'm leaving anyway.",
 				"form": "inv"
 			}
 		]
@@ -2142,24 +2142,24 @@
 		"id": "enemman",
 		"kind": "word",
 		"fi": "enemmän",
-		"fr": "plus (davantage)",
+		"en": "more (than)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Syön {enemmän} kuin sinä.",
-				"fr": "Je mange plus que toi.",
+				"en": "I eat more than you.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Nukun nyt {enemmän} kuin ennen.",
-				"fr": "Je dors maintenant plus qu'avant.",
+				"en": "I sleep more now than before.",
 				"form": "inv"
 			},
 			{
 				"id": "s3",
 				"fi": "Pidän teestä {enemmän} kuin kahvista.",
-				"fr": "J'aime le thé plus que le café.",
+				"en": "I like tea more than coffee.",
 				"form": "inv"
 			}
 		]
@@ -2168,18 +2168,18 @@
 		"id": "nopeasti",
 		"kind": "word",
 		"fi": "nopeasti",
-		"fr": "vite",
+		"en": "quickly, fast",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Hän juoksee {nopeasti}.",
-				"fr": "Il court vite.",
+				"en": "He runs fast.",
 				"form": "inv"
 			},
 			{
 				"id": "s2",
 				"fi": "Syö {nopeasti}, bussi tulee!",
-				"fr": "Mange vite, le bus arrive !",
+				"en": "Eat quickly, the bus is coming!",
 				"form": "inv"
 			}
 		]

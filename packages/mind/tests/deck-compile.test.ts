@@ -5,23 +5,24 @@ import { openDeck, type CompiledDeck } from "$src/deck/compiled"
 import type { DeckSources } from "$src/deck/schema"
 
 const sources = {
+	title: "Finnish",
 	notes: [
 		{
 			id: "kahvi",
 			kind: "word",
 			fi: "kahvi",
-			fr: "le café",
+			en: "coffee",
 			sentences: [
 				{
 					id: "s1",
 					fi: "Juon {kahvia}.",
-					fr: "Je bois du café.",
+					en: "I drink coffee.",
 					form: "sg par",
 				},
 				{
 					id: "s2",
 					fi: "{Kahvi} on kuumaa.",
-					fr: "Le café est chaud.",
+					en: "The coffee is hot.",
 					form: "sg nom",
 				},
 			],
@@ -30,19 +31,19 @@ const sources = {
 			id: "saisinko-laskun",
 			kind: "expression",
 			fi: "Saisinko laskun?",
-			fr: "Je pourrais avoir l'addition ?",
+			en: "Could I have the bill?",
 			sentences: [
 				{
 					id: "s1",
 					fi: "{Saisinko} laskun, kiitos?",
-					fr: "Je pourrais avoir l'addition, s'il vous plaît ?",
+					en: "Could I have the bill, please?",
 					lemma: "saada",
 					form: "cnd sg1 ko",
 				},
 				{
 					id: "s2",
 					fi: "Anteeksi, saisinko {laskun}?",
-					fr: "Excusez-moi, je pourrais avoir l'addition ?",
+					en: "Excuse me, could I have the bill?",
 					lemma: "lasku",
 					form: "sg gen",
 				},
@@ -55,14 +56,14 @@ const sources = {
 			id: "en-juo",
 			tier: 3,
 			fi: "En juo {par}.",
-			fr: "Je ne bois pas {of}.",
+			en: "I don't drink {bare}.",
 			accepts: ["drink"],
 		},
 		{
 			id: "saisinko",
 			tier: 2,
 			fi: "Saisinko {gen}, kiitos?",
-			fr: "Je pourrais avoir {indef}, s'il vous plaît ?",
+			en: "Could I have {indef}, please?",
 			accepts: ["order"],
 			expression: {
 				note: "saisinko-laskun",
@@ -77,7 +78,7 @@ const sources = {
 			note: "kahvi",
 			classes: ["drink", "order"],
 			fi: { par: "kahvia", gen: "kahvin" },
-			fr: { of: "de café", indef: "un café" },
+			en: { bare: "coffee", indef: "a coffee" },
 		},
 	],
 } satisfies DeckSources
@@ -105,6 +106,10 @@ describe("a compiled deck", () => {
 		])
 	})
 
+	it("carries the title of its lesson button", () => {
+		expect(deck.title).toBe("Finnish")
+	})
+
 	it("plays the entry and shows a sentence to listen", () => {
 		expect(deck.exercises("kahvi", "listen")).toEqual([
 			{
@@ -114,10 +119,10 @@ describe("a compiled deck", () => {
 				tier: 1,
 				audio: "/audio/fi/0000000000000001.m4a",
 				fi: "kahvi",
-				fr: "le café",
+				en: "coffee",
 				example: {
 					fi: "Juon kahvia.",
-					fr: "Je bois du café.",
+					en: "I drink coffee.",
 					audio: "/audio/fi/0000000000000003.m4a",
 				},
 			},
@@ -126,7 +131,7 @@ describe("a compiled deck", () => {
 
 	it("asks for the entry to write", () => {
 		expect(deck.exercises("kahvi", "write")).toMatchObject([
-			{ type: "write", fr: "le café", answer: "kahvi" },
+			{ type: "write", en: "coffee", answer: "kahvi" },
 		])
 	})
 
@@ -147,7 +152,7 @@ describe("a compiled deck", () => {
 			answer: "kahvia",
 			after: ".",
 			hint: "kahvi",
-			fr: "Je ne bois pas de café.",
+			en: "I don\u2019t drink coffee.",
 		})
 	})
 
@@ -164,7 +169,7 @@ describe("a compiled deck", () => {
 			answer: "Saisinko",
 			after: " kahvin, kiitos?",
 			hint: "saada",
-			fr: "Je pourrais avoir un café, s\u2019il vous plaît\u00a0?",
+			en: "Could I have a coffee, please?",
 		})
 	})
 
@@ -224,9 +229,9 @@ describe("parseDeckSources", () => {
 	it.each([
 		["a single sentence", withKahvi({ sentences: [kahvi.sentences[0]] })],
 		["a decomposed ä", withKahvi({ fi: "ta\u0308ma\u0308" })],
-		["a no-break space", withKahvi({ fr: "le\u00a0café" })],
-		["a curly apostrophe", withKahvi({ fr: "l\u2019eau" })],
-		["braces outside a pattern", withKahvi({ fr: "{le café}" })],
+		["a no-break space", withKahvi({ en: "hot\u00a0coffee" })],
+		["a curly apostrophe", withKahvi({ en: "a cup o\u2019 tea" })],
+		["braces outside a pattern", withKahvi({ en: "{coffee}" })],
 		["a trailing space", withKahvi({ fi: "kahvi " })],
 		["a word note of two words", withKahvi({ fi: "kuuma kahvi" })],
 		["a sentence without a blank", withSentence({ fi: "Juon kahvia." })],
@@ -244,10 +249,7 @@ describe("parseDeckSources", () => {
 				nouns: [],
 			},
 		],
-		[
-			"the same French prompt",
-			withKahvi({ fr: "Je pourrais avoir l'addition" }),
-		],
+		["the same English prompt", withKahvi({ en: "Could I have the bill" })],
 		["an unranked note", { ...sources, order: ["kahvi"] }],
 		["a rank without a note", { ...sources, order: [...sources.order, "tee"] }],
 		[
@@ -258,10 +260,10 @@ describe("parseDeckSources", () => {
 					kahvi,
 					{
 						...laskun,
-						sentences: laskun.sentences.map(({ id, fi, fr, form }) => ({
+						sentences: laskun.sentences.map(({ id, fi, en, form }) => ({
 							id,
 							fi,
-							fr,
+							en,
 							form,
 						})),
 					},

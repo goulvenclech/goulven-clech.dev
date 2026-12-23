@@ -3,24 +3,24 @@
 		"id": "tulla",
 		"kind": "word",
 		"fi": "tulla",
-		"fr": "venir",
+		"en": "to come",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Tulen} huomenna teille.",
-				"fr": "Je viens chez vous demain.",
+				"en": "I'm coming to your place tomorrow.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Tuletko} meille illalla?",
-				"fr": "Tu viens chez nous ce soir ?",
+				"en": "Are you (singular) coming to our place this evening?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "Pekka ei {tule} tänään.",
-				"fr": "Pekka ne vient pas aujourd'hui.",
+				"en": "Pekka isn't coming today.",
 				"form": "neg"
 			}
 		]
@@ -29,24 +29,24 @@
 		"id": "tehda",
 		"kind": "word",
 		"fi": "tehdä",
-		"fr": "faire",
+		"en": "to do, to make",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Teen} ruokaa keittiössä.",
-				"fr": "Je fais à manger dans la cuisine.",
+				"en": "I'm making food in the kitchen.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Mitä sinä {teet} huomenna?",
-				"fr": "Qu'est-ce que tu fais demain ?",
+				"en": "What are you (singular) doing tomorrow?",
 				"form": "prs sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Mitä te {teitte} eilen?",
-				"fr": "Qu'est-ce que vous avez fait hier ?",
+				"en": "What did you (plural) do yesterday?",
 				"form": "pst pl2"
 			}
 		]
@@ -55,24 +55,24 @@
 		"id": "sanoa",
 		"kind": "word",
 		"fi": "sanoa",
-		"fr": "dire",
+		"en": "to say",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Äiti {sanoo} aina niin.",
-				"fr": "Maman dit toujours ça.",
+				"en": "Mum always says that.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "Mitä sinä {sanoit}?",
-				"fr": "Qu'est-ce que tu as dit ?",
+				"en": "What did you (singular) say?",
 				"form": "pst sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "En {sano} mitään.",
-				"fr": "Je ne dis rien.",
+				"en": "I'm not saying anything.",
 				"form": "neg"
 			}
 		]
@@ -81,24 +81,24 @@
 		"id": "puhua",
 		"kind": "word",
 		"fi": "puhua",
-		"fr": "parler",
+		"en": "to speak, to talk",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Puhun} ranskaa ja englantia.",
-				"fr": "Je parle français et anglais.",
+				"en": "I speak French and English.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Puhutko} sinä ranskaa?",
-				"fr": "Est-ce que tu parles français ?",
+				"en": "Do you (singular) speak French?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "He {puhuvat} paljon työstä.",
-				"fr": "Ils parlent beaucoup du travail.",
+				"en": "They talk a lot about work.",
 				"form": "prs pl3"
 			}
 		]
@@ -107,24 +107,24 @@
 		"id": "tietaa",
 		"kind": "word",
 		"fi": "tietää",
-		"fr": "savoir (une information)",
+		"en": "to know (a fact)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Tiedän}, kuka hän on.",
-				"fr": "Je sais qui il est.",
+				"en": "I know who he is.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "En {tiedä}, missä avain on.",
-				"fr": "Je ne sais pas où est la clé.",
+				"en": "I don't know where the key is.",
 				"form": "neg"
 			},
 			{
 				"id": "s3",
 				"fi": "{Tiedätkö}, paljonko kello on?",
-				"fr": "Tu sais quelle heure il est ?",
+				"en": "Do you (singular) know what time it is?",
 				"form": "prs sg2 ko"
 			}
 		]
@@ -133,24 +133,24 @@
 		"id": "tuntea",
 		"kind": "word",
 		"fi": "tuntea",
-		"fr": "connaître (quelqu'un)",
+		"en": "to know (a person)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Tunnen} hänet oikein hyvin.",
-				"fr": "Je le connais très bien.",
+				"en": "I know him very well.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Tunnetko} sinä minun veljeni?",
-				"fr": "Tu connais mon frère ?",
+				"en": "Do you (singular) know my brother?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "Me emme {tunne} häntä.",
-				"fr": "Nous ne le connaissons pas.",
+				"en": "We don't know her.",
 				"form": "neg"
 			}
 		]
@@ -159,24 +159,24 @@
 		"id": "osata",
 		"kind": "word",
 		"fi": "osata",
-		"fr": "savoir (faire)",
+		"en": "can, to know how to (a skill)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Osaan} uida hyvin.",
-				"fr": "Je sais bien nager.",
+				"en": "I can swim well.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Osaatko} ajaa autoa?",
-				"fr": "Est-ce que tu sais conduire une voiture ?",
+				"en": "Can you (singular) drive a car?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "Lapsi ei {osaa} vielä lukea.",
-				"fr": "L'enfant ne sait pas encore lire.",
+				"en": "The child can't read yet.",
 				"form": "neg"
 			}
 		]
@@ -185,24 +185,24 @@
 		"id": "voida",
 		"kind": "word",
 		"fi": "voida",
-		"fr": "pouvoir",
+		"en": "can, to be able to",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Voin} auttaa sinua huomenna.",
-				"fr": "Je peux t'aider demain.",
+				"en": "I can help you tomorrow.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Voitko} avata ikkunan?",
-				"fr": "Peux-tu ouvrir la fenêtre ?",
+				"en": "Can you (singular) open the window?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "En {voi} tulla tänään.",
-				"fr": "Je ne peux pas venir aujourd'hui.",
+				"en": "I can't come today.",
 				"form": "neg"
 			}
 		]
@@ -211,24 +211,24 @@
 		"id": "saada",
 		"kind": "word",
 		"fi": "saada",
-		"fr": "recevoir",
+		"en": "to get, to receive",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Saan} palkan perjantaina.",
-				"fr": "Je reçois mon salaire vendredi.",
+				"en": "I get my salary on Friday.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Liisa {sai} kirjeen eilen.",
-				"fr": "Liisa a reçu une lettre hier.",
+				"en": "Liisa got a letter yesterday.",
 				"form": "pst sg3"
 			},
 			{
 				"id": "s3",
 				"fi": "{Saitko} minun viestini?",
-				"fr": "Tu as reçu mon message ?",
+				"en": "Did you (singular) get my message?",
 				"form": "pst sg2 ko"
 			}
 		]
@@ -237,24 +237,24 @@
 		"id": "haluta",
 		"kind": "word",
 		"fi": "haluta",
-		"fr": "vouloir",
+		"en": "to want",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Haluan} kupin kahvia.",
-				"fr": "Je veux une tasse de café.",
+				"en": "I want a cup of coffee.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Haluatko} lisää teetä?",
-				"fr": "Tu veux encore du thé ?",
+				"en": "Do you (singular) want some more tea?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "En {halua} mennä kotiin.",
-				"fr": "Je ne veux pas rentrer à la maison.",
+				"en": "I don't want to go home.",
 				"form": "neg"
 			}
 		]
@@ -263,24 +263,24 @@
 		"id": "taytya",
 		"kind": "word",
 		"fi": "täytyä",
-		"fr": "devoir, falloir",
+		"en": "must, to have to",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minun {täytyy} mennä nyt.",
-				"fr": "Je dois y aller maintenant.",
+				"en": "I have to go now.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Täytyykö} sinun lähteä jo?",
-				"fr": "Est-ce que tu dois déjà partir ?",
+				"en": "Do you have to leave already?",
 				"form": "prs sg3 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "Meidän {täytyi} odottaa kauan.",
-				"fr": "Nous avons dû attendre longtemps.",
+				"en": "We had to wait a long time.",
 				"form": "pst sg3"
 			}
 		]
@@ -289,24 +289,24 @@
 		"id": "pitaa",
 		"kind": "word",
 		"fi": "pitää",
-		"fr": "aimer bien",
+		"en": "to like",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Pidän} mustasta kahvista.",
-				"fr": "J'aime bien le café noir.",
+				"en": "I like black coffee.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Pidätkö} tästä kaupungista?",
-				"fr": "Tu aimes bien cette ville ?",
+				"en": "Do you (singular) like this city?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "En {pidä} kalasta.",
-				"fr": "Je n'aime pas le poisson.",
+				"en": "I don't like fish.",
 				"form": "neg"
 			}
 		]
@@ -315,24 +315,24 @@
 		"id": "rakastaa",
 		"kind": "word",
 		"fi": "rakastaa",
-		"fr": "aimer (d'amour)",
+		"en": "to love",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Rakastan} suomalaista kesää.",
-				"fr": "J'adore l'été finlandais.",
+				"en": "I love the Finnish summer.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Äiti {rakastaa} lapsiaan.",
-				"fr": "La mère aime ses enfants.",
+				"en": "The mother loves her children.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s3",
 				"fi": "{Rakastatko} sinä minua?",
-				"fr": "Est-ce que tu m'aimes ?",
+				"en": "Do you (singular) love me?",
 				"form": "prs sg2 ko"
 			}
 		]
@@ -341,24 +341,24 @@
 		"id": "antaa",
 		"kind": "word",
 		"fi": "antaa",
-		"fr": "donner",
+		"en": "to give",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Annan} sinulle avaimen.",
-				"fr": "Je te donne la clé.",
+				"en": "I'll give you the key.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Anna} minulle se kirja!",
-				"fr": "Donne-moi ce livre !",
+				"en": "Give me that book! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Hän {antoi} koiralle ruokaa.",
-				"fr": "Il a donné à manger au chien.",
+				"en": "He gave the dog some food.",
 				"form": "pst sg3"
 			}
 		]
@@ -367,24 +367,24 @@
 		"id": "ottaa",
 		"kind": "word",
 		"fi": "ottaa",
-		"fr": "prendre",
+		"en": "to take",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Otan} kupin teetä.",
-				"fr": "Je prends une tasse de thé.",
+				"en": "I'll have a cup of tea.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Otatko} maitoa kahviin?",
-				"fr": "Tu prends du lait dans ton café ?",
+				"en": "Do you (singular) take milk in your coffee?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "{Ota} kahvia, ole hyvä!",
-				"fr": "Prends du café, je t'en prie !",
+				"en": "Take some coffee, please! (singular)",
 				"form": "imp sg2"
 			}
 		]
@@ -393,24 +393,24 @@
 		"id": "ostaa",
 		"kind": "word",
 		"fi": "ostaa",
-		"fr": "acheter",
+		"en": "to buy",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Ostan} leivän kaupasta.",
-				"fr": "J'achète un pain au magasin.",
+				"en": "I'm buying a loaf of bread from the shop.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Pekka {osti} uuden auton.",
-				"fr": "Pekka a acheté une nouvelle voiture.",
+				"en": "Pekka bought a new car.",
 				"form": "pst sg3"
 			},
 			{
 				"id": "s3",
 				"fi": "En {osta} mitään tänään.",
-				"fr": "Je n'achète rien aujourd'hui.",
+				"en": "I'm not buying anything today.",
 				"form": "neg"
 			}
 		]
@@ -419,24 +419,24 @@
 		"id": "myyda",
 		"kind": "word",
 		"fi": "myydä",
-		"fr": "vendre",
+		"en": "to sell",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Myyn} vanhan pyöräni.",
-				"fr": "Je vends mon vieux vélo.",
+				"en": "I'm selling my old bicycle.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Torilla {myydään} tuoretta kalaa.",
-				"fr": "On vend du poisson frais sur la place du marché.",
+				"en": "Fresh fish is sold at the market square.",
 				"form": "prs pass"
 			},
 			{
 				"id": "s3",
 				"fi": "He {myivät} talonsa viime vuonna.",
-				"fr": "Ils ont vendu leur maison l'année dernière.",
+				"en": "They sold their house last year.",
 				"form": "pst pl3"
 			}
 		]
@@ -445,24 +445,24 @@
 		"id": "maksaa",
 		"kind": "word",
 		"fi": "maksaa",
-		"fr": "payer, coûter",
+		"en": "to pay, to cost",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kirja {maksaa} kymmenen euroa.",
-				"fr": "Le livre coûte dix euros.",
+				"en": "The book costs ten euros.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Maksan} huomenna.",
-				"fr": "Je paie demain.",
+				"en": "I'll pay tomorrow.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s3",
 				"fi": "Paljonko kengät {maksoivat}?",
-				"fr": "Combien ont coûté les chaussures ?",
+				"en": "How much did the shoes cost?",
 				"form": "pst pl3"
 			}
 		]
@@ -471,24 +471,24 @@
 		"id": "syoda",
 		"kind": "word",
 		"fi": "syödä",
-		"fr": "manger",
+		"en": "to eat",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Syön} aamulla puuroa.",
-				"fr": "Le matin, je mange du porridge.",
+				"en": "I eat porridge in the morning.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Me {syömme} yhdessä keittiössä.",
-				"fr": "Nous mangeons ensemble dans la cuisine.",
+				"en": "We eat together in the kitchen.",
 				"form": "prs pl1"
 			},
 			{
 				"id": "s3",
 				"fi": "Anna ei {syö} kalaa.",
-				"fr": "Anna ne mange pas de poisson.",
+				"en": "Anna doesn't eat fish.",
 				"form": "neg"
 			}
 		]
@@ -497,24 +497,24 @@
 		"id": "nukkua",
 		"kind": "word",
 		"fi": "nukkua",
-		"fr": "dormir",
+		"en": "to sleep",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Vauva {nukkuu} jo.",
-				"fr": "Le bébé dort déjà.",
+				"en": "The baby is already asleep.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Nukuitko} hyvin viime yönä?",
-				"fr": "Tu as bien dormi la nuit dernière ?",
+				"en": "Did you (singular) sleep well last night?",
 				"form": "pst sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "En {nukkunut} yhtään.",
-				"fr": "Je n'ai pas dormi du tout.",
+				"en": "I didn't sleep at all.",
 				"form": "nut sg"
 			}
 		]
@@ -523,24 +523,24 @@
 		"id": "herata",
 		"kind": "word",
 		"fi": "herätä",
-		"fr": "se réveiller",
+		"en": "to wake up",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Herään} aina kello seitsemän.",
-				"fr": "Je me réveille toujours à sept heures.",
+				"en": "I always wake up at seven o'clock.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Milloin sinä {heräät}?",
-				"fr": "Quand est-ce que tu te réveilles ?",
+				"en": "When do you (singular) wake up?",
 				"form": "prs sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Vauva {heräsi} yöllä.",
-				"fr": "Le bébé s'est réveillé pendant la nuit.",
+				"en": "The baby woke up in the night.",
 				"form": "pst sg3"
 			}
 		]
@@ -549,24 +549,24 @@
 		"id": "nousta",
 		"kind": "word",
 		"fi": "nousta",
-		"fr": "se lever, monter",
+		"en": "to get up, to rise",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Nousen} aikaisin aamulla.",
-				"fr": "Je me lève tôt le matin.",
+				"en": "I get up early in the morning.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän {nousee} bussiin torilla.",
-				"fr": "Il monte dans le bus sur la place du marché.",
+				"en": "She gets on the bus at the market square.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s3",
 				"fi": "Aurinko {nousi} aikaisin.",
-				"fr": "Le soleil s'est levé tôt.",
+				"en": "The sun rose early.",
 				"form": "pst sg3"
 			}
 		]
@@ -575,24 +575,24 @@
 		"id": "istua",
 		"kind": "word",
 		"fi": "istua",
-		"fr": "être assis",
+		"en": "to sit",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Istun} sohvalla ja luen.",
-				"fr": "Je suis assis sur le canapé et je lis.",
+				"en": "I'm sitting on the sofa and reading.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Kissa {istuu} ikkunalla.",
-				"fr": "Le chat est assis à la fenêtre.",
+				"en": "The cat is sitting on the windowsill.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s3",
 				"fi": "Me {istumme} kahvilassa.",
-				"fr": "Nous sommes assis au café.",
+				"en": "We are sitting in a café.",
 				"form": "prs pl1"
 			}
 		]
@@ -601,18 +601,18 @@
 		"id": "seista",
 		"kind": "word",
 		"fi": "seistä",
-		"fr": "être debout",
+		"en": "to stand",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Seison} bussipysäkillä.",
-				"fr": "Je suis debout à l'arrêt de bus.",
+				"en": "I'm standing at the bus stop.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Miksi sinä {seisot} siellä?",
-				"fr": "Pourquoi est-ce que tu restes debout là-bas ?",
+				"en": "Why are you (singular) standing there?",
 				"form": "prs sg2"
 			}
 		]
@@ -621,24 +621,24 @@
 		"id": "kavella",
 		"kind": "word",
 		"fi": "kävellä",
-		"fr": "marcher",
+		"en": "to walk",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Me {kävelemme} hitaasti puistossa.",
-				"fr": "Nous marchons lentement dans le parc.",
+				"en": "We are walking slowly in the park.",
 				"form": "prs pl1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kävelen} töihin joka aamu.",
-				"fr": "Je vais au travail à pied chaque matin.",
+				"en": "I walk to work every morning.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s3",
 				"fi": "{Kävelitkö} kotiin eilen?",
-				"fr": "Tu es rentré à pied hier ?",
+				"en": "Did you (singular) walk home yesterday?",
 				"form": "pst sg2 ko"
 			}
 		]
@@ -647,18 +647,18 @@
 		"id": "juosta",
 		"kind": "word",
 		"fi": "juosta",
-		"fr": "courir",
+		"en": "to run",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Juoksen} puistossa joka ilta.",
-				"fr": "Je cours dans le parc tous les soirs.",
+				"en": "I run in the park every evening.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Lapset {juoksevat} pihalla.",
-				"fr": "Les enfants courent dans la cour.",
+				"en": "The children are running in the yard.",
 				"form": "prs pl3"
 			}
 		]
@@ -667,24 +667,24 @@
 		"id": "ajaa",
 		"kind": "word",
 		"fi": "ajaa",
-		"fr": "conduire",
+		"en": "to drive",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Isä {ajaa} hyvin varovasti.",
-				"fr": "Papa conduit très prudemment.",
+				"en": "Dad drives very carefully.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Ajan} autolla töihin.",
-				"fr": "Je vais au travail en voiture.",
+				"en": "I drive to work.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s3",
 				"fi": "En {aja} autoa talvella.",
-				"fr": "Je ne conduis pas de voiture en hiver.",
+				"en": "I don't drive a car in winter.",
 				"form": "neg"
 			}
 		]
@@ -693,24 +693,24 @@
 		"id": "matkustaa",
 		"kind": "word",
 		"fi": "matkustaa",
-		"fr": "voyager",
+		"en": "to travel",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Matkustan} junalla Tampereelle.",
-				"fr": "Je voyage en train jusqu'à Tampere.",
+				"en": "I'm travelling to Tampere by train.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "He {matkustavat} paljon kesällä.",
-				"fr": "Ils voyagent beaucoup en été.",
+				"en": "They travel a lot in summer.",
 				"form": "prs pl3"
 			},
 			{
 				"id": "s3",
 				"fi": "{Matkustatko} usein yksin?",
-				"fr": "Est-ce que tu voyages souvent seul ?",
+				"en": "Do you (singular) often travel alone?",
 				"form": "prs sg2 ko"
 			}
 		]
@@ -719,24 +719,24 @@
 		"id": "asua",
 		"kind": "word",
 		"fi": "asua",
-		"fr": "habiter",
+		"en": "to live (reside)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Asun} pienessä asunnossa.",
-				"fr": "J'habite dans un petit appartement.",
+				"en": "I live in a small flat.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Asutko} sinä Helsingissä?",
-				"fr": "Habites-tu à Helsinki ?",
+				"en": "Do you (singular) live in Helsinki?",
 				"form": "prs sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "Liisa {asui} ennen Turussa.",
-				"fr": "Avant, Liisa habitait à Turku.",
+				"en": "Liisa used to live in Turku.",
 				"form": "pst sg3"
 			}
 		]
@@ -745,18 +745,18 @@
 		"id": "elaa",
 		"kind": "word",
 		"fi": "elää",
-		"fr": "vivre",
+		"en": "to live (be alive)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kalat {elävät} vedessä.",
-				"fr": "Les poissons vivent dans l'eau.",
+				"en": "Fish live in water.",
 				"form": "prs pl3"
 			},
 			{
 				"id": "s2",
 				"fi": "Isoisäni {eli} hyvin vanhaksi.",
-				"fr": "Mon grand-père a vécu très vieux.",
+				"en": "My grandfather lived to a very old age.",
 				"form": "pst sg3"
 			}
 		]
@@ -765,24 +765,24 @@
 		"id": "opiskella",
 		"kind": "word",
 		"fi": "opiskella",
-		"fr": "étudier",
+		"en": "to study",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Opiskelen} suomea yliopistossa.",
-				"fr": "J'étudie le finnois à l'université.",
+				"en": "I study Finnish at university.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Mitä sinä {opiskelet}?",
-				"fr": "Qu'est-ce que tu étudies ?",
+				"en": "What do you (singular) study?",
 				"form": "prs sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Anna {opiskeli} Helsingissä.",
-				"fr": "Anna a étudié à Helsinki.",
+				"en": "Anna studied in Helsinki.",
 				"form": "pst sg3"
 			}
 		]
@@ -791,24 +791,24 @@
 		"id": "oppia",
 		"kind": "word",
 		"fi": "oppia",
-		"fr": "apprendre (acquérir)",
+		"en": "to learn",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Lapsi {oppii} uusia sanoja nopeasti.",
-				"fr": "L'enfant apprend vite de nouveaux mots.",
+				"en": "The child learns new words quickly.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Opin} joka päivä jotain uutta.",
-				"fr": "J'apprends quelque chose de nouveau chaque jour.",
+				"en": "I learn something new every day.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s3",
 				"fi": "Mikko {oppi} uimaan kesällä.",
-				"fr": "Mikko a appris à nager en été.",
+				"en": "Mikko learnt to swim in the summer.",
 				"form": "pst sg3"
 			}
 		]
@@ -817,18 +817,18 @@
 		"id": "opettaa",
 		"kind": "word",
 		"fi": "opettaa",
-		"fr": "enseigner",
+		"en": "to teach",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Liisa {opettaa} englantia koulussa.",
-				"fr": "Liisa enseigne l'anglais à l'école.",
+				"en": "Liisa teaches English at a school.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "{Opetan} lapsille matematiikkaa.",
-				"fr": "J'enseigne les mathématiques aux enfants.",
+				"en": "I teach the children maths.",
 				"form": "prs sg1"
 			}
 		]
@@ -837,24 +837,24 @@
 		"id": "lukea",
 		"kind": "word",
 		"fi": "lukea",
-		"fr": "lire",
+		"en": "to read",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Luen} kirjaa sängyssä.",
-				"fr": "Je lis un livre au lit.",
+				"en": "I'm reading a book in bed.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Lapsi {lukee} hyvää kirjaa.",
-				"fr": "L'enfant lit un bon livre.",
+				"en": "The child is reading a good book.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s3",
 				"fi": "{Luitko} minun viestini?",
-				"fr": "Tu as lu mon message ?",
+				"en": "Did you (singular) read my message?",
 				"form": "pst sg2 ko"
 			}
 		]
@@ -863,24 +863,24 @@
 		"id": "kirjoittaa",
 		"kind": "word",
 		"fi": "kirjoittaa",
-		"fr": "écrire",
+		"en": "to write",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kirjoitan} kirjettä ystävälle.",
-				"fr": "J'écris une lettre à un ami.",
+				"en": "I'm writing a letter to a friend.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kirjoita} nimesi tähän!",
-				"fr": "Écris ton nom ici !",
+				"en": "Write your name here! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Kirje {kirjoitetaan} suomeksi.",
-				"fr": "On écrit la lettre en finnois.",
+				"en": "The letter will be written in Finnish.",
 				"form": "prs pass"
 			}
 		]
@@ -889,24 +889,24 @@
 		"id": "kuunnella",
 		"kind": "word",
 		"fi": "kuunnella",
-		"fr": "écouter",
+		"en": "to listen",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kuuntelen} radiota aamulla.",
-				"fr": "J'écoute la radio le matin.",
+				"en": "I listen to the radio in the morning.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kuuntele} minua!",
-				"fr": "Écoute-moi !",
+				"en": "Listen to me! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Me {kuuntelemme} radiota aamulla.",
-				"fr": "Nous écoutons la radio le matin.",
+				"en": "We listen to the radio in the morning.",
 				"form": "prs pl1"
 			}
 		]
@@ -915,24 +915,24 @@
 		"id": "kuulla",
 		"kind": "word",
 		"fi": "kuulla",
-		"fr": "entendre",
+		"en": "to hear",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kuulen} linnunlaulua.",
-				"fr": "J'entends un chant d'oiseau.",
+				"en": "I can hear birdsong.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "En {kuule} sinua.",
-				"fr": "Je ne t'entends pas.",
+				"en": "I can't hear you.",
 				"form": "neg"
 			},
 			{
 				"id": "s3",
 				"fi": "{Kuulitko} tuon äänen?",
-				"fr": "Tu as entendu ce bruit ?",
+				"en": "Did you (singular) hear that sound?",
 				"form": "pst sg2 ko"
 			}
 		]
@@ -941,24 +941,24 @@
 		"id": "katsoa",
 		"kind": "word",
 		"fi": "katsoa",
-		"fr": "regarder",
+		"en": "to watch, to look at",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Katson} elokuvaa.",
-				"fr": "Je regarde un film.",
+				"en": "I'm watching a film.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Katso}, ulkona sataa lunta!",
-				"fr": "Regarde, il neige dehors !",
+				"en": "Look, it's snowing outside! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Me {katsoimme} elokuvan yhdessä.",
-				"fr": "Nous avons regardé un film ensemble.",
+				"en": "We watched a film together.",
 				"form": "pst pl1"
 			}
 		]
@@ -967,24 +967,24 @@
 		"id": "nahda",
 		"kind": "word",
 		"fi": "nähdä",
-		"fr": "voir",
+		"en": "to see",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Näen} meren ikkunasta.",
-				"fr": "Je vois la mer depuis la fenêtre.",
+				"en": "I can see the sea from the window.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Näitkö} Mikon eilen?",
-				"fr": "Tu as vu Mikko hier ?",
+				"en": "Did you (singular) see Mikko yesterday?",
 				"form": "pst sg2 ko"
 			},
 			{
 				"id": "s3",
 				"fi": "En {näe} mitään.",
-				"fr": "Je ne vois rien.",
+				"en": "I can't see anything.",
 				"form": "neg"
 			}
 		]
@@ -993,24 +993,24 @@
 		"id": "nayttaa",
 		"kind": "word",
 		"fi": "näyttää",
-		"fr": "montrer",
+		"en": "to show",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Näytän} sinulle valokuvan.",
-				"fr": "Je te montre une photo.",
+				"en": "I'll show you a photo.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Näytä} minulle passisi!",
-				"fr": "Montre-moi ton passeport !",
+				"en": "Show me your passport! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Hän {näytti} meille uuden kotinsa.",
-				"fr": "Il nous a montré sa nouvelle maison.",
+				"en": "He showed us his new home.",
 				"form": "pst sg3"
 			}
 		]
@@ -1019,24 +1019,24 @@
 		"id": "kysya",
 		"kind": "word",
 		"fi": "kysyä",
-		"fr": "poser une question",
+		"en": "to ask (a question)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Kysyn} opettajalta.",
-				"fr": "Je pose la question au professeur.",
+				"en": "I'll ask the teacher.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Saanko {kysyä} jotain?",
-				"fr": "Puis-je poser une question ?",
+				"en": "May I ask something?",
 				"form": "inf"
 			},
 			{
 				"id": "s3",
 				"fi": "Turisti {kysyy} tietä asemalle.",
-				"fr": "Le touriste demande le chemin de la gare.",
+				"en": "The tourist is asking the way to the station.",
 				"form": "prs sg3"
 			}
 		]
@@ -1045,24 +1045,24 @@
 		"id": "vastata",
 		"kind": "word",
 		"fi": "vastata",
-		"fr": "répondre",
+		"en": "to answer",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Vastaan} viestiin myöhemmin.",
-				"fr": "Je répondrai au message plus tard.",
+				"en": "I'll answer the message later.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Vastaa} kysymykseen!",
-				"fr": "Réponds à la question !",
+				"en": "Answer the question! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Miksi et {vastannut} eilen?",
-				"fr": "Pourquoi est-ce que tu n'as pas répondu hier ?",
+				"en": "Why didn't you answer yesterday?",
 				"form": "nut sg"
 			}
 		]
@@ -1071,24 +1071,24 @@
 		"id": "pyytaa",
 		"kind": "word",
 		"fi": "pyytää",
-		"fr": "demander (un service)",
+		"en": "to ask for, to request",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Pyydän} apua naapurilta.",
-				"fr": "Je demande de l'aide au voisin.",
+				"en": "I'm asking the neighbour for help.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Pyydämme} laskun.",
-				"fr": "Nous demandons l'addition.",
+				"en": "We'll ask for the bill.",
 				"form": "prs pl1"
 			},
 			{
 				"id": "s3",
 				"fi": "Hän {pyysi} minulta rahaa.",
-				"fr": "Il m'a demandé de l'argent.",
+				"en": "He asked me for money.",
 				"form": "pst sg3"
 			}
 		]
@@ -1097,24 +1097,24 @@
 		"id": "auttaa",
 		"kind": "word",
 		"fi": "auttaa",
-		"fr": "aider",
+		"en": "to help",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Autan} äitiä keittiössä.",
-				"fr": "J'aide maman dans la cuisine.",
+				"en": "I'm helping mum in the kitchen.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Voitko {auttaa} minua?",
-				"fr": "Peux-tu m'aider ?",
+				"en": "Can you help me?",
 				"form": "inf"
 			},
 			{
 				"id": "s3",
 				"fi": "Mikko {auttoi} meitä eilen.",
-				"fr": "Mikko nous a aidés hier.",
+				"en": "Mikko helped us yesterday.",
 				"form": "pst sg3"
 			}
 		]
@@ -1123,24 +1123,24 @@
 		"id": "odottaa",
 		"kind": "word",
 		"fi": "odottaa",
-		"fr": "attendre",
+		"en": "to wait",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Odotan} bussia pysäkillä.",
-				"fr": "J'attends le bus à l'arrêt.",
+				"en": "I'm waiting for the bus at the stop.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Odota} vähän!",
-				"fr": "Attends un peu !",
+				"en": "Wait a moment! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Me {odotamme} sinua ulkona.",
-				"fr": "Nous t'attendons dehors.",
+				"en": "We are waiting for you outside.",
 				"form": "prs pl1"
 			}
 		]
@@ -1149,24 +1149,24 @@
 		"id": "etsia",
 		"kind": "word",
 		"fi": "etsiä",
-		"fr": "chercher",
+		"en": "to look for",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Etsin} avaimiani.",
-				"fr": "Je cherche mes clés.",
+				"en": "I'm looking for my keys.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Mitä sinä {etsit}?",
-				"fr": "Qu'est-ce que tu cherches ?",
+				"en": "What are you (singular) looking for?",
 				"form": "prs sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Liisa {etsii} uutta työtä.",
-				"fr": "Liisa cherche un nouveau travail.",
+				"en": "Liisa is looking for a new job.",
 				"form": "prs sg3"
 			}
 		]
@@ -1175,24 +1175,24 @@
 		"id": "loytaa",
 		"kind": "word",
 		"fi": "löytää",
-		"fr": "trouver",
+		"en": "to find",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Löysin} lompakon kadulta.",
-				"fr": "J'ai trouvé un portefeuille dans la rue.",
+				"en": "I found a wallet in the street.",
 				"form": "pst sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "En {löydä} puhelintani.",
-				"fr": "Je ne trouve pas mon téléphone.",
+				"en": "I can't find my phone.",
 				"form": "neg"
 			},
 			{
 				"id": "s3",
 				"fi": "{Löysitkö} jo uuden asunnon?",
-				"fr": "As-tu déjà trouvé un nouvel appartement ?",
+				"en": "Have you (singular) found a new flat yet?",
 				"form": "pst sg2 ko"
 			}
 		]
@@ -1201,24 +1201,24 @@
 		"id": "avata",
 		"kind": "word",
 		"fi": "avata",
-		"fr": "ouvrir",
+		"en": "to open",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Avaan} ikkunan, koska on kuuma.",
-				"fr": "J'ouvre la fenêtre parce qu'il fait chaud.",
+				"en": "I'll open the window because it's hot.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Avaa} ikkuna!",
-				"fr": "Ouvre la fenêtre !",
+				"en": "Open the window! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Kauppa {avataan} kello yhdeksän.",
-				"fr": "On ouvre le magasin à neuf heures.",
+				"en": "The shop is opened at nine o'clock.",
 				"form": "prs pass"
 			}
 		]
@@ -1227,24 +1227,24 @@
 		"id": "sulkea",
 		"kind": "word",
 		"fi": "sulkea",
-		"fr": "fermer",
+		"en": "to close, to shut",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Suljen} oven hiljaa.",
-				"fr": "Je ferme la porte doucement.",
+				"en": "I close the door quietly.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Sulje} ikkuna, täällä on kylmä!",
-				"fr": "Ferme la fenêtre, il fait froid ici !",
+				"en": "Close the window, it's cold in here! (singular)",
 				"form": "imp sg2"
 			},
 			{
 				"id": "s3",
 				"fi": "Pekka {sulki} kirjan.",
-				"fr": "Pekka a fermé le livre.",
+				"en": "Pekka closed the book.",
 				"form": "pst sg3"
 			}
 		]
@@ -1253,24 +1253,24 @@
 		"id": "aloittaa",
 		"kind": "word",
 		"fi": "aloittaa",
-		"fr": "commencer (quelque chose)",
+		"en": "to start (something)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Aloitan} työt kello kahdeksan.",
-				"fr": "Je commence le travail à huit heures.",
+				"en": "I start work at eight o'clock.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Aloitetaan} nyt!",
-				"fr": "Commençons maintenant !",
+				"en": "Let's start now!",
 				"form": "prs pass"
 			},
 			{
 				"id": "s3",
 				"fi": "Milloin sinä {aloitit} suomen opiskelun?",
-				"fr": "Quand as-tu commencé à étudier le finnois ?",
+				"en": "When did you (singular) start studying Finnish?",
 				"form": "pst sg2"
 			}
 		]
@@ -1279,18 +1279,18 @@
 		"id": "lopettaa",
 		"kind": "word",
 		"fi": "lopettaa",
-		"fr": "arrêter (de faire)",
+		"en": "to stop (doing something)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Lopetan} työt kello viisi.",
-				"fr": "J'arrête de travailler à cinq heures.",
+				"en": "I stop work at five o'clock.",
 				"form": "prs sg1"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän {lopetti} tupakoinnin.",
-				"fr": "Il a arrêté de fumer.",
+				"en": "He stopped smoking.",
 				"form": "pst sg3"
 			}
 		]
@@ -1299,24 +1299,24 @@
 		"id": "alkaa",
 		"kind": "word",
 		"fi": "alkaa",
-		"fr": "débuter",
+		"en": "to begin, to start (by itself)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Elokuva {alkaa} kello kahdeksan.",
-				"fr": "Le film débute à huit heures.",
+				"en": "The film starts at eight o'clock.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "Milloin tunnit {alkavat}?",
-				"fr": "Quand débutent les cours ?",
+				"en": "When do the lessons start?",
 				"form": "prs pl3"
 			},
 			{
 				"id": "s3",
 				"fi": "Konsertti {alkoi} myöhässä.",
-				"fr": "Le concert a débuté en retard.",
+				"en": "The concert started late.",
 				"form": "pst sg3"
 			}
 		]
@@ -1325,18 +1325,18 @@
 		"id": "loppua",
 		"kind": "word",
 		"fi": "loppua",
-		"fr": "se terminer",
+		"en": "to end, to come to an end",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kurssi {loppuu} toukokuussa.",
-				"fr": "Le cours se termine en mai.",
+				"en": "The course ends in May.",
 				"form": "prs sg3"
 			},
 			{
 				"id": "s2",
 				"fi": "Elokuva {loppui} myöhään.",
-				"fr": "Le film s'est terminé tard.",
+				"en": "The film ended late.",
 				"form": "pst sg3"
 			}
 		]
@@ -1345,18 +1345,18 @@
 		"id": "jatkaa",
 		"kind": "word",
 		"fi": "jatkaa",
-		"fr": "continuer",
+		"en": "to continue",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Jatkamme} työtä huomenna.",
-				"fr": "Nous continuons le travail demain.",
+				"en": "We'll continue the work tomorrow.",
 				"form": "prs pl1"
 			},
 			{
 				"id": "s2",
 				"fi": "{Jatka} vain, minä kuuntelen.",
-				"fr": "Continue, je t'écoute.",
+				"en": "Just carry on, I'm listening. (singular)",
 				"form": "imp sg2"
 			}
 		]

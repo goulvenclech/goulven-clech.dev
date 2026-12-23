@@ -3,24 +3,24 @@
 		"id": "talo",
 		"kind": "word",
 		"fi": "talo",
-		"fr": "la maison (le bâtiment)",
+		"en": "house",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Asun vanhassa {talossa}.",
-				"fr": "J'habite dans une vieille maison.",
+				"en": "I live in an old house.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "{Talo} on järven rannalla.",
-				"fr": "La maison est au bord du lac.",
+				"en": "The house is by the lake.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "He rakentavat uutta {taloa}.",
-				"fr": "Ils construisent une nouvelle maison.",
+				"en": "They are building a new house.",
 				"form": "sg par"
 			}
 		]
@@ -29,24 +29,24 @@
 		"id": "asunto",
 		"kind": "word",
 		"fi": "asunto",
-		"fr": "l'appartement",
+		"en": "flat",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on pieni {asunto}.",
-				"fr": "J'ai un petit appartement.",
+				"en": "I have a small flat.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Etsin uutta {asuntoa}.",
-				"fr": "Je cherche un nouvel appartement.",
+				"en": "I'm looking for a new flat.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "{Asunnossa} on kaksi huonetta.",
-				"fr": "Dans l'appartement, il y a deux pièces.",
+				"en": "There are two rooms in the flat.",
 				"form": "sg ine"
 			}
 		]
@@ -55,24 +55,24 @@
 		"id": "huone",
 		"kind": "word",
 		"fi": "huone",
-		"fr": "la pièce",
+		"en": "room",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Huone} on pieni mutta valoisa.",
-				"fr": "La pièce est petite mais lumineuse.",
+				"en": "The room is small but bright.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Talossa on viisi {huonetta}.",
-				"fr": "Dans la maison, il y a cinq pièces.",
+				"en": "There are five rooms in the house.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Olen nyt toisessa {huoneessa}.",
-				"fr": "Je suis maintenant dans l'autre pièce.",
+				"en": "I'm in the other room now.",
 				"form": "sg ine"
 			}
 		]
@@ -81,24 +81,24 @@
 		"id": "keittio",
 		"kind": "word",
 		"fi": "keittiö",
-		"fr": "la cuisine",
+		"en": "kitchen",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Isä laittaa ruokaa {keittiössä}.",
-				"fr": "Papa prépare à manger dans la cuisine.",
+				"en": "Dad is cooking in the kitchen.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Menen {keittiöön}.",
-				"fr": "Je vais dans la cuisine.",
+				"en": "I'm going into the kitchen.",
 				"form": "sg ill"
 			},
 			{
 				"id": "s3",
 				"fi": "Meillä on iso {keittiö}.",
-				"fr": "Nous avons une grande cuisine.",
+				"en": "We have a big kitchen.",
 				"form": "sg nom"
 			}
 		]
@@ -107,18 +107,18 @@
 		"id": "kylpyhuone",
 		"kind": "word",
 		"fi": "kylpyhuone",
-		"fr": "la salle de bains",
+		"en": "bathroom",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pyyhe on {kylpyhuoneessa}.",
-				"fr": "La serviette est dans la salle de bains.",
+				"en": "The towel is in the bathroom.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä {kylpyhuone} on pieni.",
-				"fr": "Cette salle de bains est petite.",
+				"en": "This bathroom is small.",
 				"form": "sg nom"
 			}
 		]
@@ -127,18 +127,18 @@
 		"id": "makuuhuone",
 		"kind": "word",
 		"fi": "makuuhuone",
-		"fr": "la chambre à coucher",
+		"en": "bedroom",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "{Makuuhuoneessa} on iso sänky.",
-				"fr": "Dans la chambre à coucher, il y a un grand lit.",
+				"en": "There is a big bed in the bedroom.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Menen {makuuhuoneeseen}.",
-				"fr": "Je vais dans la chambre à coucher.",
+				"en": "I'm going into the bedroom.",
 				"form": "sg ill"
 			}
 		]
@@ -147,18 +147,18 @@
 		"id": "olohuone",
 		"kind": "word",
 		"fi": "olohuone",
-		"fr": "le salon",
+		"en": "living room",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Istumme {olohuoneessa}.",
-				"fr": "Nous sommes assis dans le salon.",
+				"en": "We're sitting in the living room.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Meidän {olohuoneemme} on valoisa.",
-				"fr": "Notre salon est lumineux.",
+				"en": "Our living room is bright.",
 				"form": "sg nom poss1pl"
 			}
 		]
@@ -167,24 +167,24 @@
 		"id": "ovi",
 		"kind": "word",
 		"fi": "ovi",
-		"fr": "la porte",
+		"en": "door",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Suljen {oven}.",
-				"fr": "Je ferme la porte.",
+				"en": "I'll close the door.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Avaa {ovi}, ole hyvä!",
-				"fr": "Ouvre la porte, s'il te plaît !",
+				"en": "Open the door, please!",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Joku on {ovella}.",
-				"fr": "Il y a quelqu'un à la porte.",
+				"en": "There's someone at the door.",
 				"form": "sg ade"
 			}
 		]
@@ -193,24 +193,24 @@
 		"id": "ikkuna",
 		"kind": "word",
 		"fi": "ikkuna",
-		"fr": "la fenêtre",
+		"en": "window",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Avaan keittiön {ikkunan}.",
-				"fr": "J'ouvre la fenêtre de la cuisine.",
+				"en": "I'll open the kitchen window.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Katson ulos {ikkunasta}.",
-				"fr": "Je regarde dehors par la fenêtre.",
+				"en": "I'm looking out of the window.",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "Huoneessa on kaksi {ikkunaa}.",
-				"fr": "Dans la pièce, il y a deux fenêtres.",
+				"en": "There are two windows in the room.",
 				"form": "sg par"
 			}
 		]
@@ -219,24 +219,24 @@
 		"id": "poyta",
 		"kind": "word",
 		"fi": "pöytä",
-		"fr": "la table",
+		"en": "table",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Puhelimeni on {pöydällä}.",
-				"fr": "Mon téléphone est sur la table.",
+				"en": "My phone is on the table.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Istumme jo {pöydässä}.",
-				"fr": "Nous sommes déjà à table.",
+				"en": "We're already sitting at the table.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "Ostimme uuden {pöydän}.",
-				"fr": "Nous avons acheté une nouvelle table.",
+				"en": "We bought a new table.",
 				"form": "sg gen"
 			}
 		]
@@ -245,24 +245,24 @@
 		"id": "tuoli",
 		"kind": "word",
 		"fi": "tuoli",
-		"fr": "la chaise",
+		"en": "chair",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Laukku on {tuolilla}.",
-				"fr": "Le sac est sur la chaise.",
+				"en": "The bag is on the chair.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Kissa nukkuu {tuolin} alla.",
-				"fr": "Le chat dort sous la chaise.",
+				"en": "The cat is sleeping under the chair.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Tarvitsemme vielä yhden {tuolin}.",
-				"fr": "Il nous faut encore une chaise.",
+				"en": "We need one more chair.",
 				"form": "sg gen"
 			}
 		]
@@ -271,24 +271,24 @@
 		"id": "sanky",
 		"kind": "word",
 		"fi": "sänky",
-		"fr": "le lit",
+		"en": "bed",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Olen vielä {sängyssä}.",
-				"fr": "Je suis encore au lit.",
+				"en": "I'm still in bed.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Menen aikaisin {sänkyyn}.",
-				"fr": "Je vais tôt au lit.",
+				"en": "I go to bed early.",
 				"form": "sg ill"
 			},
 			{
 				"id": "s3",
 				"fi": "{Sänky} on liian pieni.",
-				"fr": "Le lit est trop petit.",
+				"en": "The bed is too small.",
 				"form": "sg nom"
 			}
 		]
@@ -297,18 +297,18 @@
 		"id": "sohva",
 		"kind": "word",
 		"fi": "sohva",
-		"fr": "le canapé",
+		"en": "sofa",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Isä nukkuu {sohvalla}.",
-				"fr": "Papa dort sur le canapé.",
+				"en": "Dad is sleeping on the sofa.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Ostamme uuden {sohvan}.",
-				"fr": "Nous achetons un nouveau canapé.",
+				"en": "We'll buy a new sofa.",
 				"form": "sg gen"
 			}
 		]
@@ -317,18 +317,18 @@
 		"id": "lamppu",
 		"kind": "word",
 		"fi": "lamppu",
-		"fr": "la lampe",
+		"en": "lamp",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Sytytän {lampun}.",
-				"fr": "J'allume la lampe.",
+				"en": "I'll switch on the lamp.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "{Lamppu} on rikki.",
-				"fr": "La lampe est cassée.",
+				"en": "The lamp is broken.",
 				"form": "sg nom"
 			}
 		]
@@ -337,18 +337,18 @@
 		"id": "jaakaappi",
 		"kind": "word",
 		"fi": "jääkaappi",
-		"fr": "le réfrigérateur",
+		"en": "fridge",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Laitan maidon {jääkaappiin}.",
-				"fr": "Je mets le lait dans le réfrigérateur.",
+				"en": "I'll put the milk in the fridge.",
 				"form": "sg ill"
 			},
 			{
 				"id": "s2",
 				"fi": "Maito on {jääkaapissa}.",
-				"fr": "Le lait est dans le réfrigérateur.",
+				"en": "The milk is in the fridge.",
 				"form": "sg ine"
 			}
 		]
@@ -357,18 +357,18 @@
 		"id": "kaappi",
 		"kind": "word",
 		"fi": "kaappi",
-		"fr": "le placard",
+		"en": "cupboard",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Lasit ovat {kaapissa}.",
-				"fr": "Les verres sont dans le placard.",
+				"en": "The glasses are in the cupboard.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Laitan kupit {kaappiin}.",
-				"fr": "Je range les tasses dans le placard.",
+				"en": "I'm putting the cups in the cupboard.",
 				"form": "sg ill"
 			}
 		]
@@ -377,24 +377,24 @@
 		"id": "avain",
 		"kind": "word",
 		"fi": "avain",
-		"fr": "la clé",
+		"en": "key",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "En löydä {avainta}.",
-				"fr": "Je ne trouve pas la clé.",
+				"en": "I can't find the key.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Annan äidille {avaimen}.",
-				"fr": "Je donne la clé à maman.",
+				"en": "I'll give the key to Mum.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Missä minun {avaimeni} on?",
-				"fr": "Où est ma clé ?",
+				"en": "Where is my key?",
 				"form": "sg nom poss1sg"
 			}
 		]
@@ -403,18 +403,18 @@
 		"id": "katto",
 		"kind": "word",
 		"fi": "katto",
-		"fr": "le toit, le plafond",
+		"en": "roof, ceiling",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Kissa on {katolla}.",
-				"fr": "Le chat est sur le toit.",
+				"en": "The cat is on the roof.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Lamppu on {katossa}.",
-				"fr": "La lampe est au plafond.",
+				"en": "The lamp is on the ceiling.",
 				"form": "sg ine"
 			}
 		]
@@ -423,24 +423,24 @@
 		"id": "sauna",
 		"kind": "word",
 		"fi": "sauna",
-		"fr": "le sauna",
+		"en": "sauna",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Menemme illalla {saunaan}.",
-				"fr": "Nous allons au sauna ce soir.",
+				"en": "We're going to the sauna this evening.",
 				"form": "sg ill"
 			},
 			{
 				"id": "s2",
 				"fi": "Isä on vielä {saunassa}.",
-				"fr": "Papa est encore au sauna.",
+				"en": "Dad is still in the sauna.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "{Sauna} on jo lämmin.",
-				"fr": "Le sauna est déjà chaud.",
+				"en": "The sauna is already warm.",
 				"form": "sg nom"
 			}
 		]
@@ -449,24 +449,24 @@
 		"id": "vessa",
 		"kind": "word",
 		"fi": "vessa",
-		"fr": "les toilettes",
+		"en": "toilet, loo",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Missä {vessa} on?",
-				"fr": "Où sont les toilettes ?",
+				"en": "Where is the toilet?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Minun täytyy mennä {vessaan}.",
-				"fr": "Je dois aller aux toilettes.",
+				"en": "I have to go to the toilet.",
 				"form": "sg ill"
 			},
 			{
 				"id": "s3",
 				"fi": "Liisa on {vessassa}.",
-				"fr": "Liisa est aux toilettes.",
+				"en": "Liisa is in the toilet.",
 				"form": "sg ine"
 			}
 		]
@@ -475,18 +475,18 @@
 		"id": "suihku",
 		"kind": "word",
 		"fi": "suihku",
-		"fr": "la douche",
+		"en": "shower",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Käyn aamulla {suihkussa}.",
-				"fr": "Je prends une douche le matin.",
+				"en": "I have a shower in the morning.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Menen nyt {suihkuun}.",
-				"fr": "Je vais maintenant sous la douche.",
+				"en": "I'm going into the shower now.",
 				"form": "sg ill"
 			}
 		]
@@ -495,18 +495,18 @@
 		"id": "piha",
 		"kind": "word",
 		"fi": "piha",
-		"fr": "la cour",
+		"en": "yard, courtyard",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pidän tästä {pihasta}.",
-				"fr": "J'aime bien cette cour.",
+				"en": "I like this yard.",
 				"form": "sg ela"
 			},
 			{
 				"id": "s2",
 				"fi": "Talon edessä on pieni {piha}.",
-				"fr": "Il y a une petite cour devant la maison.",
+				"en": "There is a small yard in front of the house.",
 				"form": "sg nom"
 			}
 		]
@@ -515,18 +515,18 @@
 		"id": "puutarha",
 		"kind": "word",
 		"fi": "puutarha",
-		"fr": "le jardin",
+		"en": "garden",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Mummo on {puutarhassa}.",
-				"fr": "Mamie est dans le jardin.",
+				"en": "Granny is in the garden.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Meillä on pieni {puutarha}.",
-				"fr": "Nous avons un petit jardin.",
+				"en": "We have a small garden.",
 				"form": "sg nom"
 			}
 		]
@@ -535,18 +535,18 @@
 		"id": "lautanen",
 		"kind": "word",
 		"fi": "lautanen",
-		"fr": "l'assiette",
+		"en": "plate",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pöydällä on puhdas {lautanen}.",
-				"fr": "Il y a une assiette propre sur la table.",
+				"en": "There is a clean plate on the table.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pesen {lautaset}.",
-				"fr": "Je lave les assiettes.",
+				"en": "I'll wash the plates.",
 				"form": "pl nom"
 			}
 		]
@@ -555,24 +555,24 @@
 		"id": "lasi",
 		"kind": "word",
 		"fi": "lasi",
-		"fr": "le verre",
+		"en": "glass (for drinking)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Juon {lasin} maitoa.",
-				"fr": "Je bois un verre de lait.",
+				"en": "I'll drink a glass of milk.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "{Lasi} on tyhjä.",
-				"fr": "Le verre est vide.",
+				"en": "The glass is empty.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Kaadan mehua {lasiin}.",
-				"fr": "Je verse du jus dans le verre.",
+				"en": "I'm pouring juice into the glass.",
 				"form": "sg ill"
 			}
 		]
@@ -581,18 +581,18 @@
 		"id": "kuppi",
 		"kind": "word",
 		"fi": "kuppi",
-		"fr": "la tasse",
+		"en": "cup",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Juon {kupin} kahvia.",
-				"fr": "Je bois une tasse de café.",
+				"en": "I'll drink a cup of coffee.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "{Kuppi} on rikki.",
-				"fr": "La tasse est cassée.",
+				"en": "The cup is broken.",
 				"form": "sg nom"
 			}
 		]
@@ -601,18 +601,18 @@
 		"id": "veitsi",
 		"kind": "word",
 		"fi": "veitsi",
-		"fr": "le couteau",
+		"en": "knife",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Leikkaan leipää {veitsellä}.",
-				"fr": "Je coupe du pain avec un couteau.",
+				"en": "I cut bread with a knife.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Tämä {veitsi} on terävä.",
-				"fr": "Ce couteau est tranchant.",
+				"en": "This knife is sharp.",
 				"form": "sg nom"
 			}
 		]
@@ -621,18 +621,18 @@
 		"id": "haarukka",
 		"kind": "word",
 		"fi": "haarukka",
-		"fr": "la fourchette",
+		"en": "fork",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Syön salaattia {haarukalla}.",
-				"fr": "Je mange la salade avec une fourchette.",
+				"en": "I eat salad with a fork.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Minulta puuttuu {haarukka}.",
-				"fr": "Il me manque une fourchette.",
+				"en": "I'm missing a fork.",
 				"form": "sg nom"
 			}
 		]
@@ -641,18 +641,18 @@
 		"id": "lusikka",
 		"kind": "word",
 		"fi": "lusikka",
-		"fr": "la cuillère",
+		"en": "spoon",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Syön keittoa {lusikalla}.",
-				"fr": "Je mange la soupe avec une cuillère.",
+				"en": "I eat soup with a spoon.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Tarvitsen puhtaan {lusikan}.",
-				"fr": "J'ai besoin d'une cuillère propre.",
+				"en": "I need a clean spoon.",
 				"form": "sg gen"
 			}
 		]
@@ -661,18 +661,18 @@
 		"id": "televisio",
 		"kind": "word",
 		"fi": "televisio",
-		"fr": "la télévision",
+		"en": "television",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Katsomme {televisiota}.",
-				"fr": "Nous regardons la télévision.",
+				"en": "We're watching television.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "{Televisio} on olohuoneessa.",
-				"fr": "La télévision est dans le salon.",
+				"en": "The television is in the living room.",
 				"form": "sg nom"
 			}
 		]
@@ -681,18 +681,18 @@
 		"id": "kerros",
 		"kind": "word",
 		"fi": "kerros",
-		"fr": "l'étage",
+		"en": "floor, storey",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Missä {kerroksessa} sinä asut?",
-				"fr": "À quel étage habites-tu ?",
+				"en": "Which floor do you live on?",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Toimisto on ylimmässä {kerroksessa}.",
-				"fr": "Le bureau est au dernier étage.",
+				"en": "The office is on the top floor.",
 				"form": "sg ine"
 			}
 		]
@@ -701,24 +701,24 @@
 		"id": "kello",
 		"kind": "word",
 		"fi": "kello",
-		"fr": "l'horloge, l'heure",
+		"en": "clock, watch",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Paljonko {kello} on?",
-				"fr": "Quelle heure est-il ?",
+				"en": "What time is it?",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Seinällä on vanha {kello}.",
-				"fr": "Il y a une vieille horloge au mur.",
+				"en": "There is an old clock on the wall.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Katson {kelloa}.",
-				"fr": "Je regarde l'heure.",
+				"en": "I'm looking at the clock.",
 				"form": "sg par"
 			}
 		]

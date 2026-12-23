@@ -90,7 +90,8 @@ const NUMERALS = new Set([
 	"monta",
 ])
 
-const clausesOf = (sentence: string): string[] => sentence.split(/[,.!?:] ?/)
+export const clausesOf = (sentence: string): string[] =>
+	sentence.split(/[,.!?:] ?/)
 
 function formsOf(spellings: string[], { tokens }: Attestation): string[] {
 	return spellings.flatMap((word) =>

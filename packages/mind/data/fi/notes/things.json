@@ -3,24 +3,24 @@
 		"id": "asia",
 		"kind": "word",
 		"fi": "asia",
-		"fr": "la chose, l'affaire",
+		"en": "matter, thing (not an object)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on tärkeä {asia}.",
-				"fr": "J'ai une chose importante à dire.",
+				"en": "I have an important matter.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Se ei ole sinun {asiasi}.",
-				"fr": "Ce n'est pas ton affaire.",
+				"en": "It's none of your (singular) business.",
 				"form": "sg nom poss2sg"
 			},
 			{
 				"id": "s3",
 				"fi": "Puhumme monesta {asiasta}.",
-				"fr": "Nous parlons de beaucoup de choses.",
+				"en": "We talk about many things.",
 				"form": "sg ela"
 			}
 		]
@@ -29,24 +29,24 @@
 		"id": "kirja",
 		"kind": "word",
 		"fi": "kirja",
-		"fr": "le livre",
+		"en": "book",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Luen hyvää {kirjaa}.",
-				"fr": "Je lis un bon livre.",
+				"en": "I'm reading a good book.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Lainaan {kirjan} kirjastosta.",
-				"fr": "J'emprunte un livre à la bibliothèque.",
+				"en": "I'll borrow a book from the library.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Pöydällä on kolme {kirjaa}.",
-				"fr": "Il y a trois livres sur la table.",
+				"en": "There are three books on the table.",
 				"form": "sg par"
 			}
 		]
@@ -55,24 +55,24 @@
 		"id": "kyna",
 		"kind": "word",
 		"fi": "kynä",
-		"fr": "le stylo",
+		"en": "pen",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on sininen {kynä}.",
-				"fr": "J'ai un stylo bleu.",
+				"en": "I have a blue pen.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kirjoitan nimeni mustalla {kynällä}.",
-				"fr": "J'écris mon nom avec un stylo noir.",
+				"en": "I write my name with a black pen.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s3",
 				"fi": "En löydä {kynää}.",
-				"fr": "Je ne trouve pas de stylo.",
+				"en": "I can't find a pen.",
 				"form": "sg par"
 			}
 		]
@@ -81,18 +81,18 @@
 		"id": "paperi",
 		"kind": "word",
 		"fi": "paperi",
-		"fr": "le papier",
+		"en": "paper",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tarvitsen vähän {paperia}.",
-				"fr": "J'ai besoin d'un peu de papier.",
+				"en": "I need a little paper.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Kynä on {paperin} päällä.",
-				"fr": "Le stylo est sur le papier.",
+				"en": "The pen is on top of the paper.",
 				"form": "sg gen"
 			}
 		]
@@ -101,24 +101,24 @@
 		"id": "laukku",
 		"kind": "word",
 		"fi": "laukku",
-		"fr": "le sac",
+		"en": "bag (handbag, holdall)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Avaimet ovat {laukussa}.",
-				"fr": "Les clés sont dans le sac.",
+				"en": "The keys are in the bag.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Panen puhelimen {laukkuun}.",
-				"fr": "Je mets le téléphone dans le sac.",
+				"en": "I'll put the phone in the bag.",
 				"form": "sg ill"
 			},
 			{
 				"id": "s3",
 				"fi": "Tämä {laukku} on painava.",
-				"fr": "Ce sac est lourd.",
+				"en": "This bag is heavy.",
 				"form": "sg nom"
 			}
 		]
@@ -127,18 +127,18 @@
 		"id": "reppu",
 		"kind": "word",
 		"fi": "reppu",
-		"fr": "le sac à dos",
+		"en": "rucksack, backpack",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pojalla on sininen {reppu}.",
-				"fr": "Le garçon a un sac à dos bleu.",
+				"en": "The boy has a blue rucksack.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Otan eväät {repusta}.",
-				"fr": "Je sors le casse-croûte du sac à dos.",
+				"en": "I'll take the packed lunch out of the rucksack.",
 				"form": "sg ela"
 			}
 		]
@@ -147,18 +147,18 @@
 		"id": "lompakko",
 		"kind": "word",
 		"fi": "lompakko",
-		"fr": "le portefeuille",
+		"en": "wallet",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "En löydä {lompakkoa}.",
-				"fr": "Je ne trouve pas le portefeuille.",
+				"en": "I can't find the wallet.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Rahat ovat {lompakossa}.",
-				"fr": "L'argent est dans le portefeuille.",
+				"en": "The money is in the wallet.",
 				"form": "sg ine"
 			}
 		]
@@ -167,24 +167,24 @@
 		"id": "raha",
 		"kind": "word",
 		"fi": "raha",
-		"fr": "l'argent",
+		"en": "money",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla ei ole {rahaa}.",
-				"fr": "Je n'ai pas d'argent.",
+				"en": "I don't have any money.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Tarvitsen {rahaa} matkaan.",
-				"fr": "J'ai besoin d'argent pour le voyage.",
+				"en": "I need money for the trip.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "{Raha} ei ole tärkein asia.",
-				"fr": "L'argent n'est pas la chose la plus importante.",
+				"en": "Money isn't the most important thing.",
 				"form": "sg nom"
 			}
 		]
@@ -193,24 +193,24 @@
 		"id": "kortti",
 		"kind": "word",
 		"fi": "kortti",
-		"fr": "la carte (bancaire, à jouer)",
+		"en": "card (bank card, playing card)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Maksan {kortilla}.",
-				"fr": "Je paie par carte.",
+				"en": "I'll pay by card.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Voinko maksaa tällä {kortilla}?",
-				"fr": "Puis-je payer avec cette carte ?",
+				"en": "Can I pay with this card?",
 				"form": "sg ade"
 			},
 			{
 				"id": "s3",
 				"fi": "Pelaamme illalla {korttia}.",
-				"fr": "Ce soir, nous jouons aux cartes.",
+				"en": "We're playing cards this evening.",
 				"form": "sg par"
 			}
 		]
@@ -219,24 +219,24 @@
 		"id": "puhelin",
 		"kind": "word",
 		"fi": "puhelin",
-		"fr": "le téléphone",
+		"en": "telephone, phone",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Missä minun {puhelimeni} on?",
-				"fr": "Où est mon téléphone ?",
+				"en": "Where is my phone?",
 				"form": "sg nom poss1sg"
 			},
 			{
 				"id": "s2",
 				"fi": "Mikko puhuu {puhelimessa}.",
-				"fr": "Mikko parle au téléphone.",
+				"en": "Mikko is talking on the phone.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s3",
 				"fi": "Ostin eilen uuden {puhelimen}.",
-				"fr": "Hier, j'ai acheté un nouveau téléphone.",
+				"en": "I bought a new phone yesterday.",
 				"form": "sg gen"
 			}
 		]
@@ -245,24 +245,24 @@
 		"id": "tietokone",
 		"kind": "word",
 		"fi": "tietokone",
-		"fr": "l'ordinateur",
+		"en": "computer",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Teen työtä {tietokoneella}.",
-				"fr": "Je travaille sur l'ordinateur.",
+				"en": "I work on the computer.",
 				"form": "sg ade"
 			},
 			{
 				"id": "s2",
 				"fi": "Minun {tietokoneeni} on hidas.",
-				"fr": "Mon ordinateur est lent.",
+				"en": "My computer is slow.",
 				"form": "sg nom poss1sg"
 			},
 			{
 				"id": "s3",
 				"fi": "Suljen {tietokoneen} illalla.",
-				"fr": "J'éteins l'ordinateur le soir.",
+				"en": "I'll shut down the computer in the evening.",
 				"form": "sg gen"
 			}
 		]
@@ -271,24 +271,24 @@
 		"id": "kuva",
 		"kind": "word",
 		"fi": "kuva",
-		"fr": "l'image, la photo",
+		"en": "picture, photo",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tässä {kuvassa} on perheeni.",
-				"fr": "Sur cette photo, il y a ma famille.",
+				"en": "My family is in this picture.",
 				"form": "sg ine"
 			},
 			{
 				"id": "s2",
 				"fi": "Otan {kuvan} järvestä.",
-				"fr": "Je prends une photo du lac.",
+				"en": "I'll take a picture of the lake.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Lapsi katsoo {kuvia}.",
-				"fr": "L'enfant regarde des images.",
+				"en": "The child is looking at pictures.",
 				"form": "pl par"
 			}
 		]
@@ -297,18 +297,18 @@
 		"id": "sanomalehti",
 		"kind": "word",
 		"fi": "sanomalehti",
-		"fr": "le journal",
+		"en": "newspaper",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Isoisä istuu ja lukee {sanomalehteä}.",
-				"fr": "Grand-père est assis et lit le journal.",
+				"en": "Grandad is sitting and reading the newspaper.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Luin sen {sanomalehdestä}.",
-				"fr": "Je l'ai lu dans le journal.",
+				"en": "I read it in the newspaper.",
 				"form": "sg ela"
 			}
 		]
@@ -317,24 +317,24 @@
 		"id": "lahja",
 		"kind": "word",
 		"fi": "lahja",
-		"fr": "le cadeau",
+		"en": "present, gift",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Ostan äidille {lahjan}.",
-				"fr": "J'achète un cadeau pour maman.",
+				"en": "I'll buy a present for Mum.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Kiitos kauniista {lahjasta}!",
-				"fr": "Merci pour ce beau cadeau !",
+				"en": "Thank you for the beautiful present!",
 				"form": "sg ela"
 			},
 			{
 				"id": "s3",
 				"fi": "Lapset saavat paljon {lahjoja}.",
-				"fr": "Les enfants reçoivent beaucoup de cadeaux.",
+				"en": "The children get lots of presents.",
 				"form": "pl par"
 			}
 		]
@@ -343,18 +343,18 @@
 		"id": "pallo",
 		"kind": "word",
 		"fi": "pallo",
-		"fr": "le ballon, la balle",
+		"en": "ball",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Koira juoksee {pallon} perässä.",
-				"fr": "Le chien court après la balle.",
+				"en": "The dog is running after the ball.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Heitä minulle {pallo}!",
-				"fr": "Lance-moi le ballon !",
+				"en": "Throw me the ball!",
 				"form": "sg nom"
 			}
 		]
@@ -363,18 +363,18 @@
 		"id": "peli",
 		"kind": "word",
 		"fi": "peli",
-		"fr": "le jeu",
+		"en": "game",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä {peli} on hauska.",
-				"fr": "Ce jeu est amusant.",
+				"en": "This game is fun.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Pelaamme uutta {peliä}.",
-				"fr": "Nous jouons à un nouveau jeu.",
+				"en": "We're playing a new game.",
 				"form": "sg par"
 			}
 		]
@@ -383,18 +383,18 @@
 		"id": "sateenvarjo",
 		"kind": "word",
 		"fi": "sateenvarjo",
-		"fr": "le parapluie",
+		"en": "umbrella",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Ota {sateenvarjo} mukaan!",
-				"fr": "Prends un parapluie !",
+				"en": "Take an umbrella with you!",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Kävelen sateessa ilman {sateenvarjoa}.",
-				"fr": "Je marche sous la pluie sans parapluie.",
+				"en": "I'm walking in the rain without an umbrella.",
 				"form": "sg par"
 			}
 		]
@@ -403,24 +403,24 @@
 		"id": "vaate",
 		"kind": "word",
 		"fi": "vaate",
-		"fr": "le vêtement",
+		"en": "garment, piece of clothing",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Pesen likaiset {vaatteet}.",
-				"fr": "Je lave les vêtements sales.",
+				"en": "I'll wash the dirty clothes.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Ostan uusia {vaatteita}.",
-				"fr": "J'achète de nouveaux vêtements.",
+				"en": "I'm buying new clothes.",
 				"form": "pl par"
 			},
 			{
 				"id": "s3",
 				"fi": "Missä minun {vaatteeni} ovat?",
-				"fr": "Où sont mes vêtements ?",
+				"en": "Where are my clothes?",
 				"form": "pl nom poss1sg"
 			}
 		]
@@ -429,24 +429,24 @@
 		"id": "paita",
 		"kind": "word",
 		"fi": "paita",
-		"fr": "la chemise, le t-shirt",
+		"en": "shirt",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Hänen {paitansa} on valkoinen.",
-				"fr": "Sa chemise est blanche.",
+				"en": "His shirt is white.",
 				"form": "sg nom poss3"
 			},
 			{
 				"id": "s2",
 				"fi": "Ostan uuden {paidan}.",
-				"fr": "J'achète une nouvelle chemise.",
+				"en": "I'll buy a new shirt.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Sovitan tätä {paitaa}.",
-				"fr": "J'essaie cette chemise.",
+				"en": "I'm trying on this shirt.",
 				"form": "sg par"
 			}
 		]
@@ -455,18 +455,18 @@
 		"id": "housut",
 		"kind": "word",
 		"fi": "housut",
-		"fr": "le pantalon",
+		"en": "trousers",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Nämä {housut} ovat liian pitkät.",
-				"fr": "Ce pantalon est trop long.",
+				"en": "These trousers are too long.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "En löydä mustia {housuja}.",
-				"fr": "Je ne trouve pas le pantalon noir.",
+				"en": "I can't find any black trousers.",
 				"form": "pl par"
 			}
 		]
@@ -475,18 +475,18 @@
 		"id": "hame",
 		"kind": "word",
 		"fi": "hame",
-		"fr": "la jupe",
+		"en": "skirt",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Annalla on punainen {hame}.",
-				"fr": "Anna a une jupe rouge.",
+				"en": "Anna has a red skirt.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Ostan lyhyen {hameen}.",
-				"fr": "J'achète une jupe courte.",
+				"en": "I'll buy a short skirt.",
 				"form": "sg gen"
 			}
 		]
@@ -495,18 +495,18 @@
 		"id": "mekko",
 		"kind": "word",
 		"fi": "mekko",
-		"fr": "la robe",
+		"en": "dress",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Liisalla on kaunis {mekko}.",
-				"fr": "Liisa a une belle robe.",
+				"en": "Liisa has a beautiful dress.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Hän tanssii sinisessä {mekossa}.",
-				"fr": "Elle danse dans une robe bleue.",
+				"en": "She is dancing in a blue dress.",
 				"form": "sg ine"
 			}
 		]
@@ -515,24 +515,24 @@
 		"id": "takki",
 		"kind": "word",
 		"fi": "takki",
-		"fr": "le manteau, la veste",
+		"en": "coat, jacket",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Laita {takki} päälle!",
-				"fr": "Mets un manteau !",
+				"en": "Put a coat on!",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Avaimet ovat {takin} taskussa.",
-				"fr": "Les clés sont dans la poche du manteau.",
+				"en": "The keys are in the coat pocket.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Ulkona on kylmä ilman {takkia}.",
-				"fr": "Dehors, il fait froid sans manteau.",
+				"en": "It's cold outside without a coat.",
 				"form": "sg par"
 			}
 		]
@@ -541,24 +541,24 @@
 		"id": "kenka",
 		"kind": "word",
 		"fi": "kenkä",
-		"fr": "la chaussure",
+		"en": "shoe",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Otan {kengät} pois eteisessä.",
-				"fr": "J'enlève les chaussures dans l'entrée.",
+				"en": "I'll take the shoes off in the hall.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Tarvitsen uudet {kengät} talveksi.",
-				"fr": "J'ai besoin de nouvelles chaussures pour l'hiver.",
+				"en": "I need new shoes for the winter.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s3",
 				"fi": "Toinen {kenkä} on sängyn alla.",
-				"fr": "L'une des chaussures est sous le lit.",
+				"en": "The other shoe is under the bed.",
 				"form": "sg nom"
 			}
 		]
@@ -567,18 +567,18 @@
 		"id": "sukka",
 		"kind": "word",
 		"fi": "sukka",
-		"fr": "la chaussette",
+		"en": "sock",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Minulla on lämpimät {sukat}.",
-				"fr": "J'ai des chaussettes chaudes.",
+				"en": "I have warm socks.",
 				"form": "pl nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Vasemmassa {sukassa} on reikä.",
-				"fr": "Il y a un trou dans la chaussette gauche.",
+				"en": "There is a hole in the left sock.",
 				"form": "sg ine"
 			}
 		]
@@ -587,18 +587,18 @@
 		"id": "pussi",
 		"kind": "word",
 		"fi": "pussi",
-		"fr": "le sachet",
+		"en": "small bag, packet",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Ostan {pussin} karkkeja.",
-				"fr": "J'achète un sachet de bonbons.",
+				"en": "I'll buy a bag of sweets.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "Omenat ovat {pussissa}.",
-				"fr": "Les pommes sont dans le sachet.",
+				"en": "The apples are in the bag.",
 				"form": "sg ine"
 			}
 		]
@@ -607,18 +607,18 @@
 		"id": "kone",
 		"kind": "word",
 		"fi": "kone",
-		"fr": "la machine",
+		"en": "machine",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä {kone} ei toimi.",
-				"fr": "Cette machine ne marche pas.",
+				"en": "This machine doesn't work.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "Panen likaiset vaatteet {koneeseen}.",
-				"fr": "Je mets les vêtements sales dans la machine.",
+				"en": "I'll put the dirty clothes in the machine.",
 				"form": "sg ill"
 			}
 		]
@@ -627,18 +627,18 @@
 		"id": "kuitti",
 		"kind": "word",
 		"fi": "kuitti",
-		"fr": "le ticket de caisse",
+		"en": "receipt",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Haluatko {kuitin}?",
-				"fr": "Tu veux le ticket de caisse ?",
+				"en": "Do you want the receipt?",
 				"form": "sg gen"
 			},
 			{
 				"id": "s2",
 				"fi": "En tarvitse {kuittia}.",
-				"fr": "Je n'ai pas besoin du ticket de caisse.",
+				"en": "I don't need a receipt.",
 				"form": "sg par"
 			}
 		]
@@ -647,24 +647,24 @@
 		"id": "hinta",
 		"kind": "word",
 		"fi": "hinta",
-		"fr": "le prix",
+		"en": "price",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämän takin {hinta} on hyvä.",
-				"fr": "Le prix de ce manteau est bon.",
+				"en": "The price of this coat is good.",
 				"form": "sg nom"
 			},
 			{
 				"id": "s2",
 				"fi": "En tiedä lipun {hintaa}.",
-				"fr": "Je ne connais pas le prix du billet.",
+				"en": "I don't know the price of the ticket.",
 				"form": "sg par"
 			},
 			{
 				"id": "s3",
 				"fi": "Ruoan {hinnat} nousevat taas.",
-				"fr": "Les prix de la nourriture montent encore.",
+				"en": "Food prices are going up again.",
 				"form": "pl nom"
 			}
 		]
@@ -673,24 +673,24 @@
 		"id": "euro",
 		"kind": "word",
 		"fi": "euro",
-		"fr": "l'euro",
+		"en": "euro",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "Tämä maksaa viisi {euroa}.",
-				"fr": "Ça coûte cinq euros.",
+				"en": "This costs five euros.",
 				"form": "sg par"
 			},
 			{
 				"id": "s2",
 				"fi": "Se maksaa vain yhden {euron}.",
-				"fr": "Ça coûte seulement un euro.",
+				"en": "It only costs one euro.",
 				"form": "sg gen"
 			},
 			{
 				"id": "s3",
 				"fi": "Ostin lampun kymmenellä {eurolla}.",
-				"fr": "J'ai acheté la lampe pour dix euros.",
+				"en": "I bought the lamp for ten euros.",
 				"form": "sg ade"
 			}
 		]

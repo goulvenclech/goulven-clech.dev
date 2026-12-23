@@ -1,3 +1,4 @@
+import deck from "../../data/fi/deck.json"
 import nouns from "../../data/fi/nouns.json"
 import order from "../../data/fi/order.json"
 import patterns from "../../data/fi/patterns.json"
@@ -15,6 +16,7 @@ const noteFiles = import.meta.glob<unknown[]>("../../data/fi/notes/*.json", {
  * https://github.com/danradice/yle-uutiset-taajuussanakirja
  */
 export const finnishSources: unknown = {
+	...deck,
 	notes: Object.values(noteFiles).flat(),
 	order,
 	patterns,

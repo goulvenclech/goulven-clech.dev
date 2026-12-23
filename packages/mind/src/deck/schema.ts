@@ -51,22 +51,20 @@ export const ROLES = [
 export type Role = (typeof ROLES)[number]
 
 /**
- * French strings a pattern can ask for, article and preposition included, so
- * that no rule ever has to choose between `du`, `de l'` and `au`.
+ * English strings a pattern can ask for, article and preposition included, so
+ * that no rule ever has to choose between `a` and `an` or `at` and `in`.
  */
-export const FRENCH_SLOTS = [
+export const ENGLISH_SLOTS = [
 	"def",
 	"indef",
-	"some",
-	"of",
+	/** `coffee`, `Monday`: no article. */
+	"bare",
 	"plural",
-	"by",
-	"when",
 	"at",
 	"to",
 	"from",
 ] as const
-export type FrenchSlot = (typeof FRENCH_SLOTS)[number]
+export type EnglishSlot = (typeof ENGLISH_SLOTS)[number]
 
 // Clips are keyed by this text and typed answers are compared with it, so two
 // spellings of the same letter must not both get in: the alphabets below hold
@@ -83,9 +81,9 @@ const plainText = (allowed: RegExp) =>
 
 const finnishText = plainText(/^[a-zåäöšž0-9 ,.!?:-]+$/i)
 const markedText = plainText(/^[a-zåäöšž0-9 ,.!?:{}-]+$/i)
-/** Straight apostrophes and plain spaces: `compile.ts` sets the typography. */
-const frenchText = plainText(/^[a-zà-öø-ÿœ0-9 ,.!?:;'()«»-]+$/i)
-const markedFrench = plainText(/^[a-zà-öø-ÿœ0-9 ,.!?:;'(){}«»-]+$/i)
+/** Straight apostrophes: `compile.ts` curls them. */
+const englishText = plainText(/^[a-zé0-9 ,.!?:;'()-]+$/i)
+const markedEnglish = plainText(/^[a-zé0-9 ,.!?:;'(){}-]+$/i)
 
 const word = finnishText.refine((text) => !/[ ,.!?]/.test(text), {
 	error: "more than one word",
@@ -110,7 +108,7 @@ const sentenceSchema = z.strictObject({
 		},
 		{ error: "needs exactly one marked word" },
 	),
-	fr: frenchText,
+	en: englishText,
 	/** Dictionary form of the blank; a word note's own entry by default. */
 	lemma: word.optional(),
 	form,
@@ -122,7 +120,7 @@ const noteSchema = z.strictObject({
 	id: slug.max(40),
 	kind: z.enum(["word", "expression"]),
 	fi: finnishText,
-	fr: frenchText,
+	en: englishText,
 	sentences: z.array(sentenceSchema).min(2).max(3),
 })
 export type NoteSource = z.infer<typeof noteSchema>
@@ -140,7 +138,7 @@ const patternSchema = z.strictObject({
 	/** Fixed sentences are tier 1. */
 	tier: z.int().min(2).max(4),
 	fi: markedText.regex(hole(ROLES)),
-	fr: markedFrench.regex(hole(FRENCH_SLOTS)),
+	en: markedEnglish.regex(hole(ENGLISH_SLOTS)),
 	accepts: z.array(z.enum(NOUN_CLASSES)).min(1),
 	/**
 	 * The expression the frame comes from. Its card gets the same sentences
@@ -159,11 +157,13 @@ const nounSchema = z.strictObject({
 	/** `inner` places say `kaupassa`, `outer` ones `asemalla`. */
 	place: z.enum(["inner", "outer"]).optional(),
 	fi: z.partialRecord(z.enum(ROLES), word),
-	fr: z.partialRecord(z.enum(FRENCH_SLOTS), frenchText),
+	en: z.partialRecord(z.enum(ENGLISH_SLOTS), englishText),
 })
 export type NounSource = z.infer<typeof nounSchema>
 
 export const deckSourcesSchema = z.strictObject({
+	/** The pack's name on its lesson button. */
+	title: englishText,
 	notes: z.array(noteSchema),
 	/** Every note id once, most useful first: a note's place is its rank. */
 	order: z.array(slug),

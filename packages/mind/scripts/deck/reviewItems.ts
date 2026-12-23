@@ -3,8 +3,11 @@ import { clozeOf, compileGenerator, lemmaOf } from "../../src/deck/compile.ts"
 import { generatedClozes } from "../../src/deck/compiled.ts"
 import type { DeckSources } from "../../src/deck/schema.ts"
 
-/** Correct natural Finnish first, then a French that says the same thing. */
-export const REVIEW_PASSES = ["finnish", "french"] as const
+/**
+ * `finnish`: the Finnish alone is correct and natural. `english`: the English
+ * says the same thing, and leaves one right answer for the blank.
+ */
+export const REVIEW_PASSES = ["finnish", "english"] as const
 export type ReviewPass = (typeof REVIEW_PASSES)[number]
 
 /** Item → hash of the text its reviewer approved. */
@@ -20,14 +23,17 @@ export interface ReviewItem {
 
 /** One item per note, and one per pattern with everything it produces. */
 export function reviewItems(deck: DeckSources, pass: ReviewPass): ReviewItem[] {
-	return [...noteItems(deck), ...patternItems(deck)].map(({ key, text }) => ({
-		key,
-		hash: createHash("sha256")
-			.update(`${pass}\n${text}`)
-			.digest("hex")
-			.slice(0, 12),
-		text,
-	}))
+	const gloss = (en: string): string => (pass === "english" ? ` = ${en}` : "")
+	return [...noteItems(deck, gloss), ...patternItems(deck, gloss)].map(
+		({ key, text }) => ({
+			key,
+			hash: createHash("sha256")
+				.update(`${pass}\n${text}`)
+				.digest("hex")
+				.slice(0, 12),
+			text,
+		}),
+	)
 }
 
 export function pendingReviews(
@@ -40,20 +46,28 @@ export function pendingReviews(
 	)
 }
 
-function noteItems({ notes }: DeckSources): Omit<ReviewItem, "hash">[] {
+type Gloss = (en: string) => string
+
+function noteItems(
+	{ notes }: DeckSources,
+	gloss: Gloss,
+): Omit<ReviewItem, "hash">[] {
 	return notes.map((note) => ({
 		key: note.id,
 		text: [
-			`${note.kind}: ${note.fi} = ${note.fr}`,
+			`${note.kind}: ${note.fi}${gloss(note.en)}`,
 			...note.sentences.map((sentence) => {
 				const reading = `${lemmaOf(note, sentence)}, ${sentence.form}`
-				return `${sentence.id}: ${sentence.fi} [${clozeOf(sentence).answer}: ${reading}] = ${sentence.fr}`
+				return `${sentence.id}: ${sentence.fi} [${clozeOf(sentence).answer}: ${reading}]${gloss(sentence.en)}`
 			}),
 		].join("\n"),
 	}))
 }
 
-function patternItems(deck: DeckSources): Omit<ReviewItem, "hash">[] {
+function patternItems(
+	deck: DeckSources,
+	gloss: Gloss,
+): Omit<ReviewItem, "hash">[] {
 	const generator = compileGenerator(deck)
 	return deck.patterns.map((pattern) => {
 		const alone = {
@@ -63,12 +77,12 @@ function patternItems(deck: DeckSources): Omit<ReviewItem, "hash">[] {
 		return {
 			key: `pattern:${pattern.id}`,
 			text: [
-				`pattern: ${pattern.fi} = ${pattern.fr}`,
+				`pattern: ${pattern.fi}${gloss(pattern.en)}`,
 				...deck.notes
 					.flatMap((note) => generatedClozes(alone, note.id))
 					.map(
-						({ before, answer, after, hint, fr }) =>
-							`${before}{${answer}}${after}${hint ? ` [${hint}]` : ""} = ${fr}`,
+						({ before, answer, after, hint, en }) =>
+							`${before}{${answer}}${after}${hint ? ` [${hint}]` : ""}${gloss(en)}`,
 					),
 			].join("\n"),
 		}

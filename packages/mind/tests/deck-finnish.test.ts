@@ -14,6 +14,7 @@ import {
 	type Settled,
 	type Source,
 } from "../scripts/deck/checks"
+import { unpinnedPrompts } from "../scripts/deck/english"
 import { grammarProblems } from "../scripts/deck/grammar"
 import {
 	pendingReviews,
@@ -102,6 +103,69 @@ describe("the Finnish deck", () => {
 		},
 	)
 
+	it("says which you it means where the answer depends on it", () => {
+		expect(unpinnedPrompts(sources, attestation)).toEqual([])
+	})
+
+	it.each([
+		[
+			"a verb",
+			{ fi: "Mitä {teet}?", en: "What are you doing?", form: "prs sg2" },
+		],
+		[
+			"an ending",
+			{
+				fi: "Missä {avaimesi} on?",
+				en: "Where is your key?",
+				form: "sg nom poss2sg",
+			},
+		],
+	])("wants a you pinned in %s", (_case, change) => {
+		const [note, ...others] = sources.notes
+		const [sentence, ...rest] = note.sentences
+		const withYou = (en: string) => ({
+			...sources,
+			notes: [
+				{ ...note, sentences: [{ ...sentence, ...change, en }, ...rest] },
+				...others,
+			],
+		})
+		const problems = (en: string) => unpinnedPrompts(withYou(en), attestation)
+		expect(problems(change.en)).toHaveLength(1)
+		expect(problems(`${change.en} (plural)`)).toHaveLength(1)
+		expect(problems(`${change.en} (singular)`)).toEqual([])
+	})
+
+	it.each(["Avaa ikkuna!", "Hei, odota hetki!", "Voitko auttaa?"])(
+		"wants a you pinned in %s",
+		(fi) => {
+			const note = {
+				...sources.notes[0],
+				kind: "expression" as const,
+				fi,
+				en: "Now",
+			}
+			expect(
+				unpinnedPrompts(
+					{ ...sources, notes: [note], patterns: [] },
+					attestation,
+				),
+			).toHaveLength(1)
+		},
+	)
+
+	it("takes a word that only looks like an order for what it is", () => {
+		const note = {
+			...sources.notes[0],
+			kind: "expression" as const,
+			fi: "Pala kakkua.",
+			en: "A piece of cake.",
+		}
+		expect(
+			unpinnedPrompts({ ...sources, notes: [note], patterns: [] }, attestation),
+		).toEqual([])
+	})
+
 	it("never asks the same blank twice on a card", () => {
 		const fixed = sources.notes.flatMap(({ id, sentences }) =>
 			sentences.map((sentence) => ({ noteId: id, ...clozeOf(sentence) })),
@@ -142,19 +206,29 @@ describe("the review record", () => {
 		const [note, ...others] = sources.notes
 		const edited = {
 			...sources,
-			notes: [{ ...note, fr: `${note.fr} (bis)` }, ...others],
+			notes: [{ ...note, en: `${note.en} (again)` }, ...others],
 		}
-		const record = { finnish: {}, french: approve("french") }
-		expect(pendingReviews(sources, record, "french")).toEqual([])
+		const record = { finnish: {}, english: approve("english") }
+		expect(pendingReviews(sources, record, "english")).toEqual([])
 		expect(
-			pendingReviews(edited, record, "french").map(({ key }) => key),
+			pendingReviews(edited, record, "english").map(({ key }) => key),
 		).toEqual([note.id])
 	})
 
+	it("keeps the approval of the Finnish when only the English changes", () => {
+		const [note, ...others] = sources.notes
+		const edited = {
+			...sources,
+			notes: [{ ...note, en: `${note.en} (again)` }, ...others],
+		}
+		const record = { finnish: approve("finnish"), english: {} }
+		expect(pendingReviews(edited, record, "finnish")).toEqual([])
+	})
+
 	it("takes no approval from the other pass", () => {
-		const record = { finnish: {}, french: approve("finnish") }
-		expect(pendingReviews(sources, record, "french")).toHaveLength(
-			reviewItems(sources, "french").length,
+		const record = { finnish: {}, english: approve("finnish") }
+		expect(pendingReviews(sources, record, "english")).toHaveLength(
+			reviewItems(sources, "english").length,
 		)
 	})
 })

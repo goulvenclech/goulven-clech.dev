@@ -5,7 +5,7 @@ import type {
 	DeckNote,
 	Exercise,
 } from "./exercise.ts"
-import type { FrenchSlot, Role } from "./schema.ts"
+import type { EnglishSlot, Role } from "./schema.ts"
 
 /**
  * The deck as the browser receives it. `compile.ts` checks everything while
@@ -18,6 +18,7 @@ import type { FrenchSlot, Role } from "./schema.ts"
  */
 export interface CompiledDeck {
 	id: string
+	title: string
 	notes: CompiledNote[]
 	patterns: CompiledPattern[]
 	/** By note id. */
@@ -35,7 +36,7 @@ export interface CompiledSentence {
 	answer: string
 	after: string
 	hint?: string
-	fr: string
+	en: string
 	audio?: string
 }
 
@@ -45,9 +46,9 @@ export interface CompiledPattern {
 	before: string
 	role: Role
 	after: string
-	frBefore: string
-	frSlot: FrenchSlot
-	frAfter: string
+	enBefore: string
+	enSlot: EnglishSlot
+	enAfter: string
 	accepts: string[]
 	expression?: { note: string; blank: string; hint?: string }
 }
@@ -56,7 +57,7 @@ export interface CompiledNoun {
 	classes: string[]
 	lemma: string
 	fi: Partial<Record<Role, string>>
-	fr: Partial<Record<FrenchSlot, string>>
+	en: Partial<Record<EnglishSlot, string>>
 }
 
 const FIXED_TIER = 1
@@ -65,11 +66,12 @@ export function openDeck(compiled: CompiledDeck): Deck {
 	const notes = new Map(compiled.notes.map((note) => [note.id, note]))
 	return {
 		id: compiled.id,
-		notes: compiled.notes.map(({ id, kind, fi, fr, rank }) => ({
+		title: compiled.title,
+		notes: compiled.notes.map(({ id, kind, fi, en, rank }) => ({
 			id,
 			kind,
 			fi,
-			fr,
+			en,
 			rank,
 		})),
 		exercises(noteId, type) {
@@ -94,10 +96,10 @@ function exercisesOf(
 					type,
 					audio: note.audio,
 					fi: note.fi,
-					fr: note.fr,
+					en: note.en,
 					example: {
 						fi: `${example.before}${example.answer}${example.after}`,
-						fr: example.fr,
+						en: example.en,
 						audio: example.audio,
 					},
 				},
@@ -105,7 +107,7 @@ function exercisesOf(
 		}
 		case "write":
 			return [
-				{ ...entry, type, fr: note.fr, answer: note.fi, audio: note.audio },
+				{ ...entry, type, en: note.en, answer: note.fi, audio: note.audio },
 			]
 		case "cloze":
 			return [
@@ -159,7 +161,7 @@ function nounCloze(
 		answer,
 		after: pattern.after,
 		hint: answer === noun.lemma ? undefined : noun.lemma,
-		fr: frenchOf(pattern, noun),
+		en: englishOf(pattern, noun),
 	}
 }
 
@@ -179,9 +181,9 @@ function expressionCloze(
 		answer: blank,
 		after: `${rest}${noun.fi[pattern.role]!}${pattern.after}`,
 		hint,
-		fr: frenchOf(pattern, noun),
+		en: englishOf(pattern, noun),
 	}
 }
 
-const frenchOf = (pattern: CompiledPattern, noun: CompiledNoun): string =>
-	`${pattern.frBefore}${noun.fr[pattern.frSlot]!}${pattern.frAfter}`
+const englishOf = (pattern: CompiledPattern, noun: CompiledNoun): string =>
+	`${pattern.enBefore}${noun.en[pattern.enSlot]!}${pattern.enAfter}`

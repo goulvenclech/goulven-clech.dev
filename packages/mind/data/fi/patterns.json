@@ -3,42 +3,42 @@
 		"id": "olen-nyt",
 		"tier": 2,
 		"fi": "Olen nyt {at}.",
-		"fr": "Je suis maintenant {at}.",
+		"en": "I'm {at} now.",
 		"accepts": ["place"]
 	},
 	{
 		"id": "menen-huomenna",
 		"tier": 2,
 		"fi": "Menen huomenna {to}.",
-		"fr": "Je vais {to} demain.",
+		"en": "I'm going {to} tomorrow.",
 		"accepts": ["place"]
 	},
 	{
 		"id": "tulen-juuri",
 		"tier": 3,
 		"fi": "Tulen juuri {from}.",
-		"fr": "Je reviens tout juste {from}.",
+		"en": "I'm just coming {from}.",
 		"accepts": ["place"]
 	},
 	{
 		"id": "tavataan",
 		"tier": 2,
 		"fi": "Tavataan {at}!",
-		"fr": "Retrouvons-nous {at} !",
+		"en": "Let's meet {at}!",
 		"accepts": ["venue"]
 	},
 	{
 		"id": "anna-ei-ole",
 		"tier": 3,
 		"fi": "Anna ei ole {at}.",
-		"fr": "Anna n'est pas {at}.",
+		"en": "Anna isn't {at}.",
 		"accepts": ["place"]
 	},
 	{
 		"id": "miten-paasen",
 		"tier": 3,
 		"fi": "Miten pääsen {to}?",
-		"fr": "Comment puis-je aller {to} ?",
+		"en": "How do I get {to}?",
 		"accepts": ["venue"],
 		"expression": {
 			"note": "miten-paasen-keskustaan",
@@ -51,7 +51,7 @@
 		"id": "missa-on",
 		"tier": 2,
 		"fi": "Missä {nom} on?",
-		"fr": "Où est {def} ?",
+		"en": "Where is {def}?",
 		"accepts": ["amenity", "thing"],
 		"expression": {
 			"note": "missa-vessa-on",
@@ -64,14 +64,14 @@
 		"id": "etsin",
 		"tier": 3,
 		"fi": "Etsin {par}.",
-		"fr": "Je cherche {def}.",
+		"en": "I'm looking for {def}.",
 		"accepts": ["amenity", "thing"]
 	},
 	{
-		"id": "onko-lahella",
+		"id": "ei-lahella",
 		"tier": 3,
-		"fi": "Onko tässä lähellä {par}?",
-		"fr": "Y a-t-il {indef} près d'ici ?",
+		"fi": "Tässä lähellä ei ole {par}.",
+		"en": "There isn't {indef} near here.",
 		"accepts": ["amenity"],
 		"expression": {
 			"note": "onko-lahella-hotellia",
@@ -84,56 +84,56 @@
 		"id": "menen-sinne",
 		"tier": 2,
 		"fi": "Menen sinne {ade}.",
-		"fr": "J'y vais {by}.",
+		"en": "I'm going there by {bare}.",
 		"accepts": ["vehicle"]
 	},
 	{
 		"id": "matkustamme",
 		"tier": 3,
 		"fi": "Matkustamme {ade}.",
-		"fr": "Nous voyageons {by}.",
+		"en": "We're travelling by {bare}.",
 		"accepts": ["vehicle"]
 	},
 	{
 		"id": "tulitko",
 		"tier": 4,
 		"fi": "Tulitko {ade}?",
-		"fr": "Es-tu venu {by} ?",
+		"en": "Did you come by {bare}?",
 		"accepts": ["vehicle"]
 	},
 	{
 		"id": "milloin-lahtee",
 		"tier": 2,
 		"fi": "Milloin {nom} lähtee?",
-		"fr": "Quand part {def} ?",
+		"en": "When does {def} leave?",
 		"accepts": ["transit"]
 	},
 	{
 		"id": "odotan-kyytia",
 		"tier": 3,
 		"fi": "Odotan {par}.",
-		"fr": "J'attends {def}.",
+		"en": "I'm waiting for {def}.",
 		"accepts": ["transit"]
 	},
 	{
 		"id": "juon",
 		"tier": 2,
 		"fi": "Juon {par}.",
-		"fr": "Je bois {some}.",
+		"en": "I'm drinking {bare}.",
 		"accepts": ["drink"]
 	},
 	{
 		"id": "en-juo",
 		"tier": 3,
 		"fi": "En juo {par}.",
-		"fr": "Je ne bois pas {of}.",
+		"en": "I don't drink {bare}.",
 		"accepts": ["drink"]
 	},
 	{
 		"id": "haluatko",
 		"tier": 2,
 		"fi": "Haluatko {par}?",
-		"fr": "Veux-tu {some} ?",
+		"en": "Do you (singular) want some {bare}?",
 		"accepts": ["drink", "food"],
 		"expression": {
 			"note": "haluatko-kahvia",
@@ -146,21 +146,21 @@
 		"id": "onko-teilla",
 		"tier": 3,
 		"fi": "Onko teillä {par}?",
-		"fr": "Avez-vous {some} ?",
+		"en": "Do you have {bare}?",
 		"accepts": ["drink", "food", "staple"]
 	},
 	{
 		"id": "syon",
 		"tier": 2,
 		"fi": "Syön {par}.",
-		"fr": "Je mange {some}.",
+		"en": "I'm eating {bare}.",
 		"accepts": ["food"]
 	},
 	{
 		"id": "en-syo",
 		"tier": 3,
 		"fi": "En syö {par}.",
-		"fr": "Je ne mange pas {of}.",
+		"en": "I don't eat {bare}.",
 		"accepts": ["food"],
 		"expression": {
 			"note": "en-syo-lihaa",
@@ -173,7 +173,7 @@
 		"id": "pidan",
 		"tier": 3,
 		"fi": "Pidän {ela}.",
-		"fr": "J'aime {def}.",
+		"en": "I like {bare}.",
 		"accepts": ["drink", "food"],
 		"expression": {
 			"note": "pidan-musiikista",
@@ -186,7 +186,7 @@
 		"id": "en-pida",
 		"tier": 4,
 		"fi": "En pidä {ela}.",
-		"fr": "Je n'aime pas {def}.",
+		"en": "I don't like {bare}.",
 		"accepts": ["drink", "food"],
 		"expression": {
 			"note": "en-pida-siita",
@@ -199,7 +199,7 @@
 		"id": "tarvitsen",
 		"tier": 3,
 		"fi": "Tarvitsen {par}.",
-		"fr": "Il me faut {some}.",
+		"en": "I need {bare}.",
 		"accepts": ["drink", "staple"],
 		"expression": {
 			"note": "tarvitsen-apua",
@@ -212,7 +212,7 @@
 		"id": "saisinko",
 		"tier": 2,
 		"fi": "Saisinko {gen}, kiitos?",
-		"fr": "Je pourrais avoir {indef}, s'il vous plaît ?",
+		"en": "Could I have {indef}, please?",
 		"accepts": ["order"],
 		"expression": {
 			"note": "saisinko-laskun",
@@ -225,7 +225,7 @@
 		"id": "haluaisin",
 		"tier": 2,
 		"fi": "Haluaisin {gen}.",
-		"fr": "Je voudrais {indef}.",
+		"en": "I'd like {indef}.",
 		"accepts": ["order"],
 		"expression": {
 			"note": "haluaisin-kahvin",
@@ -238,49 +238,49 @@
 		"id": "otan",
 		"tier": 3,
 		"fi": "Otan {gen}.",
-		"fr": "Je prends {indef}.",
+		"en": "I'll have {indef}.",
 		"accepts": ["order"]
 	},
 	{
 		"id": "kaksi-kiitos",
 		"tier": 3,
 		"fi": "Kaksi {par}, kiitos.",
-		"fr": "Deux {plural}, s'il vous plaît.",
+		"en": "Two {plural}, please.",
 		"accepts": ["order"]
 	},
 	{
 		"id": "paljonko",
 		"tier": 2,
 		"fi": "Paljonko {nom} maksaa?",
-		"fr": "Combien coûte {def} ?",
+		"en": "How much does {def} cost?",
 		"accepts": ["order", "thing"]
 	},
 	{
 		"id": "ostan",
 		"tier": 2,
 		"fi": "Ostan {gen}.",
-		"fr": "J'achète {indef}.",
+		"en": "I'll buy {indef}.",
 		"accepts": ["thing"]
 	},
 	{
 		"id": "en-osta",
 		"tier": 4,
 		"fi": "En osta {par}.",
-		"fr": "Je n'achète pas {of}.",
+		"en": "I won't buy {indef}.",
 		"accepts": ["thing"]
 	},
 	{
 		"id": "ostan-kaksi",
 		"tier": 3,
 		"fi": "Ostan kaksi {par}.",
-		"fr": "J'achète deux {plural}.",
+		"en": "I'll buy two {plural}.",
 		"accepts": ["thing", "fruit"]
 	},
 	{
 		"id": "minulla-on",
 		"tier": 2,
 		"fi": "Minulla on {nom}.",
-		"fr": "J'ai {indef}.",
+		"en": "I have {indef}.",
 		"accepts": ["thing", "pet"],
 		"expression": {
 			"note": "minulla-on-koira",
@@ -293,7 +293,7 @@
 		"id": "minulla-ei-ole",
 		"tier": 3,
 		"fi": "Minulla ei ole {par}.",
-		"fr": "Je n'ai pas {of}.",
+		"en": "I don't have {indef}.",
 		"accepts": ["thing", "pet"],
 		"expression": {
 			"note": "minulla-ei-ole-aikaa",
@@ -306,28 +306,28 @@
 		"id": "annan",
 		"tier": 2,
 		"fi": "Tämä on Annan {nom}.",
-		"fr": "C'est {def} d'Anna.",
+		"en": "This is Anna's {bare}.",
 		"accepts": ["thing", "pet"]
 	},
 	{
 		"id": "unohdin",
 		"tier": 4,
 		"fi": "Unohdin {gen} kotiin.",
-		"fr": "J'ai oublié {def} à la maison.",
+		"en": "I left {def} at home.",
 		"accepts": ["belonging"]
 	},
 	{
 		"id": "han-on",
 		"tier": 2,
 		"fi": "Hän on {nom}.",
-		"fr": "C'est {indef}.",
+		"en": "She's {indef}.",
 		"accepts": ["person"]
 	},
 	{
 		"id": "voitko-auttaa",
 		"tier": 3,
 		"fi": "Voitko auttaa {par}?",
-		"fr": "Peux-tu aider {def} ?",
+		"en": "Can you (singular) help {def}?",
 		"accepts": ["known"],
 		"expression": {
 			"note": "voitko-auttaa-minua",
@@ -340,28 +340,28 @@
 		"id": "soitan",
 		"tier": 3,
 		"fi": "Soitan {all}.",
-		"fr": "J'appelle {def}.",
+		"en": "I'll phone {def}.",
 		"accepts": ["known"]
 	},
 	{
 		"id": "puhun-kanssa",
 		"tier": 3,
 		"fi": "Puhun {gen} kanssa.",
-		"fr": "Je parle avec {def}.",
+		"en": "I'm talking with {def}.",
 		"accepts": ["known"]
 	},
 	{
 		"id": "tulen-paivana",
 		"tier": 2,
 		"fi": "Tulen {ess}.",
-		"fr": "Je viens {when}.",
+		"en": "I'm coming on {bare}.",
 		"accepts": ["day"]
 	},
 	{
 		"id": "oletko-vapaa",
 		"tier": 3,
 		"fi": "Oletko vapaa {ess}?",
-		"fr": "Es-tu libre {when} ?",
+		"en": "Are you (singular) free on {bare}?",
 		"accepts": ["day"],
 		"expression": {
 			"note": "oletko-vapaa-lauantaina",
@@ -374,7 +374,7 @@
 		"id": "olen-lomalla",
 		"tier": 2,
 		"fi": "Olen lomalla {ine}.",
-		"fr": "Je suis en vacances {when}.",
+		"en": "I'm on holiday in {bare}.",
 		"accepts": ["month"],
 		"expression": {
 			"note": "olen-lomalla",
@@ -387,7 +387,7 @@
 		"id": "syntymapaivani",
 		"tier": 3,
 		"fi": "Syntymäpäiväni on {ine}.",
-		"fr": "Mon anniversaire est {when}.",
+		"en": "My birthday is in {bare}.",
 		"accepts": ["month"],
 		"expression": {
 			"note": "syntymapaivani-on-toukokuussa",
