@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto"
+import { derivePasswordToken } from "$src/passwordToken"
 
 /**
  * Sync backend for the workout tracker (body.goulven-clech.dev, packages/body).
@@ -31,16 +31,8 @@ export function preflight(request: Request): Response {
 	})
 }
 
-/**
- * HMAC over the password with a server-held secret: a leaked token reveals
- * nothing about the shared password, and rotating either the secret or
- * CATALOGUE_PASSWORD revokes every token ever issued — no stored state.
- */
 export function deriveSyncToken(secret: string, password: string): string {
-	if (!secret) throw new Error("BODY_SYNC_SECRET is not configured")
-	return createHmac("sha256", secret)
-		.update(`body-sync-v1:${password}`)
-		.digest("hex")
+	return derivePasswordToken("body-sync-v1", secret, password)
 }
 
 export function bearerToken(request: Request): string | null {

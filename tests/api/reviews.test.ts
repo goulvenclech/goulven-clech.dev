@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import type { Client } from "@libsql/client"
 import {
+	createCookieJar,
 	createEndpointContext,
 	createMockDbClient,
 	parseJsonResponse,
@@ -12,8 +13,10 @@ vi.mock("../../src/catalogue/sources/resolvers", () => ({
 	sourceResolvers: { IGDB: vi.fn() },
 }))
 vi.stubEnv("CATALOGUE_PASSWORD", "secret")
+vi.stubEnv("BODY_SYNC_SECRET", "stub-sync-secret")
 
 import { GET, POST } from "../../src/pages/api/catalogue/reviews"
+import { rememberSignIn } from "../../src/catalogue/signIn"
 import type { Review } from "../../src/catalogue/apiTypes"
 import { sourceResolvers } from "../../src/catalogue/sources/resolvers"
 
@@ -192,7 +195,6 @@ describe("GET /api/catalogue/reviews", () => {
 
 describe("POST /api/catalogue/reviews", () => {
 	const validBody = {
-		password: "secret",
 		source: "IGDB",
 		source_id: "1",
 		rating: 5,
@@ -200,9 +202,13 @@ describe("POST /api/catalogue/reviews", () => {
 		comment: "loved it",
 	}
 
-	function postCtx(body: unknown) {
+	const signedIn = createCookieJar()
+	rememberSignIn(signedIn)
+
+	function postCtx(body: unknown, cookies = signedIn) {
 		return createEndpointContext("/api/catalogue/reviews", {
 			method: "POST",
+			cookies,
 			body: JSON.stringify(body),
 			headers: { "Content-Type": "application/json" },
 		})
@@ -225,13 +231,19 @@ describe("POST /api/catalogue/reviews", () => {
 		expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
 	})
 
-	it.each([
-		{ name: "a wrong password", password: "nope" },
-		{ name: "a missing password", password: undefined },
-		{ name: "a non-string password", password: 42 },
-	])("rejects $name with 401 and writes nothing", async ({ password }) => {
+	it("refuses what a page on another site can post without a preflight", async () => {
 		const client = createMockDbClient()
-		const res = await POST(postCtx({ ...validBody, password }), client)
+		const context = postCtx(validBody)
+		context.request.headers.set("Content-Type", "text/plain")
+		const res = await POST(context, client)
+		expect(res.status).toBe(415)
+		expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
+	})
+
+	it("refuses a browser that isn't signed in, whatever the body", async () => {
+		const client = createMockDbClient()
+		const body = { ...validBody, password: "secret" }
+		const res = await POST(postCtx(body, createCookieJar()), client)
 		expect(res.status).toBe(401)
 		expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
 	})

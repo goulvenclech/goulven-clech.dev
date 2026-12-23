@@ -2,13 +2,13 @@ import type { APIContext } from "astro"
 import type { Client } from "@libsql/client"
 import { getClient } from "$src/db"
 import { json } from "$src/apiResponse"
-import { safeEqual } from "$src/safeEqual"
 import { cacheAtEdge, CATALOGUE_CACHE_TAG } from "$src/cdnCache"
 import {
 	buildSelectQuery,
 	parseReviewQuery,
 	REVIEW_QUERY_PARAMS,
 } from "$src/catalogue/reviewQueries"
+import { isSignedIn } from "$src/catalogue/signIn"
 import { sourceResolvers } from "$src/catalogue/sources/resolvers"
 import type { Review } from "$src/catalogue/apiTypes"
 
@@ -84,6 +84,12 @@ export async function POST(
 	context: APIContext,
 	client: Client = getClient(),
 ): Promise<Response> {
+	// Subdomains can send the sign-in cookie, but JSON takes a CORS preflight,
+	// which this route never grants.
+	const contentType = context.request.headers.get("Content-Type")
+	if (!contentType?.startsWith("application/json"))
+		return json({ error: "Unsupported Media Type" }, 415)
+
 	// Parsed outside the main try so a malformed body is a 400, not a 500.
 	let body
 	try {
@@ -95,11 +101,7 @@ export async function POST(
 	}
 
 	try {
-		const password = (body as { password?: unknown })?.password
-		if (
-			typeof password !== "string" ||
-			!safeEqual(password, import.meta.env.CATALOGUE_PASSWORD)
-		)
+		if (!isSignedIn(context.cookies))
 			return json({ error: "Unauthorized" }, 401)
 
 		// Validation

@@ -23,7 +23,11 @@ describe("rate-limit edge function", () => {
 describe("password rate-limit edge function", () => {
 	it("throttles every POST that checks the shared password, tightly", () => {
 		expect(passwordConfig.path).toEqual(
-			expect.arrayContaining(["/api/body/auth", "/api/catalogue/reviews"]),
+			expect.arrayContaining([
+				"/api/body/auth",
+				"/api/catalogue/sign-in",
+				"/api/catalogue/reviews",
+			]),
 		)
 		expect(passwordConfig.method).toBe("POST")
 		expect(passwordConfig.rateLimit?.windowLimit).toBeLessThanOrEqual(10)

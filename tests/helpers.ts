@@ -1,6 +1,6 @@
 import { Window } from "happy-dom"
 import { vi } from "vitest"
-import type { APIContext } from "astro"
+import type { APIContext, AstroCookies } from "astro"
 import type { Client } from "@libsql/client"
 import type { Review } from "../src/catalogue/apiTypes"
 
@@ -54,6 +54,15 @@ export function createMockAPIContext(
 	} as APIContext
 }
 
+export function createCookieJar(): AstroCookies {
+	const jar = new Map<string, string>()
+	return {
+		get: (name: string) =>
+			jar.has(name) ? { value: jar.get(name) } : undefined,
+		set: vi.fn((name: string, value: string) => void jar.set(name, value)),
+	} as unknown as AstroCookies
+}
+
 export function createMockRequest(path: string, init?: RequestInit): Request {
 	const url = new URL(path, "http://localhost:4321")
 	return new Request(url, init)
@@ -66,13 +75,20 @@ export function createEndpointContext(
 		body?: BodyInit
 		headers?: HeadersInit
 		params?: Record<string, string>
+		cookies?: AstroCookies
 	} = {},
 ): APIContext {
-	const { method = "GET", body, headers, params = {} } = options
+	const {
+		method = "GET",
+		body,
+		headers,
+		params = {},
+		cookies = createCookieJar(),
+	} = options
 	const url = new URL(path, "http://localhost:4321")
 	const request = new Request(url, { method, body, headers })
 
-	return createMockAPIContext({ url, request, params })
+	return createMockAPIContext({ url, request, params, cookies })
 }
 
 export async function parseJsonResponse<T>(response: Response): Promise<T> {

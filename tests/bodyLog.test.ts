@@ -9,9 +9,10 @@ import {
 } from "../src/bodyLog"
 
 describe("deriveSyncToken", () => {
-	it("is deterministic and differs across secrets and passwords", () => {
+	it("keeps its value and differs across secrets and passwords", () => {
+		// Every device keeps its token: another value would sign them all out.
 		expect(deriveSyncToken("s1", "secret")).toBe(
-			deriveSyncToken("s1", "secret"),
+			"10982b3dfee267572bea4df81ccb7842b6ddbc3ab007772e287b7c1f7c92277f",
 		)
 		expect(deriveSyncToken("s1", "secret")).not.toBe(
 			deriveSyncToken("s2", "secret"),
@@ -19,7 +20,6 @@ describe("deriveSyncToken", () => {
 		expect(deriveSyncToken("s1", "secret")).not.toBe(
 			deriveSyncToken("s1", "other"),
 		)
-		expect(deriveSyncToken("s1", "secret")).toMatch(/^[0-9a-f]{64}$/)
 	})
 
 	it("refuses to run without the server secret", () => {

@@ -8,7 +8,6 @@ import { initReviewForm } from "$components/catalogue/reviewForm"
 import NewReviewPage from "../../src/pages/catalogue/new.astro"
 
 const TYPED = {
-	password: "secret",
 	date: "2025-01-15",
 	source: "IGDB",
 	"source-id": "26226",
@@ -35,7 +34,9 @@ const page = await (
 
 describe("the review form", () => {
 	let form: HTMLFormElement
+	let dialog: HTMLDialogElement
 	let saves: { body: unknown; answer: (response: Response | Error) => void }[]
+	let signIns: { body: unknown; answer: (response: Response | Error) => void }[]
 	let emotions: () => Response
 	let usedDates: () => Response | Promise<Response>
 
@@ -65,6 +66,7 @@ describe("the review form", () => {
 
 	beforeEach(async () => {
 		saves = []
+		signIns = []
 		emotions = () => json(EMOTIONS)
 		usedDates = () => json([])
 		vi.spyOn(console, "error").mockImplementation(() => {})
@@ -74,7 +76,7 @@ describe("the review form", () => {
 				if (url === "/api/catalogue/emotions") return emotions()
 				if (url === "/api/catalogue/dates") return usedDates()
 				return new Promise<Response>((resolve, reject) =>
-					saves.push({
+					(url === "/api/catalogue/sign-in" ? signIns : saves).push({
 						body: JSON.parse(init!.body as string),
 						answer: (response) =>
 							response instanceof Error ? reject(response) : resolve(response),
@@ -89,6 +91,7 @@ describe("the review form", () => {
 		vi.stubGlobal("FormData", browser.FormData)
 		vi.stubGlobal("Event", browser.Event)
 		form = document.querySelector("form")!
+		dialog = document.querySelector("dialog")!
 	})
 
 	afterEach(() => {
@@ -97,7 +100,7 @@ describe("the review form", () => {
 	})
 
 	async function start() {
-		initReviewForm(form)
+		initReviewForm(form, dialog)
 		await flush()
 		for (const [id, value] of Object.entries(TYPED)) control(id).value = value
 		feel("nostalgic", "scared")
@@ -111,6 +114,104 @@ describe("the review form", () => {
 		const submit = new Event("submit", { cancelable: true })
 		form.dispatchEvent(submit)
 		expect(submit.defaultPrevented).toBe(true)
+	})
+
+	const password = () => dialog.querySelector<HTMLInputElement>("#password")!
+	const signInButton = () =>
+		dialog.querySelector<HTMLButtonElement>("[type=submit]")!
+
+	async function submitToSignIn() {
+		await start()
+		button().click()
+		saves[0]!.answer(json({ error: "Unauthorized" }, 401))
+		await flush()
+	}
+
+	it("asks for the password when signed out, then saves the review as typed", async () => {
+		await submitToSignIn()
+		expect(dialog.open).toBe(true)
+
+		password().value = "secret"
+		signInButton().click()
+		expect(signIns.map(({ body }) => body)).toEqual([{ password: "secret" }])
+		signIns[0]!.answer(json({ ok: true }))
+		await flush()
+
+		expect(dialog.open).toBe(false)
+		expect(message()).toBe("Saving…")
+		expect(password().value).toBe("")
+		expect(saves).toHaveLength(2)
+		expect(saves[1]!.body).toEqual(saves[0]!.body)
+		expect(JSON.stringify(saves)).not.toContain("secret")
+
+		saves[1]!.answer(json({ ok: true }, 201))
+		await flush()
+		expect(message()).toBe("Review saved.")
+	})
+
+	it.each([
+		[json({ error: "Unauthorized" }, 401), "Wrong password"],
+		[json({ error: "Too many" }, 429), "wait a minute"],
+		[new TypeError("Failed to fetch"), "Couldn't check the password"],
+	])("lets the password be tried again (%#)", async (answer, reason) => {
+		await submitToSignIn()
+		password().value = "wrong"
+		signInButton().click()
+		signIns[0]!.answer(answer)
+		await flush()
+
+		expect(dialog.open).toBe(true)
+		expect(dialog.querySelector("[role=alert]")!.textContent).toContain(reason)
+		expect(saves).toHaveLength(1)
+
+		signInButton().click()
+		expect(signIns).toHaveLength(2)
+	})
+
+	it("keeps the review when the sign-in is cancelled, and asks again", async () => {
+		await submitToSignIn()
+		password().value = "half-typed"
+		dialog.querySelector<HTMLButtonElement>("[type=button]")!.click()
+		await flush()
+
+		expect(dialog.open).toBe(false)
+		expect(password().value).toBe("")
+		expect(message()).toContain("not saved")
+		expect(typed()).toEqual(TYPED)
+		expect(form.querySelectorAll("fieldset :checked")).toHaveLength(2)
+
+		button().click()
+		saves[1]!.answer(json({ error: "Unauthorized" }, 401))
+		await flush()
+		expect(dialog.open).toBe(true)
+	})
+
+	it("forgets a refusal that came after the dialog was cancelled", async () => {
+		await submitToSignIn()
+		password().value = "wrong"
+		signInButton().click()
+		dialog.querySelector<HTMLButtonElement>("[type=button]")!.click()
+		signIns[0]!.answer(json({ error: "Unauthorized" }, 401))
+		await flush()
+
+		button().click()
+		saves[1]!.answer(json({ error: "Unauthorized" }, 401))
+		await flush()
+		expect(dialog.open).toBe(true)
+		expect(dialog.querySelector("[role=alert]")!.textContent).toBe("")
+	})
+
+	it("doesn't ask forever when the browser drops the sign-in", async () => {
+		await submitToSignIn()
+		signInButton().form!.dispatchEvent(new Event("submit"))
+		signIns[0]!.answer(json({ ok: true }))
+		await flush()
+		saves[1]!.answer(json({ error: "Unauthorized" }, 401))
+		await flush()
+
+		expect(dialog.open).toBe(false)
+		expect(message()).toContain("isn't signed in")
+		expect(typed()).toEqual(TYPED)
 	})
 
 	it("says when the emotions didn't load", async () => {
@@ -129,7 +230,6 @@ describe("the review form", () => {
 		expect(button().disabled).toBe(false) // or the keyboard loses its place
 		expect(saves.map(({ body }) => body)).toEqual([
 			{
-				password: "secret",
 				date: "2025-01-15",
 				source: "IGDB",
 				source_id: "26226",
@@ -146,7 +246,6 @@ describe("the review form", () => {
 	})
 
 	it.each([
-		[401, "wrong password"],
 		[404, "source ID"],
 		[429, "wait a minute"],
 		[500, "didn't confirm"],

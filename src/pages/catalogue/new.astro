@@ -17,14 +17,6 @@ const pageTitle = "Cataloguer"
 		</p>
 		<section>
 			<form class="grid grid-cols-2 gap-5">
-				<label for="password" class="sr-only">Password</label>
-				<input
-					id="password"
-					name="password"
-					type="password"
-					placeholder="Password"
-					required
-				/>
 				<label for="date-mode" class="sr-only">Date mode</label>
 				<select id="date-mode">
 					<option value="custom" selected>📅 Custom date</option>
@@ -88,7 +80,7 @@ const pageTitle = "Cataloguer"
 					</div>
 				</fieldset>
 				{/* Enabled by the script: a submit it can't catch would reload the
-					page with the password in its address. */}
+					page and lose the review. */}
 				<button type="submit" class="button col-span-2" disabled>
 					Submit Review
 				</button>
@@ -99,10 +91,36 @@ const pageTitle = "Cataloguer"
 				></p>
 			</form>
 		</section>
+		<dialog
+			aria-labelledby="sign-in-title"
+			class="bg-body-light text-font-light dark:bg-body-dark dark:text-font-dark backdrop:bg-body-dark/70 m-auto w-[calc(100%-2rem)] max-w-md border-[0.1rem] border-dotted p-5"
+		>
+			<form class="grid grid-cols-2 gap-5">
+				<h2 id="sign-in-title" class="col-span-2 my-0">
+					Sign in to save your review
+				</h2>
+				<p class="col-span-2 my-0">This browser will stay signed in.</p>
+				<label for="password" class="sr-only">Password</label>
+				<input
+					id="password"
+					name="password"
+					type="password"
+					autocomplete="current-password"
+					placeholder="Password"
+					required
+				/>
+				<p role="alert" class="col-span-2 my-0 empty:sr-only"></p>
+				<button type="button" class="button my-0">Cancel</button>
+				<button type="submit" class="button my-0">Sign in and save</button>
+			</form>
+		</dialog>
 	</section>
 	<script>
 		import { initReviewForm } from "$components/catalogue/reviewForm"
 
-		initReviewForm(document.querySelector("form")!)
+		initReviewForm(
+			document.querySelector("form")!,
+			document.querySelector("dialog")!,
+		)
 	</script>
 </Layout>

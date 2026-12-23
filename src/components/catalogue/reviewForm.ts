@@ -5,12 +5,13 @@ import {
 	todayIsoDay,
 	type DateMode,
 } from "$src/catalogue/date"
+import { initSignInDialog } from "./signInDialog"
 
 const MAX_EMOTIONS = 3
 
 const REFUSALS: Record<number, string> = {
 	400: "Review not saved. Check every field, then submit again.",
-	401: "Review not saved: wrong password.",
+	401: "Review not saved: this browser isn't signed in. Submit again to enter the password.",
 	404: "Review not saved. Nothing matches this source ID: check the ID and the source.",
 	429: "Review not saved. Too many tries: wait a minute, then submit again.",
 }
@@ -43,24 +44,27 @@ function emotionChip({ id, emoji, name }: Emotion): HTMLLabelElement {
 	return chip
 }
 
-/** Returns why the review isn't saved, or `null` once it is. */
-async function saveReview(review: object): Promise<string | null> {
+async function postReview(review: object): Promise<number | null> {
 	try {
 		const response = await fetch("/api/catalogue/reviews", {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(review),
 		})
-		if (response.ok) return null
-		console.error(`Failed to save the review: HTTP ${response.status}`)
-		return REFUSALS[response.status] ?? UNCONFIRMED
+		if (!response.ok)
+			console.error(`Failed to save the review: HTTP ${response.status}`)
+		return response.status
 	} catch (error) {
 		console.error("Failed to save the review:", error)
-		return UNCONFIRMED
+		return null
 	}
 }
 
-export function initReviewForm(form: HTMLFormElement) {
+export function initReviewForm(
+	form: HTMLFormElement,
+	signInDialog: HTMLDialogElement,
+) {
+	const askSignIn = initSignInDialog(signInDialog)
 	const dateInput = form.querySelector<HTMLInputElement>("#date")!
 	const dateMode = form.querySelector<HTMLSelectElement>("#date-mode")!
 	const dateMessage = form.querySelector<HTMLElement>("#date-message")!
@@ -127,6 +131,21 @@ export function initReviewForm(form: HTMLFormElement) {
 		submitButton.classList.toggle("opacity-50", saving)
 	}
 
+	/** Returns why the review isn't saved, or `null` once it is. */
+	async function saveReview(review: object): Promise<string | null> {
+		formMessage.textContent = "Saving…"
+		let status = await postReview(review)
+		if (status === 401) {
+			formMessage.textContent = ""
+			if (await askSignIn()) {
+				formMessage.textContent = "Saving…"
+				status = await postReview(review)
+			}
+		}
+		if (status === 201) return null
+		return (status && REFUSALS[status]) || UNCONFIRMED
+	}
+
 	async function submit() {
 		if (submitButton.ariaDisabled === "true") return
 
@@ -138,9 +157,7 @@ export function initReviewForm(form: HTMLFormElement) {
 		}
 
 		setSaving(true)
-		formMessage.textContent = "Saving…"
 		const failure = await saveReview({
-			password: data.get("password"),
 			date: data.get("date"),
 			source: data.get("source"),
 			source_id: data.get("source_id"),
