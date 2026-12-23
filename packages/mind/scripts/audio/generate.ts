@@ -1,9 +1,10 @@
 /**
- * Brings the audio store in line with a list of Finnish texts: renders and
+ * Brings the audio store in line with the deck's Finnish texts: renders and
  * screens what is missing, drops what is no longer asked for, then writes the
  * manifest. macOS only (`afconvert`, MLX). A text whose clip is refused stays
  * out of the manifest until `overrides.fi.json` respells it or accepts the
- * file, by digest. An interrupted run resumes where it stopped.
+ * file, by digest. Only a refused entry is an error: a sentence may stay
+ * silent. An interrupted run resumes where it stopped.
  *
  *     node scripts/audio/generate.ts texts.json
  */
@@ -65,14 +66,12 @@ function render(texts: readonly string[]): void {
 requireStore()
 const [source] = process.argv.slice(2)
 if (!source) throw new Error("Usage: generate.ts <texts.json>")
-const texts = [
-	...new Set(
-		z
-			.array(z.string().regex(/\S/))
-			.nonempty()
-			.parse(JSON.parse(readFileSync(source, "utf8"))),
-	),
-]
+const text = z.string().regex(/\S/)
+const { entries, sentences } = z
+	.strictObject({ entries: z.array(text).nonempty(), sentences: z.array(text) })
+	.parse(JSON.parse(readFileSync(source, "utf8")))
+const entryTexts = new Set(entries)
+const texts = [...new Set([...entries, ...sentences])]
 
 for (const { clips } of [STORE, WORKSHOP]) mkdirSync(clips, { recursive: true })
 
@@ -111,6 +110,7 @@ const fresh = wanting.map((text) => {
 })
 const added = fresh.filter(isUsable)
 const refused = fresh.filter((record) => !isUsable(record))
+const refusedEntries = refused.filter(({ text }) => entryTexts.has(text))
 for (const { file } of added)
 	copyFileSync(WORKSHOP.clips + file, STORE.clips + file)
 
@@ -126,7 +126,7 @@ writeFileSync(
 )
 
 console.log(
-	`${kept.length} kept, ${added.length} added, ${stale.length} removed, ${refused.length} refused`,
+	`${kept.length} kept, ${added.length} added, ${stale.length} removed, ${refused.length} refused, ${refusedEntries.length} of them entries`,
 )
 const split = added.filter(({ passed, referee }) => passed && referee !== "")
 if (split.length > 0) {
@@ -140,7 +140,7 @@ for (const record of refused) {
 	const sounds = [...record.misread, ...record.mistimed].join(", ")
 	console.log(
 		[
-			`\nrefused "${record.text}"`,
+			`\nrefused ${entryTexts.has(record.text) ? "entry" : "sentence"} "${record.text}"`,
 			`heard "${[record.ctc, record.whisper, record.referee].filter(Boolean).join('", "')}"`,
 			`beats "${record.neighbour}" by ${record.margin}`,
 			...(sounds ? [`sounds: ${sounds}`] : []),
@@ -149,4 +149,4 @@ for (const record of refused) {
 		].join("\n  "),
 	)
 }
-if (refused.length > 0) process.exitCode = 1
+if (refusedEntries.length > 0) process.exitCode = 1
