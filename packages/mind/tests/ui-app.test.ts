@@ -116,6 +116,13 @@ const answer = (text: string) => {
 	field.dispatchEvent(new Event("input", { bubbles: true }))
 	field.form!.requestSubmit()
 }
+/** What a screen reader adds to the field's name. */
+const fieldDescription = () =>
+	$(".field")!
+		.getAttribute("aria-describedby")!
+		.split(" ")
+		.map((id) => $(`#${id}`)!.textContent)
+		.join(" ")
 
 function silentPlayer(sound: Sound = "idle") {
 	let onChange: (sound: Sound) => void = () => {}
@@ -267,16 +274,32 @@ describe("a lesson", () => {
 				await settle()
 				press("r")
 			}
-			const prompt = $(".field")!.getAttribute("aria-describedby")!
-			expect($(`#${prompt}`)!.textContent).toMatch(
-				/<\/b> starting with minulla$/,
-			)
+			expect(fieldDescription()).toMatch(/<\/b> starting with minulla/)
 			await settle()
 			answer("x")
 			expect(live()).toContain("You wrote x.")
-			expect($(`#${prompt}`)!.textContent).toContain(cue)
-		},
-	)
+			expect($(".given")!.textContent).toContain(cue)
+		},	)
+
+	it("reads out the sentence around a gap, whatever is typed in it", async () => {
+		signIn()
+		await passYesterday("listen", "write")
+		const hinted: Deck = {
+			...deck,
+			exercises: (noteId, asked) =>
+				deck
+					.exercises(noteId, asked)
+					.map((exercise) =>
+						exercise.type === "cloze"
+							? { ...exercise, hint: "tuuli" }
+							: exercise,
+					),
+		}
+		await open({ load: async () => hinted })
+		button("Finnish").click()
+		$<HTMLInputElement>(".field")!.value = "tuu"
+		expect(fieldDescription()).toBe("<b>tuuli</b> On gap (tuuli).")
+	})
 
 	it("keeps a correction without a sound on screen when Space is pressed", async () => {
 		signIn()

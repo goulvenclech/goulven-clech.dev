@@ -67,6 +67,8 @@ export const strings = {
 		offline: "Offline, answers saved",
 		newDay: "New day, new lesson",
 		field: "Your answer in Finnish",
+		/** Read out where the sentence has its blank. */
+		gap: "gap",
 		check: "Check",
 		unknown: "I don’t know",
 		next: "Next",
