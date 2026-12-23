@@ -15,14 +15,15 @@ export const strings = {
 	pack: {
 		leftToday: (count: number) => `${cards(count)} left today`,
 		done: "Done for today",
-		nothingDue: "Nothing to review today",
+		nothingDue: "No cards today",
 		lastLesson: "Last lesson",
 		daysAgo: (days: number) =>
 			days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`,
 		failed: "The cards didn’t load.",
 	},
 	notice: {
-		unsaved: "Some answers aren’t saved yet. Keep this page open.",
+		unsaved:
+			"Some answers aren’t saved yet. Keep this page open, and Mind will try again.",
 		locked: "Sync is off.",
 		abandoned: (count: number) =>
 			count === 1
@@ -30,7 +31,8 @@ export const strings = {
 				: `${count} answers couldn’t sync. They stay on this device only.`,
 		offline: "You’re offline. Your answers will sync later.",
 		pending: "Some answers haven’t synced yet. Mind will try again.",
-		storage: "Your browser is blocking storage, so Mind can’t save answers.",
+		storage:
+			"Mind can’t open its storage in this browser. Allow storage for this site, then try again.",
 	},
 	retry: "Try again",
 	password: {
