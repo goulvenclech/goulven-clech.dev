@@ -246,21 +246,47 @@ describe("parseDeckSources", () => {
 		withKahvi({
 			sentences: [{ ...kahvi.sentences[0], ...change }, kahvi.sentences[1]],
 		})
+	const [enJuo, saisinko] = sources.patterns
+	const [coffee] = sources.nouns
+	const withSaisinko = (change: object) => ({
+		...sources,
+		patterns: [enJuo, { ...saisinko, ...change }],
+	})
 
 	it.each([
-		["a single sentence", withKahvi({ sentences: [kahvi.sentences[0]] })],
-		["a decomposed ä", withKahvi({ fi: "ta\u0308ma\u0308" })],
-		["a no-break space", withKahvi({ en: "hot\u00a0coffee" })],
-		["a curly apostrophe", withKahvi({ en: "a cup o\u2019 tea" })],
-		["braces outside a pattern", withKahvi({ en: "{coffee}" })],
-		["a trailing space", withKahvi({ fi: "kahvi " })],
-		["a cue in parentheses", withKahvi({ cue: "(one word)" })],
-		["a cue with a capital", withSentence({ cue: "One word" })],
-		["a word note of two words", withKahvi({ fi: "kuuma kahvi" })],
-		["a sentence without a blank", withSentence({ fi: "Juon kahvia." })],
-		["a blank of two words", withSentence({ fi: "{Juon kahvia}." })],
-		["a reused sentence id", withSentence({ id: "s2" })],
-		["a repeated sentence", withSentence({ fi: "{Kahvi} on kuumaa." })],
+		[
+			"a single sentence",
+			withKahvi({ sentences: [kahvi.sentences[0]] }),
+			'"sentences"',
+		],
+		["a decomposed ä", withKahvi({ fi: "ta\u0308ma\u0308" }), '"fi"'],
+		["a no-break space", withKahvi({ en: "hot\u00a0coffee" }), '"en"'],
+		["a curly apostrophe", withKahvi({ en: "a cup o\u2019 tea" }), '"en"'],
+		["braces outside a pattern", withKahvi({ en: "{coffee}" }), '"en"'],
+		["a trailing space", withKahvi({ fi: "kahvi " }), '"fi"'],
+		["a cue in parentheses", withKahvi({ cue: "(one word)" }), '"cue"'],
+		["a cue with a capital", withSentence({ cue: "One word" }), '"cue"'],
+		[
+			"a word note of two words",
+			withKahvi({ fi: "kuuma kahvi" }),
+			"kahvi is not a single word",
+		],
+		[
+			"a sentence without a blank",
+			withSentence({ fi: "Juon kahvia." }),
+			'"fi"',
+		],
+		["a blank of two words", withSentence({ fi: "{Juon kahvia}." }), '"fi"'],
+		[
+			"a reused sentence id",
+			withSentence({ id: "s2" }),
+			"kahvi has two sentences s2",
+		],
+		[
+			"a repeated sentence",
+			withSentence({ fi: "{Kahvi} on kuumaa." }),
+			'"Kahvi on kuumaa." appears twice',
+		],
 		[
 			"the same entry",
 			{
@@ -271,8 +297,13 @@ describe("parseDeckSources", () => {
 				}),
 				nouns: [],
 			},
+			'two notes teach "Saisinko laskun?"',
 		],
-		["the same English prompt", withKahvi({ en: "Could I have the bill?" })],
+		[
+			"the same English prompt",
+			withKahvi({ en: "Could I have the bill?" }),
+			'two notes ask for "Could I have the bill?"',
+		],
 		[
 			"the same English prompt with the same cue",
 			{
@@ -283,9 +314,28 @@ describe("parseDeckSources", () => {
 					cue: "one word",
 				})),
 			},
+			'two notes ask for "the bill [one word]"',
 		],
-		["an unranked note", { ...sources, order: ["kahvi"] }],
-		["a rank without a note", { ...sources, order: [...sources.order, "tee"] }],
+		[
+			"two notes with one id",
+			{ ...sources, notes: [...sources.notes, { ...kahvi, fi: "tee" }] },
+			"two notes are called kahvi",
+		],
+		[
+			"a note ranked twice",
+			{ ...sources, order: [...sources.order, "kahvi"] },
+			"kahvi is ranked twice",
+		],
+		[
+			"an unranked note",
+			{ ...sources, order: ["kahvi"] },
+			"saisinko-laskun has no rank",
+		],
+		[
+			"a rank without a note",
+			{ ...sources, order: [...sources.order, "tee"] },
+			"tee is ranked but does not exist",
+		],
 		[
 			"an expression without a lemma",
 			{
@@ -303,29 +353,69 @@ describe("parseDeckSources", () => {
 					},
 				],
 			},
+			"saisinko-laskun s1 has no lemma",
+		],
+		[
+			"two patterns with one id",
+			withSaisinko({ id: enJuo.id }),
+			"two patterns are called en-juo",
+		],
+		[
+			"two noun entries for one note",
+			{ ...sources, nouns: [coffee, coffee] },
+			"kahvi has two noun entries",
+		],
+		[
+			"a noun on an expression",
+			{ ...sources, nouns: [{ ...coffee, note: "saisinko-laskun" }] },
+			"noun saisinko-laskun is not a word note",
+		],
+		[
+			"a pattern from a word note",
+			withSaisinko({ expression: { ...saisinko.expression, note: "kahvi" } }),
+			"pattern saisinko comes from no known expression",
+		],
+		[
+			"a pattern that blanks a word after its hole",
+			withSaisinko({ fi: "Kiitos, {gen} Saisinko?" }),
+			'pattern saisinko must hold "Saisinko" once before its hole',
+		],
+		[
+			"a pattern with the word it blanks twice",
+			withSaisinko({ fi: "Saisinko siis, Saisinko {gen}, kiitos?" }),
+			'pattern saisinko must hold "Saisinko" once before its hole',
+		],
+		[
+			"a noun without the English a pattern needs",
+			{ ...sources, nouns: [{ ...coffee, en: { bare: "coffee" } }] },
+			'noun kahvi needs gen and "indef" for saisinko',
 		],
 		[
 			"a noun without the form a pattern needs",
-			{ ...sources, nouns: [{ ...sources.nouns[0], fi: { par: "kahvia" } }] },
+			{ ...sources, nouns: [{ ...coffee, fi: { par: "kahvia" } }] },
+			'noun kahvi needs gen and "indef" for saisinko',
 		],
 		[
 			"a noun that no note teaches",
-			{ ...sources, nouns: [{ ...sources.nouns[0], note: "tee" }] },
+			{ ...sources, nouns: [{ ...coffee, note: "tee" }] },
+			"noun tee is not a word note",
 		],
 		[
 			"a place that does not say inner or outer",
-			{ ...sources, nouns: [{ ...sources.nouns[0], classes: ["place"] }] },
+			{ ...sources, nouns: [{ ...coffee, classes: ["place"] }] },
+			"noun kahvi must say inner or outer",
 		],
 		[
 			"a pattern whose hole opens the sentence",
 			{
 				...sources,
-				patterns: [{ ...sources.patterns[0], fi: "{par} en juo." }],
+				patterns: [{ ...enJuo, fi: "{par} en juo." }],
 			},
+			'"patterns"',
 		],
-	])("refuses %s", (_case, broken) => {
+	])("refuses %s", (_case, broken, message) => {
 		expect(() => parseDeckSources(sources)).not.toThrow()
-		expect(() => parseDeckSources(broken)).toThrow()
+		expect(() => parseDeckSources(broken)).toThrow(message)
 	})
 
 	it("accepts the same English prompt with another cue", () => {
