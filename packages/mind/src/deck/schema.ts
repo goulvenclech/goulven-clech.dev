@@ -1,0 +1,149 @@
+import { z } from "zod"
+import { parseCloze } from "./cloze.ts"
+
+/**
+ * The deck's source files, `data/<deck>/`. They are read when the site is
+ * built, by the tests and by the authoring scripts, never by the browser.
+ */
+
+export const NOUN_CLASSES = [
+	"place",
+	"food",
+	"drink",
+	"dish",
+	"thing",
+	"person",
+	"vehicle",
+] as const
+
+/** Finnish roles a pattern can ask for; `at`, `to` and `from` need a place. */
+export const ROLES = [
+	"nom",
+	"gen",
+	"par",
+	"ela",
+	"ade",
+	"at",
+	"to",
+	"from",
+] as const
+export type Role = (typeof ROLES)[number]
+
+/**
+ * French strings a pattern can ask for, article and preposition included, so
+ * that no rule ever has to choose between `du`, `de l'` and `au`.
+ */
+export const FRENCH_SLOTS = [
+	"def",
+	"indef",
+	"of",
+	"plural",
+	"by",
+	"at",
+	"to",
+	"from",
+] as const
+export type FrenchSlot = (typeof FRENCH_SLOTS)[number]
+
+// Clips are keyed by this text and typed answers are compared with it, so two
+// spellings of the same letter must not both get in.
+const plainText = (allowed: RegExp) =>
+	z
+		.string()
+		.min(1)
+		.max(200)
+		.regex(allowed)
+		.refine((text) => text === text.normalize("NFC"), { error: "not NFC" })
+		.refine((text) => text === text.trim() && !text.includes("  "), {
+			error: "stray space",
+		})
+
+const finnishText = plainText(/^[a-zåäöšž0-9 ,.!?:-]+$/i)
+const markedText = plainText(/^[a-zåäöšž0-9 ,.!?:{}-]+$/i)
+/** Straight apostrophes and plain spaces: `compile.ts` sets the typography. */
+const frenchText = plainText(/^[a-zà-öø-ÿœ0-9 ,.!?:;'(){}«»-]+$/i)
+
+const word = finnishText.refine((text) => !/[ ,.!?]/.test(text), {
+	error: "more than one word",
+})
+
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+
+/**
+ * The grammatical form the author means, in the notation of
+ * `scripts/deck/morphology.ts`: `sg ine`, `prs sg1`, `inv`.
+ */
+const form = z.string().regex(/^[a-z0-9]+(?: [a-z0-9]+)*$/)
+
+const sentenceSchema = z.strictObject({
+	/** Written on review entries: never reuse or renumber one. */
+	id: z.string().regex(/^s[1-9]$/),
+	/** The blank is marked in place: `Olen {kaupassa}.` */
+	fi: markedText.refine(
+		(text) => {
+			const cloze = parseCloze(text)
+			return cloze !== null && word.safeParse(cloze.answer).success
+		},
+		{ error: "needs exactly one marked word" },
+	),
+	fr: frenchText,
+	/** Dictionary form of the blank; a word note's own entry by default. */
+	lemma: word.optional(),
+	form,
+})
+export type SentenceSource = z.infer<typeof sentenceSchema>
+
+const noteSchema = z.strictObject({
+	/** The review log refers to notes by id, for ever. */
+	id: slug.max(40),
+	kind: z.enum(["word", "expression"]),
+	fi: finnishText,
+	fr: frenchText,
+	sentences: z.array(sentenceSchema).min(2).max(3),
+})
+export type NoteSource = z.infer<typeof noteSchema>
+
+const hole = (names: readonly string[]) =>
+	new RegExp(`^[^{}]+\\{(${names.join("|")})\\}[^{}]*$`)
+
+/**
+ * A sentence with one hole. The frame alone decides the case of the noun, so
+ * every noun of an accepted class gives a correct sentence. The hole never
+ * opens the sentence, which keeps capital letters out of the noun data.
+ */
+const patternSchema = z.strictObject({
+	id: slug.max(20),
+	/** Fixed sentences are tier 1. */
+	tier: z.int().min(2).max(4),
+	fi: markedText.regex(hole(ROLES)),
+	fr: frenchText.regex(hole(FRENCH_SLOTS)),
+	accepts: z.array(z.enum(NOUN_CLASSES)).min(1),
+	/**
+	 * The expression the frame comes from. Its card gets the same sentences
+	 * with this word, found once before the hole, blanked instead of the noun.
+	 */
+	expression: z
+		.strictObject({ note: slug, blank: word, lemma: word, form })
+		.optional(),
+})
+export type PatternSource = z.infer<typeof patternSchema>
+
+const nounSchema = z.strictObject({
+	/** The word note this noun belongs to. */
+	note: slug,
+	classes: z.array(z.enum(NOUN_CLASSES)).min(1),
+	/** `inner` places say `kaupassa`, `outer` ones `asemalla`. */
+	place: z.enum(["inner", "outer"]).optional(),
+	fi: z.partialRecord(z.enum(ROLES), word),
+	fr: z.partialRecord(z.enum(FRENCH_SLOTS), frenchText),
+})
+export type NounSource = z.infer<typeof nounSchema>
+
+export const deckSourcesSchema = z.strictObject({
+	notes: z.array(noteSchema),
+	/** Every note id once, most useful first: a note's place is its rank. */
+	order: z.array(slug),
+	patterns: z.array(patternSchema),
+	nouns: z.array(nounSchema),
+})
+export type DeckSources = z.infer<typeof deckSourcesSchema>

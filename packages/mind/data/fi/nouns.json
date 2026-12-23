@@ -1,0 +1,28 @@
+[
+	{
+		"note": "kauppa",
+		"classes": ["place"],
+		"place": "inner",
+		"fi": { "at": "kaupassa", "to": "kauppaan", "from": "kaupasta" },
+		"fr": { "at": "au magasin", "to": "au magasin", "from": "du magasin" }
+	},
+	{
+		"note": "asema",
+		"classes": ["place"],
+		"place": "outer",
+		"fi": { "at": "asemalla", "to": "asemalle", "from": "asemalta" },
+		"fr": { "at": "à la gare", "to": "à la gare", "from": "de la gare" }
+	},
+	{
+		"note": "kahvi",
+		"classes": ["drink", "dish"],
+		"fi": { "par": "kahvia", "gen": "kahvin" },
+		"fr": { "of": "de café", "indef": "un café" }
+	},
+	{
+		"note": "vesi",
+		"classes": ["drink"],
+		"fi": { "par": "vettä" },
+		"fr": { "of": "d'eau" }
+	}
+]

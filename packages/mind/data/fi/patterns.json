@@ -1,0 +1,43 @@
+[
+	{
+		"id": "olen-nyt",
+		"tier": 2,
+		"fi": "Olen nyt {at}.",
+		"fr": "Je suis maintenant {at}.",
+		"accepts": ["place"]
+	},
+	{
+		"id": "menen-huomenna",
+		"tier": 2,
+		"fi": "Menen huomenna {to}.",
+		"fr": "Je vais {to} demain.",
+		"accepts": ["place"]
+	},
+	{
+		"id": "tulen-juuri",
+		"tier": 3,
+		"fi": "Tulen juuri {from}.",
+		"fr": "Je reviens tout juste {from}.",
+		"accepts": ["place"]
+	},
+	{
+		"id": "en-juo",
+		"tier": 3,
+		"fi": "En juo {par}.",
+		"fr": "Je ne bois pas {of}.",
+		"accepts": ["drink"]
+	},
+	{
+		"id": "saisinko",
+		"tier": 2,
+		"fi": "Saisinko {gen}, kiitos?",
+		"fr": "Je pourrais avoir {indef}, s'il vous plaît ?",
+		"accepts": ["dish"],
+		"expression": {
+			"note": "saisinko-laskun",
+			"blank": "Saisinko",
+			"lemma": "saada",
+			"form": "cnd sg1 ko"
+		}
+	}
+]

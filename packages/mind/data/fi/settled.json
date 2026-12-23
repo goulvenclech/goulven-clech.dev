@@ -1,0 +1,26 @@
+{
+	"tokens": [],
+	"lemmas": [],
+	"forms": [
+		{
+			"lemma": "koti",
+			"form": "inv",
+			"answer": "kotona",
+			"reason": "A fixed place form on the old stem koto-; the regular essive is kotina."
+		},
+		{
+			"lemma": "paljon",
+			"form": "inv",
+			"answer": "paljon",
+			"reason": "Voikko only reads it as the genitive of paljo; dictionaries list the adverb."
+		}
+	],
+	"language": [
+		{
+			"item": "ei s1",
+			"question": "Can the blank of \"{Ei}, en tule tänään.\" also be \"En\"?",
+			"ruling": "Yes, an answer may agree with the person, so the sentence became \"{Ei}, kiitos.\"",
+			"source": "Finnish review, 2026-12-23"
+		}
+	]
+}
