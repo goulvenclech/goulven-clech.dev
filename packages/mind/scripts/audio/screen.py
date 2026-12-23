@@ -5,7 +5,8 @@ The acoustic half of the screen (D15). It listens to the encoded file and asks:
   away? Forced alignment alone would stretch one "u" over "uu", so the text
   must win against its neighbours.
 - letters: do that model and Whisper, never told the text, write it back? When
-  they disagree, a third model that learned from other speech settles it.
+  no attempt satisfies both, a third model settles it. It is a wav2vec2 too, so
+  its agreement with the first weighs less than Whisper's.
 
 The other half never listens: `finnish.misread` checks what the voice was about
 to say, and `timing.mistimed` how long it held each sound.
@@ -27,8 +28,9 @@ _REFEREE = (
 _WHISPER = ("mlx-community/whisper-large-v3-mlx", "49e6aa286ad60c14352c404340ded53710378a11")
 RATE = 16_000
 
-# Nats by which the text must beat its best length neighbour. `calibrate.py`
-# measures how close wrong clips come.
+# Nats by which the text must beat its best length neighbour. In `pilot.tsv` some
+# wrong clips score higher than some right ones, so no value separates them:
+# the timing and the letters have to agree too.
 MIN_MARGIN = 3.0
 
 

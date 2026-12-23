@@ -27,7 +27,7 @@ from screen import MIN_MARGIN, hear, referee, whisper
 from timing import Segment, mistimed
 
 COLUMNS = (
-    "said", "checked against", "verdict", "wav2vec2", "whisper",
+    "said", "checked against", "verdict", "wav2vec2", "whisper", "referee",
     "margin", "nearest", "attempt", "sounds",
 )  # fmt: skip
 
@@ -55,8 +55,9 @@ def _right_clips(texts: list[str], folder: Path) -> list[tuple]:
     return [
         (
             record["text"], record["text"], "pass" if record["passed"] else "REFUSED",
-            record["ctc"], record["whisper"], record["margin"], record["neighbour"],
-            record["attempt"] + 1, ", ".join(record["misread"] + record["mistimed"]),
+            record["ctc"], record["whisper"], record["referee"],
+            record["margin"], record["neighbour"], record["attempt"] + 1,
+            ", ".join(record["misread"] + record["mistimed"]),
         )
         for record in render(jobs, folder)
     ]  # fmt: skip
@@ -77,23 +78,34 @@ def _wrong_clips(pairs: list[list[str]]) -> list[tuple]:
     heard = hear(clips, [claimed for _, claimed, _ in takes])
 
     closest: dict[tuple[str, str], tuple] = {}
+    ranks: dict[tuple[str, str], tuple] = {}
+    cleared, voted = set(), set()
     for (said, claimed, attempt), clip, result in zip(takes, clips, heard):
         sounds = mistimed(
             claimed, _timed_as(spoken_takes[claimed, attempt][1], spoken_takes[said, attempt][1])
         )
-        clear = result.margin >= MIN_MARGIN and not sounds
+        clear = result.margin >= MIN_MARGIN
+        # Asked even when the timing already refuses, to measure each gate alone.
         whispered = whisper(clip) if clear else ""
         votes = wrote(result.ctc, claimed) + wrote(whispered, claimed)
-        if clear and votes == 1:
-            votes += wrote(referee([clip])[0], claimed)
-        passed = clear and votes == 2
+        ruling = referee([clip])[0] if clear and votes == 1 else ""
+        votes += wrote(ruling, claimed)
+        believed = clear and votes == 2
+        passed = believed and not sounds
         row = (
-            said, claimed, "MISSED" if passed else "refused", result.ctc, whispered,
+            said, claimed, "MISSED" if passed else "refused", result.ctc, whispered, ruling,
             result.margin, result.neighbour, attempt + 1, ", ".join(sounds),
         )  # fmt: skip
-        previous = closest.get((said, claimed))
-        if previous is None or (passed, result.margin) > (previous[2] == "MISSED", previous[5]):
-            closest[said, claimed] = row
+        pair = (said, claimed)
+        cleared |= {pair} if clear else set()
+        voted |= {pair} if believed else set()
+        rank = (passed, believed, result.margin)
+        if pair not in closest or rank > ranks[pair]:
+            closest[pair], ranks[pair] = row, rank
+    print(
+        f"wrong clips, timing aside: {len(cleared)} pairs clear the margin, "
+        f"{len(voted)} of them win the vote"
+    )
     return list(closest.values())
 
 
@@ -108,12 +120,14 @@ def main() -> None:
         csv.writer(file, "excel-tab", lineterminator="\n").writerows([COLUMNS, *right, *wrong])
 
     passed = [row for row in right if row[2] == "pass"]
-    first = sum(row[7] == 1 for row in passed)
+    first = sum(row[8] == 1 for row in passed)
+    split = sum(row[5] != "" for row in passed)
     refused = sum(row[2] == "refused" for row in wrong)
     print(
-        f"right clips: {len(passed)}/{len(right)} pass, {first} at the first attempt; "
+        f"right clips: {len(passed)}/{len(right)} pass, {first} at the first attempt, "
+        f"{split} by the referee; "
         f"wrong clips: {refused}/{len(wrong)} pairs refused at all {ATTEMPTS} attempts, "
-        f"closest margin {max(row[5] for row in wrong)}"
+        f"closest margin {max(row[6] for row in wrong)}"
     )
 
 

@@ -128,6 +128,14 @@ writeFileSync(
 console.log(
 	`${kept.length} kept, ${added.length} added, ${stale.length} removed, ${refused.length} refused`,
 )
+const split = added.filter(({ referee }) => referee !== "")
+if (split.length > 0) {
+	console.log("\nto listen to, passed by the referee against one recogniser:")
+	for (const { text, ctc, whisper, file } of split)
+		console.log(
+			`  "${text}" heard "${ctc}", "${whisper}": ${STORE.clips}${file}`,
+		)
+}
 for (const record of refused) {
 	const sounds = [...record.misread, ...record.mistimed].join(", ")
 	console.log(

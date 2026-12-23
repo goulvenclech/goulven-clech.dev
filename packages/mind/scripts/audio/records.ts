@@ -6,7 +6,7 @@ import { clipFile } from "./clip.ts"
  * Bump it when the voice, the lead-ins, or the screen change. Every stored clip
  * is then rendered and judged again.
  */
-export const RECIPE = 1
+export const RECIPE = 2
 
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 
@@ -29,7 +29,7 @@ const measureSchema = z.object({
 	neighbour: z.string(),
 	ctc: z.string(),
 	whisper: z.string(),
-	/** Asked only when the first two disagree. */
+	/** Asked only when the first two agreed on no attempt. */
 	referee: z.string(),
 	/** Recognisers that wrote the text back letter for letter: a pass needs 2. */
 	agreement: z.number(),
