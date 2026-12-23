@@ -108,6 +108,14 @@ export function currentRecord(
 export const isUsable = (record: ClipRecord): boolean =>
 	record.passed || record.accepted !== undefined
 
+/** The refusal on record, unless it is out of date or has been overruled. */
+export function standingRefusal(
+	...known: Parameters<typeof currentRecord>
+): ClipRecord | null {
+	const record = currentRecord(...known)
+	return record && !isUsable(record) ? record : null
+}
+
 export const manifestOf = (
 	voice: string,
 	records: readonly ClipRecord[],

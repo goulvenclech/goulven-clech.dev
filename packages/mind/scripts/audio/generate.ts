@@ -4,7 +4,8 @@
  * manifest. macOS only (`afconvert`, MLX). A text whose clip is refused stays
  * out of the manifest until `overrides.fi.json` respells it or accepts the
  * file, by digest. Only a refused entry is an error: a sentence may stay
- * silent. An interrupted run resumes where it stopped.
+ * silent, with its refusal kept in `refused.fi.jsonl`. An interrupted run
+ * resumes where it stopped.
  *
  *     node scripts/audio/generate.ts
  */
@@ -31,10 +32,12 @@ import {
 	overridesSchema,
 	parseMeasures,
 	spokenForm,
+	standingRefusal,
 	type ClipRecord,
 } from "./records.ts"
 import {
 	MANIFEST,
+	REFUSED,
 	STORE,
 	VOICE,
 	WORKSHOP,
@@ -88,8 +91,16 @@ const kept = texts.flatMap((text) => {
 const keptTexts = new Set(kept.map(({ text }) => text))
 const wanting = texts.filter((text) => !keptTexts.has(text))
 
+const refusals = readRecords(REFUSED)
+const judged = (
+	rendered: ReadonlyMap<string, ClipRecord>,
+	text: string,
+): ClipRecord | null =>
+	recordOn(WORKSHOP, rendered, text) ??
+	standingRefusal(VOICE, text, overrides, refusals.get(text))
+
 const rendered = readRecords(WORKSHOP)
-const missing = wanting.filter((text) => !recordOn(WORKSHOP, rendered, text))
+const missing = wanting.filter((text) => !judged(rendered, text))
 for (let at = 0; at < missing.length; at += BATCH) {
 	const batch = missing.slice(at, at + BATCH)
 	console.log(
@@ -100,7 +111,7 @@ for (let at = 0; at < missing.length; at += BATCH) {
 
 const screened = readRecords(WORKSHOP)
 const fresh = wanting.map((text) => {
-	const record = recordOn(WORKSHOP, screened, text)
+	const record = judged(screened, text)
 	if (!record) throw new Error(`"${text}" was not rendered`)
 	return record
 })
@@ -116,6 +127,7 @@ const stale = readdirSync(STORE.clips).filter((file) => !files.has(file))
 for (const file of stale) rmSync(STORE.clips + file)
 
 writeFileSync(STORE.records, formatRecords(records))
+writeFileSync(REFUSED.records, formatRecords(refused))
 writeFileSync(
 	MANIFEST,
 	`${JSON.stringify(manifestOf(VOICE, records), null, "\t")}\n`,
@@ -140,7 +152,9 @@ for (const record of refused) {
 			`heard "${[record.ctc, record.whisper, record.referee].filter(Boolean).join('", "')}"`,
 			`beats "${record.neighbour}" by ${record.margin}`,
 			...(sounds ? [`sounds: ${sounds}`] : []),
-			WORKSHOP.clips + record.file,
+			holds(WORKSHOP, record)
+				? WORKSHOP.clips + record.file
+				: "not on this machine: drop its line from refused.fi.jsonl to render it",
 			`sha256 ${record.sha256}`,
 		].join("\n  "),
 	)

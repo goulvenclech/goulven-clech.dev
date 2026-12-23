@@ -31,6 +31,12 @@ export const WORKSHOP: Shelf = {
 	records: `${CACHE}/fi.screen.jsonl`,
 }
 
+/**
+ * Why each silent text is silent. Committed here, so that a known silence can
+ * be told from a forgotten run without the clips, and is not rendered again.
+ */
+export const REFUSED = { records: path("refused.fi.jsonl") }
+
 export function requireStore(): void {
 	if (existsSync(`${REPOSITORY}.git`)) return
 	throw new Error(
@@ -44,7 +50,9 @@ export function requireStore(): void {
 }
 
 /** Records by text. A text rendered twice keeps its last record. */
-export const readRecords = ({ records }: Shelf): Map<string, ClipRecord> =>
+export const readRecords = ({
+	records,
+}: Pick<Shelf, "records">): Map<string, ClipRecord> =>
 	new Map(
 		existsSync(records)
 			? parseRecords(readFileSync(records, "utf8")).map((record) => [
