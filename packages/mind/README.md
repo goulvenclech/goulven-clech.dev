@@ -36,7 +36,7 @@ pnpm audio:generate              # renders and screens the missing clips
 pnpm audio:check                 # compares the clips with the pack and the manifest
 ```
 
-`pnpm audio:generate` needs a Mac with Apple silicon and `uv`. Its first run downloads about 9 GB of models into `~/.cache/mind-tools/audio`. The voice is Piper's `fi_FI-harri-medium`, and a clip is kept only when speech recognisers hear the text it was made from. Commit the new clips with the manifest, `scripts/audio/screen.fi.jsonl` and `scripts/audio/refused.fi.jsonl`. The first file holds what the screen measured on each clip, the second lists the sentences left without a clip. The tests fail while a Finnish text has neither a clip nor a refusal.
+`pnpm audio:generate` needs a Mac with Apple silicon and `uv`. Its first run downloads about 9 GB of models into `~/.cache/mind-tools/audio`. The voice is Piper's `fi_FI-harri-medium`, and a clip is kept only when speech recognisers hear the text it was made from. Commit the new clips with the manifest, `scripts/audio/screen.fi.jsonl` and `scripts/audio/refused.fi.jsonl`. `screen.fi.jsonl` holds what the screen measured on each clip, and `refused.fi.jsonl` lists the sentences left without a clip. The tests fail while a Finnish text has neither a clip nor a refusal.
 
 ## Deployment
 

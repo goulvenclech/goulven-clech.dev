@@ -31,8 +31,8 @@ export const WORKSHOP: Shelf = {
 }
 
 /**
- * Why each silent text is silent. Committed here, so that a known silence can
- * be told from a forgotten run without the clips, and is not rendered again.
+ * Why each silent text is silent. Committed, so that a known silence can be
+ * told from a forgotten run without the clips, and is not rendered again.
  */
 export const REFUSED = { records: path("refused.fi.jsonl") }
 
