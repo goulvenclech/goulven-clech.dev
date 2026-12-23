@@ -1,0 +1,5 @@
+# Throwaway values for the local stack only. Copy to .dev.vars.
+CATALOGUE_PASSWORD=local-password
+MIND_SYNC_SECRET=local-sync-secret
+TURSO_URL=http://127.0.0.1:8089
+TURSO_TOKEN=local-token

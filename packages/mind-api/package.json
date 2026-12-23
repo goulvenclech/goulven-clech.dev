@@ -1,0 +1,25 @@
+{
+	"name": "@goulven-clech/mind-api",
+	"version": "0.1.0",
+	"description": "Sync backend of Mind: a Cloudflare Worker in front of a Turso database.",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "wrangler dev",
+		"db": "docker run --rm --detach --name mind-libsql --publish 127.0.0.1:8089:8080 --volume ./.cache/libsql:/var/lib/sqld ghcr.io/tursodatabase/libsql-server:v0.24.33",
+		"db:stop": "docker stop mind-libsql",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+		"test": "vitest run",
+		"test:e2e": "vitest run --config vitest.e2e.config.ts"
+	},
+	"dependencies": {
+		"@libsql/client": "^0.18.0"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261217.1",
+		"@types/node": "^26.6.12",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.176.2"
+	}
+}
