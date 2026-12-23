@@ -34,10 +34,10 @@ mkdir -p /tmp/mind-review
 pnpm deck:review pending finnish /tmp/mind-review                 # writes what is left to read
 pnpm deck:review record finnish /tmp/mind-review/approved.txt     # keeps its `<item> <hash> ok` lines
 pnpm audio:generate              # renders and screens the missing clips
-pnpm audio:check                 # compares the clips with the manifest
+pnpm audio:check                 # compares the clips with the pack and the manifest
 ```
 
-`pnpm audio:generate` needs a Mac with Apple silicon and `uv`. Its first run downloads about 9 GB of models into `~/.cache/mind-tools/audio`. The voice is Piper's `fi_FI-harri-medium`, and a clip is kept only when speech recognisers hear the text it was made from. Commit the new clips in the submodule first, then the manifest here.
+`pnpm audio:generate` needs a Mac with Apple silicon and `uv`. Its first run downloads about 9 GB of models into `~/.cache/mind-tools/audio`. The voice is Piper's `fi_FI-harri-medium`, and a clip is kept only when speech recognisers hear the text it was made from. Commit the new clips in the submodule first, then the manifest and `scripts/audio/refused.fi.jsonl` here. That file lists the sentences left without a clip. The tests fail while a Finnish text has neither a clip nor a refusal.
 
 ## Deployment
 
