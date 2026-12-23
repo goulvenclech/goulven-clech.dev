@@ -1,0 +1,625 @@
+[
+	{
+		"id": "kauppa",
+		"kind": "word",
+		"fi": "kauppa",
+		"en": "shop",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {kaupassa}.",
+				"en": "I'm at the shop.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen {kauppaan} tänään.",
+				"en": "I'm going to the shop today.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä {kauppa} on iso.",
+				"en": "This shop is big.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "asema",
+		"kind": "word",
+		"fi": "asema",
+		"en": "station",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juna on {asemalla}.",
+				"en": "The train is at the station.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä {asema} on suuri.",
+				"en": "This station is big.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kahvi",
+		"kind": "word",
+		"fi": "kahvi",
+		"en": "coffee",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juon {kahvia} aamulla.",
+				"en": "I drink coffee in the morning.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kahvi} on kuumaa.",
+				"en": "The coffee is hot.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "vesi",
+		"kind": "word",
+		"fi": "vesi",
+		"en": "water",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juon lasin {vettä}.",
+				"en": "I'll drink a glass of water.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Vesi} on kylmää.",
+				"en": "The water is cold.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "leipa",
+		"kind": "word",
+		"fi": "leipä",
+		"en": "bread",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön {leipää} joka aamu.",
+				"en": "I eat bread every morning.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostan tuoreen {leivän}.",
+				"en": "I'll buy a fresh loaf of bread.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "ystava",
+		"kind": "word",
+		"fi": "ystävä",
+		"en": "friend",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hän on hyvä {ystävä}.",
+				"en": "He is a good friend.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Asun {ystävän} kanssa.",
+				"en": "I live with a friend.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "koti",
+		"kind": "word",
+		"fi": "koti",
+		"en": "home",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {kotona}.",
+				"en": "I'm at home.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen {kotiin} bussilla.",
+				"en": "I'm going home by bus.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "mina",
+		"kind": "word",
+		"fi": "minä",
+		"en": "I, me",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Minä} olen Anna.",
+				"en": "I am Anna.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Minulla} on kissa.",
+				"en": "I have a cat.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "Tule {minun} kanssani!",
+				"en": "Come with me!",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "olla",
+		"kind": "word",
+		"fi": "olla",
+		"en": "to be",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minä {olen} väsynyt.",
+				"en": "I am tired.",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "He {ovat} kotona.",
+				"en": "They are at home.",
+				"form": "prs pl3"
+			},
+			{
+				"id": "s3",
+				"fi": "En {ole} lääkäri.",
+				"en": "I am not a doctor.",
+				"form": "neg"
+			}
+		]
+	},
+	{
+		"id": "menna",
+		"kind": "word",
+		"fi": "mennä",
+		"en": "to go",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Menen} nyt töihin.",
+				"en": "I'm going to work now.",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan {mennä} kotiin.",
+				"en": "I want to go home.",
+				"form": "inf"
+			}
+		]
+	},
+	{
+		"id": "hyva",
+		"kind": "word",
+		"fi": "hyvä",
+		"en": "good",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on {hyvä} kirja.",
+				"en": "This is a good book.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan {hyvää} kahvia.",
+				"en": "I want good coffee.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "iso",
+		"kind": "word",
+		"fi": "iso",
+		"en": "big",
+		"cue": "everyday word",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Talo on {iso}.",
+				"en": "The house is big.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Asun {isossa} talossa.",
+				"en": "I live in a big house.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "nyt",
+		"kind": "word",
+		"fi": "nyt",
+		"en": "now",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {nyt} töissä.",
+				"en": "I'm at work now.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Mitä teet {nyt}?",
+				"en": "What are you doing now?",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "tanaan",
+		"kind": "word",
+		"fi": "tänään",
+		"en": "today",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Tänään} on maanantai.",
+				"en": "Today is Monday.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Mitä teet {tänään}?",
+				"en": "What are you doing today?",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "kaksi",
+		"kind": "word",
+		"fi": "kaksi",
+		"en": "two",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on {kaksi} lasta.",
+				"en": "I have two children.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kahvi maksaa {kaksi} euroa.",
+				"en": "The coffee costs two euros.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "ja",
+		"kind": "word",
+		"fi": "ja",
+		"en": "and",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juon kahvia {ja} vettä.",
+				"en": "I drink coffee and water.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Anna {ja} Mikko ovat ystäviä.",
+				"en": "Anna and Mikko are friends.",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "missa",
+		"kind": "word",
+		"fi": "missä",
+		"en": "where (in what place)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Missä} sinä asut?",
+				"en": "Where do you live?",
+				"lemma": "mikä",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Missä} kissa on?",
+				"en": "Where is the cat?",
+				"lemma": "mikä",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "tama",
+		"kind": "word",
+		"fi": "tämä",
+		"en": "this",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Tämä} on minun kirjani.",
+				"en": "This is my book.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tämän} talon ovi on punainen.",
+				"en": "The door of this house is red.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "ei",
+		"kind": "word",
+		"fi": "ei",
+		"en": "no",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Ei}, kiitos.",
+				"en": "No, thank you.",
+				"form": "sg3"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän {ei} syö lihaa.",
+				"en": "He doesn't eat meat.",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-huomenta",
+		"kind": "expression",
+		"fi": "Hyvää huomenta!",
+		"en": "Good morning!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Hyvää} huomenta, Anna!",
+				"en": "Good morning, Anna!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Hyvää {huomenta} kaikille!",
+				"en": "Good morning, everyone!",
+				"lemma": "huomen",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kiitos-paljon",
+		"kind": "expression",
+		"fi": "Kiitos paljon!",
+		"en": "Thank you very much!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kiitos} paljon avusta!",
+				"en": "Thank you very much for the help!",
+				"lemma": "kiitos",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kiitos {paljon}, Mikko!",
+				"en": "Thank you very much, Mikko!",
+				"lemma": "paljon",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-nalka",
+		"kind": "expression",
+		"fi": "Minulla on nälkä.",
+		"en": "I'm hungry.",
+		"cue": "starting with minulla",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on kova {nälkä}.",
+				"en": "I'm very hungry.",
+				"lemma": "nälkä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Onko} sinulla nälkä?",
+				"en": "Are you hungry?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
+			}
+		]
+	},
+	{
+		"id": "mita-kuuluu",
+		"kind": "expression",
+		"fi": "Mitä kuuluu?",
+		"en": "How are things?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hei Anna, mitä {kuuluu}?",
+				"en": "Hi Anna, how are things?",
+				"lemma": "kuulua",
+				"form": "prs sg3"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mitä} sinulle kuuluu?",
+				"en": "How are you?",
+				"lemma": "mikä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "en-ymmarra",
+		"kind": "expression",
+		"fi": "En ymmärrä.",
+		"en": "I don't understand.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Anteeksi, en {ymmärrä}.",
+				"en": "Sorry, I don't understand.",
+				"lemma": "ymmärtää",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "{En} ymmärrä tätä sanaa.",
+				"en": "I don't understand this word.",
+				"lemma": "ei",
+				"form": "sg1"
+			}
+		]
+	},
+	{
+		"id": "saisinko-laskun",
+		"kind": "expression",
+		"fi": "Saisinko laskun?",
+		"en": "Could I have the bill?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Saisinko} laskun, kiitos?",
+				"en": "Could I have the bill, please?",
+				"lemma": "saada",
+				"form": "cnd sg1 ko"
+			},
+			{
+				"id": "s2",
+				"fi": "Anteeksi, saisinko {laskun}?",
+				"en": "Excuse me, could I have the bill?",
+				"lemma": "lasku",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "missa-vessa-on",
+		"kind": "expression",
+		"fi": "Missä vessa on?",
+		"en": "Where's the toilet?",
+		"cue": "with the verb at the end",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Anteeksi, missä {vessa} on?",
+				"en": "Excuse me, where's the toilet?",
+				"lemma": "vessa",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Missä} täällä on vessa?",
+				"en": "Where is there a toilet around here?",
+				"lemma": "mikä",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "ole-hyva",
+		"kind": "expression",
+		"fi": "Ole hyvä.",
+		"en": "Here you are. (singular)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Ole} hyvä, tässä on kahvi.",
+				"en": "Here you (singular) are, here's the coffee.",
+				"lemma": "olla",
+				"form": "imp sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "Ole {hyvä} ja istu.",
+				"en": "Please sit down.",
+				"lemma": "hyvä",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-yota",
+		"kind": "expression",
+		"fi": "Hyvää yötä!",
+		"en": "Good night!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Hyvää} yötä, äiti!",
+				"en": "Good night, Mum!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Hyvää {yötä} ja kauniita unia!",
+				"en": "Good night and sweet dreams!",
+				"lemma": "yö",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "nahdaan-huomenna",
+		"kind": "expression",
+		"fi": "Nähdään huomenna!",
+		"en": "See you tomorrow!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hei hei, {nähdään} huomenna!",
+				"en": "Bye, see you tomorrow!",
+				"lemma": "nähdä",
+				"form": "prs pass"
+			},
+			{
+				"id": "s2",
+				"fi": "Nähdään {huomenna} kello kuusi.",
+				"en": "See you tomorrow at six o'clock.",
+				"lemma": "huomenna",
+				"form": "inv"
+			}
+		]
+	}
+]

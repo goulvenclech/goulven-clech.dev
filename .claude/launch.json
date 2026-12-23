@@ -18,6 +18,18 @@
 				"4322"
 			],
 			"port": 4322
+		},
+		{
+			"name": "mind",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": ["--filter", "@goulven-clech/mind", "dev"],
+			"port": 4324
+		},
+		{
+			"name": "mind-api",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": ["--filter", "@goulven-clech/mind-api", "dev"],
+			"port": 8787
 		}
 	]
 }

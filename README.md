@@ -26,6 +26,8 @@ At its heart, this project looks like any Astro project, you can start by readin
 
 - [Body](https://body.goulven-clech.dev): my own workout tracker, a [local-first Astro app](https://github.com/goulvenclech/goulven-clech.dev/tree/main/packages/body) whose append-only log lives in IndexedDB and syncs across devices through the main site's API. Today's targets are recomputed from the log, with double progression and automatic deloads.
 
+- [Mind](https://mind.goulvenclech.workers.dev): my own flashcard app, a [static Astro app](https://github.com/goulvenclech/goulven-clech.dev/tree/main/packages/mind) with a Finnish pack, spoken clips, and FSRS scheduling replayed from an append-only log in IndexedDB. A [Cloudflare Worker](https://github.com/goulvenclech/goulven-clech.dev/tree/main/packages/mind-api) serves it and syncs it across devices, in front of Turso.
+
 - [Friends](https://goulven-clech.dev/friends): interactive graph visualisation of my and my friends' websites, powered by [GraphGarden](https://github.com/bruits/graphgarden).
 
 - [Table of contents](https://github.com/goulvenclech/goulven-clech.dev/blob/main/src/components/blog/TableOfContent.astro): using Astro and MDX, generate a table of contents based on the headings. With nested lists.

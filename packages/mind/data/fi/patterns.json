@@ -1,0 +1,399 @@
+[
+	{
+		"id": "olen-nyt",
+		"tier": 2,
+		"fi": "Olen nyt {at}.",
+		"en": "I'm {at} now.",
+		"accepts": ["place"]
+	},
+	{
+		"id": "menen-huomenna",
+		"tier": 2,
+		"fi": "Menen huomenna {to}.",
+		"en": "I'm going {to} tomorrow.",
+		"accepts": ["place"]
+	},
+	{
+		"id": "tulen-juuri",
+		"tier": 3,
+		"fi": "Tulen juuri {from}.",
+		"en": "I'm just coming {from}.",
+		"accepts": ["place"]
+	},
+	{
+		"id": "tavataan",
+		"tier": 2,
+		"fi": "Tavataan {at}!",
+		"en": "Let's meet {at}!",
+		"accepts": ["venue"]
+	},
+	{
+		"id": "anna-ei-ole",
+		"tier": 3,
+		"fi": "Anna ei ole {at}.",
+		"en": "Anna isn't {at}.",
+		"accepts": ["place"]
+	},
+	{
+		"id": "miten-paasen",
+		"tier": 3,
+		"fi": "Miten pääsen {to}?",
+		"en": "How do I get {to}?",
+		"accepts": ["venue"],
+		"expression": {
+			"note": "miten-paasen-keskustaan",
+			"blank": "pääsen",
+			"lemma": "päästä",
+			"form": "prs sg1"
+		}
+	},
+	{
+		"id": "missa-on",
+		"tier": 2,
+		"fi": "Missä {nom} on?",
+		"en": "Where is {def}?",
+		"accepts": ["amenity", "thing"],
+		"expression": {
+			"note": "missa-vessa-on",
+			"blank": "Missä",
+			"lemma": "mikä",
+			"form": "sg ine"
+		}
+	},
+	{
+		"id": "etsin",
+		"tier": 3,
+		"fi": "Etsin {par}.",
+		"en": "I'm looking for {def}.",
+		"accepts": ["amenity", "thing"]
+	},
+	{
+		"id": "ei-lahella",
+		"tier": 3,
+		"fi": "Tässä lähellä ei ole {par}.",
+		"en": "There isn't {indef} near here.",
+		"accepts": ["amenity"],
+		"expression": {
+			"note": "onko-lahella-hotellia",
+			"blank": "lähellä",
+			"lemma": "lähellä",
+			"form": "inv"
+		}
+	},
+	{
+		"id": "menen-sinne",
+		"tier": 2,
+		"fi": "Menen sinne {ade}.",
+		"en": "I'm going there by {bare}.",
+		"accepts": ["vehicle"]
+	},
+	{
+		"id": "matkustamme",
+		"tier": 3,
+		"fi": "Matkustamme {ade}.",
+		"en": "We're travelling by {bare}.",
+		"accepts": ["vehicle"]
+	},
+	{
+		"id": "tulitko",
+		"tier": 4,
+		"fi": "Tulitko {ade}?",
+		"en": "Did you come by {bare}?",
+		"accepts": ["vehicle"]
+	},
+	{
+		"id": "milloin-lahtee",
+		"tier": 2,
+		"fi": "Milloin {nom} lähtee?",
+		"en": "When does {def} leave?",
+		"accepts": ["transit"]
+	},
+	{
+		"id": "odotan-kyytia",
+		"tier": 3,
+		"fi": "Odotan {par}.",
+		"en": "I'm waiting for {def}.",
+		"accepts": ["transit"]
+	},
+	{
+		"id": "juon",
+		"tier": 2,
+		"fi": "Juon {par}.",
+		"en": "I'm drinking {bare}.",
+		"accepts": ["drink"]
+	},
+	{
+		"id": "en-juo",
+		"tier": 3,
+		"fi": "En juo {par}.",
+		"en": "I don't drink {bare}.",
+		"accepts": ["drink"]
+	},
+	{
+		"id": "haluatko",
+		"tier": 2,
+		"fi": "Haluatko {par}?",
+		"en": "Do you (singular) want some {bare}?",
+		"accepts": ["drink", "food"],
+		"expression": {
+			"note": "haluatko-kahvia",
+			"blank": "Haluatko",
+			"lemma": "haluta",
+			"form": "prs sg2 ko"
+		}
+	},
+	{
+		"id": "onko-teilla",
+		"tier": 3,
+		"fi": "Onko teillä {par}?",
+		"en": "Do you have {bare}?",
+		"accepts": ["drink", "food", "staple"]
+	},
+	{
+		"id": "syon",
+		"tier": 2,
+		"fi": "Syön {par}.",
+		"en": "I'm eating {bare}.",
+		"accepts": ["food"]
+	},
+	{
+		"id": "en-syo",
+		"tier": 3,
+		"fi": "En syö {par}.",
+		"en": "I don't eat {bare}.",
+		"accepts": ["food"],
+		"expression": {
+			"note": "en-syo-lihaa",
+			"blank": "syö",
+			"lemma": "syödä",
+			"form": "neg"
+		}
+	},
+	{
+		"id": "pidan",
+		"tier": 3,
+		"fi": "Pidän {ela}.",
+		"en": "I like {bare}.",
+		"accepts": ["drink", "food"],
+		"expression": {
+			"note": "pidan-musiikista",
+			"blank": "Pidän",
+			"lemma": "pitää",
+			"form": "prs sg1"
+		}
+	},
+	{
+		"id": "en-pida",
+		"tier": 4,
+		"fi": "En pidä {ela}.",
+		"en": "I don't like {bare}.",
+		"accepts": ["drink", "food"],
+		"expression": {
+			"note": "en-pida-siita",
+			"blank": "pidä",
+			"lemma": "pitää",
+			"form": "neg"
+		}
+	},
+	{
+		"id": "tarvitsen",
+		"tier": 3,
+		"fi": "Tarvitsen {par}.",
+		"en": "I need {bare}.",
+		"accepts": ["drink", "staple"],
+		"expression": {
+			"note": "tarvitsen-apua",
+			"blank": "Tarvitsen",
+			"lemma": "tarvita",
+			"form": "prs sg1"
+		}
+	},
+	{
+		"id": "saisinko",
+		"tier": 2,
+		"fi": "Saisinko {gen}, kiitos?",
+		"en": "Could I have {indef}, please?",
+		"accepts": ["order"],
+		"expression": {
+			"note": "saisinko-laskun",
+			"blank": "Saisinko",
+			"lemma": "saada",
+			"form": "cnd sg1 ko"
+		}
+	},
+	{
+		"id": "haluaisin",
+		"tier": 2,
+		"fi": "Haluaisin {gen}.",
+		"en": "I'd like {indef}.",
+		"accepts": ["order"],
+		"expression": {
+			"note": "haluaisin-kahvin",
+			"blank": "Haluaisin",
+			"lemma": "haluta",
+			"form": "cnd sg1"
+		}
+	},
+	{
+		"id": "otan",
+		"tier": 3,
+		"fi": "Otan {gen}.",
+		"en": "I'll have {indef}.",
+		"accepts": ["order"]
+	},
+	{
+		"id": "kaksi-kiitos",
+		"tier": 3,
+		"fi": "Kaksi {par}, kiitos.",
+		"en": "Two {plural}, please.",
+		"accepts": ["order"]
+	},
+	{
+		"id": "paljonko",
+		"tier": 2,
+		"fi": "Paljonko {nom} maksaa?",
+		"en": "How much does {def} cost?",
+		"accepts": ["order", "thing"]
+	},
+	{
+		"id": "ostan",
+		"tier": 2,
+		"fi": "Ostan {gen}.",
+		"en": "I'll buy {indef}.",
+		"accepts": ["thing"]
+	},
+	{
+		"id": "en-osta",
+		"tier": 4,
+		"fi": "En osta {par}.",
+		"en": "I won't buy {indef}.",
+		"accepts": ["thing"]
+	},
+	{
+		"id": "ostan-kaksi",
+		"tier": 3,
+		"fi": "Ostan kaksi {par}.",
+		"en": "I'll buy two {plural}.",
+		"accepts": ["thing", "fruit"]
+	},
+	{
+		"id": "minulla-on",
+		"tier": 2,
+		"fi": "Minulla on {nom}.",
+		"en": "I have {indef}.",
+		"accepts": ["thing", "pet"],
+		"expression": {
+			"note": "minulla-on-koira",
+			"blank": "Minulla",
+			"lemma": "minä",
+			"form": "sg ade"
+		}
+	},
+	{
+		"id": "minulla-ei-ole",
+		"tier": 3,
+		"fi": "Minulla ei ole {par}.",
+		"en": "I don't have {indef}.",
+		"accepts": ["thing", "pet"],
+		"expression": {
+			"note": "minulla-ei-ole-aikaa",
+			"blank": "ole",
+			"lemma": "olla",
+			"form": "neg"
+		}
+	},
+	{
+		"id": "annan",
+		"tier": 2,
+		"fi": "Tämä on Annan {nom}.",
+		"en": "This is Anna's {bare}.",
+		"accepts": ["thing", "pet"]
+	},
+	{
+		"id": "unohdin",
+		"tier": 4,
+		"fi": "Unohdin {gen} kotiin.",
+		"en": "I left {def} at home.",
+		"accepts": ["belonging"]
+	},
+	{
+		"id": "han-on",
+		"tier": 2,
+		"fi": "Hän on {nom}.",
+		"en": "She's {indef}.",
+		"accepts": ["person"]
+	},
+	{
+		"id": "voitko-auttaa",
+		"tier": 3,
+		"fi": "Voitko auttaa {par}?",
+		"en": "Can you (singular) help {def}?",
+		"accepts": ["known"],
+		"expression": {
+			"note": "voitko-auttaa-minua",
+			"blank": "Voitko",
+			"lemma": "voida",
+			"form": "prs sg2 ko"
+		}
+	},
+	{
+		"id": "soitan",
+		"tier": 3,
+		"fi": "Soitan {all}.",
+		"en": "I'll phone {def}.",
+		"accepts": ["known"]
+	},
+	{
+		"id": "puhun-kanssa",
+		"tier": 3,
+		"fi": "Puhun {gen} kanssa.",
+		"en": "I'm talking with {def}.",
+		"accepts": ["known"]
+	},
+	{
+		"id": "tulen-paivana",
+		"tier": 2,
+		"fi": "Tulen {ess}.",
+		"en": "I'm coming on {bare}.",
+		"accepts": ["day"]
+	},
+	{
+		"id": "oletko-vapaa",
+		"tier": 3,
+		"fi": "Oletko vapaa {ess}?",
+		"en": "Are you (singular) free on {bare}?",
+		"accepts": ["day"],
+		"expression": {
+			"note": "oletko-vapaa-lauantaina",
+			"blank": "Oletko",
+			"lemma": "olla",
+			"form": "prs sg2 ko"
+		}
+	},
+	{
+		"id": "olen-lomalla",
+		"tier": 2,
+		"fi": "Olen lomalla {ine}.",
+		"en": "I'm on holiday in {bare}.",
+		"accepts": ["month"],
+		"expression": {
+			"note": "olen-lomalla",
+			"blank": "lomalla",
+			"lemma": "loma",
+			"form": "sg ade"
+		}
+	},
+	{
+		"id": "syntymapaivani",
+		"tier": 3,
+		"fi": "Syntymäpäiväni on {ine}.",
+		"en": "My birthday is in {bare}.",
+		"accepts": ["month"],
+		"expression": {
+			"note": "syntymapaivani-on-toukokuussa",
+			"blank": "Syntymäpäiväni",
+			"lemma": "syntymäpäivä",
+			"form": "sg nom poss1sg"
+		}
+	}
+]

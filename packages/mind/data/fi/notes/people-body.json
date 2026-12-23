@@ -1,0 +1,1026 @@
+[
+	{
+		"id": "ihminen",
+		"kind": "word",
+		"fi": "ihminen",
+		"en": "person, human being",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hän on mukava {ihminen}.",
+				"en": "She is a nice person.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Torilla on paljon {ihmisiä}.",
+				"en": "There are lots of people at the market.",
+				"form": "pl par"
+			},
+			{
+				"id": "s3",
+				"fi": "En tunne sitä {ihmistä}.",
+				"en": "I don't know that person.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mies",
+		"kind": "word",
+		"fi": "mies",
+		"en": "man",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tuo {mies} on pitkä.",
+				"en": "That man is tall.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Puistossa istuu kaksi {miestä}.",
+				"en": "Two men are sitting in the park.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Tunnetko tuon {miehen}?",
+				"en": "Do you know that man?",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "nainen",
+		"kind": "word",
+		"fi": "nainen",
+		"en": "woman",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Nainen} lukee lehteä junassa.",
+				"en": "The woman is reading a newspaper on the train.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kaupassa on yksi {nainen}.",
+				"en": "There is one woman in the shop.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Autan vanhaa {naista}.",
+				"en": "I'm helping an old woman.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "lapsi",
+		"kind": "word",
+		"fi": "lapsi",
+		"en": "child",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lapsi} nukkuu jo.",
+				"en": "The child is already asleep.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Heillä on kolme {lasta}.",
+				"en": "They have three children.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "{Lapset} juovat maitoa.",
+				"en": "The children are drinking milk.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "poika",
+		"kind": "word",
+		"fi": "poika",
+		"en": "boy, son",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Poika} pelaa jalkapalloa puistossa.",
+				"en": "The boy is playing football in the park.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Meidän {poikamme} asuu Turussa.",
+				"en": "Our son lives in Turku.",
+				"form": "sg nom poss1pl"
+			},
+			{
+				"id": "s3",
+				"fi": "Liisalla on kaksi {poikaa}.",
+				"en": "Liisa has two sons.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "tytto",
+		"kind": "word",
+		"fi": "tyttö",
+		"en": "girl",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pieni {tyttö} syö jäätelöä.",
+				"en": "The little girl is eating ice cream.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pihalla leikkii kaksi {tyttöä}.",
+				"en": "Two girls are playing in the yard.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Annan kirjan {tytölle}.",
+				"en": "I'll give the book to the girl.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "tytar",
+		"kind": "word",
+		"fi": "tytär",
+		"en": "daughter",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Annan {tytär} opiskelee Helsingissä.",
+				"en": "Anna's daughter studies in Helsinki.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Meillä ei ole {tytärtä}.",
+				"en": "We don't have a daughter.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "vauva",
+		"kind": "word",
+		"fi": "vauva",
+		"en": "baby",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Vauva} nukkuu sängyssä.",
+				"en": "The baby is sleeping in the bed.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Äiti laulaa {vauvalle}.",
+				"en": "Mum is singing to the baby.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "aiti",
+		"kind": "word",
+		"fi": "äiti",
+		"en": "mother, mum",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {äitini} on opettaja.",
+				"en": "My mother is a teacher.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Annan kukat Pekan {äidille}.",
+				"en": "I'll give the flowers to Pekka's mother.",
+				"form": "sg all"
+			},
+			{
+				"id": "s3",
+				"fi": "Pekan {äiti} leipoo kakkua.",
+				"en": "Pekka's mother is baking a cake.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "isa",
+		"kind": "word",
+		"fi": "isä",
+		"en": "father, dad",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Isä} on töissä.",
+				"en": "Dad is at work.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä on {isän} auto.",
+				"en": "This is Dad's car.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Autan {isää} puutarhassa.",
+				"en": "I'm helping Dad in the garden.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "sisko",
+		"kind": "word",
+		"fi": "sisko",
+		"en": "sister",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {siskoni} asuu Tampereella.",
+				"en": "My sister lives in Tampere.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla ei ole {siskoa}.",
+				"en": "I don't have a sister.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Menen elokuviin {siskoni} kanssa.",
+				"en": "I'm going to the cinema with my sister.",
+				"form": "sg gen poss1sg"
+			}
+		]
+	},
+	{
+		"id": "veli",
+		"kind": "word",
+		"fi": "veli",
+		"en": "brother",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {veljeni} on lääkäri.",
+				"en": "My brother is a doctor.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on kaksi {veljeä}.",
+				"en": "I have two brothers.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Lähetän viestin {veljelleni}.",
+				"en": "I'm sending a message to my brother.",
+				"form": "sg all poss1sg"
+			}
+		]
+	},
+	{
+		"id": "isoaiti",
+		"kind": "word",
+		"fi": "isoäiti",
+		"en": "grandmother",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Isoäiti} asuu maalla.",
+				"en": "Grandmother lives in the countryside.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Käymme usein {isoäidin} luona.",
+				"en": "We often visit Grandmother.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "isoisa",
+		"kind": "word",
+		"fi": "isoisä",
+		"en": "grandfather",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Isoisä} lukee lehteä aamulla.",
+				"en": "Grandfather reads the newspaper in the morning.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Soitan illalla {isoisälle}.",
+				"en": "I'll phone Grandfather this evening.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "perhe",
+		"kind": "word",
+		"fi": "perhe",
+		"en": "family",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Meidän {perheemme} on pieni.",
+				"en": "Our family is small.",
+				"form": "sg nom poss1pl"
+			},
+			{
+				"id": "s2",
+				"fi": "{Perheessä} on neljä ihmistä.",
+				"en": "There are four people in the family.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Rakastan {perhettäni}.",
+				"en": "I love my family.",
+				"form": "sg par poss1sg"
+			}
+		]
+	},
+	{
+		"id": "vaimo",
+		"kind": "word",
+		"fi": "vaimo",
+		"en": "wife",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hänen {vaimonsa} on suomalainen.",
+				"en": "His wife is Finnish.",
+				"form": "sg nom poss3"
+			},
+			{
+				"id": "s2",
+				"fi": "Mikolla ei ole {vaimoa}.",
+				"en": "Mikko doesn't have a wife.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostan kukkia Mikon {vaimolle}.",
+				"en": "I'm buying flowers for Mikko's wife.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "kaveri",
+		"kind": "word",
+		"fi": "kaveri",
+		"en": "mate, pal",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pekka on minun {kaverini}.",
+				"en": "Pekka is my mate.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen uimaan {kaverin} kanssa.",
+				"en": "I'm going swimming with a mate.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Odotan {kaveria} asemalla.",
+				"en": "I'm waiting for a mate at the station.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "naapuri",
+		"kind": "word",
+		"fi": "naapuri",
+		"en": "neighbour",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Naapuri} on kiva mies.",
+				"en": "The neighbour is a nice man.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Naapurilla} on iso koira.",
+				"en": "The neighbour has a big dog.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "{Naapurit} ovat nyt lomalla.",
+				"en": "The neighbours are on holiday now.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "opettaja",
+		"kind": "word",
+		"fi": "opettaja",
+		"en": "teacher",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Opettaja} kirjoittaa taululle.",
+				"en": "The teacher is writing on the board.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kysyn asiaa {opettajalta}.",
+				"en": "I'm asking the teacher something.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s3",
+				"fi": "Liisa haluaa {opettajaksi}.",
+				"en": "Liisa wants to become a teacher.",
+				"form": "sg tra"
+			}
+		]
+	},
+	{
+		"id": "laakari",
+		"kind": "word",
+		"fi": "lääkäri",
+		"en": "doctor (medical)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lääkäri} tutkii lasta.",
+				"en": "The doctor is examining the child.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Odotan {lääkäriä}.",
+				"en": "I'm waiting for the doctor.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Mikko on {lääkäri}.",
+				"en": "Mikko is a doctor.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "opiskelija",
+		"kind": "word",
+		"fi": "opiskelija",
+		"en": "student (at university or college)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tuo {opiskelija} asuu Helsingissä.",
+				"en": "That student lives in Helsinki.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kahvilassa on monta {opiskelijaa}.",
+				"en": "There are many students in the café.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "{Opiskelijat} lukevat kirjastossa.",
+				"en": "The students are reading in the library.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "tyokaveri",
+		"kind": "word",
+		"fi": "työkaveri",
+		"en": "colleague, workmate",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön lounasta {työkaverin} kanssa.",
+				"en": "I'm having lunch with a colleague.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on uusi {työkaveri}.",
+				"en": "I have a new colleague.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "asiakas",
+		"kind": "word",
+		"fi": "asiakas",
+		"en": "customer",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Asiakas} maksaa kortilla.",
+				"en": "The customer pays by card.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Myyjä auttaa {asiakasta}.",
+				"en": "The shop assistant is helping the customer.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "myyja",
+		"kind": "word",
+		"fi": "myyjä",
+		"en": "shop assistant, seller",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Myyjä} on tosi ystävällinen.",
+				"en": "The shop assistant is really friendly.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kysyn hintaa {myyjältä}.",
+				"en": "I'm asking the shop assistant the price.",
+				"form": "sg abl"
+			}
+		]
+	},
+	{
+		"id": "poliisi",
+		"kind": "word",
+		"fi": "poliisi",
+		"en": "police, police officer",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Poliisi} seisoo kadulla.",
+				"en": "The police officer is standing in the street.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Soitamme nyt {poliisille}.",
+				"en": "We're calling the police now.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "nimi",
+		"kind": "word",
+		"fi": "nimi",
+		"en": "name",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mikä sinun {nimesi} on?",
+				"en": "What is your (singular) name?",
+				"form": "sg nom poss2sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Kirjoitan {nimen} paperille.",
+				"en": "I'll write the name on the paper.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "En muista naapurin {nimeä}.",
+				"en": "I don't remember the neighbour's name.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "aikuinen",
+		"kind": "word",
+		"fi": "aikuinen",
+		"en": "adult, grown-up",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hän on jo {aikuinen}.",
+				"en": "He is already an adult.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Annan lipun {aikuiselle}.",
+				"en": "I'll give the ticket to an adult.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "vieras",
+		"kind": "word",
+		"fi": "vieras",
+		"en": "guest, visitor",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Meille tulee tänään {vieraita}.",
+				"en": "We have guests coming today.",
+				"form": "pl par"
+			},
+			{
+				"id": "s2",
+				"fi": "Keitän {vieraalle} kahvia.",
+				"en": "I'm making coffee for the guest.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "johtaja",
+		"kind": "word",
+		"fi": "johtaja",
+		"en": "manager, director",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Johtaja} on nyt kokouksessa.",
+				"en": "The manager is in a meeting now.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan puhua {johtajan} kanssa.",
+				"en": "I want to talk with the manager.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "paa",
+		"kind": "word",
+		"fi": "pää",
+		"en": "head",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {pääni} on kipeä.",
+				"en": "My head hurts.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Pallo osui minua {päähän}.",
+				"en": "The ball hit me on the head.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s3",
+				"fi": "Koiran {pää} on iso.",
+				"en": "The dog's head is big.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "hiukset",
+		"kind": "word",
+		"fi": "hiukset",
+		"en": "hair (on the head)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hänellä on pitkät {hiukset}.",
+				"en": "She has long hair.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Hänen {hiuksensa} ovat ruskeat.",
+				"en": "Her hair is brown.",
+				"form": "pl nom poss3"
+			}
+		]
+	},
+	{
+		"id": "silma",
+		"kind": "word",
+		"fi": "silmä",
+		"en": "eye",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hänellä on siniset {silmät}.",
+				"en": "She has blue eyes.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Hänen toinen {silmänsä} on kipeä.",
+				"en": "One of his eyes is sore.",
+				"form": "sg nom poss3"
+			},
+			{
+				"id": "s3",
+				"fi": "Minulla on roska {silmässä}.",
+				"en": "I have a bit of dirt in my eye.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "korva",
+		"kind": "word",
+		"fi": "korva",
+		"en": "ear",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {korvani} on kipeä.",
+				"en": "My ear hurts.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Koiralla on pitkät {korvat}.",
+				"en": "The dog has long ears.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "nena",
+		"kind": "word",
+		"fi": "nenä",
+		"en": "nose",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapsen {nenä} on punainen.",
+				"en": "The child's nose is red.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on kylmä {nenä}.",
+				"en": "I have a cold nose.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "suu",
+		"kind": "word",
+		"fi": "suu",
+		"en": "mouth",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapsen {suu} on pieni.",
+				"en": "The child's mouth is small.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Karkki sulaa {suussa}.",
+				"en": "The sweet is melting in the mouth.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "hammas",
+		"kind": "word",
+		"fi": "hammas",
+		"en": "tooth",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on valkoiset {hampaat}.",
+				"en": "I have white teeth.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Yksi {hammas} on kipeä.",
+				"en": "One tooth is sore.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kasi",
+		"kind": "word",
+		"fi": "käsi",
+		"en": "hand",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapsen {kädet} ovat kylmät.",
+				"en": "The child's hands are cold.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pallo on lapsen {kädessä}.",
+				"en": "The ball is in the child's hand.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Anna minulle {kätesi}.",
+				"en": "Give me your (singular) hand.",
+				"form": "sg nom poss2sg"
+			}
+		]
+	},
+	{
+		"id": "jalka",
+		"kind": "word",
+		"fi": "jalka",
+		"en": "foot, leg",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {jalkani} on kipeä.",
+				"en": "My foot hurts.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Seison yhdellä {jalalla}.",
+				"en": "I'm standing on one leg.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "Mikon {jalat} ovat pitkät.",
+				"en": "Mikko's legs are long.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "selka",
+		"kind": "word",
+		"fi": "selkä",
+		"en": "back (part of the body)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {selkäni} on kipeä.",
+				"en": "My back hurts.",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Nukun usein {selälläni}.",
+				"en": "I often sleep on my back.",
+				"form": "sg ade poss1sg"
+			}
+		]
+	},
+	{
+		"id": "vatsa",
+		"kind": "word",
+		"fi": "vatsa",
+		"en": "stomach, belly",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapsen {vatsa} on kipeä.",
+				"en": "The child's stomach hurts.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Vatsani} on aivan täynnä.",
+				"en": "My stomach is completely full.",
+				"form": "sg nom poss1sg"
+			}
+		]
+	},
+	{
+		"id": "sydan",
+		"kind": "word",
+		"fi": "sydän",
+		"en": "heart",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hänellä on hyvä {sydän}.",
+				"en": "He has a good heart.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Annan sinulle {sydämeni}.",
+				"en": "I'll give you my heart.",
+				"form": "sg gen poss1sg"
+			},
+			{
+				"id": "s3",
+				"fi": "Piirrän paperille punaisen {sydämen}.",
+				"en": "I'll draw a red heart on the paper.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "laake",
+		"kind": "word",
+		"fi": "lääke",
+		"en": "medicine, medication",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {lääke} on kallis.",
+				"en": "This medicine is expensive.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En ota {lääkettä}.",
+				"en": "I'm not taking any medicine.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostan {lääkkeen} apteekista.",
+				"en": "I'll buy the medicine at the chemist's.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kuume",
+		"kind": "word",
+		"fi": "kuume",
+		"en": "fever",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapsella ei ole {kuumetta}.",
+				"en": "The child doesn't have a fever.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on korkea {kuume}.",
+				"en": "I have a high fever.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "terveys",
+		"kind": "word",
+		"fi": "terveys",
+		"en": "health",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Terveys} on tärkeä asia.",
+				"en": "Health is an important thing.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Liikunta on hyväksi {terveydelle}.",
+				"en": "Exercise is good for health.",
+				"form": "sg all"
+			}
+		]
+	}
+]

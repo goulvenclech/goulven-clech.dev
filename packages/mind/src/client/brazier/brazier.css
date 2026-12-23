@@ -1,0 +1,120 @@
+/* Colours: the page's --ink, --page and --soft, plus the fire and the cold coals. */
+.bz {
+	--bz-fire: light-dark(#d9441c, #ff6a3d);
+	--bz-cold: light-dark(#221e1a, #4d463e);
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.bz-ink {
+	fill: var(--ink);
+}
+.bz-page {
+	fill: var(--page);
+}
+.bz-smoke {
+	fill: var(--soft);
+}
+.bz-fire {
+	fill: var(--bz-fire);
+}
+.bz-coals {
+	fill: var(--bz-cold);
+	stroke: var(--page);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+.bz:not([data-state="out"]) .bz-coals :nth-child(even) {
+	fill: var(--bz-fire);
+}
+
+.bz-sway {
+	animation: bz-sway 3.1s ease-in-out infinite alternate;
+}
+.bz-fire > :nth-child(2) .bz-sway {
+	animation-duration: 3.9s;
+	animation-delay: -1.3s;
+}
+.bz-fire > :nth-child(3) .bz-sway {
+	animation-duration: 2.7s;
+	animation-delay: -2.1s;
+}
+.bz-fire > :nth-child(4) .bz-sway {
+	animation-duration: 3.5s;
+	animation-delay: -0.7s;
+}
+.bz-fire > :nth-child(5) .bz-sway {
+	animation-duration: 4.3s;
+	animation-delay: -2.9s;
+}
+@keyframes bz-sway {
+	from {
+		transform: skewX(-2deg) scaleY(0.97);
+	}
+	to {
+		transform: skewX(2.5deg) scaleY(1.02);
+	}
+}
+.bz-rise {
+	animation: bz-rise 5.3s ease-in-out infinite alternate;
+}
+@keyframes bz-rise {
+	from {
+		opacity: 0.45;
+		transform: translateY(2px) skewX(-2deg);
+	}
+	to {
+		opacity: 0.95;
+		transform: translateY(-2px) skewX(2deg);
+	}
+}
+.bz[data-state="embers"] .bz-coals :nth-child(2) {
+	animation: bz-glow 4.1s ease-in-out infinite alternate;
+}
+.bz[data-state="embers"] .bz-coals :nth-child(4) {
+	animation: bz-glow 5.7s ease-in-out -2s infinite alternate;
+}
+@keyframes bz-glow {
+	to {
+		opacity: 0.72;
+	}
+}
+
+/* Add is-catching with data-state="full" when the day's first lesson ends. */
+.bz.is-catching .bz-grow {
+	animation: bz-catch 540ms cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+.bz.is-catching .bz-fire > :nth-child(1) .bz-grow {
+	animation-delay: 120ms;
+}
+.bz.is-catching .bz-fire > :nth-child(2) .bz-grow {
+	animation-delay: 50ms;
+}
+.bz.is-catching .bz-fire > :nth-child(3) .bz-grow {
+	animation-delay: 80ms;
+}
+.bz.is-catching .bz-fire > :nth-child(4) .bz-grow {
+	animation-delay: 150ms;
+}
+@keyframes bz-catch {
+	from {
+		opacity: 0;
+		transform: scale(0.5, 0.15);
+	}
+	30% {
+		opacity: 1;
+	}
+	62% {
+		transform: scale(1.02, 1.05);
+	}
+}
+
+.is-paused .bz * {
+	animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	.bz * {
+		animation: none !important;
+	}
+}

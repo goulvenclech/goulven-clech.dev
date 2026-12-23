@@ -1,0 +1,21 @@
+---
+import Page from "$src/layouts/Page.astro"
+import { strings } from "$src/client/strings"
+---
+
+<Page>
+	<h1 class="sr-only">{strings.app}</h1>
+	<main id="app"></main>
+	<div id="live" class="sr-only" aria-live="polite"></div>
+	<script>
+		import { startApp } from "$src/client/app"
+		import { followKeyboard } from "$src/client/viewport"
+
+		followKeyboard()
+
+		void startApp(
+			document.getElementById("app")!,
+			document.getElementById("live")!,
+		)
+	</script>
+</Page>

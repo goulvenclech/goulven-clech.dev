@@ -1,0 +1,17 @@
+[project]
+name = "mind-audio"
+version = "0.0.0"
+description = "Authoring-only toolchain that speaks and screens the deck's clips."
+requires-python = "==3.13.*"
+dependencies = [
+	"huggingface-hub",
+	"mlx-whisper==0.4.3",
+	"numpy",
+	"piper-tts[alignment]==1.9.2",
+	"soundfile",
+	"torch==2.16.0",
+	"transformers==5.27.1",
+]
+
+[tool.uv]
+package = false

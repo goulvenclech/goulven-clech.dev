@@ -1,0 +1,13 @@
+---
+import Page from "$src/layouts/Page.astro"
+import { strings } from "$src/client/strings"
+---
+
+<Page>
+	<main class="lost">
+		<h1>{strings.lost.message}</h1>
+		<a class="btn is-main" href="/">
+			{strings.lost.home}
+		</a>
+	</main>
+</Page>
