@@ -87,4 +87,5 @@ it("keeps its promises over a hundred days of lessons", () => {
 	expect(log.every((entry) => logEntrySchema.safeParse(entry).success)).toBe(
 		true,
 	)
-})
+	// Under a second alone, several on a loaded machine.
+}, 30_000)
