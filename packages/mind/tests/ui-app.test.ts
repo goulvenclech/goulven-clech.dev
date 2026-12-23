@@ -116,6 +116,7 @@ const answer = (text: string) => {
 	field.dispatchEvent(new Event("input", { bubbles: true }))
 	field.form!.requestSubmit()
 }
+
 /** What a screen reader adds to the field's name. */
 const fieldDescription = () =>
 	$(".field")!
@@ -123,6 +124,13 @@ const fieldDescription = () =>
 		.split(" ")
 		.map((id) => $(`#${id}`)!.textContent)
 		.join(" ")
+/** A phone, for the page. */
+const onTouchScreen = () => {
+	const real = globalThis.matchMedia
+	vi.stubGlobal("matchMedia", (query: string) =>
+		query === "(pointer: coarse)" ? { matches: true } : real(query),
+	)
+}
 
 function silentPlayer(sound: Sound = "idle") {
 	let onChange: (sound: Sound) => void = () => {}
@@ -279,7 +287,8 @@ describe("a lesson", () => {
 			answer("x")
 			expect(live()).toContain("You wrote x.")
 			expect($(".given")!.textContent).toContain(cue)
-		},	)
+		},
+	)
 
 	it("reads out the sentence around a gap, whatever is typed in it", async () => {
 		signIn()
@@ -315,6 +324,24 @@ describe("a lesson", () => {
 		expect(live()).toContain("You wrote x.")
 		press("Tab")
 		expect(press(" ")).toBe(true)
+	})
+
+	it("keeps a phone's keyboard open, and types the letters it lacks", async () => {
+		onTouchScreen()
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		const field = $<HTMLInputElement>(".field")!
+		field.value = "tli"
+		field.setSelectionRange(1, 1)
+		button("ä").click()
+		expect(field.value).toBe("täli")
+		expect(document.activeElement).toBe(field)
+		await settle()
+		field.form!.requestSubmit()
+		expect(live()).toContain("You wrote täli.")
+		expect(document.activeElement!.matches("input")).toBe(true)
 	})
 
 	it("hides nothing when a clip is missing, and can go on without it", async () => {
@@ -435,19 +462,56 @@ describe("a lesson", () => {
 		expect(player.stop).toHaveBeenCalledOnce()
 	})
 
-	it("grades with the digit keys of a keyboard that shifts them", async () => {
+	it("plays a listen card by itself, then again with Space", async () => {
 		signIn()
-		await open()
+		const { player } = await open()
 		button("Finnish").click()
-		for (const label of ["Next", "Next", "Show the answer"]) {
+		expect($(".given [lang=fi]")!.textContent).toBe("tuuli")
+		for (let card = 0; card < 2; card++) {
 			await settle()
-			button(label).click()
+			player.play.mockClear()
+			button("Next").click()
 		}
-		await settle()
-		press("é", { code: "Digit2" })
-		await vi.waitFor(async () =>
-			expect(await answersToday()).toMatchObject([{ grade: "good" }]),
-		)
+		button("Show the answer")
+		expect(player.play).toHaveBeenCalledExactlyOnceWith("/tuuli.m4a")
+		press(" ")
+		expect(player.play).toHaveBeenCalledTimes(2)
+		expect(player.play).toHaveBeenLastCalledWith("/tuuli.m4a")
+	})
+
+	it.each([
+		["1", { key: "&", code: "Digit1" }, "again"],
+		["2", { key: "é", code: "Digit2" }, "good"],
+	])(
+		"grades with %s, even on a keyboard that shifts its digits",
+		async (_, { key, code }, grade) => {
+			signIn()
+			await open()
+			button("Finnish").click()
+			for (const label of ["Next", "Next", "Show the answer"]) {
+				await settle()
+				button(label).click()
+			}
+			await settle()
+			press(key, { code })
+			await vi.waitFor(async () =>
+				expect(await answersToday()).toMatchObject([{ grade }]),
+			)
+		},
+	)
+
+	it("goes silent when it is hidden or left", async () => {
+		signIn()
+		const { player } = await open()
+		button("Finnish").click()
+		player.stop.mockClear()
+		show("hidden")
+		expect(player.stop).toHaveBeenCalledOnce()
+		show("visible")
+		player.stop.mockClear()
+		dispatchEvent(new PopStateEvent("popstate"))
+		expect(player.stop).toHaveBeenCalledOnce()
+		await vi.waitFor(() => expect($(".home")).not.toBeNull())
 	})
 
 	it("goes on with Enter after a click took the focus away", async () => {
