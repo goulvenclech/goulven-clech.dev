@@ -116,4 +116,11 @@ export const TRAPS: Trap[] = [
 		right: "tuuli",
 		wrong: ["tuli", "tulli"],
 	},
+	{
+		about: "the homograph of a common word",
+		lemma: "viini",
+		form: "sg par",
+		right: "viiniä",
+		wrong: ["viintä"],
+	},
 ]

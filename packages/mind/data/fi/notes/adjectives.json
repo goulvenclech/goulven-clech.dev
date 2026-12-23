@@ -1,0 +1,1624 @@
+[
+	{
+		"id": "huono",
+		"kind": "word",
+		"fi": "huono",
+		"fr": "mauvais",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Sää on tänään {huono}.",
+				"fr": "Le temps est mauvais aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En osta {huonoa} kahvia.",
+				"fr": "Je n'achète pas de mauvais café.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Näin eilen {huonon} elokuvan.",
+				"fr": "J'ai vu un mauvais film hier.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "pieni",
+		"kind": "word",
+		"fi": "pieni",
+		"fr": "petit",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Keittiömme on {pieni}.",
+				"fr": "Notre cuisine est petite.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Asun {pienessä} kaupungissa.",
+				"fr": "J'habite dans une petite ville.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Heillä on kaksi {pientä} lasta.",
+				"fr": "Ils ont deux petits enfants.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "uusi",
+		"kind": "word",
+		"fi": "uusi",
+		"fr": "nouveau",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä puhelin on {uusi}.",
+				"fr": "Ce téléphone est nouveau.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostin eilen {uuden} takin.",
+				"fr": "J'ai acheté un nouveau manteau hier.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Opin joka päivä {uusia} sanoja.",
+				"fr": "J'apprends de nouveaux mots chaque jour.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "vanha",
+		"kind": "word",
+		"fi": "vanha",
+		"fr": "vieux",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä talo on hyvin {vanha}.",
+				"fr": "Cette maison est très vieille.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pidän {vanhoista} elokuvista.",
+				"fr": "J'aime les vieux films.",
+				"form": "pl ela"
+			},
+			{
+				"id": "s3",
+				"fi": "Turku on {vanha} kaupunki.",
+				"fr": "Turku est une vieille ville.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "nuori",
+		"kind": "word",
+		"fi": "nuori",
+		"fr": "jeune",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Opettajamme on vielä {nuori}.",
+				"fr": "Notre professeur est encore jeune.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Puistossa istuu {nuoria} ihmisiä.",
+				"fr": "Des jeunes gens sont assis dans le parc.",
+				"form": "pl par"
+			},
+			{
+				"id": "s3",
+				"fi": "Tunnen sen {nuoren} miehen.",
+				"fr": "Je connais ce jeune homme.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "pitka",
+		"kind": "word",
+		"fi": "pitkä",
+		"fr": "long",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Matka kotiin on {pitkä}.",
+				"fr": "Le trajet jusqu'à la maison est long.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Liisalla on {pitkät} hiukset.",
+				"fr": "Liisa a les cheveux longs.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kirjoitan äidille {pitkää} viestiä.",
+				"fr": "Je suis en train d'écrire un long message à maman.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "lyhyt",
+		"kind": "word",
+		"fi": "lyhyt",
+		"fr": "court",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä elokuva on aika {lyhyt}.",
+				"fr": "Ce film est assez court.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pekalla on {lyhyet} hiukset.",
+				"fr": "Pekka a les cheveux courts.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "korkea",
+		"kind": "word",
+		"fi": "korkea",
+		"fr": "haut",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tuo vuori on todella {korkea}.",
+				"fr": "Cette montagne est vraiment haute.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tampereella on {korkea} torni.",
+				"fr": "À Tampere, il y a une haute tour.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kaunis",
+		"kind": "word",
+		"fi": "kaunis",
+		"fr": "beau",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Sinulla on {kaunis} nimi.",
+				"fr": "Tu as un beau nom.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Näimme matkalla {kauniin} järven.",
+				"fr": "Nous avons vu un beau lac en route.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Puistossa on {kauniita} kukkia.",
+				"fr": "Il y a de belles fleurs dans le parc.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "ruma",
+		"kind": "word",
+		"fi": "ruma",
+		"fr": "laid",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tuo vanha lamppu on {ruma}.",
+				"fr": "Cette vieille lampe est laide.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En osta noin {rumaa} takkia.",
+				"fr": "Je n'achète pas un manteau aussi laid.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kallis",
+		"kind": "word",
+		"fi": "kallis",
+		"fr": "cher",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä hotelli on liian {kallis}.",
+				"fr": "Cet hôtel est trop cher.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En halua {kallista} puhelinta.",
+				"fr": "Je ne veux pas de téléphone cher.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Tässä kaupassa on {kalliita} kenkiä.",
+				"fr": "Dans ce magasin, il y a des chaussures chères.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "halpa",
+		"kind": "word",
+		"fi": "halpa",
+		"fr": "bon marché",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Bussilippu on aika {halpa}.",
+				"fr": "Le ticket de bus est assez bon marché.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Löysin netistä {halvan} hotellin.",
+				"fr": "J'ai trouvé un hôtel bon marché sur internet.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Etsimme {halpaa} asuntoa.",
+				"fr": "Nous cherchons un appartement bon marché.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kuuma",
+		"kind": "word",
+		"fi": "kuuma",
+		"fr": "très chaud, brûlant",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Varo {kuumaa} uunia!",
+				"fr": "Attention au four brûlant !",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Juon aamulla {kuumaa} teetä.",
+				"fr": "Je bois du thé brûlant le matin.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Hellalla on {kuuma} pannu.",
+				"fr": "Il y a une poêle brûlante sur la cuisinière.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "lammin",
+		"kind": "word",
+		"fi": "lämmin",
+		"fr": "chaud (agréable)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään on {lämmin} päivä.",
+				"fr": "Aujourd'hui, c'est une journée chaude.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan juoda jotain {lämmintä}.",
+				"fr": "Je veux boire quelque chose de chaud.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Asumme {lämpimässä} talossa.",
+				"fr": "Nous habitons dans une maison chaude.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "kylma",
+		"kind": "word",
+		"fi": "kylmä",
+		"fr": "froid",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään puhaltaa {kylmä} tuuli.",
+				"fr": "Un vent froid souffle aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan lasin {kylmää} vettä.",
+				"fr": "Je veux un verre d'eau froide.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Talvi on pitkä ja {kylmä}.",
+				"fr": "L'hiver est long et froid.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "helppo",
+		"kind": "word",
+		"fi": "helppo",
+		"fr": "facile",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä tehtävä on {helppo}.",
+				"fr": "Cet exercice est facile.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Suomi ei ole {helppo} kieli.",
+				"fr": "Le finnois n'est pas une langue facile.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Opettaja antoi meille {helpon} tehtävän.",
+				"fr": "Le professeur nous a donné un exercice facile.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "vaikea",
+		"kind": "word",
+		"fi": "vaikea",
+		"fr": "difficile",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä kysymys on todella {vaikea}.",
+				"fr": "Cette question est vraiment difficile.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kokeessa oli {vaikeita} kysymyksiä.",
+				"fr": "Il y avait des questions difficiles à l'examen.",
+				"form": "pl par"
+			},
+			{
+				"id": "s3",
+				"fi": "Puhumme {vaikeasta} asiasta.",
+				"fr": "Nous parlons d'un sujet difficile.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "nopea",
+		"kind": "word",
+		"fi": "nopea",
+		"fr": "rapide",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Uusi juna on todella {nopea}.",
+				"fr": "Le nouveau train est vraiment rapide.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Mikolla on {nopea} auto.",
+				"fr": "Mikko a une voiture rapide.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Syömme aamulla {nopean} aamiaisen.",
+				"fr": "Le matin, nous prenons un petit déjeuner rapide.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "hidas",
+		"kind": "word",
+		"fi": "hidas",
+		"fr": "lent",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä bussi on tosi {hidas}.",
+				"fr": "Ce bus est vraiment lent.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Meillä on kotona {hidas} netti.",
+				"fr": "À la maison, nous avons une connexion internet lente.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "oikea",
+		"kind": "word",
+		"fi": "oikea",
+		"fr": "juste (correct)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on {oikea} vastaus.",
+				"fr": "C'est la réponse juste.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Valitse lauseeseen {oikea} sana.",
+				"fr": "Choisis le mot juste pour la phrase.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Tiedätkö {oikean} vastauksen?",
+				"fr": "Est-ce que tu connais la réponse juste ?",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "vaara",
+		"kind": "word",
+		"fi": "väärä",
+		"fr": "faux (incorrect)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Se on {väärä} numero.",
+				"fr": "C'est le mauvais numéro.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Olemme {väärässä} junassa.",
+				"fr": "Nous sommes dans le mauvais train (pas le bon).",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "tarkea",
+		"kind": "word",
+		"fi": "tärkeä",
+		"fr": "important",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä päivä on minulle {tärkeä}.",
+				"fr": "Ce jour est important pour moi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on tänään {tärkeä} kokous.",
+				"fr": "J'ai une réunion importante aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kirjoita tähän {tärkeimmät} asiat.",
+				"fr": "Écris ici les choses les plus importantes.",
+				"form": "pl nom sup"
+			}
+		]
+	},
+	{
+		"id": "mukava",
+		"kind": "word",
+		"fi": "mukava",
+		"fr": "agréable",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Uusi naapuri on tosi {mukava}.",
+				"fr": "Le nouveau voisin est très agréable.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Meillä oli {mukava} ilta.",
+				"fr": "Nous avons passé une soirée agréable.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Toivotan sinulle {mukavaa} päivää.",
+				"fr": "Je te souhaite une journée agréable.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hauska",
+		"kind": "word",
+		"fi": "hauska",
+		"fr": "amusant",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tuo tarina on {hauska}.",
+				"fr": "Cette histoire est amusante.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Katsoimme illalla {hauskan} elokuvan.",
+				"fr": "Nous avons regardé un film amusant le soir.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Pekka kertoo {hauskoja} tarinoita.",
+				"fr": "Pekka raconte des histoires amusantes.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "tylsa",
+		"kind": "word",
+		"fi": "tylsä",
+		"fr": "ennuyeux",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä kirja on vähän {tylsä}.",
+				"fr": "Ce livre est un peu ennuyeux.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En katso {tylsiä} ohjelmia.",
+				"fr": "Je ne regarde pas d'émissions ennuyeuses.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "iloinen",
+		"kind": "word",
+		"fi": "iloinen",
+		"fr": "joyeux",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Anna on tänään {iloinen}.",
+				"fr": "Anna est joyeuse aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapset ovat {iloisia}.",
+				"fr": "Les enfants sont joyeux.",
+				"form": "pl par"
+			},
+			{
+				"id": "s3",
+				"fi": "Sain ystävältä {iloisen} viestin.",
+				"fr": "J'ai reçu un message joyeux d'un ami.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "surullinen",
+		"kind": "word",
+		"fi": "surullinen",
+		"fr": "triste",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Miksi Anna on {surullinen}?",
+				"fr": "Pourquoi Anna est-elle triste ?",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kuulin eilen {surullisen} uutisen.",
+				"fr": "J'ai entendu une triste nouvelle hier.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "vihainen",
+		"kind": "word",
+		"fi": "vihainen",
+		"fr": "en colère",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Äiti on minulle {vihainen}.",
+				"fr": "Maman est en colère contre moi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En ole sinulle {vihainen}.",
+				"fr": "Je ne suis pas en colère contre toi.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "vasynyt",
+		"kind": "word",
+		"fi": "väsynyt",
+		"fr": "fatigué",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen tänään todella {väsynyt}.",
+				"fr": "Je suis vraiment fatigué aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Olemme matkan jälkeen {väsyneitä}.",
+				"fr": "Nous sommes fatigués après le voyage.",
+				"form": "pl par"
+			},
+			{
+				"id": "s3",
+				"fi": "Oletko jo {väsynyt}?",
+				"fr": "Tu es déjà fatigué ?",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "sairas",
+		"kind": "word",
+		"fi": "sairas",
+		"fr": "malade",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Sairas} lapsi nukkuu.",
+				"fr": "L'enfant malade dort.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Lääkäri auttaa {sairasta} lasta.",
+				"fr": "Le médecin aide l'enfant malade.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Soitan {sairaalle} ystävälle.",
+				"fr": "J'appelle un ami malade.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "terve",
+		"kind": "word",
+		"fi": "terve",
+		"fr": "en bonne santé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Meillä on {terve} vauva.",
+				"fr": "Nous avons un bébé en bonne santé.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan pysyä {terveenä}.",
+				"fr": "Je veux rester en bonne santé.",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "onnellinen",
+		"kind": "word",
+		"fi": "onnellinen",
+		"fr": "heureux",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen nyt hyvin {onnellinen}.",
+				"fr": "Je suis très heureux maintenant.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Heillä on {onnellinen} perhe.",
+				"fr": "Ils ont une famille heureuse.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "ystavallinen",
+		"kind": "word",
+		"fi": "ystävällinen",
+		"fr": "gentil, aimable",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kaupan myyjä on {ystävällinen}.",
+				"fr": "Le vendeur du magasin est gentil.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kiitos {ystävällisestä} viestistä!",
+				"fr": "Merci pour ton gentil message !",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "kiireinen",
+		"kind": "word",
+		"fi": "kiireinen",
+		"fr": "occupé, débordé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen tällä viikolla {kiireinen}.",
+				"fr": "Je suis débordé cette semaine.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla oli {kiireinen} aamu.",
+				"fr": "J'ai eu une matinée chargée.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "vapaa",
+		"kind": "word",
+		"fi": "vapaa",
+		"fr": "libre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Etsin {vapaata} paikkaa.",
+				"fr": "Je cherche une place libre.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä on {vapaa} maa.",
+				"fr": "C'est un pays libre.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Meillä on yksi {vapaa} huone.",
+				"fr": "Nous avons une chambre libre.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "auki",
+		"kind": "word",
+		"fi": "auki",
+		"fr": "ouvert (un magasin, une porte)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kauppa on vielä {auki}.",
+				"fr": "Le magasin est encore ouvert.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Miksi ovi on {auki}?",
+				"fr": "Pourquoi la porte est-elle ouverte ?",
+				"form": "inv"
+			},
+			{
+				"id": "s3",
+				"fi": "Apteekki ei ole enää {auki}.",
+				"fr": "La pharmacie n'est plus ouverte.",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "kiinni",
+		"kind": "word",
+		"fi": "kiinni",
+		"fr": "fermé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pankki on tänään {kiinni}.",
+				"fr": "La banque est fermée aujourd'hui.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Onko ikkuna {kiinni}?",
+				"fr": "Est-ce que la fenêtre est fermée ?",
+				"form": "inv"
+			},
+			{
+				"id": "s3",
+				"fi": "Kirjasto on sunnuntaisin {kiinni}.",
+				"fr": "La bibliothèque est fermée le dimanche.",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "tyhja",
+		"kind": "word",
+		"fi": "tyhjä",
+		"fr": "vide",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Jääkaappi on melkein {tyhjä}.",
+				"fr": "Le frigo est presque vide.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Laitan {tyhjän} pullon pöydälle.",
+				"fr": "Je pose la bouteille vide sur la table.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "taynna",
+		"kind": "word",
+		"fi": "täynnä",
+		"fr": "plein",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Bussi on aivan {täynnä}.",
+				"fr": "Le bus est complètement plein.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Laukku on {täynnä} kirjoja.",
+				"fr": "Le sac est plein de livres.",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "puhdas",
+		"kind": "word",
+		"fi": "puhdas",
+		"fr": "propre (pas sale)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Onko tämä lasi {puhdas}?",
+				"fr": "Est-ce que ce verre est propre ?",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Laitan päälle {puhtaan} paidan.",
+				"fr": "Je mets une chemise propre.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "likainen",
+		"kind": "word",
+		"fi": "likainen",
+		"fr": "sale",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lattia on todella {likainen}.",
+				"fr": "Le sol est vraiment sale.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pesen {likaiset} astiat.",
+				"fr": "Je lave la vaisselle sale.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "raskas",
+		"kind": "word",
+		"fi": "raskas",
+		"fr": "lourd",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä laukku on liian {raskas}.",
+				"fr": "Ce sac est trop lourd.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En jaksa kantaa {raskasta} laatikkoa.",
+				"fr": "Je n'ai pas la force de porter une lourde caisse.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "vahva",
+		"kind": "word",
+		"fi": "vahva",
+		"fr": "fort",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isäni on todella {vahva}.",
+				"fr": "Mon père est vraiment fort.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Juon aamuisin {vahvaa} kahvia.",
+				"fr": "Le matin, je bois du café fort.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "makea",
+		"kind": "word",
+		"fi": "makea",
+		"fr": "sucré",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pidän {makeasta} teestä.",
+				"fr": "J'aime le thé sucré.",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "En pidä {makeista} juomista.",
+				"fr": "Je n'aime pas les boissons sucrées.",
+				"form": "pl ela"
+			}
+		]
+	},
+	{
+		"id": "suolainen",
+		"kind": "word",
+		"fi": "suolainen",
+		"fr": "salé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on vähän {suolainen} keitto.",
+				"fr": "C'est une soupe un peu salée.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan syödä jotain {suolaista}.",
+				"fr": "Je veux manger quelque chose de salé.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "herkullinen",
+		"kind": "word",
+		"fi": "herkullinen",
+		"fr": "délicieux",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on {herkullinen} piirakka!",
+				"fr": "C'est une tarte délicieuse !",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Söimme ravintolassa {herkullisen} aterian.",
+				"fr": "Nous avons mangé un repas délicieux au restaurant.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "valmis",
+		"kind": "word",
+		"fi": "valmis",
+		"fr": "prêt, terminé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on {valmis} suunnitelma.",
+				"fr": "J'ai un plan tout prêt.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Esitelmäni on vihdoin {valmis}.",
+				"fr": "Mon exposé est enfin terminé.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostan {valmista} ruokaa.",
+				"fr": "J'achète de la nourriture toute prête.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "rikas",
+		"kind": "word",
+		"fi": "rikas",
+		"fr": "riche",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hänen setänsä on hyvin {rikas}.",
+				"fr": "Son oncle est très riche.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Liisa meni naimisiin {rikkaan} miehen kanssa.",
+				"fr": "Liisa s'est mariée avec un homme riche.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "koyha",
+		"kind": "word",
+		"fi": "köyhä",
+		"fr": "pauvre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Perhe oli ennen {köyhä}.",
+				"fr": "Avant, la famille était pauvre.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän auttaa {köyhiä} ihmisiä.",
+				"fr": "Il aide les personnes pauvres.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "vaarallinen",
+		"kind": "word",
+		"fi": "vaarallinen",
+		"fr": "dangereux",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä tie on talvella {vaarallinen}.",
+				"fr": "En hiver, cette route est dangereuse.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Susi ei yleensä ole {vaarallinen}.",
+				"fr": "En général, le loup n'est pas dangereux.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "erilainen",
+		"kind": "word",
+		"fi": "erilainen",
+		"fr": "différent",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Veljeni on aivan {erilainen}.",
+				"fr": "Mon frère est complètement différent.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kaupassa on {erilaisia} leipiä.",
+				"fr": "Au magasin, il y a différents pains.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "suomalainen",
+		"kind": "word",
+		"fi": "suomalainen",
+		"fr": "finlandais",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mikko on {suomalainen}.",
+				"fr": "Mikko est finlandais.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Syön {suomalaista} ruisleipää.",
+				"fr": "Je mange du pain de seigle finlandais.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Minulla on monta {suomalaista} ystävää.",
+				"fr": "J'ai beaucoup d'amis finlandais.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "ranskalainen",
+		"kind": "word",
+		"fi": "ranskalainen",
+		"fr": "français",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Oletko sinä {ranskalainen}?",
+				"fr": "Est-ce que tu es français ?",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pidän {ranskalaisesta} ruoasta.",
+				"fr": "J'aime la cuisine française.",
+				"form": "sg ela"
+			},
+			{
+				"id": "s3",
+				"fi": "Katsomme illalla {ranskalaisen} elokuvan.",
+				"fr": "Ce soir, nous regardons un film français.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "ensimmainen",
+		"kind": "word",
+		"fi": "ensimmäinen",
+		"fr": "premier",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on {ensimmäinen} päiväni Suomessa.",
+				"fr": "C'est mon premier jour en Finlande.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Nimeni on {ensimmäisellä} sivulla.",
+				"fr": "Mon nom est à la première page.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "Muistatko {ensimmäisen} koulupäivän?",
+				"fr": "Tu te souviens du premier jour d'école ?",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "toinen",
+		"kind": "word",
+		"fi": "toinen",
+		"fr": "deuxième, autre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Odota {toisessa} huoneessa.",
+				"fr": "Attends dans l'autre pièce.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluatko {toisen} kupin kahvia?",
+				"fr": "Veux-tu une deuxième tasse de café ?",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Nähdään jonain {toisena} päivänä!",
+				"fr": "On se voit un autre jour !",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "viimeinen",
+		"kind": "word",
+		"fi": "viimeinen",
+		"fr": "dernier",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään on loman {viimeinen} päivä.",
+				"fr": "Aujourd'hui, c'est le dernier jour des vacances.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Myöhästyin {viimeisestä} bussista.",
+				"fr": "J'ai raté le dernier bus.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "seuraava",
+		"kind": "word",
+		"fi": "seuraava",
+		"fr": "suivant",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lue {seuraava} sivu.",
+				"fr": "Lis la page suivante.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Jään pois {seuraavalla} pysäkillä.",
+				"fr": "Je descends à l'arrêt suivant.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "parempi",
+		"kind": "word",
+		"fi": "parempi",
+		"fr": "meilleur",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä hotelli on {parempi}.",
+				"fr": "Cet hôtel est meilleur.",
+				"form": "sg nom cmp"
+			},
+			{
+				"id": "s2",
+				"fi": "Tarvitsen {paremman} tietokoneen.",
+				"fr": "J'ai besoin d'un meilleur ordinateur.",
+				"form": "sg gen cmp"
+			}
+		]
+	},
+	{
+		"id": "punainen",
+		"kind": "word",
+		"fi": "punainen",
+		"fr": "rouge",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Annan auto on {punainen}.",
+				"fr": "La voiture d'Anna est rouge.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostin torilta {punaisia} omenia.",
+				"fr": "J'ai acheté des pommes rouges au marché.",
+				"form": "pl par"
+			},
+			{
+				"id": "s3",
+				"fi": "Asumme {punaisessa} talossa.",
+				"fr": "Nous habitons dans une maison rouge.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "sininen",
+		"kind": "word",
+		"fi": "sininen",
+		"fr": "bleu",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Taivas on tänään {sininen}.",
+				"fr": "Le ciel est bleu aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pekalla on {siniset} silmät.",
+				"fr": "Pekka a les yeux bleus.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Etsin {sinistä} paitaa.",
+				"fr": "Je cherche une chemise bleue.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "keltainen",
+		"kind": "word",
+		"fi": "keltainen",
+		"fr": "jaune",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Aurinko on suuri ja {keltainen}.",
+				"fr": "Le soleil est grand et jaune.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Syksyllä näen {keltaisia} lehtiä.",
+				"fr": "En automne, je vois des feuilles jaunes.",
+				"form": "pl par"
+			},
+			{
+				"id": "s3",
+				"fi": "Tyttö piirtää {keltaisen} kukan.",
+				"fr": "La fille dessine une fleur jaune.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "vihrea",
+		"kind": "word",
+		"fi": "vihreä",
+		"fr": "vert",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pidän {vihreistä} omenoista.",
+				"fr": "J'aime les pommes vertes.",
+				"form": "pl ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Liisa asuu {vihreässä} talossa.",
+				"fr": "Liisa habite dans une maison verte.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä omena on vielä {vihreä}.",
+				"fr": "Cette pomme est encore verte.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "valkoinen",
+		"kind": "word",
+		"fi": "valkoinen",
+		"fr": "blanc",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kissani on aivan {valkoinen}.",
+				"fr": "Mon chat est tout blanc.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Hänellä on {valkoinen} paita.",
+				"fr": "Il porte une chemise blanche.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Pidän {valkoisista} kukista.",
+				"fr": "J'aime les fleurs blanches.",
+				"form": "pl ela"
+			}
+		]
+	},
+	{
+		"id": "musta",
+		"kind": "word",
+		"fi": "musta",
+		"fr": "noir",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Naapurin kissa on {musta}.",
+				"fr": "Le chat du voisin est noir.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Juon kahvini {mustana}.",
+				"fr": "Je bois mon café noir.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostan {mustat} kengät.",
+				"fr": "J'achète des chaussures noires.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "harmaa",
+		"kind": "word",
+		"fi": "harmaa",
+		"fr": "gris",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Harmaa} kissa nukkuu.",
+				"fr": "Le chat gris dort.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Isoisällä on {harmaat} hiukset.",
+				"fr": "Grand-père a les cheveux gris.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "ruskea",
+		"kind": "word",
+		"fi": "ruskea",
+		"fr": "marron",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Koiramme on pieni ja {ruskea}.",
+				"fr": "Notre chien est petit et marron.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Annalla on {ruskeat} silmät.",
+				"fr": "Anna a les yeux marron.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "hiljainen",
+		"kind": "word",
+		"fi": "hiljainen",
+		"fr": "silencieux",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kirjastossa on aivan {hiljaista}.",
+				"fr": "La bibliothèque est tout à fait silencieuse.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Asumme {hiljaisella} kadulla.",
+				"fr": "Nous habitons dans une rue silencieuse.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "ilmainen",
+		"kind": "word",
+		"fi": "ilmainen",
+		"fr": "gratuit",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Museo on tänään {ilmainen}.",
+				"fr": "Le musée est gratuit aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Saimme kaupasta {ilmaisen} kahvin.",
+				"fr": "Nous avons eu un café gratuit au magasin.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "pimea",
+		"kind": "word",
+		"fi": "pimeä",
+		"fr": "sombre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En pidä {pimeistä} aamuista.",
+				"fr": "Je n'aime pas les matins sombres.",
+				"form": "pl ela"
+			},
+			{
+				"id": "s2",
+				"fi": "{Pimeässä} metsässä on hiljaista.",
+				"fr": "Dans la forêt sombre, tout est silencieux.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "hieno",
+		"kind": "word",
+		"fi": "hieno",
+		"fr": "superbe",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Sinulla on todella {hieno} takki!",
+				"fr": "Tu as un manteau vraiment superbe !",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Näimme Helsingissä {hienon} näyttelyn.",
+				"fr": "Nous avons vu une superbe exposition à Helsinki.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Teit todella {hienoa} työtä.",
+				"fr": "Tu as fait un travail vraiment superbe.",
+				"form": "sg par"
+			}
+		]
+	}
+]

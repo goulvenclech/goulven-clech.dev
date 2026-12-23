@@ -1,0 +1,1542 @@
+[
+	{
+		"id": "aika",
+		"kind": "word",
+		"fi": "aika",
+		"fr": "le temps (qui passe)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Aika} menee nopeasti.",
+				"fr": "Le temps passe vite.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla ei ole {aikaa}.",
+				"fr": "Je n'ai pas le temps.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Mihin {aikaan} juna lähtee?",
+				"fr": "À quelle heure part le train ?",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "tunti",
+		"kind": "word",
+		"fi": "tunti",
+		"fr": "l'heure (soixante minutes)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Matka kestää kaksi {tuntia}.",
+				"fr": "Le voyage dure deux heures.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Odotin bussia {tunnin}.",
+				"fr": "J'ai attendu le bus pendant une heure.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Yksi {tunti} ei riitä.",
+				"fr": "Une heure ne suffit pas.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "minuutti",
+		"kind": "word",
+		"fi": "minuutti",
+		"fr": "la minute",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juna on viisi {minuuttia} myöhässä.",
+				"fr": "Le train a cinq minutes de retard.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Odota yksi {minuutti}!",
+				"fr": "Attends une minute !",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kävelen asemalle kymmenessä {minuutissa}.",
+				"fr": "Je vais à la gare à pied en dix minutes.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "paiva",
+		"kind": "word",
+		"fi": "päivä",
+		"fr": "le jour",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään on kaunis {päivä}.",
+				"fr": "C'est un beau jour aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Olen kotona koko {päivän}.",
+				"fr": "Je suis à la maison toute la journée.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Juon kolme kuppia kahvia {päivässä}.",
+				"fr": "Je bois trois tasses de café par jour.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "viikko",
+		"kind": "word",
+		"fi": "viikko",
+		"fr": "la semaine",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käyn uimassa kerran {viikossa}.",
+				"fr": "Je vais nager une fois par semaine.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Olen lomalla yhden {viikon}.",
+				"fr": "Je suis en vacances pendant une semaine.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Anna on ollut sairaana kaksi {viikkoa}.",
+				"fr": "Anna est malade depuis deux semaines.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kuukausi",
+		"kind": "word",
+		"fi": "kuukausi",
+		"fr": "le mois",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen asunut täällä yhden {kuukauden}.",
+				"fr": "J'habite ici depuis un mois.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Maksan vuokran kerran {kuukaudessa}.",
+				"fr": "Je paie le loyer une fois par mois.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Vauva on kolme {kuukautta} vanha.",
+				"fr": "Le bébé a trois mois.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "vuosi",
+		"kind": "word",
+		"fi": "vuosi",
+		"fr": "l'année",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää uutta {vuotta}!",
+				"fr": "Bonne année !",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Matkustan Suomeen ensi {vuonna}.",
+				"fr": "Je voyage en Finlande l'année prochaine.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s3",
+				"fi": "Asuin Ranskassa yhden {vuoden}.",
+				"fr": "J'ai habité en France pendant une année.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "aamu",
+		"kind": "word",
+		"fi": "aamu",
+		"fr": "le matin",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nukuin koko {aamun}.",
+				"fr": "J'ai dormi toute la matinée.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "{Aamu} on kylmä ja pimeä.",
+				"fr": "Le matin est froid et sombre.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Olen töissä {aamusta} iltaan.",
+				"fr": "Je suis au travail du matin au soir.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "ilta",
+		"kind": "word",
+		"fi": "ilta",
+		"fr": "le soir",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen kotona koko {illan}.",
+				"fr": "Je suis à la maison toute la soirée.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ilta} oli todella mukava.",
+				"fr": "La soirée a été vraiment agréable.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Nähdään {illalla}!",
+				"fr": "On se voit ce soir !",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "yo",
+		"kind": "word",
+		"fi": "yö",
+		"fr": "la nuit",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {yötä}, Liisa!",
+				"fr": "Bonne nuit, Liisa !",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Talvella {yöt} ovat pitkiä.",
+				"fr": "En hiver, les nuits sont longues.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kissa nukkuu koko {yön}.",
+				"fr": "Le chat dort toute la nuit.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "iltapaiva",
+		"kind": "word",
+		"fi": "iltapäivä",
+		"fr": "l'après-midi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tapaan Annan {iltapäivällä}.",
+				"fr": "Je vois Anna dans l'après-midi.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Hyvää {iltapäivää}!",
+				"fr": "Bon après-midi !",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "maanantai",
+		"kind": "word",
+		"fi": "maanantai",
+		"fr": "lundi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Maanantai} on pitkä päivä.",
+				"fr": "Lundi est une longue journée.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Aloitan uuden työn {maanantaina}.",
+				"fr": "Je commence un nouveau travail lundi.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s3",
+				"fi": "Kauppa on auki {maanantaista} perjantaihin.",
+				"fr": "Le magasin est ouvert du lundi au vendredi.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "tiistai",
+		"kind": "word",
+		"fi": "tiistai",
+		"fr": "mardi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nähdään {tiistaina}!",
+				"fr": "À mardi !",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "Huomenna on jo {tiistai}.",
+				"fr": "Demain, c'est déjà mardi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Koulussa on koe ensi {tiistaina}.",
+				"fr": "Il y a un examen à l'école mardi prochain.",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "keskiviikko",
+		"kind": "word",
+		"fi": "keskiviikko",
+		"fr": "mercredi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään on vasta {keskiviikko}.",
+				"fr": "Aujourd'hui, on n'est que mercredi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Käyn uimassa {keskiviikkona}.",
+				"fr": "Je vais nager mercredi.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s3",
+				"fi": "Odotan {keskiviikkoa}.",
+				"fr": "J'attends mercredi.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "torstai",
+		"kind": "word",
+		"fi": "torstai",
+		"fr": "jeudi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Eilen oli {torstai}.",
+				"fr": "Hier, c'était jeudi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Menemme saunaan {torstaina}.",
+				"fr": "Nous allons au sauna jeudi.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s3",
+				"fi": "Olen lomalla {torstaista} alkaen.",
+				"fr": "Je suis en vacances à partir de jeudi.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "perjantai",
+		"kind": "word",
+		"fi": "perjantai",
+		"fr": "vendredi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Vihdoin on {perjantai}!",
+				"fr": "C'est enfin vendredi !",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Menemme ulos syömään {perjantaina}.",
+				"fr": "Nous allons dîner dehors vendredi.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s3",
+				"fi": "Mukavaa {perjantaita}!",
+				"fr": "Bon vendredi !",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "lauantai",
+		"kind": "word",
+		"fi": "lauantai",
+		"fr": "samedi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nukun pitkään {lauantaina}.",
+				"fr": "Je fais la grasse matinée samedi.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "Huomenna on vihdoin {lauantai}.",
+				"fr": "Demain, c'est enfin samedi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Olen Turussa {lauantaihin} asti.",
+				"fr": "Je suis à Turku jusqu'à samedi.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "sunnuntai",
+		"kind": "word",
+		"fi": "sunnuntai",
+		"fr": "dimanche",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Sunnuntaina} en tee mitään.",
+				"fr": "Dimanche, je ne fais rien.",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "{Sunnuntai} on vapaapäivä.",
+				"fr": "Le dimanche est un jour de congé.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Olemme mökillä {sunnuntaihin} asti.",
+				"fr": "Nous sommes au chalet jusqu'à dimanche.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "tammikuu",
+		"kind": "word",
+		"fi": "tammikuu",
+		"fr": "janvier",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Tammikuussa} on todella kylmä.",
+				"fr": "En janvier, il fait vraiment froid.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Nyt on jo {tammikuu}.",
+				"fr": "On est déjà en janvier.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "helmikuu",
+		"kind": "word",
+		"fi": "helmikuu",
+		"fr": "février",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menemme hiihtämään {helmikuussa}.",
+				"fr": "Nous allons skier en février.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Helmikuu} on lyhyt kuukausi.",
+				"fr": "Février est un mois court.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "maaliskuu",
+		"kind": "word",
+		"fi": "maaliskuu",
+		"fr": "mars",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun syntymäpäiväni on {maaliskuussa}.",
+				"fr": "Mon anniversaire est en mars.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Maaliskuu} oli tosi luminen.",
+				"fr": "Le mois de mars a été très neigeux.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "huhtikuu",
+		"kind": "word",
+		"fi": "huhtikuu",
+		"fr": "avril",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Muutamme Turkuun {huhtikuussa}.",
+				"fr": "Nous déménageons à Turku en avril.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Huhtikuu} oli tänä vuonna lämmin.",
+				"fr": "Avril a été chaud cette année.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "toukokuu",
+		"kind": "word",
+		"fi": "toukokuu",
+		"fr": "mai",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Puut ovat vihreitä {toukokuussa}.",
+				"fr": "Les arbres sont verts en mai.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Olen Helsingissä {toukokuun} loppuun.",
+				"fr": "Je suis à Helsinki jusqu'à la fin du mois de mai.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kesakuu",
+		"kind": "word",
+		"fi": "kesäkuu",
+		"fr": "juin",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Liisan häät ovat {kesäkuussa}.",
+				"fr": "Le mariage de Liisa est en juin.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kesäkuussa} yöt ovat valoisia.",
+				"fr": "En juin, les nuits sont claires.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "heinakuu",
+		"kind": "word",
+		"fi": "heinäkuu",
+		"fr": "juillet",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menemme {heinäkuussa} Ranskaan.",
+				"fr": "Nous allons en France en juillet.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Heinäkuu} on usein lämmin.",
+				"fr": "Juillet est souvent chaud.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "elokuu",
+		"kind": "word",
+		"fi": "elokuu",
+		"fr": "août",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Koulu alkaa {elokuussa}.",
+				"fr": "L'école commence en août.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Elokuun} illat ovat pimeitä.",
+				"fr": "Les soirées d'août sont sombres.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "syyskuu",
+		"kind": "word",
+		"fi": "syyskuu",
+		"fr": "septembre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Aloitin yliopistossa {syyskuussa}.",
+				"fr": "J'ai commencé à l'université en septembre.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Nyt on vasta {syyskuu}.",
+				"fr": "On n'est qu'en septembre.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "lokakuu",
+		"kind": "word",
+		"fi": "lokakuu",
+		"fr": "octobre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lokakuussa} sataa paljon.",
+				"fr": "En octobre, il pleut beaucoup.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Matkustamme Ranskaan {lokakuussa}.",
+				"fr": "Nous voyageons en France en octobre.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "marraskuu",
+		"kind": "word",
+		"fi": "marraskuu",
+		"fr": "novembre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Marraskuu} on pimeä kuukausi.",
+				"fr": "Novembre est un mois sombre.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En pidä {marraskuusta}.",
+				"fr": "Je n'aime pas le mois de novembre.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "joulukuu",
+		"kind": "word",
+		"fi": "joulukuu",
+		"fr": "décembre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ostan paljon lahjoja {joulukuussa}.",
+				"fr": "J'achète beaucoup de cadeaux en décembre.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Joulukuun} alussa satoi lunta.",
+				"fr": "Il a neigé au début du mois de décembre.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "huomenna",
+		"kind": "word",
+		"fi": "huomenna",
+		"fr": "demain",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nähdään {huomenna}!",
+				"fr": "À demain !",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Huomenna} en mene töihin.",
+				"fr": "Demain, je ne vais pas au travail.",
+				"form": "inv"
+			},
+			{
+				"id": "s3",
+				"fi": "Soitan äidille {huomenna}.",
+				"fr": "J'appelle maman demain.",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "eilen",
+		"kind": "word",
+		"fi": "eilen",
+		"fr": "hier",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Eilen} satoi lunta.",
+				"fr": "Hier, il a neigé.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Kävin {eilen} kirjastossa.",
+				"fr": "Je suis allé à la bibliothèque hier.",
+				"form": "inv"
+			},
+			{
+				"id": "s3",
+				"fi": "Missä sinä olit {eilen}?",
+				"fr": "Où étais-tu hier ?",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ylihuomenna",
+		"kind": "word",
+		"fi": "ylihuomenna",
+		"fr": "après-demain",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lähden Tampereelle {ylihuomenna}.",
+				"fr": "Je pars à Tampere après-demain.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ylihuomenna} on vapaapäivä.",
+				"fr": "Après-demain, c'est un jour de congé.",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "viikonloppu",
+		"kind": "word",
+		"fi": "viikonloppu",
+		"fr": "le week-end",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {viikonloppua}!",
+				"fr": "Bon week-end !",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Odotan jo {viikonloppua}.",
+				"fr": "J'attends déjà le week-end.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "{Viikonloppu} meni nopeasti.",
+				"fr": "Le week-end est passé vite.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kevat",
+		"kind": "word",
+		"fi": "kevät",
+		"fr": "le printemps",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Keväällä} linnut laulavat.",
+				"fr": "Au printemps, les oiseaux chantent.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Nyt on vihdoin {kevät}.",
+				"fr": "C'est enfin le printemps.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Odotan jo {kevättä}.",
+				"fr": "J'attends déjà le printemps.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kesa",
+		"kind": "word",
+		"fi": "kesä",
+		"fr": "l'été",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen Turussa koko {kesän}.",
+				"fr": "Je suis à Turku tout l'été.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Suomen {kesä} on lyhyt.",
+				"fr": "L'été finlandais est court.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Lapset odottavat {kesää}.",
+				"fr": "Les enfants attendent l'été.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "syksy",
+		"kind": "word",
+		"fi": "syksy",
+		"fr": "l'automne",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Syksyllä} lehdet putoavat puista.",
+				"fr": "En automne, les feuilles tombent des arbres.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "{Syksy} on kaunis mutta sateinen.",
+				"fr": "L'automne est beau mais pluvieux.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Aloitan koulun ensi {syksynä}.",
+				"fr": "Je commence l'école l'automne prochain.",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "talvi",
+		"kind": "word",
+		"fi": "talvi",
+		"fr": "l'hiver",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Joulu on {talvella}.",
+				"fr": "Noël est en hiver.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "{Talvi} on täällä pitkä.",
+				"fr": "L'hiver est long ici.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "En pidä {talvesta}.",
+				"fr": "Je n'aime pas l'hiver.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "hetki",
+		"kind": "word",
+		"fi": "hetki",
+		"fr": "le moment",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Odota {hetki}!",
+				"fr": "Attends un moment !",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Se oli kaunis {hetki}.",
+				"fr": "C'était un beau moment.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Anna tulee {hetken} kuluttua.",
+				"fr": "Anna arrive dans un moment.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "loma",
+		"kind": "word",
+		"fi": "loma",
+		"fr": "les vacances",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olemme {lomalla} Turussa.",
+				"fr": "Nous sommes en vacances à Turku.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Milloin sinun {lomasi} alkaa?",
+				"fr": "Quand commencent tes vacances ?",
+				"form": "sg nom poss2sg"
+			},
+			{
+				"id": "s3",
+				"fi": "Odotan jo {lomaa}.",
+				"fr": "J'attends déjà les vacances.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "juhla",
+		"kind": "word",
+		"fi": "juhla",
+		"fr": "la fête",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {juhla} on tärkeä.",
+				"fr": "Cette fête est importante.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Juhla} oli todella hauska.",
+				"fr": "La fête était vraiment amusante.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "joulu",
+		"kind": "word",
+		"fi": "joulu",
+		"fr": "Noël",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {joulua}!",
+				"fr": "Joyeux Noël !",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Pidän {joulusta}.",
+				"fr": "J'aime Noël.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "syntymapaiva",
+		"kind": "word",
+		"fi": "syntymäpäivä",
+		"fr": "l'anniversaire",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {syntymäpäivää}, Mikko!",
+				"fr": "Joyeux anniversaire, Mikko !",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Milloin on sinun {syntymäpäiväsi}?",
+				"fr": "Quand est ton anniversaire ?",
+				"form": "sg nom poss2sg"
+			}
+		]
+	},
+	{
+		"id": "aikaisin",
+		"kind": "word",
+		"fi": "aikaisin",
+		"fr": "tôt",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Herään huomenna {aikaisin}.",
+				"fr": "Je me réveille tôt demain.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Miksi lähdet niin {aikaisin}?",
+				"fr": "Pourquoi pars-tu si tôt ?",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "myohaan",
+		"kind": "word",
+		"fi": "myöhään",
+		"fr": "tard",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Valvoin eilen {myöhään}.",
+				"fr": "J'ai veillé tard hier.",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Kauppa on auki {myöhään}.",
+				"fr": "Le magasin est ouvert tard.",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "puoli",
+		"kind": "word",
+		"fi": "puoli",
+		"fr": "la moitié, demi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juna lähtee {puoli} kahdeksan.",
+				"fr": "Le train part à sept heures et demie.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Syön {puolet} kakusta.",
+				"fr": "Je mange la moitié du gâteau.",
+				"form": "pl nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Odotin {puoli} tuntia.",
+				"fr": "J'ai attendu une demi-heure.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "nolla",
+		"kind": "word",
+		"fi": "nolla",
+		"fr": "zéro",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ulkona on {nolla} astetta.",
+				"fr": "Il fait zéro degré dehors.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Numerossa on kaksi {nollaa}.",
+				"fr": "Il y a deux zéros dans le numéro.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "yksi",
+		"kind": "word",
+		"fi": "yksi",
+		"fr": "un (le chiffre)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on vain {yksi} sisko.",
+				"fr": "Je n'ai qu'une seule sœur.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Otan vain {yhden}.",
+				"fr": "Je n'en prends qu'un.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Kello on jo {yksi}.",
+				"fr": "Il est déjà une heure.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kolme",
+		"kind": "word",
+		"fi": "kolme",
+		"fr": "trois",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on {kolme} lasta.",
+				"fr": "J'ai trois enfants.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tulen kotiin {kolmelta}.",
+				"fr": "Je rentre à la maison à trois heures.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s3",
+				"fi": "Pekka soittaa {kolmen} jälkeen.",
+				"fr": "Pekka appelle après trois heures.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "nelja",
+		"kind": "word",
+		"fi": "neljä",
+		"fr": "quatre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Perheessäni on {neljä} ihmistä.",
+				"fr": "Il y a quatre personnes dans ma famille.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Koulu loppuu {neljältä}.",
+				"fr": "L'école finit à quatre heures.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s3",
+				"fi": "Tarvitsemme {neljän} hengen pöydän.",
+				"fr": "Il nous faut une table pour quatre personnes.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "viisi",
+		"kind": "word",
+		"fi": "viisi",
+		"fr": "cinq",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen töissä {viisi} päivää viikossa.",
+				"fr": "Je travaille cinq jours par semaine.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Herään joka aamu {viideltä}.",
+				"fr": "Je me réveille chaque matin à cinq heures.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s3",
+				"fi": "Bussi tulee {viiden} minuutin päästä.",
+				"fr": "Le bus arrive dans cinq minutes.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kuusi",
+		"kind": "word",
+		"fi": "kuusi",
+		"fr": "six",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ostan {kuusi} munaa.",
+				"fr": "J'achète six œufs.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Meitä on {kuusi}.",
+				"fr": "Nous sommes six.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kauppa on auki {kuuteen}.",
+				"fr": "Le magasin est ouvert jusqu'à six heures.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "seitseman",
+		"kind": "word",
+		"fi": "seitsemän",
+		"fr": "sept",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Viikossa on {seitsemän} päivää.",
+				"fr": "Il y a sept jours dans une semaine.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Nousen arkena {seitsemältä}.",
+				"fr": "En semaine, je me lève à sept heures.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s3",
+				"fi": "Pekka tulee kello {seitsemän}.",
+				"fr": "Pekka vient à sept heures.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kahdeksan",
+		"kind": "word",
+		"fi": "kahdeksan",
+		"fr": "huit",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nukun {kahdeksan} tuntia yössä.",
+				"fr": "Je dors huit heures par nuit.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Työ alkaa {kahdeksalta}.",
+				"fr": "Le travail commence à huit heures.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s3",
+				"fi": "Kello on melkein {kahdeksan}.",
+				"fr": "Il est presque huit heures.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "yhdeksan",
+		"kind": "word",
+		"fi": "yhdeksän",
+		"fr": "neuf",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Elokuva alkaa {yhdeksältä}.",
+				"fr": "Le film commence à neuf heures.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s2",
+				"fi": "Pöydässä istuu {yhdeksän} ihmistä.",
+				"fr": "Neuf personnes sont assises à la table.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Bussi numero {yhdeksän} menee keskustaan.",
+				"fr": "Le bus numéro neuf va au centre-ville.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kymmenen",
+		"kind": "word",
+		"fi": "kymmenen",
+		"fr": "dix",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Saanko {kymmenen} euroa?",
+				"fr": "Je peux avoir dix euros ?",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kauppa aukeaa {kymmeneltä}.",
+				"fr": "Le magasin ouvre à dix heures.",
+				"form": "sg abl"
+			},
+			{
+				"id": "s3",
+				"fi": "Odota {kymmenen} minuuttia!",
+				"fr": "Attends dix minutes !",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "yksitoista",
+		"kind": "word",
+		"fi": "yksitoista",
+		"fr": "onze",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menen nukkumaan kello {yksitoista}.",
+				"fr": "Je vais me coucher à onze heures.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Joukkueessa on {yksitoista} pelaajaa.",
+				"fr": "Il y a onze joueurs dans l'équipe.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Tulen {yhdentoista} jälkeen.",
+				"fr": "Je viens après onze heures.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kaksitoista",
+		"kind": "word",
+		"fi": "kaksitoista",
+		"fr": "douze",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Vuodessa on {kaksitoista} kuukautta.",
+				"fr": "Il y a douze mois dans une année.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Syömme lounasta kello {kaksitoista}.",
+				"fr": "Nous déjeunons à douze heures.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Poikani on {kaksitoista} vuotta vanha.",
+				"fr": "Mon fils a douze ans.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "viisitoista",
+		"kind": "word",
+		"fi": "viisitoista",
+		"fr": "quinze",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Odotin bussia {viisitoista} minuuttia.",
+				"fr": "J'ai attendu le bus quinze minutes.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Juna lähtee {viidentoista} minuutin päästä.",
+				"fr": "Le train part dans quinze minutes.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kaksikymmenta",
+		"kind": "word",
+		"fi": "kaksikymmentä",
+		"fr": "vingt",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {kaksikymmentä} vuotta vanha.",
+				"fr": "J'ai vingt ans.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Ulkona on {kaksikymmentä} astetta pakkasta.",
+				"fr": "Il fait moins vingt degrés dehors.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Bussi lähtee {kahdenkymmenen} minuutin kuluttua.",
+				"fr": "Le bus part dans vingt minutes.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "viisikymmenta",
+		"kind": "word",
+		"fi": "viisikymmentä",
+		"fr": "cinquante",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isäni täyttää {viisikymmentä} vuotta.",
+				"fr": "Mon père va avoir cinquante ans.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Lippu maksaa {viisikymmentä} euroa.",
+				"fr": "Le billet coûte cinquante euros.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "sata",
+		"kind": "word",
+		"fi": "sata",
+		"fr": "cent",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kirja maksaa melkein {sata} euroa.",
+				"fr": "Le livre coûte presque cent euros.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Matkaa on vielä {sata} kilometriä.",
+				"fr": "Il reste encore cent kilomètres.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Isoäiti täyttää pian {sata} vuotta.",
+				"fr": "Grand-mère va bientôt avoir cent ans.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "tuhat",
+		"kind": "word",
+		"fi": "tuhat",
+		"fr": "mille",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Konsertissa oli {tuhat} ihmistä.",
+				"fr": "Il y avait mille personnes au concert.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Olen sanonut sen jo {tuhat} kertaa.",
+				"fr": "Je l'ai déjà dit mille fois.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "miljoona",
+		"kind": "word",
+		"fi": "miljoona",
+		"fr": "le million",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämän talon hinta on {miljoona} euroa.",
+				"fr": "Le prix de cette maison est d'un million d'euros.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Helsingissä ei asu {miljoonaa} ihmistä.",
+				"fr": "Il n'y a pas un million d'habitants à Helsinki.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kolmas",
+		"kind": "word",
+		"fi": "kolmas",
+		"fr": "troisième",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on jo {kolmas} kahvini tänään.",
+				"fr": "C'est déjà mon troisième café aujourd'hui.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä on Pekan {kolmas} lapsi.",
+				"fr": "C'est le troisième enfant de Pekka.",
+				"form": "sg nom"
+			}
+		]
+	}
+]

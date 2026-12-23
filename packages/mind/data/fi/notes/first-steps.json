@@ -39,8 +39,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Missä {asema} on?",
-				"fr": "Où est la gare ?",
+				"fi": "Tämä {asema} on suuri.",
+				"fr": "Cette gare est grande.",
 				"form": "sg nom"
 			}
 		]

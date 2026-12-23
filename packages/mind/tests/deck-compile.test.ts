@@ -63,7 +63,7 @@ const sources = {
 			tier: 2,
 			fi: "Saisinko {gen}, kiitos?",
 			fr: "Je pourrais avoir {indef}, s'il vous plaît ?",
-			accepts: ["dish"],
+			accepts: ["order"],
 			expression: {
 				note: "saisinko-laskun",
 				blank: "Saisinko",
@@ -75,7 +75,7 @@ const sources = {
 	nouns: [
 		{
 			note: "kahvi",
-			classes: ["drink", "dish"],
+			classes: ["drink", "order"],
 			fi: { par: "kahvia", gen: "kahvin" },
 			fr: { of: "de café", indef: "un café" },
 		},
@@ -226,6 +226,7 @@ describe("parseDeckSources", () => {
 		["a decomposed ä", withKahvi({ fi: "ta\u0308ma\u0308" })],
 		["a no-break space", withKahvi({ fr: "le\u00a0café" })],
 		["a curly apostrophe", withKahvi({ fr: "l\u2019eau" })],
+		["braces outside a pattern", withKahvi({ fr: "{le café}" })],
 		["a trailing space", withKahvi({ fi: "kahvi " })],
 		["a word note of two words", withKahvi({ fi: "kuuma kahvi" })],
 		["a sentence without a blank", withSentence({ fi: "Juon kahvia." })],
@@ -234,7 +235,14 @@ describe("parseDeckSources", () => {
 		["a repeated sentence", withSentence({ fi: "{Kahvi} on kuumaa." })],
 		[
 			"the same entry in another case",
-			withKahvi({ fi: "saisinko laskun", kind: "expression" }),
+			{
+				...withKahvi({
+					fi: "saisinko laskun",
+					kind: "expression",
+					sentences: kahvi.sentences.map((one) => ({ ...one, lemma: "kahvi" })),
+				}),
+				nouns: [],
+			},
 		],
 		[
 			"the same French prompt",

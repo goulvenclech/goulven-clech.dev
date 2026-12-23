@@ -1,0 +1,1078 @@
+[
+	{
+		"id": "kaupunki",
+		"kind": "word",
+		"fi": "kaupunki",
+		"fr": "la ville",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {kaupunki} on kaunis.",
+				"fr": "Cette ville est belle.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Helsinki on suuri {kaupunki}.",
+				"fr": "Helsinki est une grande ville.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "En tunne tätä {kaupunkia}.",
+				"fr": "Je ne connais pas cette ville.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kyla",
+		"kind": "word",
+		"fi": "kylä",
+		"fr": "le village",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {kylä} on pieni.",
+				"fr": "Ce village est petit.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Isoäiti asuu vanhassa {kylässä}.",
+				"fr": "Grand-mère habite dans un vieux village.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "maa",
+		"kind": "word",
+		"fi": "maa",
+		"fr": "le pays, la terre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Japani on iso {maa}.",
+				"fr": "Le Japon est un grand pays.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Mistä {maasta} sinä olet?",
+				"fr": "De quel pays viens-tu ?",
+				"form": "sg ela"
+			},
+			{
+				"id": "s3",
+				"fi": "Pallo on {maassa}.",
+				"fr": "Le ballon est par terre.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "suomi",
+		"kind": "word",
+		"fi": "Suomi",
+		"fr": "la Finlande",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Suomi} on kaunis talvella.",
+				"fr": "La Finlande est belle en hiver.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Matkustan {Suomeen} kesällä.",
+				"fr": "Je vais en Finlande en été.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s3",
+				"fi": "Rakastan {Suomea}.",
+				"fr": "J'adore la Finlande.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "ranska",
+		"kind": "word",
+		"fi": "Ranska",
+		"fr": "la France",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Ranska} on kaunis maa.",
+				"fr": "La France est un beau pays.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Anna asuu {Ranskassa}.",
+				"fr": "Anna habite en France.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Olen kotoisin {Ranskasta}.",
+				"fr": "Je viens de France.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "katu",
+		"kind": "word",
+		"fi": "katu",
+		"fr": "la rue",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {katu} on pitkä.",
+				"fr": "Cette rue est longue.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Asun tällä {kadulla}.",
+				"fr": "J'habite dans cette rue.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "Kävelen {katua} pitkin.",
+				"fr": "Je marche le long de la rue.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "tie",
+		"kind": "word",
+		"fi": "tie",
+		"fr": "la route",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Tie} on märkä.",
+				"fr": "La route est mouillée.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tiellä} on paljon autoja.",
+				"fr": "Il y a beaucoup de voitures sur la route.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "En tiedä {tietä} asemalle.",
+				"fr": "Je ne connais pas la route de la gare.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "juna",
+		"kind": "word",
+		"fi": "juna",
+		"fr": "le train",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Juna} lähtee pian.",
+				"fr": "Le train part bientôt.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Odotan {junaa} asemalla.",
+				"fr": "J'attends le train à la gare.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Menen Turkuun {junalla}.",
+				"fr": "Je vais à Turku en train.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "auto",
+		"kind": "word",
+		"fi": "auto",
+		"fr": "la voiture",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on punainen {auto}.",
+				"fr": "J'ai une voiture rouge.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Meillä ei ole {autoa}.",
+				"fr": "Nous n'avons pas de voiture.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Avaimet ovat {autossa}.",
+				"fr": "Les clés sont dans la voiture.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "polkupyora",
+		"kind": "word",
+		"fi": "polkupyörä",
+		"fr": "le vélo",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Polkupyörä} on rikki.",
+				"fr": "Le vélo est cassé.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostan uuden {polkupyörän}.",
+				"fr": "J'achète un nouveau vélo.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Menen kouluun {polkupyörällä}.",
+				"fr": "Je vais à l'école à vélo.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "metro",
+		"kind": "word",
+		"fi": "metro",
+		"fr": "le métro",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Metro} on nopea.",
+				"fr": "Le métro est rapide.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen töihin {metrolla}.",
+				"fr": "Je vais au travail en métro.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "raitiovaunu",
+		"kind": "word",
+		"fi": "raitiovaunu",
+		"fr": "le tramway",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Raitiovaunu} tulee nyt.",
+				"fr": "Le tramway arrive maintenant.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Matkustan keskustaan {raitiovaunulla}.",
+				"fr": "Je vais au centre-ville en tramway.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "lentokone",
+		"kind": "word",
+		"fi": "lentokone",
+		"fr": "l'avion",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lentokone} on myöhässä.",
+				"fr": "L'avion est en retard.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapsi katsoo {lentokonetta}.",
+				"fr": "L'enfant regarde l'avion.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Istun jo {lentokoneessa}.",
+				"fr": "Je suis déjà assis dans l'avion.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "laiva",
+		"kind": "word",
+		"fi": "laiva",
+		"fr": "le bateau (navire)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Laiva} lähtee Turusta illalla.",
+				"fr": "Le bateau part de Turku le soir.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Menemme Ruotsiin {laivalla}.",
+				"fr": "Nous allons en Suède en bateau.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "taksi",
+		"kind": "word",
+		"fi": "taksi",
+		"fr": "le taxi",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Taksi} odottaa ulkona.",
+				"fr": "Le taxi attend dehors.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tilaan sinulle {taksin}.",
+				"fr": "Je te commande un taxi.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "lentokentta",
+		"kind": "word",
+		"fi": "lentokenttä",
+		"fr": "l'aéroport",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lentokenttä} on iso.",
+				"fr": "L'aéroport est grand.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Odotan sinua {lentokentällä}.",
+				"fr": "Je t'attends à l'aéroport.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä bussi menee {lentokentälle}.",
+				"fr": "Ce bus va à l'aéroport.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "pysakki",
+		"kind": "word",
+		"fi": "pysäkki",
+		"fr": "l'arrêt (de bus, de tram)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Missä on lähin {pysäkki}?",
+				"fr": "Où est l'arrêt le plus proche ?",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Bussi ei ole vielä {pysäkillä}.",
+				"fr": "Le bus n'est pas encore à l'arrêt.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "lippu",
+		"kind": "word",
+		"fi": "lippu",
+		"fr": "le billet",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lippu} maksaa kaksi euroa.",
+				"fr": "Le billet coûte deux euros.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostan {lipun} netistä.",
+				"fr": "J'achète le billet sur internet.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Etsin {lippua} konserttiin.",
+				"fr": "Je cherche un billet pour le concert.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "matka",
+		"kind": "word",
+		"fi": "matka",
+		"fr": "le voyage, le trajet",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Matka} oli pitkä.",
+				"fr": "Le trajet a été long.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Hyvää {matkaa}!",
+				"fr": "Bon voyage !",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Nukuin koko {matkan}.",
+				"fr": "J'ai dormi pendant tout le trajet.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kartta",
+		"kind": "word",
+		"fi": "kartta",
+		"fr": "la carte (le plan)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {kartta} on vanha.",
+				"fr": "Cette carte est vieille.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Katson {karttaa} puhelimesta.",
+				"fr": "Je regarde la carte sur mon téléphone.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hotelli",
+		"kind": "word",
+		"fi": "hotelli",
+		"fr": "l'hôtel",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Hotelli} on aseman lähellä.",
+				"fr": "L'hôtel est près de la gare.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Nukumme {hotellissa}.",
+				"fr": "Nous dormons à l'hôtel.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Etsin halpaa {hotellia}.",
+				"fr": "Je cherche un hôtel pas cher.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "ravintola",
+		"kind": "word",
+		"fi": "ravintola",
+		"fr": "le restaurant",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {ravintola} on kallis.",
+				"fr": "Ce restaurant est cher.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Syömme tänään {ravintolassa}.",
+				"fr": "Aujourd'hui, nous mangeons au restaurant.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Menemme illalla {ravintolaan}.",
+				"fr": "Ce soir, nous allons au restaurant.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "kahvila",
+		"kind": "word",
+		"fi": "kahvila",
+		"fr": "le café (l'établissement)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kahvila} on jo auki.",
+				"fr": "Le café est déjà ouvert.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tapaamme {kahvilassa}.",
+				"fr": "Nous nous retrouvons au café.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Tässä kylässä ei ole {kahvilaa}.",
+				"fr": "Il n'y a pas de café dans ce village.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "baari",
+		"kind": "word",
+		"fi": "baari",
+		"fr": "le bar",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Baari} on vielä kiinni.",
+				"fr": "Le bar est encore fermé.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pekka istuu {baarissa}.",
+				"fr": "Pekka est assis au bar.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "pankki",
+		"kind": "word",
+		"fi": "pankki",
+		"fr": "la banque",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Pankki} on kiinni sunnuntaisin.",
+				"fr": "La banque est fermée le dimanche.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen {pankkiin} huomenna.",
+				"fr": "Je vais à la banque demain.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s3",
+				"fi": "Anna on töissä {pankissa}.",
+				"fr": "Anna travaille à la banque.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "posti",
+		"kind": "word",
+		"fi": "posti",
+		"fr": "la poste",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Posti} on torin vieressä.",
+				"fr": "La poste est à côté de la place du marché.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Vien paketin {postiin}.",
+				"fr": "J'apporte le colis à la poste.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "kirjasto",
+		"kind": "word",
+		"fi": "kirjasto",
+		"fr": "la bibliothèque",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kirjasto} on hiljainen paikka.",
+				"fr": "La bibliothèque est un endroit calme.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Luen lehtiä {kirjastossa}.",
+				"fr": "Je lis des journaux à la bibliothèque.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Palautan kirjan {kirjastoon}.",
+				"fr": "Je rends le livre à la bibliothèque.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "koulu",
+		"kind": "word",
+		"fi": "koulu",
+		"fr": "l'école",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Koulu} on lähellä kirjastoa.",
+				"fr": "L'école est près de la bibliothèque.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapset ovat {koulussa}.",
+				"fr": "Les enfants sont à l'école.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Tänään en mene {kouluun}.",
+				"fr": "Aujourd'hui, je ne vais pas à l'école.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "yliopisto",
+		"kind": "word",
+		"fi": "yliopisto",
+		"fr": "l'université",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Yliopisto} on keskustassa.",
+				"fr": "L'université est au centre-ville.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Mikko opiskelee {yliopistossa}.",
+				"fr": "Mikko étudie à l'université.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "sairaala",
+		"kind": "word",
+		"fi": "sairaala",
+		"fr": "l'hôpital",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Sairaala} on iso rakennus.",
+				"fr": "L'hôpital est un grand bâtiment.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Äiti on töissä {sairaalassa}.",
+				"fr": "Maman travaille à l'hôpital.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Ambulanssi vie hänet {sairaalaan}.",
+				"fr": "L'ambulance l'emmène à l'hôpital.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "apteekki",
+		"kind": "word",
+		"fi": "apteekki",
+		"fr": "la pharmacie",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Apteekki} on auki yöllä.",
+				"fr": "La pharmacie est ouverte la nuit.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Käyn ensin {apteekissa}.",
+				"fr": "Je passe d'abord à la pharmacie.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostan lääkettä {apteekista}.",
+				"fr": "J'achète un médicament à la pharmacie.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "museo",
+		"kind": "word",
+		"fi": "museo",
+		"fr": "le musée",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Museo} on maanantaisin kiinni.",
+				"fr": "Le musée est fermé le lundi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Käymme tänään {museossa}.",
+				"fr": "Aujourd'hui, nous allons au musée.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "kirkko",
+		"kind": "word",
+		"fi": "kirkko",
+		"fr": "l'église",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tuo vanha {kirkko} on kaunis.",
+				"fr": "Cette vieille église est belle.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Häät ovat {kirkossa}.",
+				"fr": "Le mariage a lieu à l'église.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "puisto",
+		"kind": "word",
+		"fi": "puisto",
+		"fr": "le parc",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Puisto} on lähellä kotiani.",
+				"fr": "Le parc est près de chez moi.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Koira juoksee {puistossa}.",
+				"fr": "Le chien court dans le parc.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Menemme {puistoon} kävelemään.",
+				"fr": "Nous allons nous promener au parc.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "tori",
+		"kind": "word",
+		"fi": "tori",
+		"fr": "la place du marché",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Tori} on täynnä ihmisiä.",
+				"fr": "La place du marché est pleine de monde.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Mummo myy kukkia {torilla}.",
+				"fr": "Mamie vend des fleurs sur la place du marché.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s3",
+				"fi": "Kävelen {torilta} kotiin.",
+				"fr": "Je rentre à pied de la place du marché.",
+				"form": "sg abl"
+			}
+		]
+	},
+	{
+		"id": "keskusta",
+		"kind": "word",
+		"fi": "keskusta",
+		"fr": "le centre-ville",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Keskusta} on aivan lähellä.",
+				"fr": "Le centre-ville est tout près.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Asun aivan {keskustassa}.",
+				"fr": "J'habite en plein centre-ville.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä bussi menee {keskustaan}.",
+				"fr": "Ce bus va au centre-ville.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "silta",
+		"kind": "word",
+		"fi": "silta",
+		"fr": "le pont",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Uusi {silta} on pitkä.",
+				"fr": "Le nouveau pont est long.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kävelemme {sillan} yli.",
+				"fr": "Nous traversons le pont à pied.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "toimisto",
+		"kind": "word",
+		"fi": "toimisto",
+		"fr": "le bureau (lieu de travail)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Toimisto} on kolmannessa kerroksessa.",
+				"fr": "Le bureau est au deuxième étage.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Toimiston} ovi on auki.",
+				"fr": "La porte du bureau est ouverte.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "passi",
+		"kind": "word",
+		"fi": "passi",
+		"fr": "le passeport",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Passi} on laukussa.",
+				"fr": "Le passeport est dans le sac.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Missä minun {passini} on?",
+				"fr": "Où est mon passeport ?",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s3",
+				"fi": "En löydä {passiani}.",
+				"fr": "Je ne trouve pas mon passeport.",
+				"form": "sg par poss1sg"
+			}
+		]
+	},
+	{
+		"id": "matkalaukku",
+		"kind": "word",
+		"fi": "matkalaukku",
+		"fr": "la valise",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Matkalaukku} on painava.",
+				"fr": "La valise est lourde.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Avaan {matkalaukun}.",
+				"fr": "J'ouvre la valise.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "pohjoinen",
+		"kind": "word",
+		"fi": "pohjoinen",
+		"fr": "le nord",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lappi on {pohjoisessa}.",
+				"fr": "La Laponie est dans le nord.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Linnut lentävät keväällä {pohjoiseen}.",
+				"fr": "Au printemps, les oiseaux volent vers le nord.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "etela",
+		"kind": "word",
+		"fi": "etelä",
+		"fr": "le sud",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Turku on {etelässä}.",
+				"fr": "Turku est dans le sud.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Matkustamme talvella {etelään}.",
+				"fr": "En hiver, nous voyageons vers le sud.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "ita",
+		"kind": "word",
+		"fi": "itä",
+		"fr": "l'est",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tuuli puhaltaa {idästä}.",
+				"fr": "Le vent souffle de l'est.",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Venäjä on Suomesta {itään}.",
+				"fr": "La Russie est à l'est de la Finlande.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "lansi",
+		"kind": "word",
+		"fi": "länsi",
+		"fr": "l'ouest",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ajamme nyt {länteen}.",
+				"fr": "Nous roulons maintenant vers l'ouest.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "Tuuli tulee {lännestä}.",
+				"fr": "Le vent vient de l'ouest.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "ranta",
+		"kind": "word",
+		"fi": "ranta",
+		"fr": "la plage, le rivage",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Ranta} on täynnä kiviä.",
+				"fr": "La plage est pleine de pierres.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä {ranta} on kaunis.",
+				"fr": "Cette plage est belle.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "paikka",
+		"kind": "word",
+		"fi": "paikka",
+		"fr": "l'endroit, la place",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on kiva {paikka}.",
+				"fr": "C'est un endroit sympa.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä on hyvä {paikka}.",
+				"fr": "C'est un bon endroit.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Etsin hyvää {paikkaa}.",
+				"fr": "Je cherche un bon endroit.",
+				"form": "sg par"
+			}
+		]
+	}
+]

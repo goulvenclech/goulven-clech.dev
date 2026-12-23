@@ -12,16 +12,20 @@ export type ReviewRecord = Record<ReviewPass, Record<string, string>>
 
 export interface ReviewItem {
 	key: string
+	/** Of the text and the pass: an approval is worth nothing in the other. */
 	hash: string
 	/** All a reviewer needs to judge the item. */
 	text: string
 }
 
 /** One item per note, and one per pattern with everything it produces. */
-export function reviewItems(deck: DeckSources): ReviewItem[] {
+export function reviewItems(deck: DeckSources, pass: ReviewPass): ReviewItem[] {
 	return [...noteItems(deck), ...patternItems(deck)].map(({ key, text }) => ({
 		key,
-		hash: createHash("sha256").update(text).digest("hex").slice(0, 12),
+		hash: createHash("sha256")
+			.update(`${pass}\n${text}`)
+			.digest("hex")
+			.slice(0, 12),
 		text,
 	}))
 }
@@ -31,7 +35,9 @@ export function pendingReviews(
 	record: ReviewRecord,
 	pass: ReviewPass,
 ): ReviewItem[] {
-	return reviewItems(deck).filter(({ key, hash }) => record[pass][key] !== hash)
+	return reviewItems(deck, pass).filter(
+		({ key, hash }) => record[pass][key] !== hash,
+	)
 }
 
 function noteItems({ notes }: DeckSources): Omit<ReviewItem, "hash">[] {

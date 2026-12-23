@@ -263,9 +263,12 @@ const comparable = (text: string): string =>
 
 function duplicates(values: readonly string[]): string[] {
 	const seen = new Set<string>()
-	return [
-		...new Set(values.filter((value) => seen.size === seen.add(value).size)),
-	]
+	const repeated = new Set<string>()
+	for (const value of values) {
+		if (seen.has(value)) repeated.add(value)
+		seen.add(value)
+	}
+	return [...repeated]
 }
 
 function mapValues<K extends string>(

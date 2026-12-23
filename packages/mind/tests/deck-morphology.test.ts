@@ -47,6 +47,38 @@ describe("readVoikko", () => {
 		).toEqual([key("mennä", "imp sg2"), key("mennä", "neg")])
 	})
 
+	it("reads the imperative Voikko leaves out", () => {
+		expect(
+			readVoikko("avaa", {
+				BASEFORM: "avata",
+				MOOD: "indicative",
+				TENSE: "present_simple",
+				PERSON: "3",
+				NUMBER: "singular",
+				NEGATIVE: "both",
+			}),
+		).toEqual([
+			key("avata", "prs sg3"),
+			key("avata", "neg"),
+			key("avata", "imp sg2"),
+		])
+	})
+
+	it("reads the three forms that a possessive ending makes alike", () => {
+		expect(
+			readVoikko("siskoni", {
+				BASEFORM: "sisko",
+				SIJAMUOTO: "nimento",
+				NUMBER: "singular",
+				POSSESSIVE: "1s",
+			}),
+		).toEqual([
+			key("sisko", "sg nom poss1sg"),
+			key("sisko", "sg gen poss1sg"),
+			key("sisko", "pl nom poss1sg"),
+		])
+	})
+
 	it("ties a participle to its verb as well as to its adjective", () => {
 		expect(
 			readVoikko("väsynyt", {
@@ -104,6 +136,11 @@ describe("readOmorfi", () => {
 			"nimi",
 			"sg nom poss1sg",
 		],
+		[
+			"[WORD_ID=kävellä][UPOS=VERB][VOICE=ACT][INF=E][NUM=PL][CASE=INS]",
+			"kävellä",
+			"e",
+		],
 		["[WORD_ID=ei][UPOS=AUX][SUBCAT=NEG][VOICE=ACT][PERS=SG1]", "ei", "sg1"],
 		["[WORD_ID=nyt][UPOS=ADV]", "nyt", "inv"],
 		["[WORD_ID=koto][HOMONYM=2[UPOS=NOUN][NUM=SG][CASE=ESS]", "koto", "sg ess"],
@@ -120,6 +157,10 @@ describe("readOmorfi", () => {
 			"a guessed compound",
 			"[WORD_ID=sai][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=sinko][UPOS=NOUN][NUM=SG][CASE=NOM]",
 		],
+		[
+			"a derived word",
+			"[WORD_ID=juusto][UPOS=NOUN][DRV=NEN][NUM=SG][CASE=PAR]",
+		],
 	])("ignores %s", (_case, tags) => {
 		expect(readOmorfi(tags)).toBeNull()
 	})
@@ -130,6 +171,9 @@ describe("readWiktionary", () => {
 		[["inessive", "singular"], "sg ine"],
 		[["first-person", "indicative", "present", "singular"], "prs sg1"],
 		[["indicative", "passive", "present"], "prs pass"],
+		[["infinitive", "infinitive-i"], "inf"],
+		[["first-person", "indicative", "negative", "present", "singular"], "neg"],
+		[["indicative", "negative", "past", "plural", "third-person"], "nut pl"],
 	])("reads the cell %j", (tags, form) => {
 		expect(readWiktionary(tags)).toBe(form)
 	})

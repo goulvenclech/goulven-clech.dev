@@ -1,0 +1,816 @@
+[
+	{
+		"id": "paljonko-kello-on",
+		"kind": "expression",
+		"fi": "Paljonko kello on?",
+		"fr": "Quelle heure est-il ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Anteeksi, {paljonko} kello on?",
+				"fr": "Excusez-moi, quelle heure est-il ?",
+				"lemma": "paljonko",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Paljonko {kello} on nyt?",
+				"fr": "Quelle heure est-il maintenant ?",
+				"lemma": "kello",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kello-on-kolme",
+		"kind": "expression",
+		"fi": "Kello on kolme.",
+		"fr": "Il est trois heures.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kello on jo {kolme}.",
+				"fr": "Il est déjà trois heures.",
+				"lemma": "kolme",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kello} on nyt kolme.",
+				"fr": "Il est maintenant trois heures.",
+				"lemma": "kello",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kello-on-puoli-kolme",
+		"kind": "expression",
+		"fi": "Kello on puoli kolme.",
+		"fr": "Il est deux heures et demie.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kello on {puoli} viisi.",
+				"fr": "Il est quatre heures et demie.",
+				"lemma": "puoli",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kello on jo puoli {kolme}.",
+				"fr": "Il est déjà deux heures et demie.",
+				"lemma": "kolme",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kello-on-viitta-vaille-kuusi",
+		"kind": "expression",
+		"fi": "Kello on viittä vaille kuusi.",
+		"fr": "Il est six heures moins cinq.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kello} on viittä vaille kaksi.",
+				"fr": "Il est deux heures moins cinq.",
+				"lemma": "kello",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kello on jo viittä vaille {kuusi}.",
+				"fr": "Il est déjà six heures moins cinq.",
+				"lemma": "kuusi",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kello-on-kymmenen-yli-nelja",
+		"kind": "expression",
+		"fi": "Kello on kymmenen yli neljä.",
+		"fr": "Il est quatre heures dix.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kello on kymmenen {yli} kaksi.",
+				"fr": "Il est deux heures dix.",
+				"lemma": "yli",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Kello on jo {kymmenen} yli neljä.",
+				"fr": "Il est déjà quatre heures dix.",
+				"lemma": "kymmenen",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "mika-paiva-tanaan-on",
+		"kind": "expression",
+		"fi": "Mikä päivä tänään on?",
+		"fr": "Quel jour sommes-nous ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mikä {päivä} huomenna on?",
+				"fr": "Quel jour serons-nous demain ?",
+				"lemma": "päivä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Anteeksi, mikä päivä {tänään} on?",
+				"fr": "Pardon, quel jour sommes-nous aujourd'hui ?",
+				"lemma": "tänään",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "tanaan-on-maanantai",
+		"kind": "expression",
+		"fi": "Tänään on maanantai.",
+		"fr": "Aujourd'hui, c'est lundi.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Onko tänään {maanantai}?",
+				"fr": "Est-ce qu'on est lundi aujourd'hui ?",
+				"lemma": "maanantai",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tänään} on taas maanantai.",
+				"fr": "Aujourd'hui, c'est encore lundi.",
+				"lemma": "tänään",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "mihin-aikaan",
+		"kind": "expression",
+		"fi": "Mihin aikaan?",
+		"fr": "À quelle heure ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mihin {aikaan} kauppa aukeaa?",
+				"fr": "À quelle heure ouvre le magasin ?",
+				"lemma": "aika",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mihin} aikaan sinä heräät?",
+				"fr": "À quelle heure tu te réveilles ?",
+				"lemma": "mikä",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "kello-kahdeksan-aamulla",
+		"kind": "expression",
+		"fi": "Kello kahdeksan aamulla.",
+		"fr": "À huit heures du matin.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Työ alkaa kello kahdeksan {aamulla}.",
+				"fr": "Le travail commence à huit heures du matin.",
+				"lemma": "aamu",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Herään kello {kahdeksan} aamulla.",
+				"fr": "Je me réveille à huit heures du matin.",
+				"lemma": "kahdeksan",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "ensi-viikolla",
+		"kind": "expression",
+		"fi": "Ensi viikolla.",
+		"fr": "La semaine prochaine.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Matkustan Turkuun ensi {viikolla}.",
+				"fr": "Je vais à Turku la semaine prochaine.",
+				"lemma": "viikko",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Nähdään {ensi} viikolla!",
+				"fr": "On se voit la semaine prochaine !",
+				"lemma": "ensi",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "viime-viikolla",
+		"kind": "expression",
+		"fi": "Viime viikolla.",
+		"fr": "La semaine dernière.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olin sairas viime {viikolla}.",
+				"fr": "J'étais malade la semaine dernière.",
+				"lemma": "viikko",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "{Viime} viikolla satoi paljon.",
+				"fr": "La semaine dernière, il a beaucoup plu.",
+				"lemma": "viime",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ensi-vuonna",
+		"kind": "expression",
+		"fi": "Ensi vuonna.",
+		"fr": "L'année prochaine.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Muutan Tampereelle ensi {vuonna}.",
+				"fr": "Je déménage à Tampere l'année prochaine.",
+				"lemma": "vuosi",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ensi} vuonna aloitan opinnot.",
+				"fr": "L'année prochaine, je commence des études.",
+				"lemma": "ensi",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "viime-vuonna",
+		"kind": "expression",
+		"fi": "Viime vuonna.",
+		"fr": "L'année dernière.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kävin Suomessa viime {vuonna}.",
+				"fr": "Je suis allé en Finlande l'année dernière.",
+				"lemma": "vuosi",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "{Viime} vuonna asuin Turussa.",
+				"fr": "L'année dernière, j'habitais à Turku.",
+				"lemma": "viime",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "joka-paiva",
+		"kind": "expression",
+		"fi": "Joka päivä.",
+		"fr": "Tous les jours.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juon kahvia joka {päivä}.",
+				"fr": "Je bois du café tous les jours.",
+				"lemma": "päivä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Käyn suihkussa {joka} päivä.",
+				"fr": "Je prends une douche tous les jours.",
+				"lemma": "joka",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "koko-paivan",
+		"kind": "expression",
+		"fi": "Koko päivän.",
+		"fr": "Toute la journée.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen töissä koko {päivän}.",
+				"fr": "Je suis au travail toute la journée.",
+				"lemma": "päivä",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Eilen satoi {koko} päivän.",
+				"fr": "Hier, il a plu toute la journée.",
+				"lemma": "koko",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "kaksi-kertaa-viikossa",
+		"kind": "expression",
+		"fi": "Kaksi kertaa viikossa.",
+		"fr": "Deux fois par semaine.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Uin kaksi {kertaa} viikossa.",
+				"fr": "Je nage deux fois par semaine.",
+				"lemma": "kerta",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Siivoan kaksi kertaa {viikossa}.",
+				"fr": "Je fais le ménage deux fois par semaine.",
+				"lemma": "viikko",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "kerran-kuukaudessa",
+		"kind": "expression",
+		"fi": "Kerran kuukaudessa.",
+		"fr": "Une fois par mois.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käyn teatterissa kerran {kuukaudessa}.",
+				"fr": "Je vais au théâtre une fois par mois.",
+				"lemma": "kuukausi",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Tapaamme {kerran} kuukaudessa.",
+				"fr": "Nous nous voyons une fois par mois.",
+				"lemma": "kerta",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "tana-aamuna",
+		"kind": "expression",
+		"fi": "Tänä aamuna.",
+		"fr": "Ce matin.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Heräsin tänä {aamuna} aikaisin.",
+				"fr": "Je me suis réveillé tôt ce matin.",
+				"lemma": "aamu",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tänä} aamuna join teetä.",
+				"fr": "Ce matin, j'ai bu du thé.",
+				"lemma": "tämä",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "tana-iltana",
+		"kind": "expression",
+		"fi": "Tänä iltana.",
+		"fr": "Ce soir.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä teet tänä {iltana}?",
+				"fr": "Que fais-tu ce soir ?",
+				"lemma": "ilta",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tänä} iltana olen kotona.",
+				"fr": "Ce soir, je suis à la maison.",
+				"lemma": "tämä",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "tana-vuonna",
+		"kind": "expression",
+		"fi": "Tänä vuonna.",
+		"fr": "Cette année.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänä {vuonna} opiskelen suomea.",
+				"fr": "Cette année, j'étudie le finnois.",
+				"lemma": "vuosi",
+				"form": "sg ess"
+			},
+			{
+				"id": "s2",
+				"fi": "Lomani on {tänä} vuonna heinäkuussa.",
+				"fr": "Mes vacances sont en juillet cette année.",
+				"lemma": "tämä",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "viikon-kuluttua",
+		"kind": "expression",
+		"fi": "Viikon kuluttua.",
+		"fr": "Dans une semaine.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Palaan kotiin viikon {kuluttua}.",
+				"fr": "Je rentre à la maison dans une semaine.",
+				"lemma": "kuluttua",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Loma alkaa {viikon} kuluttua.",
+				"fr": "Les vacances commencent dans une semaine.",
+				"lemma": "viikko",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kaksi-paivaa-sitten",
+		"kind": "expression",
+		"fi": "Kaksi päivää sitten.",
+		"fr": "Il y a deux jours.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tulin Helsinkiin kaksi päivää {sitten}.",
+				"fr": "Je suis arrivé à Helsinki il y a deux jours.",
+				"lemma": "sitten",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Näin Annan kaksi {päivää} sitten.",
+				"fr": "J'ai vu Anna il y a deux jours.",
+				"lemma": "päivä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "keskella-yota",
+		"kind": "expression",
+		"fi": "Keskellä yötä.",
+		"fr": "Au milieu de la nuit.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Puhelin soi keskellä {yötä}.",
+				"fr": "Le téléphone sonne au milieu de la nuit.",
+				"lemma": "yö",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Vauva herää {keskellä} yötä.",
+				"fr": "Le bébé se réveille au milieu de la nuit.",
+				"lemma": "keskellä",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "aamusta-iltaan",
+		"kind": "expression",
+		"fi": "Aamusta iltaan.",
+		"fr": "Du matin au soir.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Teen työtä aamusta {iltaan}.",
+				"fr": "Je travaille du matin au soir.",
+				"lemma": "ilta",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapset leikkivät {aamusta} iltaan.",
+				"fr": "Les enfants jouent du matin au soir.",
+				"lemma": "aamu",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "silloin-talloin",
+		"kind": "expression",
+		"fi": "Silloin tällöin.",
+		"fr": "De temps en temps.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käyn siellä silloin {tällöin}.",
+				"fr": "J'y vais de temps en temps.",
+				"lemma": "tällöin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Silloin} tällöin syön pizzaa.",
+				"fr": "De temps en temps, je mange une pizza.",
+				"lemma": "silloin",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ennemmin-tai-myohemmin",
+		"kind": "expression",
+		"fi": "Ennemmin tai myöhemmin.",
+		"fr": "Tôt ou tard.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hän tulee ennemmin tai {myöhemmin}.",
+				"fr": "Il viendra tôt ou tard.",
+				"lemma": "myöhemmin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ennemmin} tai myöhemmin opit sen.",
+				"fr": "Tôt ou tard, tu l'apprendras.",
+				"lemma": "ennemmin",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ensimmaista-kertaa",
+		"kind": "expression",
+		"fi": "Ensimmäistä kertaa.",
+		"fr": "Pour la première fois.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen Suomessa ensimmäistä {kertaa}.",
+				"fr": "Je suis en Finlande pour la première fois.",
+				"lemma": "kerta",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Syön poroa {ensimmäistä} kertaa.",
+				"fr": "Je mange du renne pour la première fois.",
+				"lemma": "ensimmäinen",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "millainen-saa-on",
+		"kind": "expression",
+		"fi": "Millainen sää on?",
+		"fr": "Quel temps fait-il ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Millainen {sää} Helsingissä on?",
+				"fr": "Quel temps fait-il à Helsinki ?",
+				"lemma": "sää",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Millainen} sää tänään on?",
+				"fr": "Quel temps fait-il aujourd'hui ?",
+				"lemma": "millainen",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "tanaan-on-kylma",
+		"kind": "expression",
+		"fi": "Tänään on kylmä.",
+		"fr": "Il fait froid aujourd'hui.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään on tosi {kylmä} päivä.",
+				"fr": "Aujourd'hui, c'est une journée très froide.",
+				"lemma": "kylmä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tänään} on kylmä, ota takki!",
+				"fr": "Il fait froid aujourd'hui, prends un manteau !",
+				"lemma": "tänään",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ulkona-on-lammin",
+		"kind": "expression",
+		"fi": "Ulkona on lämmin.",
+		"fr": "Il fait chaud dehors.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ulkona {oli} eilen lämmin.",
+				"fr": "Hier, il faisait chaud dehors.",
+				"lemma": "olla",
+				"form": "pst sg3"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ulkona} on jo lämmin.",
+				"fr": "Il fait déjà chaud dehors.",
+				"lemma": "ulkona",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "sataa-vetta",
+		"kind": "expression",
+		"fi": "Sataa vettä.",
+		"fr": "Il pleut.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ulkona sataa {vettä}.",
+				"fr": "Il pleut dehors.",
+				"lemma": "vesi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Taas {sataa} vettä.",
+				"fr": "Il pleut de nouveau.",
+				"lemma": "sataa",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "sataa-lunta",
+		"kind": "expression",
+		"fi": "Sataa lunta.",
+		"fr": "Il neige.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ulkona sataa {lunta}.",
+				"fr": "Il neige dehors.",
+				"lemma": "lumi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Huomenna {sataa} lunta.",
+				"fr": "Demain, il neigera.",
+				"lemma": "sataa",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "aurinko-paistaa",
+		"kind": "expression",
+		"fi": "Aurinko paistaa.",
+		"fr": "Le soleil brille.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään {aurinko} paistaa koko päivän.",
+				"fr": "Aujourd'hui, le soleil brille toute la journée.",
+				"lemma": "aurinko",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Aurinko {paistaa} koko päivän.",
+				"fr": "Le soleil brille toute la journée.",
+				"lemma": "paistaa",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "ulkona-tuulee",
+		"kind": "expression",
+		"fi": "Ulkona tuulee.",
+		"fr": "Il y a du vent dehors.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ulkona {tuulee} kovasti.",
+				"fr": "Il y a beaucoup de vent dehors.",
+				"lemma": "tuulla",
+				"form": "prs sg3"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ulkona} tuulee tänään.",
+				"fr": "Il y a du vent dehors aujourd'hui.",
+				"lemma": "ulkona",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ulkona-on-pakkasta",
+		"kind": "expression",
+		"fi": "Ulkona on pakkasta.",
+		"fr": "Il gèle dehors.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ulkona on kova {pakkanen}.",
+				"fr": "Il gèle fort dehors.",
+				"lemma": "pakkanen",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ulkona} on tänään pakkasta.",
+				"fr": "Il gèle dehors aujourd'hui.",
+				"lemma": "ulkona",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "on-kaunis-ilma",
+		"kind": "expression",
+		"fi": "On kaunis ilma.",
+		"fr": "Il fait beau.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tänään on kaunis {ilma}.",
+				"fr": "Il fait beau aujourd'hui.",
+				"lemma": "ilma",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Siellä on {kaunis} ilma.",
+				"fr": "Il fait beau là-bas.",
+				"lemma": "kaunis",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "ulkona-on-pimeaa",
+		"kind": "expression",
+		"fi": "Ulkona on pimeää.",
+		"fr": "Il fait nuit dehors.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ulkona {on} vielä pimeää.",
+				"fr": "Il fait encore nuit dehors.",
+				"lemma": "olla",
+				"form": "prs sg3"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ulkona} on todella pimeää.",
+				"fr": "Il fait vraiment nuit dehors.",
+				"lemma": "ulkona",
+				"form": "inv"
+			}
+		]
+	}
+]

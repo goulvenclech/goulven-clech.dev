@@ -18,14 +18,27 @@ export interface Attestation {
 	tools: Record<string, string>
 	/** Readings of every word of the deck, as `readingKey` writes them. */
 	tokens: Record<string, { voikko: string[]; omorfi: string[] }>
-	/** Every standard spelling Omorfi gives for a declared reading. */
+	/**
+	 * Every standard spelling Omorfi gives for a declared reading. Its
+	 * generator has no ordinary verb and leaves theirs empty.
+	 */
 	spellings: Record<string, string[]>
 	/**
-	 * The spellings Wiktionary's table gives for a declared reading; empty
-	 * when it has no such cell.
+	 * What Wiktionary's table says of the declared answer for a reading, with no
+	 * entry when it has no such cell. Its text is share-alike: only the verdict
+	 * is kept.
 	 */
-	wiktionary: Record<string, string[]>
+	wiktionary: Record<string, Record<string, string>>
 }
+
+/** `several`: the word has two spellings there, or a homograph has another. */
+export type WiktionaryVerdict = "agrees" | "differs" | "several"
+
+/**
+ * `spellings`: Omorfi writes the form in more than one way, or neither it nor
+ * Wiktionary could tell.
+ */
+export type Source = "voikko" | "omorfi" | "spellings" | "wiktionary"
 
 /** `data/fi/settled.json`: what the tools could not agree on, ruled by hand. */
 export interface Settled {
@@ -33,8 +46,14 @@ export interface Settled {
 	tokens: { token: string; reason: string }[]
 	/** Lemmas a source files under another name. */
 	lemmas: { lemma: string; readAs: string; reason: string }[]
-	/** Forms one source lacks or spells differently. */
-	forms: { lemma: string; form: string; answer: string; reason: string }[]
+	/** Forms some sources lack or spell differently. The others still count. */
+	forms: {
+		lemma: string
+		form: string
+		answer: string
+		overrules: Source[]
+		reason: string
+	}[]
 	/** Points of language the reviewers disagreed on. */
 	language: { item: string; question: string; ruling: string; source: string }[]
 }
@@ -84,8 +103,11 @@ const ROLE_FORMS: Record<Role, { inner: string; outer: string }> = {
 	nom: { inner: "sg nom", outer: "sg nom" },
 	gen: { inner: "sg gen", outer: "sg gen" },
 	par: { inner: "sg par", outer: "sg par" },
+	ess: { inner: "sg ess", outer: "sg ess" },
+	ine: { inner: "sg ine", outer: "sg ine" },
 	ela: { inner: "sg ela", outer: "sg ela" },
 	ade: { inner: "sg ade", outer: "sg ade" },
+	all: { inner: "sg all", outer: "sg all" },
 	at: { inner: "sg ine", outer: "sg ade" },
 	to: { inner: "sg ill", outer: "sg all" },
 	from: { inner: "sg ela", outer: "sg abl" },
@@ -191,36 +213,77 @@ export function claimProblems(
 	attestation: Attestation,
 	settled: Settled,
 ): string[] {
-	const isSettled = settled.forms.some(
-		(ruling) =>
-			ruling.answer.toLowerCase() === claim.answer.toLowerCase() &&
-			ruling.lemma === claim.lemma &&
-			ruling.form === claim.form,
-	)
-	if (isSettled) return []
+	const overruled = settled.forms
+		.filter(
+			({ lemma, form, answer }) =>
+				lemma === claim.lemma &&
+				form === claim.form &&
+				answer.toLowerCase() === claim.answer.toLowerCase(),
+		)
+		.flatMap(({ overrules }) => overrules)
+	return claimComplaints(claim, attestation, settled)
+		.filter(({ source }) => !source || !overruled.includes(source))
+		.map(({ problem }) => problem)
+}
 
+export interface Complaint {
+	/** Absent when nobody was asked, which no ruling can excuse. */
+	source?: Source
+	problem: string
+}
+
+/** What each source holds against a claim, before any ruling. */
+export function claimComplaints(
+	claim: Claim,
+	attestation: Attestation,
+	settled: Settled,
+): Complaint[] {
 	const keys = claimKeys(claim, settled)
 	const spellings = casings(claim.answer, claim.opensSentence)
 	const label = `${claim.where}: ${claim.answer} as ${claim.lemma} ${claim.form}`
 	const entries = spellings.flatMap((word) => attestation.tokens[word] ?? [])
-	if (entries.length === 0) return [`${label} is not attested`]
+	if (entries.length === 0) return [{ problem: `${label} is not attested` }]
 
-	const problems = (["voikko", "omorfi"] as const)
-		.filter(
-			(tool) =>
-				!entries.some((entry) => keys.some((key) => entry[tool].includes(key))),
-		)
-		.map((tool) => {
-			const found = entries.flatMap((entry) => entry[tool]).join(", ")
-			return `${label}: ${tool} reads ${found || "nothing"}`
+	const reads = (tool: "voikko" | "omorfi"): boolean =>
+		entries.some((entry) => keys.some((key) => entry[tool].includes(key)))
+	// Voikko gives many uninflected words a class of their own: knowing the
+	// word is enough there, and Omorfi tells whether it is uninflected.
+	const isKnownEntry =
+		claim.form === "inv" &&
+		spellings.includes(claim.lemma) &&
+		entries.some(({ voikko }) => voikko.length > 0)
+	const misread = (["voikko", "omorfi"] as const).filter(
+		(tool) => !reads(tool) && !(tool === "voikko" && isKnownEntry),
+	)
+	const complaints: Complaint[] = misread.map((source) => {
+		const found = entries.flatMap((entry) => entry[source]).join(", ")
+		return {
+			source,
+			problem: `${label}: ${source} reads ${found || "nothing"}`,
+		}
+	})
+
+	const variants = new Set(
+		keys.flatMap((key) => attestation.spellings[key] ?? []),
+	)
+	if (variants.size > 1) {
+		complaints.push({
+			source: "spellings",
+			problem: `${label} could also be spelt ${[...variants].join(", ")}`,
 		})
-	const variants = keys.flatMap((key) => attestation.spellings[key] ?? [])
-	if (variants.length > 1) {
-		problems.push(`${label} could also be spelt ${variants.join(", ")}`)
 	}
-	const table = keys.flatMap((key) => attestation.wiktionary[key] ?? [])
-	if (table.length > 0 && !spellings.some((word) => table.includes(word))) {
-		problems.push(`${label}: Wiktionary has ${table.join(", ")}`)
+	const verdict = attestation.wiktionary[keys[0]]?.[claim.answer.toLowerCase()]
+	if (reads("omorfi") && variants.size === 0 && !verdict) {
+		complaints.push({
+			source: "spellings",
+			problem: `${label} was not checked for other spellings`,
+		})
 	}
-	return problems
+	if (verdict && verdict !== "agrees") {
+		complaints.push({
+			source: "wiktionary",
+			problem: `${label}: Wiktionary has ${verdict === "several" ? "a second" : "another"} form`,
+		})
+	}
+	return complaints
 }

@@ -20,12 +20,14 @@ import {
 	lookups,
 	unknownWords,
 	type Attestation,
+	type WiktionaryVerdict,
 	type Claim,
 	type Settled,
 } from "./checks.ts"
 import { readData, readDeck, writeData } from "./files.ts"
 import { grammarProblems } from "./grammar.ts"
 import {
+	readingKey,
 	readOmorfi,
 	readVoikko,
 	readWiktionary,
@@ -41,13 +43,16 @@ const deck = readDeck(onlyFile)
 const settled = readData<Settled>("settled.json")
 const sentences = allSentences(deck)
 const claims = claimsOf(deck)
+const trapAnswers = TRAPS.flatMap(({ lemma, form, right, wrong }) =>
+	[right, ...wrong].map((answer) => ({ lemma, form, answer })),
+)
 const words = [
 	...new Set([
 		...sentences.flatMap(({ fi }) => lookups(fi).flat()),
 		...claims.flatMap(({ answer, opensSentence }) =>
 			casings(answer, opensSentence),
 		),
-		...TRAPS.flatMap(({ right, wrong }) => [right, ...wrong]),
+		...trapAnswers.map(({ answer }) => answer),
 	]),
 ].sort((a, b) => (a < b ? -1 : 1))
 
@@ -66,7 +71,7 @@ const attestation: Attestation = {
 		]),
 	),
 	spellings: omorfi.spellings,
-	wiktionary: await askWiktionary(claims),
+	wiktionary: await askWiktionary([...claims, ...trapAnswers]),
 }
 if (!onlyFile) writeData("attestation.generated.json", { ...attestation })
 
@@ -106,10 +111,10 @@ async function askVoikko(words: string[]): Promise<Record<string, string[]>> {
 	for (const word of words) {
 		result[word] = readings(port, word)
 		const reference = readings(original, word)
-		if (result[word].join() !== reference.join()) {
-			console.warn(
-				`voikko builds differ on ${word}: ${result[word]} / ${reference}`,
-			)
+		// The original has extra readings of a few words. The reverse is a fault.
+		const invented = result[word].filter((key) => !reference.includes(key))
+		if (invented.length > 0) {
+			throw new Error(`libvoikko does not read ${word} as ${invented}`)
 		}
 	}
 	return result
@@ -127,7 +132,9 @@ function askOmorfi(words: string[]): {
 		]),
 	)
 
-	const claimed = new Set(claims.flatMap((claim) => claimKeys(claim, settled)))
+	const claimed = new Set(
+		[...claims, ...trapAnswers].flatMap((claim) => claimKeys(claim, settled)),
+	)
 	const tagsByKey = new Map<string, string[]>()
 	for (const tags of new Set(Object.values(analyse).flat())) {
 		const key = readOmorfi(tags)
@@ -142,7 +149,10 @@ function askOmorfi(words: string[]): {
 			[...tagsByKey]
 				.map(([key, tags]): [string, string[]] => [
 					key,
-					unique(tags.flatMap((one) => generate[one])),
+					// The deck's alphabet has no apostrophe: `jal’at` is not an answer.
+					unique(tags.flatMap((one) => generate[one])).filter(
+						(spelling) => !spelling.includes("’"),
+					),
 				])
 				.sort(([a], [b]) => (a < b ? -1 : 1)),
 		),
@@ -166,8 +176,8 @@ function runOmorfi(request: {
 }
 
 async function askWiktionary(
-	claims: Claim[],
-): Promise<Record<string, string[]>> {
+	claims: Pick<Claim, "lemma" | "form" | "answer">[],
+): Promise<Attestation["wiktionary"]> {
 	const lemmas = unique(claims.map((claim) => claim.lemma))
 	const tables = new Map<string, Record<string, string[]>>()
 	const queue = [...lemmas]
@@ -178,11 +188,33 @@ async function askWiktionary(
 			}
 		}),
 	)
-	const cells = claims.map((claim): [string, string[]] => [
-		claimKeys(claim, settled)[0],
-		tables.get(claim.lemma)![claim.form.split(" ").sort().join(" ")] ?? [],
-	])
-	return Object.fromEntries(cells.sort(([a], [b]) => (a < b ? -1 : 1)))
+	const verdicts: Attestation["wiktionary"] = {}
+	const ordered = claims
+		.map((claim) => ({ claim, key: readingKey(claim) }))
+		.sort((a, b) => (a.key < b.key ? -1 : 1))
+	for (const { claim, key } of ordered) {
+		// The tables have no questions: `tuletko` is looked up as `tulet`.
+		const isQuestion = claim.form.endsWith(" ko")
+		const plain = readingKey({
+			lemma: claim.lemma,
+			form: claim.form.replace(/ ko$/, ""),
+		})
+		const cell = tables.get(claim.lemma)![plain.slice(plain.indexOf("|") + 1)]
+		if (!cell) continue
+		const answer = claim.answer.toLowerCase()
+		const spelling = isQuestion ? answer.replace(/k[oö]$/, "") : answer
+		const forms = unique(cell.map((word) => word.toLowerCase()))
+		const verdict: WiktionaryVerdict = !forms.includes(spelling)
+			? "differs"
+			: forms.length > 1
+				? "several"
+				: "agrees"
+		verdicts[key] = { ...verdicts[key], [answer]: verdict }
+		if (verdict !== "agrees") {
+			console.warn(`Wiktionary has ${cell} for ${key}, not only ${answer}`)
+		}
+	}
+	return verdicts
 }
 
 /** Form → spellings, merged over the word's homographs. */
@@ -211,7 +243,13 @@ async function wiktionaryTable(
 			const cell = readWiktionary(tags ?? [])
 			if (!cell || form === "-") continue
 			const key = cell.split(" ").sort().join(" ")
-			table[key] = unique([...(table[key] ?? []), form])
+			// `kuka (ken)` names a second lemma after the form, and `en aukea`
+			// opens with the auxiliary.
+			const [cited] = form.split(" (")
+			const spelling = tags?.includes("negative")
+				? cited.replace(/^\S+ /, "")
+				: cited
+			table[key] = unique([...(table[key] ?? []), spelling])
 		}
 	}
 	return table

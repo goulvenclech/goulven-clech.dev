@@ -6,14 +6,32 @@ import { parseCloze } from "./cloze.ts"
  * built, by the tests and by the authoring scripts, never by the browser.
  */
 
+/** What a noun can stand for: a pattern accepts whole classes of nouns. */
 export const NOUN_CLASSES = [
 	"place",
+	/** One says `museossa` but often meets `museolla`: a venue has one case. */
+	"venue",
+	/** A place one looks for in town. */
+	"amenity",
 	"food",
 	"drink",
-	"dish",
+	/** Food one buys but does not eat on its own. */
+	"staple",
+	/** What a waiter brings by the piece. */
+	"order",
+	"fruit",
 	"thing",
+	/** A thing one carries around. */
+	"belonging",
+	"pet",
 	"person",
+	/** A person one can point to with `the`. */
+	"known",
 	"vehicle",
+	/** A vehicle that leaves at a set time. */
+	"transit",
+	"day",
+	"month",
 ] as const
 
 /** Finnish roles a pattern can ask for; `at`, `to` and `from` need a place. */
@@ -21,8 +39,11 @@ export const ROLES = [
 	"nom",
 	"gen",
 	"par",
+	"ess",
+	"ine",
 	"ela",
 	"ade",
+	"all",
 	"at",
 	"to",
 	"from",
@@ -36,9 +57,11 @@ export type Role = (typeof ROLES)[number]
 export const FRENCH_SLOTS = [
 	"def",
 	"indef",
+	"some",
 	"of",
 	"plural",
 	"by",
+	"when",
 	"at",
 	"to",
 	"from",
@@ -46,14 +69,14 @@ export const FRENCH_SLOTS = [
 export type FrenchSlot = (typeof FRENCH_SLOTS)[number]
 
 // Clips are keyed by this text and typed answers are compared with it, so two
-// spellings of the same letter must not both get in.
+// spellings of the same letter must not both get in: the alphabets below hold
+// no combining mark.
 const plainText = (allowed: RegExp) =>
 	z
 		.string()
 		.min(1)
 		.max(200)
 		.regex(allowed)
-		.refine((text) => text === text.normalize("NFC"), { error: "not NFC" })
 		.refine((text) => text === text.trim() && !text.includes("  "), {
 			error: "stray space",
 		})
@@ -61,7 +84,8 @@ const plainText = (allowed: RegExp) =>
 const finnishText = plainText(/^[a-zåäöšž0-9 ,.!?:-]+$/i)
 const markedText = plainText(/^[a-zåäöšž0-9 ,.!?:{}-]+$/i)
 /** Straight apostrophes and plain spaces: `compile.ts` sets the typography. */
-const frenchText = plainText(/^[a-zà-öø-ÿœ0-9 ,.!?:;'(){}«»-]+$/i)
+const frenchText = plainText(/^[a-zà-öø-ÿœ0-9 ,.!?:;'()«»-]+$/i)
+const markedFrench = plainText(/^[a-zà-öø-ÿœ0-9 ,.!?:;'(){}«»-]+$/i)
 
 const word = finnishText.refine((text) => !/[ ,.!?]/.test(text), {
 	error: "more than one word",
@@ -116,7 +140,7 @@ const patternSchema = z.strictObject({
 	/** Fixed sentences are tier 1. */
 	tier: z.int().min(2).max(4),
 	fi: markedText.regex(hole(ROLES)),
-	fr: frenchText.regex(hole(FRENCH_SLOTS)),
+	fr: markedFrench.regex(hole(FRENCH_SLOTS)),
 	accepts: z.array(z.enum(NOUN_CLASSES)).min(1),
 	/**
 	 * The expression the frame comes from. Its card gets the same sentences

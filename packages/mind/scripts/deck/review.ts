@@ -41,7 +41,9 @@ if (command === "pending") {
 	}
 	console.log(`${pending.length} items to review in ${files} files`)
 } else if (command === "record") {
-	const items = new Map(reviewItems(deck).map((item) => [item.key, item.hash]))
+	const items = new Map(
+		reviewItems(deck, pass).map((item) => [item.key, item.hash]),
+	)
 	const approved = args
 		.flatMap((file) => readFileSync(file, "utf8").split("\n"))
 		.map((line) => line.trim().split(/\s+/))

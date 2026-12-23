@@ -1,0 +1,726 @@
+[
+	{
+		"id": "talo",
+		"kind": "word",
+		"fi": "talo",
+		"fr": "la maison (le bâtiment)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Asun vanhassa {talossa}.",
+				"fr": "J'habite dans une vieille maison.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Talo} on järven rannalla.",
+				"fr": "La maison est au bord du lac.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "He rakentavat uutta {taloa}.",
+				"fr": "Ils construisent une nouvelle maison.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "asunto",
+		"kind": "word",
+		"fi": "asunto",
+		"fr": "l'appartement",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on pieni {asunto}.",
+				"fr": "J'ai un petit appartement.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Etsin uutta {asuntoa}.",
+				"fr": "Je cherche un nouvel appartement.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "{Asunnossa} on kaksi huonetta.",
+				"fr": "Dans l'appartement, il y a deux pièces.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "huone",
+		"kind": "word",
+		"fi": "huone",
+		"fr": "la pièce",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Huone} on pieni mutta valoisa.",
+				"fr": "La pièce est petite mais lumineuse.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Talossa on viisi {huonetta}.",
+				"fr": "Dans la maison, il y a cinq pièces.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Olen nyt toisessa {huoneessa}.",
+				"fr": "Je suis maintenant dans l'autre pièce.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "keittio",
+		"kind": "word",
+		"fi": "keittiö",
+		"fr": "la cuisine",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isä laittaa ruokaa {keittiössä}.",
+				"fr": "Papa prépare à manger dans la cuisine.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen {keittiöön}.",
+				"fr": "Je vais dans la cuisine.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s3",
+				"fi": "Meillä on iso {keittiö}.",
+				"fr": "Nous avons une grande cuisine.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kylpyhuone",
+		"kind": "word",
+		"fi": "kylpyhuone",
+		"fr": "la salle de bains",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pyyhe on {kylpyhuoneessa}.",
+				"fr": "La serviette est dans la salle de bains.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä {kylpyhuone} on pieni.",
+				"fr": "Cette salle de bains est petite.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "makuuhuone",
+		"kind": "word",
+		"fi": "makuuhuone",
+		"fr": "la chambre à coucher",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Makuuhuoneessa} on iso sänky.",
+				"fr": "Dans la chambre à coucher, il y a un grand lit.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen {makuuhuoneeseen}.",
+				"fr": "Je vais dans la chambre à coucher.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "olohuone",
+		"kind": "word",
+		"fi": "olohuone",
+		"fr": "le salon",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Istumme {olohuoneessa}.",
+				"fr": "Nous sommes assis dans le salon.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Meidän {olohuoneemme} on valoisa.",
+				"fr": "Notre salon est lumineux.",
+				"form": "sg nom poss1pl"
+			}
+		]
+	},
+	{
+		"id": "ovi",
+		"kind": "word",
+		"fi": "ovi",
+		"fr": "la porte",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Suljen {oven}.",
+				"fr": "Je ferme la porte.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Avaa {ovi}, ole hyvä!",
+				"fr": "Ouvre la porte, s'il te plaît !",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Joku on {ovella}.",
+				"fr": "Il y a quelqu'un à la porte.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "ikkuna",
+		"kind": "word",
+		"fi": "ikkuna",
+		"fr": "la fenêtre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Avaan keittiön {ikkunan}.",
+				"fr": "J'ouvre la fenêtre de la cuisine.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Katson ulos {ikkunasta}.",
+				"fr": "Je regarde dehors par la fenêtre.",
+				"form": "sg ela"
+			},
+			{
+				"id": "s3",
+				"fi": "Huoneessa on kaksi {ikkunaa}.",
+				"fr": "Dans la pièce, il y a deux fenêtres.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "poyta",
+		"kind": "word",
+		"fi": "pöytä",
+		"fr": "la table",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Puhelimeni on {pöydällä}.",
+				"fr": "Mon téléphone est sur la table.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Istumme jo {pöydässä}.",
+				"fr": "Nous sommes déjà à table.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostimme uuden {pöydän}.",
+				"fr": "Nous avons acheté une nouvelle table.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "tuoli",
+		"kind": "word",
+		"fi": "tuoli",
+		"fr": "la chaise",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Laukku on {tuolilla}.",
+				"fr": "Le sac est sur la chaise.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Kissa nukkuu {tuolin} alla.",
+				"fr": "Le chat dort sous la chaise.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Tarvitsemme vielä yhden {tuolin}.",
+				"fr": "Il nous faut encore une chaise.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "sanky",
+		"kind": "word",
+		"fi": "sänky",
+		"fr": "le lit",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen vielä {sängyssä}.",
+				"fr": "Je suis encore au lit.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen aikaisin {sänkyyn}.",
+				"fr": "Je vais tôt au lit.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s3",
+				"fi": "{Sänky} on liian pieni.",
+				"fr": "Le lit est trop petit.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "sohva",
+		"kind": "word",
+		"fi": "sohva",
+		"fr": "le canapé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isä nukkuu {sohvalla}.",
+				"fr": "Papa dort sur le canapé.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostamme uuden {sohvan}.",
+				"fr": "Nous achetons un nouveau canapé.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "lamppu",
+		"kind": "word",
+		"fi": "lamppu",
+		"fr": "la lampe",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Sytytän {lampun}.",
+				"fr": "J'allume la lampe.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "{Lamppu} on rikki.",
+				"fr": "La lampe est cassée.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "jaakaappi",
+		"kind": "word",
+		"fi": "jääkaappi",
+		"fr": "le réfrigérateur",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Laitan maidon {jääkaappiin}.",
+				"fr": "Je mets le lait dans le réfrigérateur.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "Maito on {jääkaapissa}.",
+				"fr": "Le lait est dans le réfrigérateur.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "kaappi",
+		"kind": "word",
+		"fi": "kaappi",
+		"fr": "le placard",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lasit ovat {kaapissa}.",
+				"fr": "Les verres sont dans le placard.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Laitan kupit {kaappiin}.",
+				"fr": "Je range les tasses dans le placard.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "avain",
+		"kind": "word",
+		"fi": "avain",
+		"fr": "la clé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En löydä {avainta}.",
+				"fr": "Je ne trouve pas la clé.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Annan äidille {avaimen}.",
+				"fr": "Je donne la clé à maman.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Missä minun {avaimeni} on?",
+				"fr": "Où est ma clé ?",
+				"form": "sg nom poss1sg"
+			}
+		]
+	},
+	{
+		"id": "katto",
+		"kind": "word",
+		"fi": "katto",
+		"fr": "le toit, le plafond",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kissa on {katolla}.",
+				"fr": "Le chat est sur le toit.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Lamppu on {katossa}.",
+				"fr": "La lampe est au plafond.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "sauna",
+		"kind": "word",
+		"fi": "sauna",
+		"fr": "le sauna",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menemme illalla {saunaan}.",
+				"fr": "Nous allons au sauna ce soir.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "Isä on vielä {saunassa}.",
+				"fr": "Papa est encore au sauna.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s3",
+				"fi": "{Sauna} on jo lämmin.",
+				"fr": "Le sauna est déjà chaud.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "vessa",
+		"kind": "word",
+		"fi": "vessa",
+		"fr": "les toilettes",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Missä {vessa} on?",
+				"fr": "Où sont les toilettes ?",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Minun täytyy mennä {vessaan}.",
+				"fr": "Je dois aller aux toilettes.",
+				"form": "sg ill"
+			},
+			{
+				"id": "s3",
+				"fi": "Liisa on {vessassa}.",
+				"fr": "Liisa est aux toilettes.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "suihku",
+		"kind": "word",
+		"fi": "suihku",
+		"fr": "la douche",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käyn aamulla {suihkussa}.",
+				"fr": "Je prends une douche le matin.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen nyt {suihkuun}.",
+				"fr": "Je vais maintenant sous la douche.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "piha",
+		"kind": "word",
+		"fi": "piha",
+		"fr": "la cour",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pidän tästä {pihasta}.",
+				"fr": "J'aime bien cette cour.",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Talon edessä on pieni {piha}.",
+				"fr": "Il y a une petite cour devant la maison.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "puutarha",
+		"kind": "word",
+		"fi": "puutarha",
+		"fr": "le jardin",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mummo on {puutarhassa}.",
+				"fr": "Mamie est dans le jardin.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Meillä on pieni {puutarha}.",
+				"fr": "Nous avons un petit jardin.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "lautanen",
+		"kind": "word",
+		"fi": "lautanen",
+		"fr": "l'assiette",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pöydällä on puhdas {lautanen}.",
+				"fr": "Il y a une assiette propre sur la table.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pesen {lautaset}.",
+				"fr": "Je lave les assiettes.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "lasi",
+		"kind": "word",
+		"fi": "lasi",
+		"fr": "le verre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juon {lasin} maitoa.",
+				"fr": "Je bois un verre de lait.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "{Lasi} on tyhjä.",
+				"fr": "Le verre est vide.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kaadan mehua {lasiin}.",
+				"fr": "Je verse du jus dans le verre.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "kuppi",
+		"kind": "word",
+		"fi": "kuppi",
+		"fr": "la tasse",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juon {kupin} kahvia.",
+				"fr": "Je bois une tasse de café.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kuppi} on rikki.",
+				"fr": "La tasse est cassée.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "veitsi",
+		"kind": "word",
+		"fi": "veitsi",
+		"fr": "le couteau",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Leikkaan leipää {veitsellä}.",
+				"fr": "Je coupe du pain avec un couteau.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä {veitsi} on terävä.",
+				"fr": "Ce couteau est tranchant.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "haarukka",
+		"kind": "word",
+		"fi": "haarukka",
+		"fr": "la fourchette",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön salaattia {haarukalla}.",
+				"fr": "Je mange la salade avec une fourchette.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulta puuttuu {haarukka}.",
+				"fr": "Il me manque une fourchette.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "lusikka",
+		"kind": "word",
+		"fi": "lusikka",
+		"fr": "la cuillère",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön keittoa {lusikalla}.",
+				"fr": "Je mange la soupe avec une cuillère.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Tarvitsen puhtaan {lusikan}.",
+				"fr": "J'ai besoin d'une cuillère propre.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "televisio",
+		"kind": "word",
+		"fi": "televisio",
+		"fr": "la télévision",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Katsomme {televisiota}.",
+				"fr": "Nous regardons la télévision.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Televisio} on olohuoneessa.",
+				"fr": "La télévision est dans le salon.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kerros",
+		"kind": "word",
+		"fi": "kerros",
+		"fr": "l'étage",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Missä {kerroksessa} sinä asut?",
+				"fr": "À quel étage habites-tu ?",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Toimisto on ylimmässä {kerroksessa}.",
+				"fr": "Le bureau est au dernier étage.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "kello",
+		"kind": "word",
+		"fi": "kello",
+		"fr": "l'horloge, l'heure",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Paljonko {kello} on?",
+				"fr": "Quelle heure est-il ?",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Seinällä on vanha {kello}.",
+				"fr": "Il y a une vieille horloge au mur.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Katson {kelloa}.",
+				"fr": "Je regarde l'heure.",
+				"form": "sg par"
+			}
+		]
+	}
+]

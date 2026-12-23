@@ -1,0 +1,1068 @@
+[
+	{
+		"id": "tee",
+		"kind": "word",
+		"fi": "tee",
+		"fr": "le thé",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juon aamulla {teetä}.",
+				"fr": "Je bois du thé le matin.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluatko kupin {teetä}?",
+				"fr": "Tu veux une tasse de thé ?",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "{Tee} on jo kylmää.",
+				"fr": "Le thé est déjà froid.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "maito",
+		"kind": "word",
+		"fi": "maito",
+		"fr": "le lait",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lasissa on {maitoa}.",
+				"fr": "Il y a du lait dans le verre.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Juon kahvia {maidon} kanssa.",
+				"fr": "Je bois mon café avec du lait.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostan kaupasta {maitoa}.",
+				"fr": "J'achète du lait au magasin.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mehu",
+		"kind": "word",
+		"fi": "mehu",
+		"fr": "le jus",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapsi juo {mehua}.",
+				"fr": "L'enfant boit du jus.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan lasin {mehua}.",
+				"fr": "Je veux un verre de jus.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä {mehu} on hyvää.",
+				"fr": "Ce jus est bon.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "olut",
+		"kind": "word",
+		"fi": "olut",
+		"fr": "la bière",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isä juo {olutta}.",
+				"fr": "Papa boit de la bière.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Saanko yhden {oluen}?",
+				"fr": "Est-ce que je peux avoir une bière ?",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "{Olut} on jo pöydässä.",
+				"fr": "La bière est déjà sur la table.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "viini",
+		"kind": "word",
+		"fi": "viini",
+		"fr": "le vin",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Haluatko lasin {viiniä}?",
+				"fr": "Tu veux un verre de vin ?",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostimme pullon {viiniä}.",
+				"fr": "Nous avons acheté une bouteille de vin.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä {viini} on Italiasta.",
+				"fr": "Ce vin vient d'Italie.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "juusto",
+		"kind": "word",
+		"fi": "juusto",
+		"fr": "le fromage",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Leivän päällä on {juustoa}.",
+				"fr": "Il y a du fromage sur la tartine.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Pidätkö {juustosta}?",
+				"fr": "Tu aimes le fromage ?",
+				"form": "sg ela"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä {juusto} on Ranskasta.",
+				"fr": "Ce fromage vient de France.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "voi",
+		"kind": "word",
+		"fi": "voi",
+		"fr": "le beurre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Laitan leivälle {voita}.",
+				"fr": "Je mets du beurre sur le pain.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Voi} on jääkaapissa.",
+				"fr": "Le beurre est dans le réfrigérateur.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Meillä ei ole {voita}.",
+				"fr": "Nous n'avons pas de beurre.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "muna",
+		"kind": "word",
+		"fi": "muna",
+		"fr": "l'œuf",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön aamulla yhden {munan}.",
+				"fr": "Je mange un œuf le matin.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Tarvitsemme kaksi {munaa}.",
+				"fr": "Il nous faut deux œufs.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Paistan {munia} pannulla.",
+				"fr": "Je fais cuire des œufs à la poêle.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "liha",
+		"kind": "word",
+		"fi": "liha",
+		"fr": "la viande",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mikko ei syö {lihaa}.",
+				"fr": "Mikko ne mange pas de viande.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Liha} on uunissa.",
+				"fr": "La viande est au four.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Ostan {lihaa} torilta.",
+				"fr": "J'achète de la viande au marché.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kala",
+		"kind": "word",
+		"fi": "kala",
+		"fr": "le poisson",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syömme tänään {kalaa}.",
+				"fr": "Nous mangeons du poisson aujourd'hui.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Isoisä sai ison {kalan}.",
+				"fr": "Grand-père a attrapé un gros poisson.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Pidätkö {kalasta}?",
+				"fr": "Tu aimes le poisson ?",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "kana",
+		"kind": "word",
+		"fi": "kana",
+		"fr": "la poule, le poulet",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syömme {kanaa} ja riisiä.",
+				"fr": "Nous mangeons du poulet et du riz.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Pihalla on {kana}.",
+				"fr": "Il y a une poule dans la cour.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Maatilalla on kolme {kanaa}.",
+				"fr": "Il y a trois poules à la ferme.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "lohi",
+		"kind": "word",
+		"fi": "lohi",
+		"fr": "le saumon",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syömme illalla {lohta}.",
+				"fr": "Nous mangeons du saumon ce soir.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Pidän paljon {lohesta}.",
+				"fr": "J'aime beaucoup le saumon.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "peruna",
+		"kind": "word",
+		"fi": "peruna",
+		"fr": "la pomme de terre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lautasella on {peruna}.",
+				"fr": "Il y a une pomme de terre dans l'assiette.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kuorin kaksi {perunaa}.",
+				"fr": "J'épluche deux pommes de terre.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Haluatko vielä yhden {perunan}?",
+				"fr": "Tu veux encore une pomme de terre ?",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "riisi",
+		"kind": "word",
+		"fi": "riisi",
+		"fr": "le riz",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syömme usein {riisiä}.",
+				"fr": "Nous mangeons souvent du riz.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Riisi} on jo valmista.",
+				"fr": "Le riz est déjà prêt.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "pasta",
+		"kind": "word",
+		"fi": "pasta",
+		"fr": "les pâtes",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Teen tänään {pastaa}.",
+				"fr": "Je fais des pâtes aujourd'hui.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapset pitävät {pastasta}.",
+				"fr": "Les enfants aiment les pâtes.",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "keitto",
+		"kind": "word",
+		"fi": "keitto",
+		"fr": "la soupe",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Äiti tekee {keittoa}.",
+				"fr": "Maman prépare de la soupe.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Keitto} on liian kuumaa.",
+				"fr": "La soupe est trop chaude.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Pidätkö tästä {keitosta}?",
+				"fr": "Tu aimes cette soupe ?",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "salaatti",
+		"kind": "word",
+		"fi": "salaatti",
+		"fr": "la salade",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {salaatti} on hyvää.",
+				"fr": "Cette salade est bonne.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluatko vähän {salaattia}?",
+				"fr": "Tu veux un peu de salade ?",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "vihannes",
+		"kind": "word",
+		"fi": "vihannes",
+		"fr": "le légume",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön paljon {vihanneksia}.",
+				"fr": "Je mange beaucoup de légumes.",
+				"form": "pl par"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostamme {vihanneksia} torilta.",
+				"fr": "Nous achetons des légumes au marché.",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "tomaatti",
+		"kind": "word",
+		"fi": "tomaatti",
+		"fr": "la tomate",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {tomaatti} on hyvin punainen.",
+				"fr": "Cette tomate est très rouge.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Leikkaan {tomaatin} salaattiin.",
+				"fr": "Je coupe une tomate pour la salade.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kurkku",
+		"kind": "word",
+		"fi": "kurkku",
+		"fr": "le concombre, la gorge",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ostan kaupasta {kurkun}.",
+				"fr": "J'achète un concombre au magasin.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on {kurkku} kipeä.",
+				"fr": "J'ai mal à la gorge.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "porkkana",
+		"kind": "word",
+		"fi": "porkkana",
+		"fr": "la carotte",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hevonen saa {porkkanan}.",
+				"fr": "Le cheval reçoit une carotte.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Pesen ensin {porkkanat}.",
+				"fr": "Je lave d'abord les carottes.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "hedelma",
+		"kind": "word",
+		"fi": "hedelmä",
+		"fr": "le fruit",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön joka päivä {hedelmiä}.",
+				"fr": "Je mange des fruits tous les jours.",
+				"form": "pl par"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluatko {hedelmän}?",
+				"fr": "Tu veux un fruit ?",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "Pöydällä on yksi {hedelmä}.",
+				"fr": "Il y a un fruit sur la table.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "omena",
+		"kind": "word",
+		"fi": "omena",
+		"fr": "la pomme",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön punaisen {omenan}.",
+				"fr": "Je mange une pomme rouge.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Laukussa on kaksi {omenaa}.",
+				"fr": "Il y a deux pommes dans le sac.",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "Tämä {omena} on hapan.",
+				"fr": "Cette pomme est acide.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "banaani",
+		"kind": "word",
+		"fi": "banaani",
+		"fr": "la banane",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Otan mukaan {banaanin}.",
+				"fr": "J'emporte une banane.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla ei ole {banaania}.",
+				"fr": "Je n'ai pas de banane.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "appelsiini",
+		"kind": "word",
+		"fi": "appelsiini",
+		"fr": "l'orange",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Haluan syödä yhden {appelsiinin}.",
+				"fr": "Je veux manger une orange.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostin viisi {appelsiinia}.",
+				"fr": "J'ai acheté cinq oranges.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mansikka",
+		"kind": "word",
+		"fi": "mansikka",
+		"fr": "la fraise",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä {mansikka} on makea.",
+				"fr": "Cette fraise est sucrée.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluatko {mansikan}?",
+				"fr": "Tu veux une fraise ?",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "mustikka",
+		"kind": "word",
+		"fi": "mustikka",
+		"fr": "la myrtille",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Mustikka} on pieni marja.",
+				"fr": "La myrtille est une petite baie.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Löysin metsästä ison {mustikan}.",
+				"fr": "J'ai trouvé une grosse myrtille dans la forêt.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "sokeri",
+		"kind": "word",
+		"fi": "sokeri",
+		"fr": "le sucre",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Haluatko {sokeria}?",
+				"fr": "Veux-tu du sucre ?",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Otatko {sokeria}?",
+				"fr": "Tu prends du sucre ?",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "suola",
+		"kind": "word",
+		"fi": "suola",
+		"fr": "le sel",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Keitossa on liikaa {suolaa}.",
+				"fr": "Il y a trop de sel dans la soupe.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Voitko antaa minulle {suolan}?",
+				"fr": "Tu peux me passer le sel ?",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "jaatelo",
+		"kind": "word",
+		"fi": "jäätelö",
+		"fr": "la glace (dessert)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapset syövät {jäätelöä}.",
+				"fr": "Les enfants mangent de la glace.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostan sinulle {jäätelön}.",
+				"fr": "Je t'achète une glace.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "kakku",
+		"kind": "word",
+		"fi": "kakku",
+		"fr": "le gâteau",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Söin koko {kakun}.",
+				"fr": "J'ai mangé tout le gâteau.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluatko palan {kakkua}?",
+				"fr": "Tu veux un morceau de gâteau ?",
+				"form": "sg par"
+			},
+			{
+				"id": "s3",
+				"fi": "{Kakku} on jo pöydällä.",
+				"fr": "Le gâteau est déjà sur la table.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "pulla",
+		"kind": "word",
+		"fi": "pulla",
+		"fr": "la brioche",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ostan kahvin ja {pullan}.",
+				"fr": "J'achète un café et une brioche.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Mummo leipoo {pullaa}.",
+				"fr": "Mamie fait de la brioche.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "suklaa",
+		"kind": "word",
+		"fi": "suklaa",
+		"fr": "le chocolat",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pidän paljon {suklaasta}.",
+				"fr": "J'aime beaucoup le chocolat.",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Syötkö {suklaata}?",
+				"fr": "Tu manges du chocolat ?",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "ruoka",
+		"kind": "word",
+		"fi": "ruoka",
+		"fr": "la nourriture",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kissalla ei ole {ruokaa}.",
+				"fr": "Le chat n'a pas de nourriture.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ruoka} on jo pöydässä.",
+				"fr": "La nourriture est déjà sur la table.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Suomalainen {ruoka} on hyvää.",
+				"fr": "La nourriture finlandaise est bonne.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "aamiainen",
+		"kind": "word",
+		"fi": "aamiainen",
+		"fr": "le petit-déjeuner",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mikko ei syö {aamiaista}.",
+				"fr": "Mikko ne prend pas de petit-déjeuner.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Aamiainen} on kello kahdeksan.",
+				"fr": "Le petit-déjeuner est à huit heures.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kiitos {aamiaisesta}!",
+				"fr": "Merci pour le petit-déjeuner !",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "lounas",
+		"kind": "word",
+		"fi": "lounas",
+		"fr": "le déjeuner",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pekka ei syö {lounasta}.",
+				"fr": "Pekka ne prend pas de déjeuner.",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Lounas} alkaa kello kaksitoista.",
+				"fr": "Le déjeuner commence à douze heures.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Nähdään {lounaalla}!",
+				"fr": "On se voit au déjeuner !",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "paivallinen",
+		"kind": "word",
+		"fi": "päivällinen",
+		"fr": "le dîner",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kiitos hyvästä {päivällisestä}!",
+				"fr": "Merci pour ce bon dîner !",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Emme syö {päivällistä} tänään.",
+				"fr": "Nous ne prenons pas de dîner aujourd'hui.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "makkara",
+		"kind": "word",
+		"fi": "makkara",
+		"fr": "la saucisse",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Syön yhden {makkaran}.",
+				"fr": "Je mange une saucisse.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Paistamme illalla {makkaraa}.",
+				"fr": "Nous faisons griller de la saucisse ce soir.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "pizza",
+		"kind": "word",
+		"fi": "pizza",
+		"fr": "la pizza",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tilaamme ison {pizzan}.",
+				"fr": "Nous commandons une grande pizza.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "En halua {pizzaa} tänään.",
+				"fr": "Je ne veux pas de pizza aujourd'hui.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "voileipa",
+		"kind": "word",
+		"fi": "voileipä",
+		"fr": "la tartine, le sandwich",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Teen itselleni yhden {voileivän}.",
+				"fr": "Je me fais un sandwich.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Syön kaksi {voileipää}.",
+				"fr": "Je mange deux tartines.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "sieni",
+		"kind": "word",
+		"fi": "sieni",
+		"fr": "le champignon",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Löysin metsästä {sienen}.",
+				"fr": "J'ai trouvé un champignon dans la forêt.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä {sieni} on myrkyllinen.",
+				"fr": "Ce champignon est vénéneux.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "pullo",
+		"kind": "word",
+		"fi": "pullo",
+		"fr": "la bouteille",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Pullo} on jo tyhjä.",
+				"fr": "La bouteille est déjà vide.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Otan mukaan {pullon} vettä.",
+				"fr": "J'emporte une bouteille d'eau.",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "juoma",
+		"kind": "word",
+		"fi": "juoma",
+		"fr": "la boisson",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Haluatko kylmän {juoman}?",
+				"fr": "Tu veux une boisson fraîche ?",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä {juoma} maksaa kaksi euroa.",
+				"fr": "Cette boisson coûte deux euros.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "ruokalista",
+		"kind": "word",
+		"fi": "ruokalista",
+		"fr": "le menu",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Saisimmeko {ruokalistan}?",
+				"fr": "Pourrions-nous avoir le menu ?",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ruokalista} on pöydällä.",
+				"fr": "Le menu est sur la table.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "lasku",
+		"kind": "word",
+		"fi": "lasku",
+		"fr": "l'addition, la facture",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Saisinko {laskun}?",
+				"fr": "Pourrais-je avoir l'addition ?",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Maksan {laskun} huomenna.",
+				"fr": "Je paie la facture demain.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s3",
+				"fi": "{Lasku} on liian suuri.",
+				"fr": "L'addition est trop élevée.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "nalka",
+		"kind": "word",
+		"fi": "nälkä",
+		"fr": "la faim",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on {nälkä}.",
+				"fr": "J'ai faim.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapsella on {nälkä}.",
+				"fr": "L'enfant a faim.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s3",
+				"fi": "Kuolen {nälkään}!",
+				"fr": "Je meurs de faim !",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "jano",
+		"kind": "word",
+		"fi": "jano",
+		"fr": "la soif",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on kova {jano}.",
+				"fr": "J'ai très soif.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Onko teillä {jano}?",
+				"fr": "Vous avez soif ?",
+				"form": "sg nom"
+			}
+		]
+	}
+]

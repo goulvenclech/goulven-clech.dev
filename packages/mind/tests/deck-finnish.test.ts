@@ -4,6 +4,7 @@ import reviewJson from "../data/fi/review.generated.json"
 import settledJson from "../data/fi/settled.json"
 import {
 	allSentences,
+	claimComplaints,
 	claimProblems,
 	claimsOf,
 	generatedExercises,
@@ -11,21 +12,29 @@ import {
 	type Attestation,
 	type Claim,
 	type Settled,
+	type Source,
 } from "../scripts/deck/checks"
 import { grammarProblems } from "../scripts/deck/grammar"
 import {
 	pendingReviews,
 	REVIEW_PASSES,
+	reviewItems,
+	type ReviewPass,
 	type ReviewRecord,
 } from "../scripts/deck/reviewItems"
 import { TRAPS } from "../scripts/deck/traps"
-import { clipTexts, compileDeck, parseDeckSources } from "$src/deck/compile"
+import {
+	clipTexts,
+	clozeOf,
+	compileDeck,
+	parseDeckSources,
+} from "$src/deck/compile"
 import { openDeck } from "$src/deck/compiled"
 import { CARD_TYPES } from "$src/deck/exercise"
 import { finnishSources } from "$src/deck/finnish"
 
 const attestation: Attestation = attestationJson
-const settled: Settled = settledJson
+const settled = settledJson as Settled
 const review: ReviewRecord = reviewJson
 
 const sources = parseDeckSources(finnishSources)
@@ -74,18 +83,42 @@ describe("the Finnish deck", () => {
 		).toEqual([])
 	})
 
-	it("only settles forms it uses", () => {
-		const used = new Set(claims.map((one) => `${one.lemma} ${one.form}`))
-		expect(
-			settled.forms.filter(({ lemma, form }) => !used.has(`${lemma} ${form}`)),
-		).toEqual([])
-	})
+	const trapClaims = TRAPS.map(({ lemma, form, right }) =>
+		claim({ lemma, form, answer: right }),
+	)
+	it.each(settled.forms)(
+		"overrules on $answer only the sources that object",
+		({ lemma, form, answer, overrules }) => {
+			const objecting = [...claims, ...trapClaims]
+				.filter(
+					(one) =>
+						one.lemma === lemma &&
+						one.form === form &&
+						one.answer.toLowerCase() === answer.toLowerCase(),
+				)
+				.flatMap((one) => claimComplaints(one, attestation, settled))
+				.map(({ source }) => source)
+			expect(new Set(objecting)).toEqual(new Set(overrules))
+		},
+	)
 
-	it("never generates the same card twice", () => {
-		const cards = generated.map(
+	it("never asks the same blank twice on a card", () => {
+		const fixed = sources.notes.flatMap(({ id, sentences }) =>
+			sentences.map((sentence) => ({ noteId: id, ...clozeOf(sentence) })),
+		)
+		const cards = [...fixed, ...generated].map(
 			({ noteId, before, after }) => `${noteId}: ${before}…${after}`,
 		)
-		expect(new Set(cards).size).toBe(cards.length)
+		expect(cards.filter((card, index) => cards.indexOf(card) < index)).toEqual(
+			[],
+		)
+	})
+
+	it("opens no card with its own entry as the example", () => {
+		const repeated = sources.notes.filter(
+			({ fi, sentences }) => clozeOf(sentences[0]).plain === fi,
+		)
+		expect(repeated.map(({ id }) => id)).toEqual([])
 	})
 
 	it("fits every variant in a log entry", () => {
@@ -95,6 +128,33 @@ describe("the Finnish deck", () => {
 	it.each(REVIEW_PASSES)("has passed its %s review", (pass) => {
 		expect(pendingReviews(sources, review, pass).map(({ key }) => key)).toEqual(
 			[],
+		)
+	})
+})
+
+describe("the review record", () => {
+	const approve = (pass: ReviewPass): Record<string, string> =>
+		Object.fromEntries(
+			reviewItems(sources, pass).map(({ key, hash }) => [key, hash]),
+		)
+
+	it("loses the approval of an edited note", () => {
+		const [note, ...others] = sources.notes
+		const edited = {
+			...sources,
+			notes: [{ ...note, fr: `${note.fr} (bis)` }, ...others],
+		}
+		const record = { finnish: {}, french: approve("french") }
+		expect(pendingReviews(sources, record, "french")).toEqual([])
+		expect(
+			pendingReviews(edited, record, "french").map(({ key }) => key),
+		).toEqual([note.id])
+	})
+
+	it("takes no approval from the other pass", () => {
+		const record = { finnish: {}, french: approve("finnish") }
+		expect(pendingReviews(sources, record, "french")).toHaveLength(
+			reviewItems(sources, "french").length,
 		)
 	})
 })
@@ -122,7 +182,7 @@ describe("the checks on forms", () => {
 		tokens: {
 			omenoita: { voikko: ["omena|par pl"], omorfi: ["omena|par pl"] },
 		},
-		spellings: {},
+		spellings: { "omena|par pl": ["omenoita"] },
 		wiktionary: {},
 	}
 	const omenoita = claim({ lemma: "omena", form: "pl par", answer: "omenoita" })
@@ -136,33 +196,64 @@ describe("the checks on forms", () => {
 		).toHaveLength(1)
 	})
 
+	it("refuse an answer nobody has checked for a second spelling", () => {
+		const spellings = { "omena|par pl": [] }
+		expect(
+			claimProblems(omenoita, { ...omena, spellings }, unsettled),
+		).toHaveLength(1)
+		const wiktionary = { "omena|par pl": { omenoita: "agrees" } }
+		expect(
+			claimProblems(omenoita, { ...omena, spellings, wiktionary }, unsettled),
+		).toEqual([])
+	})
+
+	it("refuse an inflected form declared uninflected", () => {
+		const inflected = claim({ lemma: "lihaa", form: "inv", answer: "lihaa" })
+		expect(claimProblems(inflected, attestation, unsettled)).toHaveLength(1)
+	})
+
 	it("refuse a form Wiktionary spells differently, unless it is settled", () => {
-		const wiktionary = { "omena|par pl": ["omenia"] }
+		const wiktionary = { "omena|par pl": { omenoita: "several" } }
 		const disputed = { ...omena, wiktionary }
 		expect(claimProblems(omenoita, disputed, unsettled)).toHaveLength(1)
-		const forms = [
-			{ lemma: "omena", form: "pl par", answer: "omenoita", reason: "test" },
-		]
-		expect(claimProblems(omenoita, disputed, { ...unsettled, forms })).toEqual(
+		const overruling = (source: Source): Settled => ({
+			...unsettled,
+			forms: [
+				{
+					lemma: "omena",
+					form: "pl par",
+					answer: "omenoita",
+					overrules: [source],
+					reason: "test",
+				},
+			],
+		})
+		expect(claimProblems(omenoita, disputed, overruling("wiktionary"))).toEqual(
 			[],
 		)
+		expect(
+			claimProblems(omenoita, disputed, overruling("omorfi")),
+		).toHaveLength(1)
 	})
 })
 
 describe("the checks on sentences", () => {
-	it.each(["Minä on väsynyt.", "En menen kotiin.", "Minulla on kaksi kahvi."])(
-		"refuse %s",
-		(fi) => {
-			expect(grammarProblems({ where: "test", fi }, attestation)).toHaveLength(
-				1,
-			)
-		},
-	)
+	it.each([
+		"Minä on väsynyt.",
+		"En menen kotiin.",
+		"Minulla on kaksi kahvi.",
+		"Meidän koulu on iso.",
+		"Hän ei puhua suomea.",
+	])("refuse %s", (fi) => {
+		expect(grammarProblems({ where: "test", fi }, attestation)).toHaveLength(1)
+	})
 
 	it.each([
 		"Minä olen väsynyt.",
 		"En ole kotona.",
 		"Ei, kiitos.",
+		"Ei koskaan.",
+		"Minun täytyy mennä.",
 		"Kello on kaksi.",
 	])("accept %s", (fi) => {
 		expect(grammarProblems({ where: "test", fi }, attestation)).toEqual([])

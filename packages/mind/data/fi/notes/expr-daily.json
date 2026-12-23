@@ -1,0 +1,1322 @@
+[
+	{
+		"id": "minulla-on-jano",
+		"kind": "expression",
+		"fi": "Minulla on jano.",
+		"fr": "J'ai soif.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nyt minulla on kova {jano}.",
+				"fr": "Maintenant, j'ai très soif.",
+				"lemma": "jano",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Onko {sinulla} jano?",
+				"fr": "As-tu soif ?",
+				"lemma": "sinä",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-kylma",
+		"kind": "expression",
+		"fi": "Minulla on kylmä.",
+		"fr": "J'ai froid.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on vähän {kylmä}.",
+				"fr": "J'ai un peu froid.",
+				"lemma": "kylmä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Täällä {minulla} on kylmä.",
+				"fr": "Ici, j'ai froid.",
+				"lemma": "minä",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-kuuma",
+		"kind": "expression",
+		"fi": "Minulla on kuuma.",
+		"fr": "J'ai chaud.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on todella {kuuma}.",
+				"fr": "J'ai vraiment chaud.",
+				"lemma": "kuuma",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Onko} sinulla kuuma?",
+				"fr": "As-tu chaud ?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-kiire",
+		"kind": "expression",
+		"fi": "Minulla on kiire.",
+		"fr": "Je suis pressé.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on nyt {kiire}.",
+				"fr": "Je suis pressé maintenant.",
+				"lemma": "kiire",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Aamulla {minulla} on aina kiire.",
+				"fr": "Le matin, je suis toujours pressé.",
+				"lemma": "minä",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "olen-vasynyt",
+		"kind": "expression",
+		"fi": "Olen väsynyt.",
+		"fr": "Je suis fatigué.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen tänään {väsynyt}.",
+				"fr": "Je suis fatigué aujourd'hui.",
+				"lemma": "väsynyt",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Oletko} väsynyt matkan jälkeen?",
+				"fr": "Es-tu fatigué après le voyage ?",
+				"lemma": "olla",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "olen-onnellinen",
+		"kind": "expression",
+		"fi": "Olen onnellinen.",
+		"fr": "Je suis heureux.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen nyt todella {onnellinen}.",
+				"fr": "Je suis vraiment heureux maintenant.",
+				"lemma": "onnellinen",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Me {olemme} onnellisia.",
+				"fr": "Nous sommes heureux.",
+				"lemma": "olla",
+				"form": "prs pl1"
+			}
+		]
+	},
+	{
+		"id": "olen-sairas",
+		"kind": "expression",
+		"fi": "Olen sairas.",
+		"fr": "Je suis malade.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on {sairas} lapsi.",
+				"fr": "J'ai un enfant malade.",
+				"lemma": "sairas",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Anna {on} taas sairas.",
+				"fr": "Anna est encore malade.",
+				"lemma": "olla",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-kuumetta",
+		"kind": "expression",
+		"fi": "Minulla on kuumetta.",
+		"fr": "J'ai de la fièvre.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on vähän {kuumetta}.",
+				"fr": "J'ai un peu de fièvre.",
+				"lemma": "kuume",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Minulla} on taas kuumetta.",
+				"fr": "J'ai encore de la fièvre.",
+				"lemma": "minä",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-flunssa",
+		"kind": "expression",
+		"fi": "Minulla on flunssa.",
+		"fr": "J'ai un rhume.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on kova {flunssa}.",
+				"fr": "J'ai un gros rhume.",
+				"lemma": "flunssa",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Onko} sinulla flunssa?",
+				"fr": "As-tu un rhume ?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
+			}
+		]
+	},
+	{
+		"id": "paahani-sattuu",
+		"kind": "expression",
+		"fi": "Päähäni sattuu.",
+		"fr": "J'ai mal à la tête.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {päähäni} sattuu kovasti.",
+				"fr": "J'ai très mal à la tête.",
+				"lemma": "pää",
+				"form": "sg ill poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Nyt päähäni {sattuu} taas.",
+				"fr": "Maintenant, j'ai de nouveau mal à la tête.",
+				"lemma": "sattua",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "vatsaani-sattuu",
+		"kind": "expression",
+		"fi": "Vatsaani sattuu.",
+		"fr": "J'ai mal au ventre.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {vatsaani} sattuu vähän.",
+				"fr": "J'ai un peu mal au ventre.",
+				"lemma": "vatsa",
+				"form": "sg ill poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Vatsaani {sattuu} ruoan jälkeen.",
+				"fr": "J'ai mal au ventre après le repas.",
+				"lemma": "sattua",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "kurkkuni-on-kipea",
+		"kind": "expression",
+		"fi": "Kurkkuni on kipeä.",
+		"fr": "J'ai mal à la gorge.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {kurkkuni} on todella kipeä.",
+				"fr": "J'ai très mal à la gorge.",
+				"lemma": "kurkku",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on {kipeä} kurkku.",
+				"fr": "J'ai mal à la gorge.",
+				"lemma": "kipeä",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "tarvitsen-apua",
+		"kind": "expression",
+		"fi": "Tarvitsen apua.",
+		"fr": "J'ai besoin d'aide.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tarvitsen nyt {apua}.",
+				"fr": "J'ai besoin d'aide maintenant.",
+				"lemma": "apu",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tarvitsetko} apua?",
+				"fr": "As-tu besoin d'aide ?",
+				"lemma": "tarvita",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "voin-hyvin",
+		"kind": "expression",
+		"fi": "Voin hyvin.",
+		"fr": "Je me sens bien.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Voin tänään oikein {hyvin}.",
+				"fr": "Je me sens très bien aujourd'hui.",
+				"lemma": "hyvin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Voitko} nyt hyvin?",
+				"fr": "Est-ce que tu te sens bien maintenant ?",
+				"lemma": "voida",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "voin-huonosti",
+		"kind": "expression",
+		"fi": "Voin huonosti.",
+		"fr": "Je ne me sens pas bien.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Voin tänään {huonosti}.",
+				"fr": "Je ne me sens pas bien aujourd'hui.",
+				"lemma": "huonosti",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Pekka {voi} huonosti.",
+				"fr": "Pekka ne se sent pas bien.",
+				"lemma": "voida",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "miten-voit",
+		"kind": "expression",
+		"fi": "Miten voit?",
+		"fr": "Comment te sens-tu ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Miten {voit} nyt, Liisa?",
+				"fr": "Comment te sens-tu maintenant, Liisa ?",
+				"lemma": "voida",
+				"form": "prs sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "{Miten} sinä voit tänään?",
+				"fr": "Comment te sens-tu aujourd'hui, toi ?",
+				"lemma": "miten",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "mika-hatana",
+		"kind": "expression",
+		"fi": "Mikä hätänä?",
+		"fr": "Qu'est-ce qui ne va pas ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Anna, {mikä} on hätänä?",
+				"fr": "Anna, qu'est-ce qui ne va pas ?",
+				"lemma": "mikä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Mikä nyt on {hätänä}?",
+				"fr": "Qu'est-ce qui ne va pas maintenant ?",
+				"lemma": "hätä",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "minua-vasyttaa",
+		"kind": "expression",
+		"fi": "Minua väsyttää.",
+		"fr": "J'ai sommeil.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Minua} väsyttää kovasti.",
+				"fr": "J'ai très sommeil.",
+				"lemma": "minä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Eilen minua {väsytti}.",
+				"fr": "Hier, j'avais sommeil.",
+				"lemma": "väsyttää",
+				"form": "pst sg3"
+			}
+		]
+	},
+	{
+		"id": "minua-pelottaa",
+		"kind": "expression",
+		"fi": "Minua pelottaa.",
+		"fr": "J'ai peur.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Minua} pelottaa vähän.",
+				"fr": "J'ai un peu peur.",
+				"lemma": "minä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Metsässä minua {pelottaa}.",
+				"fr": "Dans la forêt, j'ai peur.",
+				"lemma": "pelottaa",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-ikava-sinua",
+		"kind": "expression",
+		"fi": "Minulla on ikävä sinua.",
+		"fr": "Tu me manques.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on jo {ikävä} sinua.",
+				"fr": "Tu me manques déjà.",
+				"lemma": "ikävä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on kova ikävä {sinua}.",
+				"fr": "Tu me manques beaucoup.",
+				"lemma": "sinä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mina-rakastan-sinua",
+		"kind": "expression",
+		"fi": "Minä rakastan sinua.",
+		"fr": "Je t'aime.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minä {rakastan} sinua paljon.",
+				"fr": "Je t'aime beaucoup.",
+				"lemma": "rakastaa",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "Minä rakastan vain {sinua}.",
+				"fr": "Je n'aime que toi.",
+				"lemma": "sinä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "pidan-sinusta",
+		"kind": "expression",
+		"fi": "Pidän sinusta.",
+		"fr": "Je t'aime bien.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pidän {sinusta} todella paljon.",
+				"fr": "Je t'aime vraiment bien.",
+				"lemma": "sinä",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Minäkin {pidän} sinusta.",
+				"fr": "Moi aussi, je t'aime bien.",
+				"lemma": "pitää",
+				"form": "prs sg1"
+			}
+		]
+	},
+	{
+		"id": "pidan-musiikista",
+		"kind": "expression",
+		"fi": "Pidän musiikista.",
+		"fr": "J'aime la musique.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pidän suomalaisesta {musiikista}.",
+				"fr": "J'aime la musique finlandaise.",
+				"lemma": "musiikki",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "{Pidätkö} musiikista?",
+				"fr": "Aimes-tu la musique ?",
+				"lemma": "pitää",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "en-pida-siita",
+		"kind": "expression",
+		"fi": "En pidä siitä.",
+		"fr": "Je n'aime pas ça.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En {pidä} siitä yhtään.",
+				"fr": "Je n'aime pas ça du tout.",
+				"lemma": "pitää",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "Minä en pidä {siitä}.",
+				"fr": "Moi, je n'aime pas ça.",
+				"lemma": "se",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-tylsaa",
+		"kind": "expression",
+		"fi": "Minulla on tylsää.",
+		"fr": "Je m'ennuie.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on vähän {tylsää}.",
+				"fr": "Je m'ennuie un peu.",
+				"lemma": "tylsä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Kotona {minulla} on tylsää.",
+				"fr": "Je m'ennuie à la maison.",
+				"lemma": "minä",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "se-on-hauskaa",
+		"kind": "expression",
+		"fi": "Se on hauskaa.",
+		"fr": "C'est amusant.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tanssiminen on todella {hauskaa}.",
+				"fr": "Danser est vraiment amusant.",
+				"lemma": "hauska",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Se} oli hyvin hauskaa.",
+				"fr": "C'était très amusant.",
+				"lemma": "se",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "se-on-kiinnostavaa",
+		"kind": "expression",
+		"fi": "Se on kiinnostavaa.",
+		"fr": "C'est intéressant.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "On {kiinnostavaa} oppia suomea.",
+				"fr": "C'est intéressant d'apprendre le finnois.",
+				"lemma": "kiinnostava",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Onko} se kiinnostavaa?",
+				"fr": "Est-ce intéressant ?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
+			}
+		]
+	},
+	{
+		"id": "heraan-aikaisin",
+		"kind": "expression",
+		"fi": "Herään aikaisin.",
+		"fr": "Je me réveille tôt.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Herään aina {aikaisin}.",
+				"fr": "Je me réveille toujours tôt.",
+				"lemma": "aikaisin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Heräätkö} aikaisin?",
+				"fr": "Tu te réveilles tôt ?",
+				"lemma": "herätä",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "menen-nukkumaan",
+		"kind": "expression",
+		"fi": "Menen nukkumaan.",
+		"fr": "Je vais me coucher.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menen nyt {nukkumaan}.",
+				"fr": "Je vais me coucher maintenant.",
+				"lemma": "nukkua",
+				"form": "ma ill"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapset {menevät} nukkumaan.",
+				"fr": "Les enfants vont se coucher.",
+				"lemma": "mennä",
+				"form": "prs pl3"
+			}
+		]
+	},
+	{
+		"id": "kayn-suihkussa",
+		"kind": "expression",
+		"fi": "Käyn suihkussa.",
+		"fr": "Je prends une douche.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käyn {suihkussa} joka aamu.",
+				"fr": "Je prends une douche tous les matins.",
+				"lemma": "suihku",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Mikko {käy} suihkussa illalla.",
+				"fr": "Mikko prend une douche le soir.",
+				"lemma": "käydä",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "syon-aamiaista",
+		"kind": "expression",
+		"fi": "Syön aamiaista.",
+		"fr": "Je prends mon petit-déjeuner.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En syö {aamiaista} kotona.",
+				"fr": "Je ne prends pas mon petit-déjeuner à la maison.",
+				"lemma": "aamiainen",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Syömme} aamiaista yhdessä.",
+				"fr": "Nous prenons le petit-déjeuner ensemble.",
+				"lemma": "syödä",
+				"form": "prs pl1"
+			}
+		]
+	},
+	{
+		"id": "menen-toihin",
+		"kind": "expression",
+		"fi": "Menen töihin.",
+		"fr": "Je vais au travail.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menen {töihin} junalla.",
+				"fr": "Je vais au travail en train.",
+				"lemma": "työ",
+				"form": "pl ill"
+			},
+			{
+				"id": "s2",
+				"fi": "Isä {menee} töihin aikaisin.",
+				"fr": "Papa va au travail tôt.",
+				"lemma": "mennä",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "olen-toissa",
+		"kind": "expression",
+		"fi": "Olen töissä.",
+		"fr": "Je suis au travail.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen vielä {töissä}.",
+				"fr": "Je suis encore au travail.",
+				"lemma": "työ",
+				"form": "pl ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Äiti {on} nyt töissä.",
+				"fr": "Maman est au travail maintenant.",
+				"lemma": "olla",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "olen-kotona",
+		"kind": "expression",
+		"fi": "Olen kotona.",
+		"fr": "Je suis à la maison.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen koko päivän {kotona}.",
+				"fr": "Je suis à la maison toute la journée.",
+				"lemma": "kotona",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Oletko} illalla kotona?",
+				"fr": "Es-tu à la maison ce soir ?",
+				"lemma": "olla",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "menen-saunaan",
+		"kind": "expression",
+		"fi": "Menen saunaan.",
+		"fr": "Je vais au sauna.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menen illalla {saunaan}.",
+				"fr": "Je vais au sauna le soir.",
+				"lemma": "sauna",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "Lauantaina {menemme} saunaan.",
+				"fr": "Samedi, nous allons au sauna.",
+				"lemma": "mennä",
+				"form": "prs pl1"
+			}
+		]
+	},
+	{
+		"id": "laitan-ruokaa",
+		"kind": "expression",
+		"fi": "Laitan ruokaa.",
+		"fr": "Je fais à manger.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Laitan illalla {ruokaa}.",
+				"fr": "Je fais à manger le soir.",
+				"lemma": "ruoka",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Laitatko} usein ruokaa?",
+				"fr": "Tu fais souvent à manger ?",
+				"lemma": "laittaa",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "tiskaan-astiat",
+		"kind": "expression",
+		"fi": "Tiskaan astiat.",
+		"fr": "Je fais la vaisselle.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tiskaan kaikki {astiat}.",
+				"fr": "Je lave toute la vaisselle.",
+				"lemma": "astia",
+				"form": "pl nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Pekka {tiskaa} astiat tänään.",
+				"fr": "Pekka fait la vaisselle aujourd'hui.",
+				"lemma": "tiskata",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "pesen-pyykkia",
+		"kind": "expression",
+		"fi": "Pesen pyykkiä.",
+		"fr": "Je fais la lessive.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En pese tänään {pyykkiä}.",
+				"fr": "Je ne fais pas la lessive aujourd'hui.",
+				"lemma": "pyykki",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Äiti {pesee} pyykkiä illalla.",
+				"fr": "Maman fait la lessive le soir.",
+				"lemma": "pestä",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "kayn-kaupassa",
+		"kind": "expression",
+		"fi": "Käyn kaupassa.",
+		"fr": "Je fais les courses.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käyn {kaupassa} koulun jälkeen.",
+				"fr": "Je fais les courses après l'école.",
+				"lemma": "kauppa",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Käymme} kaupassa lauantaina.",
+				"fr": "Nous faisons les courses samedi.",
+				"lemma": "käydä",
+				"form": "prs pl1"
+			}
+		]
+	},
+	{
+		"id": "katson-televisiota",
+		"kind": "expression",
+		"fi": "Katson televisiota.",
+		"fr": "Je regarde la télévision.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Katson illalla {televisiota}.",
+				"fr": "Je regarde la télévision le soir.",
+				"lemma": "televisio",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Katsotko} paljon televisiota?",
+				"fr": "Tu regardes beaucoup la télévision ?",
+				"lemma": "katsoa",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "kuuntelen-musiikkia",
+		"kind": "expression",
+		"fi": "Kuuntelen musiikkia.",
+		"fr": "J'écoute de la musique.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kuuntelen {musiikkia} junassa.",
+				"fr": "J'écoute de la musique dans le train.",
+				"lemma": "musiikki",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Anna {kuuntelee} usein musiikkia.",
+				"fr": "Anna écoute souvent de la musique.",
+				"lemma": "kuunnella",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "luen-kirjaa",
+		"kind": "expression",
+		"fi": "Luen kirjaa.",
+		"fr": "Je lis un livre.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Luen suomalaista {kirjaa}.",
+				"fr": "Je lis un livre finlandais.",
+				"lemma": "kirja",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Mikko {lukee} kirjaa sängyssä.",
+				"fr": "Mikko lit un livre au lit.",
+				"lemma": "lukea",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "kayn-kuntosalilla",
+		"kind": "expression",
+		"fi": "Käyn kuntosalilla.",
+		"fr": "Je vais à la salle de sport.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käyn {kuntosalilla} kaksi kertaa viikossa.",
+				"fr": "Je vais à la salle de sport deux fois par semaine.",
+				"lemma": "kuntosali",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "{Käytkö} usein kuntosalilla?",
+				"fr": "Tu vas souvent à la salle de sport ?",
+				"lemma": "käydä",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "lahden-kavelylle",
+		"kind": "expression",
+		"fi": "Lähden kävelylle.",
+		"fr": "Je pars me promener.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lähden nyt {kävelylle}.",
+				"fr": "Je pars me promener maintenant.",
+				"lemma": "kävely",
+				"form": "sg all"
+			},
+			{
+				"id": "s2",
+				"fi": "{Lähdemme} kävelylle puistoon.",
+				"fr": "Nous partons nous promener au parc.",
+				"lemma": "lähteä",
+				"form": "prs pl1"
+			}
+		]
+	},
+	{
+		"id": "teen-laksyja",
+		"kind": "expression",
+		"fi": "Teen läksyjä.",
+		"fr": "Je fais mes devoirs.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Teen} juuri nyt läksyjä.",
+				"fr": "Je suis en train de faire mes devoirs.",
+				"lemma": "tehdä",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "Poika {tekee} nyt läksyjä.",
+				"fr": "Le garçon fait ses devoirs maintenant.",
+				"lemma": "tehdä",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "pelaan-jalkapalloa",
+		"kind": "expression",
+		"fi": "Pelaan jalkapalloa.",
+		"fr": "Je joue au football.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pelaan {jalkapalloa} puistossa.",
+				"fr": "Je joue au football au parc.",
+				"lemma": "jalkapallo",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Pelaatko} usein jalkapalloa?",
+				"fr": "Tu joues souvent au football ?",
+				"lemma": "pelata",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "soitan-kitaraa",
+		"kind": "expression",
+		"fi": "Soitan kitaraa.",
+		"fr": "Je joue de la guitare.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Soitan {kitaraa} joka päivä.",
+				"fr": "Je joue de la guitare tous les jours.",
+				"lemma": "kitara",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Pekka {soittaa} kitaraa hyvin.",
+				"fr": "Pekka joue bien de la guitare.",
+				"lemma": "soittaa",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "olen-valmis",
+		"kind": "expression",
+		"fi": "Olen valmis.",
+		"fr": "Je suis prêt.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nyt {olen} valmis.",
+				"fr": "Maintenant, je suis prêt.",
+				"lemma": "olla",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "{Oletko} sinä jo valmis?",
+				"fr": "Toi, tu es déjà prêt ?",
+				"lemma": "olla",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "mita-teet-tanaan",
+		"kind": "expression",
+		"fi": "Mitä teet tänään?",
+		"fr": "Que fais-tu aujourd'hui ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä {teet} tänään illalla?",
+				"fr": "Que fais-tu ce soir ?",
+				"lemma": "tehdä",
+				"form": "prs sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mitä} sinä teet tänään?",
+				"fr": "Que fais-tu aujourd'hui, toi ?",
+				"lemma": "mikä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "lahdetko-mukaan",
+		"kind": "expression",
+		"fi": "Lähdetkö mukaan?",
+		"fr": "Tu viens avec nous ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lähdetkö} mukaan kauppaan?",
+				"fr": "Tu viens avec nous au magasin ?",
+				"lemma": "lähteä",
+				"form": "prs sg2 ko"
+			},
+			{
+				"id": "s2",
+				"fi": "Lähdemme nyt, tuletko {mukaan}?",
+				"fr": "On part maintenant, tu te joins à nous ?",
+				"lemma": "mukaan",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "haluatko-kahvia",
+		"kind": "expression",
+		"fi": "Haluatko kahvia?",
+		"fr": "Veux-tu du café ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Haluatko vähän {kahvia}?",
+				"fr": "Veux-tu un peu de café ?",
+				"lemma": "kahvi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Haluatko} kahvia vai teetä?",
+				"fr": "Veux-tu du café ou du thé ?",
+				"lemma": "haluta",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "mennaanko-syomaan",
+		"kind": "expression",
+		"fi": "Mennäänkö syömään?",
+		"fr": "On va manger ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Mennäänkö} yhdessä syömään?",
+				"fr": "On va manger ensemble ?",
+				"lemma": "mennä",
+				"form": "prs pass ko"
+			},
+			{
+				"id": "s2",
+				"fi": "Mennäänkö jo {syömään}?",
+				"fr": "On va déjà manger ?",
+				"lemma": "syödä",
+				"form": "ma ill"
+			}
+		]
+	},
+	{
+		"id": "mennaanko-kahville",
+		"kind": "expression",
+		"fi": "Mennäänkö kahville?",
+		"fr": "On va prendre un café ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mennäänkö {kahville} töiden jälkeen?",
+				"fr": "On va prendre un café après le travail ?",
+				"lemma": "kahvi",
+				"form": "sg all"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mennäänkö} huomenna kahville?",
+				"fr": "On va prendre un café demain ?",
+				"lemma": "mennä",
+				"form": "prs pass ko"
+			}
+		]
+	},
+	{
+		"id": "oletko-vapaa-lauantaina",
+		"kind": "expression",
+		"fi": "Oletko vapaa lauantaina?",
+		"fr": "Es-tu libre samedi ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Oletko} vapaa ensi lauantaina?",
+				"fr": "Es-tu libre samedi prochain ?",
+				"lemma": "olla",
+				"form": "prs sg2 ko"
+			},
+			{
+				"id": "s2",
+				"fi": "Oletko vapaa {lauantaina} illalla?",
+				"fr": "Es-tu libre samedi soir ?",
+				"lemma": "lauantai",
+				"form": "sg ess"
+			}
+		]
+	},
+	{
+		"id": "sopiiko-sinulle",
+		"kind": "expression",
+		"fi": "Sopiiko sinulle?",
+		"fr": "Ça te convient ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Sopiiko} sinulle huomenna?",
+				"fr": "Ça te convient, demain ?",
+				"lemma": "sopia",
+				"form": "prs sg3 ko"
+			},
+			{
+				"id": "s2",
+				"fi": "Sopiiko tämä aika {sinulle}?",
+				"fr": "Cet horaire te convient ?",
+				"lemma": "sinä",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "soitan-sinulle-huomenna",
+		"kind": "expression",
+		"fi": "Soitan sinulle huomenna.",
+		"fr": "Je t'appelle demain.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Soitan sinulle {huomenna} aamulla.",
+				"fr": "Je t'appelle demain matin.",
+				"lemma": "huomenna",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Soitan} sinulle taas huomenna.",
+				"fr": "Je t'appelle à nouveau demain.",
+				"lemma": "soittaa",
+				"form": "prs sg1"
+			}
+		]
+	},
+	{
+		"id": "laheta-minulle-viesti",
+		"kind": "expression",
+		"fi": "Lähetä minulle viesti!",
+		"fr": "Envoie-moi un message !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lähetä} minulle viesti illalla!",
+				"fr": "Envoie-moi un message ce soir !",
+				"lemma": "lähettää",
+				"form": "imp sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "Lähetä {minulle} viesti huomenna!",
+				"fr": "Envoie-moi un message demain !",
+				"lemma": "minä",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "en-voi-tulla",
+		"kind": "expression",
+		"fi": "En voi tulla.",
+		"fr": "Je ne peux pas venir.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En voi {tulla} ensi viikolla.",
+				"fr": "Je ne peux pas venir la semaine prochaine.",
+				"lemma": "tulla",
+				"form": "inf"
+			},
+			{
+				"id": "s2",
+				"fi": "En {voi} tulla juhliin.",
+				"fr": "Je ne peux pas venir à la fête.",
+				"lemma": "voida",
+				"form": "neg"
+			}
+		]
+	},
+	{
+		"id": "tulen-mielellani",
+		"kind": "expression",
+		"fi": "Tulen mielelläni.",
+		"fr": "Je viens avec plaisir.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tulen mielelläni {huomenna}.",
+				"fr": "Je viens demain avec plaisir.",
+				"lemma": "huomenna",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tulen} mielelläni teille.",
+				"fr": "Je viens chez vous avec plaisir.",
+				"lemma": "tulla",
+				"form": "prs sg1"
+			}
+		]
+	},
+	{
+		"id": "minulla-ei-ole-aikaa",
+		"kind": "expression",
+		"fi": "Minulla ei ole aikaa.",
+		"fr": "Je n'ai pas le temps.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla ei ole nyt {aikaa}.",
+				"fr": "Je n'ai pas le temps maintenant.",
+				"lemma": "aika",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Aamulla minulla ei {ole} aikaa.",
+				"fr": "Le matin, je n'ai pas le temps.",
+				"lemma": "olla",
+				"form": "neg"
+			}
+		]
+	}
+]

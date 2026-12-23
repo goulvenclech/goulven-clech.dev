@@ -24,18 +24,31 @@ export function grammarProblems(
 				!person ||
 				!next.forms.some(isFinite) ||
 				next.forms.some((form) => form.split(" ").includes(person))
+			// `Ei koskaan.` needs no verb; a verb that is there must be negated.
+			const isElliptical =
+				text === "ei" && !rest.some(({ forms }) => forms.some(isVerbal))
 			const isNegated =
 				!NEGATIONS.test(text) ||
+				isElliptical ||
 				rest.some(({ forms }) => forms.some(isNegative))
 			const isCounted =
 				!NUMERALS.has(text) ||
 				words[index - 1]?.text === "kello" ||
 				!next.forms.some(isNominal) ||
 				next.forms.includes("par sg")
+			// `Meidän keittiö` is spoken Finnish: the thing owned takes an ending.
+			const ending = POSSESSORS[text]
+			const isOwned =
+				!ending ||
+				next.forms.some(isVerbal) ||
+				rest.some(({ forms }) =>
+					forms.some((form) => form.split(" ").includes(ending)),
+				)
 			return [
 				...(agrees ? [] : [problem(`breaks the person of ${text}`)]),
 				...(isNegated ? [] : [problem(`has no negated verb after ${text}`)]),
 				...(isCounted ? [] : [problem(`needs a partitive after ${text}`)]),
+				...(isOwned ? [] : [problem(`lacks the ending of ${text}`)]),
 			]
 		})
 	})
@@ -48,6 +61,15 @@ const SUBJECTS: Record<string, string> = {
 	me: "pl1",
 	te: "pl2",
 	he: "pl3",
+}
+
+const POSSESSORS: Record<string, string> = {
+	minun: "poss1sg",
+	sinun: "poss2sg",
+	hänen: "poss3",
+	meidän: "poss1pl",
+	teidän: "poss2pl",
+	heidän: "poss3",
 }
 
 const NEGATIONS = /^(?:en|et|ei|emme|ette|eivät|älä|älkää)(?:kö)?$/
@@ -81,6 +103,7 @@ function formsOf(spellings: string[], { tokens }: Attestation): string[] {
 // Marks inside a form are in alphabetical order.
 const isFinite = (form: string): boolean =>
 	/\b(?:pass|(?:sg|pl)[123])\b/.test(form)
+const isVerbal = (form: string): boolean => isFinite(form) || form === "inf"
 const isNominal = (form: string): boolean =>
 	/\b(?:nom|gen|par|acc|ess|tra|ine|ela|ill|ade|abl|all)\b/.test(form) &&
 	!/\b(?:ma|e|nut|va)\b/.test(form)

@@ -7,7 +7,13 @@ const noteFiles = import.meta.glob<unknown[]>("../../data/fi/notes/*.json", {
 	import: "default",
 })
 
-/** The Finnish deck files, unchecked: `compileDeck("fi", …)` validates them. */
+/**
+ * The Finnish deck files, unchecked: `compileDeck("fi", …)` validates them.
+ *
+ * Words were picked by hand, then compared with the frequency list of Yle news
+ * by Daniel Radice, CC BY 4.0:
+ * https://github.com/danradice/yle-uutiset-taajuussanakirja
+ */
 export const finnishSources: unknown = {
 	notes: Object.values(noteFiles).flat(),
 	order,

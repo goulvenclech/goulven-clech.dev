@@ -79,6 +79,15 @@ export function readVoikko(token: string, analysis: VoikkoAnalysis): string[] {
 		analysis.COMPARISON ?? ""
 	]
 	const nominal = reading(lemma, number, nominalCase, comparison, ...endings)
+	// `siskoni` is also "of my sister" and "my sisters", for every noun; Voikko
+	// only names the first.
+	if (possessive && number === "sg" && nominalCase === "nom") {
+		return [
+			nominal,
+			reading(lemma, "sg", "gen", comparison, ...endings),
+			reading(lemma, "pl", "nom", comparison, ...endings),
+		]
+	}
 	const participle = VOIKKO_PARTICIPLES[analysis.PARTICIPLE ?? ""]
 	const verb = /\((.+?)\)/.exec(analysis.WORDBASES ?? "")?.[1]
 	if (!participle || !verb) return [nominal]
@@ -125,11 +134,17 @@ function readVoikkoVerb(
 		person === "4" ? "pass" : undefined,
 		...endings,
 	)
+	// `avaa` is also what one says to open a door, always: Voikko forgets it
+	// when the word doubles as a third person.
+	const ordered =
+		mood === "indicative" && person !== "4"
+			? [reading(lemma, "imp", "sg2", ...endings)]
+			: []
 	switch (analysis.NEGATIVE) {
 		case "true":
-			return [negated]
+			return [negated, ...ordered]
 		case "both":
-			return [finite, negated]
+			return [finite, negated, ...ordered]
 		default:
 			return [finite]
 	}
@@ -143,8 +158,9 @@ const OMORFI_MOODS: Record<string, string> = {
 }
 
 /**
- * `null` for a reading that proves nothing: a colloquial or archaic form, or
- * a guessed compound (`saisinko` as `sai` + `sinko`).
+ * `null` for a reading that proves nothing: a colloquial or archaic form, a
+ * guessed compound (`saisinko` as `sai` + `sinko`), or a derived word filed
+ * under the one it comes from (`juustosta` as a small `juusto`).
  */
 export function readOmorfi(analysis: string): string | null {
 	const tags = new Map<string, string[]>()
@@ -158,9 +174,10 @@ export function readOmorfi(analysis: string): string | null {
 	const blacklisted =
 		tags.has("BLACKLIST") && tag("BLACKLIST") !== "TOOSHORTFORCOMPOUND"
 	const lemma = tag("WORD_ID")
-	if (!lemma || guessed || blacklisted || tags.has("STYLE")) return null
+	if (!lemma || guessed || blacklisted) return null
+	if (tags.has("STYLE") || tags.has("DRV")) return null
 
-	const person = lower("PERS")?.replace(/^(sg|pl)(\d)$/, "$1$2")
+	const person = lower("PERS")
 	const possessive = lower("POSS")?.replace(/^(sg|pl)(\d)$/, "$2$1")
 	const endings = [possessive && `poss${possessive}`, lower("CLIT")]
 	const number = lower("NUM") ?? (person?.startsWith("pl") ? "pl" : "sg")
@@ -181,7 +198,12 @@ export function readOmorfi(analysis: string): string | null {
 	}
 	if (tag("INF") === "A") return reading(lemma, "inf", ...endings)
 	if (tag("INF")) {
-		return reading(lemma, lower("INF"), nominalCase, ...endings)
+		// `kävellen` is the only instructive in use, and Voikko names no case.
+		const marks = [
+			lower("INF"),
+			nominalCase === "ins" ? undefined : nominalCase,
+		]
+		return reading(lemma, ...marks, ...endings)
 	}
 	const tense =
 		OMORFI_MOODS[tag("MOOD") ?? ""] ?? OMORFI_TENSES[tag("TENSE") ?? ""]
@@ -249,6 +271,16 @@ const WIKTIONARY_PERSONS: Record<string, string> = {
 	"third-person": "3",
 }
 
+/** The verb of `en aukea` or `en auennut`, whoever the subject is. */
+function negatedForm(
+	has: (tag: string) => boolean,
+	number: "sg" | "pl" | undefined,
+): string | null {
+	if (!has("indicative") || has("passive")) return null
+	if (has("present")) return "neg"
+	return has("past") && number ? `nut ${number}` : null
+}
+
 /** `null` for the cells of an inflection table that the deck never uses. */
 export function readWiktionary(tags: readonly string[]): string | null {
 	const has = (tag: string): boolean => tags.includes(tag)
@@ -256,17 +288,17 @@ export function readWiktionary(tags: readonly string[]): string | null {
 		names[tags.find((tag) => tag in names) ?? ""]
 	const number = has("singular") ? "sg" : has("plural") ? "pl" : undefined
 	const isSkipped = [
-		"negative",
 		"perfect",
 		"pluperfect",
 		"potential",
 		"possessive",
 		"accusative",
 		"participle",
-		"infinitive",
 		"optative",
 	].some(has)
 	if (isSkipped) return null
+	if (has("infinitive")) return has("infinitive-i") ? "inf" : null
+	if (has("negative")) return negatedForm(has, number)
 
 	const nominalCase = find(WIKTIONARY_CASES)
 	const person = find(WIKTIONARY_PERSONS)

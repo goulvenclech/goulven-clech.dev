@@ -1,0 +1,1542 @@
+[
+	{
+		"id": "ymmarratko-minua",
+		"kind": "expression",
+		"fi": "Ymmärrätkö minua?",
+		"fr": "Est-ce que tu me comprends ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ymmärrätkö {minua}, Anna?",
+				"fr": "Est-ce que tu me comprends, Anna ?",
+				"lemma": "minä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ymmärrätkö} nyt minua?",
+				"fr": "Est-ce que tu me comprends maintenant ?",
+				"lemma": "ymmärtää",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "en-tieda",
+		"kind": "expression",
+		"fi": "En tiedä.",
+		"fr": "Je ne sais pas.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En {tiedä}, missä Anna on.",
+				"fr": "Je ne sais pas où est Anna.",
+				"lemma": "tietää",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "{En} tiedä hänen nimeään.",
+				"fr": "Je ne sais pas son nom.",
+				"lemma": "ei",
+				"form": "sg1"
+			}
+		]
+	},
+	{
+		"id": "en-osaa-sanoa",
+		"kind": "expression",
+		"fi": "En osaa sanoa.",
+		"fr": "Je ne saurais pas dire.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En osaa {sanoa}, miksi.",
+				"fr": "Je ne saurais pas dire pourquoi.",
+				"lemma": "sanoa",
+				"form": "inf"
+			},
+			{
+				"id": "s2",
+				"fi": "En {osaa} sanoa vielä.",
+				"fr": "Je ne saurais pas encore dire.",
+				"lemma": "osata",
+				"form": "neg"
+			}
+		]
+	},
+	{
+		"id": "en-puhu-suomea",
+		"kind": "expression",
+		"fi": "En puhu suomea.",
+		"fr": "Je ne parle pas finnois.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En puhu {suomea} hyvin.",
+				"fr": "Je ne parle pas bien finnois.",
+				"lemma": "suomi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "En {puhu} suomea töissä.",
+				"fr": "Je ne parle pas finnois au travail.",
+				"lemma": "puhua",
+				"form": "neg"
+			}
+		]
+	},
+	{
+		"id": "puhun-vahan-suomea",
+		"kind": "expression",
+		"fi": "Puhun vähän suomea.",
+		"fr": "Je parle un peu finnois.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Puhun {vähän} suomea ja ranskaa.",
+				"fr": "Je parle un peu finnois et français.",
+				"lemma": "vähän",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Puhun} vähän suomea kotona.",
+				"fr": "Je parle un peu finnois à la maison.",
+				"lemma": "puhua",
+				"form": "prs sg1"
+			}
+		]
+	},
+	{
+		"id": "puhutko-englantia",
+		"kind": "expression",
+		"fi": "Puhutko englantia?",
+		"fr": "Parles-tu anglais ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Puhutko {englantia} töissä?",
+				"fr": "Parles-tu anglais au travail ?",
+				"lemma": "englanti",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Puhutko} englantia kotona?",
+				"fr": "Parles-tu anglais à la maison ?",
+				"lemma": "puhua",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "puhutteko-ranskaa",
+		"kind": "expression",
+		"fi": "Puhutteko ranskaa?",
+		"fr": "Parlez-vous français ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Puhutteko {ranskaa} täällä?",
+				"fr": "Parlez-vous français ici ?",
+				"lemma": "ranska",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Puhutteko} ranskaa kotona?",
+				"fr": "Parlez-vous français à la maison ?",
+				"lemma": "puhua",
+				"form": "prs pl2 ko"
+			}
+		]
+	},
+	{
+		"id": "voitko-toistaa",
+		"kind": "expression",
+		"fi": "Voitko toistaa?",
+		"fr": "Peux-tu répéter ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Voitko {toistaa} sen sanan?",
+				"fr": "Peux-tu répéter ce mot ?",
+				"lemma": "toistaa",
+				"form": "inf"
+			},
+			{
+				"id": "s2",
+				"fi": "{Voitko} toistaa vielä kerran?",
+				"fr": "Peux-tu répéter encore une fois ?",
+				"lemma": "voida",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "puhu-hitaammin",
+		"kind": "expression",
+		"fi": "Puhu hitaammin!",
+		"fr": "Parle plus lentement !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Puhu {hitaammin}, kiitos!",
+				"fr": "Parle plus lentement, s'il te plaît !",
+				"lemma": "hitaasti",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Puhu} vähän hitaammin!",
+				"fr": "Parle un peu plus lentement !",
+				"lemma": "puhua",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "mita-tama-tarkoittaa",
+		"kind": "expression",
+		"fi": "Mitä tämä tarkoittaa?",
+		"fr": "Qu'est-ce que ça veut dire ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä tämä sana {tarkoittaa}?",
+				"fr": "Que veut dire ce mot ?",
+				"lemma": "tarkoittaa",
+				"form": "prs sg3"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mitä} tämä lause tarkoittaa?",
+				"fr": "Que veut dire cette phrase ?",
+				"lemma": "mikä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mika-tama-on",
+		"kind": "expression",
+		"fi": "Mikä tämä on?",
+		"fr": "Qu'est-ce que c'est ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mikä {tämä} ruoka on?",
+				"fr": "Qu'est-ce que c'est que ce plat ?",
+				"lemma": "tämä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mikä} tämä iso talo on?",
+				"fr": "Qu'est-ce que c'est que cette grande maison ?",
+				"lemma": "mikä",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "mita-se-on-suomeksi",
+		"kind": "expression",
+		"fi": "Mitä se on suomeksi?",
+		"fr": "Comment dit-on ça en finnois ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä tämä sana on {suomeksi}?",
+				"fr": "Comment dit-on ce mot en finnois ?",
+				"lemma": "suomi",
+				"form": "sg tra"
+			},
+			{
+				"id": "s2",
+				"fi": "Mitä tämä ruoka {on} suomeksi?",
+				"fr": "Comment s'appelle ce plat en finnois ?",
+				"lemma": "olla",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "miten-tama-lausutaan",
+		"kind": "expression",
+		"fi": "Miten tämä lausutaan?",
+		"fr": "Comment est-ce que ça se prononce ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Miten tämä sana {lausutaan}?",
+				"fr": "Comment est-ce que ce mot se prononce ?",
+				"lemma": "lausua",
+				"form": "prs pass"
+			},
+			{
+				"id": "s2",
+				"fi": "{Miten} tämä nimi lausutaan?",
+				"fr": "Comment est-ce que ce nom se prononce ?",
+				"lemma": "miten",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "miten-tama-kirjoitetaan",
+		"kind": "expression",
+		"fi": "Miten tämä kirjoitetaan?",
+		"fr": "Comment est-ce que ça s'écrit ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Miten sinun nimesi {kirjoitetaan}?",
+				"fr": "Comment est-ce que ton nom s'écrit ?",
+				"lemma": "kirjoittaa",
+				"form": "prs pass"
+			},
+			{
+				"id": "s2",
+				"fi": "{Miten} tämä nimi kirjoitetaan?",
+				"fr": "Comment s'écrit ce nom ?",
+				"lemma": "miten",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "voitko-kirjoittaa-sen",
+		"kind": "expression",
+		"fi": "Voitko kirjoittaa sen?",
+		"fr": "Peux-tu l'écrire ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Voitko {kirjoittaa} sen tähän?",
+				"fr": "Peux-tu l'écrire ici ?",
+				"lemma": "kirjoittaa",
+				"form": "inf"
+			},
+			{
+				"id": "s2",
+				"fi": "{Voitko} kirjoittaa sen paperille?",
+				"fr": "Peux-tu l'écrire sur un papier ?",
+				"lemma": "voida",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "voitko-auttaa-minua",
+		"kind": "expression",
+		"fi": "Voitko auttaa minua?",
+		"fr": "Peux-tu m'aider ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Voitko auttaa {minua} vähän?",
+				"fr": "Peux-tu m'aider un peu ?",
+				"lemma": "minä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Voitko {auttaa} minua huomenna?",
+				"fr": "Peux-tu m'aider demain ?",
+				"lemma": "auttaa",
+				"form": "inf"
+			}
+		]
+	},
+	{
+		"id": "voinko-auttaa",
+		"kind": "expression",
+		"fi": "Voinko auttaa?",
+		"fr": "Je peux aider ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Voinko} auttaa sinua?",
+				"fr": "Est-ce que je peux t'aider ?",
+				"lemma": "voida",
+				"form": "prs sg1 ko"
+			},
+			{
+				"id": "s2",
+				"fi": "Voinko {auttaa} keittiössä?",
+				"fr": "Je peux aider à la cuisine ?",
+				"lemma": "auttaa",
+				"form": "inf"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-kysymys",
+		"kind": "expression",
+		"fi": "Minulla on kysymys.",
+		"fr": "J'ai une question.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Minulla} on yksi kysymys.",
+				"fr": "J'ai une question.",
+				"lemma": "minä",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla on pieni {kysymys}.",
+				"fr": "J'ai une petite question.",
+				"lemma": "kysymys",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "en-muista",
+		"kind": "expression",
+		"fi": "En muista.",
+		"fr": "Je ne me souviens pas.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En {muista} hänen nimeään.",
+				"fr": "Je ne me souviens pas de son nom.",
+				"lemma": "muistaa",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "{En} muista sitä päivää.",
+				"fr": "Je ne me souviens pas de ce jour.",
+				"lemma": "ei",
+				"form": "sg1"
+			}
+		]
+	},
+	{
+		"id": "en-ole-varma",
+		"kind": "expression",
+		"fi": "En ole varma.",
+		"fr": "Je ne suis pas sûr.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En ole {varma} siitä.",
+				"fr": "Je ne suis pas sûr de ça.",
+				"lemma": "varma",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En {ole} ihan varma.",
+				"fr": "Je ne suis pas tout à fait sûr.",
+				"lemma": "olla",
+				"form": "neg"
+			}
+		]
+	},
+	{
+		"id": "olet-oikeassa",
+		"kind": "expression",
+		"fi": "Olet oikeassa.",
+		"fr": "Tu as raison.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olet {oikeassa}, Mikko.",
+				"fr": "Tu as raison, Mikko.",
+				"lemma": "oikea",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Olet} aivan oikeassa.",
+				"fr": "Tu as tout à fait raison.",
+				"lemma": "olla",
+				"form": "prs sg2"
+			}
+		]
+	},
+	{
+		"id": "olet-vaarassa",
+		"kind": "expression",
+		"fi": "Olet väärässä.",
+		"fr": "Tu as tort.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nyt olet {väärässä}.",
+				"fr": "Là, tu as tort.",
+				"lemma": "väärä",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Olet} ihan väärässä, Pekka.",
+				"fr": "Tu as complètement tort, Pekka.",
+				"lemma": "olla",
+				"form": "prs sg2"
+			}
+		]
+	},
+	{
+		"id": "olen-samaa-mielta",
+		"kind": "expression",
+		"fi": "Olen samaa mieltä.",
+		"fr": "Je suis d'accord.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen samaa {mieltä} kuin Anna.",
+				"fr": "Je suis d'accord avec Anna.",
+				"lemma": "mieli",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Olen} täysin samaa mieltä.",
+				"fr": "Je suis tout à fait d'accord.",
+				"lemma": "olla",
+				"form": "prs sg1"
+			}
+		]
+	},
+	{
+		"id": "olen-eri-mielta",
+		"kind": "expression",
+		"fi": "Olen eri mieltä.",
+		"fr": "Je ne suis pas d'accord.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {eri} mieltä kuin Pekka.",
+				"fr": "Je ne suis pas d'accord avec Pekka.",
+				"lemma": "eri",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Olen vähän eri {mieltä}.",
+				"fr": "Je ne suis pas tout à fait d'accord.",
+				"lemma": "mieli",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "totta-kai",
+		"kind": "expression",
+		"fi": "Totta kai!",
+		"fr": "Bien sûr !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Totta} kai voit tulla!",
+				"fr": "Bien sûr que tu peux venir !",
+				"lemma": "tosi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Totta {kai} minä autan!",
+				"fr": "Bien sûr que je vais aider !",
+				"lemma": "kai",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ei-tietenkaan",
+		"kind": "expression",
+		"fi": "Ei tietenkään!",
+		"fr": "Bien sûr que non !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ei {tietenkään} tänään!",
+				"fr": "Bien sûr que non, pas aujourd'hui !",
+				"lemma": "tietenkään",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ei} tietenkään haittaa!",
+				"fr": "Bien sûr que non, ça ne dérange pas !",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "se-on-totta",
+		"kind": "expression",
+		"fi": "Se on totta.",
+		"fr": "C'est vrai.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Se on {totta}, Liisa.",
+				"fr": "C'est vrai, Liisa.",
+				"lemma": "tosi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Se tarina {on} totta.",
+				"fr": "Cette histoire est vraie.",
+				"lemma": "olla",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "se-ei-ole-totta",
+		"kind": "expression",
+		"fi": "Se ei ole totta.",
+		"fr": "Ce n'est pas vrai.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Se ei {ole} enää totta.",
+				"fr": "Ce n'est plus vrai.",
+				"lemma": "olla",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "Se juttu {ei} ole totta.",
+				"fr": "Cette histoire n'est pas vraie.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "kaikki-hyvin",
+		"kind": "expression",
+		"fi": "Kaikki hyvin.",
+		"fr": "Tout va bien.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Onko {kaikki} hyvin?",
+				"fr": "Est-ce que tout va bien ?",
+				"lemma": "kaikki",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kotona kaikki {hyvin}.",
+				"fr": "À la maison, tout va bien.",
+				"lemma": "hyvin",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "selva-juttu",
+		"kind": "expression",
+		"fi": "Selvä juttu!",
+		"fr": "Entendu !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Selvä} juttu, nähdään huomenna!",
+				"fr": "Entendu, on se voit demain !",
+				"lemma": "selvä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Selvä {juttu}, minä tulen!",
+				"fr": "Entendu, je viens !",
+				"lemma": "juttu",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "ei-ongelmaa",
+		"kind": "expression",
+		"fi": "Ei ongelmaa.",
+		"fr": "Pas de problème.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ei {ongelmaa}, minä autan.",
+				"fr": "Pas de problème, je vais aider.",
+				"lemma": "ongelma",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ei} ole mitään ongelmaa.",
+				"fr": "Il n'y a aucun problème.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "minusta-se-on-hyva",
+		"kind": "expression",
+		"fi": "Minusta se on hyvä.",
+		"fr": "Je trouve ça bien.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Minusta} se elokuva on hyvä.",
+				"fr": "Je trouve ce film bien.",
+				"lemma": "minä",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Minusta se on {hyvä} idea.",
+				"fr": "Je trouve que c'est une bonne idée.",
+				"lemma": "hyvä",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "luulen-niin",
+		"kind": "expression",
+		"fi": "Luulen niin.",
+		"fr": "Je crois que oui.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Luulen} niin, mutta kysy Annalta.",
+				"fr": "Je crois que oui, mais demande à Anna.",
+				"lemma": "luulla",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "Kyllä, luulen {niin}.",
+				"fr": "Oui, je crois que oui.",
+				"lemma": "niin",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "en-usko",
+		"kind": "expression",
+		"fi": "En usko.",
+		"fr": "Je ne crois pas.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En {usko} sitä juttua.",
+				"fr": "Je ne crois pas à cette histoire.",
+				"lemma": "uskoa",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "{En} usko, että hän tulee.",
+				"fr": "Je ne crois pas qu'il vienne.",
+				"lemma": "ei",
+				"form": "sg1"
+			}
+		]
+	},
+	{
+		"id": "toivon-niin",
+		"kind": "expression",
+		"fi": "Toivon niin.",
+		"fr": "Je l'espère.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Toivon} todella niin.",
+				"fr": "Je l'espère vraiment.",
+				"lemma": "toivoa",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "Minäkin toivon {niin}.",
+				"fr": "Moi aussi, je l'espère.",
+				"lemma": "niin",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "mita-tapahtui",
+		"kind": "expression",
+		"fi": "Mitä tapahtui?",
+		"fr": "Que s'est-il passé ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä {tapahtui} eilen?",
+				"fr": "Que s'est-il passé hier ?",
+				"lemma": "tapahtua",
+				"form": "pst sg3"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mitä} sinulle tapahtui?",
+				"fr": "Que t'est-il arrivé ?",
+				"lemma": "mikä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mita-mielta-olet",
+		"kind": "expression",
+		"fi": "Mitä mieltä olet?",
+		"fr": "Qu'en penses-tu ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä {mieltä} olet tästä?",
+				"fr": "Que penses-tu de ça ?",
+				"lemma": "mieli",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Mitä mieltä {olet} elokuvasta?",
+				"fr": "Que penses-tu du film ?",
+				"lemma": "olla",
+				"form": "prs sg2"
+			}
+		]
+	},
+	{
+		"id": "miksi-ei",
+		"kind": "expression",
+		"fi": "Miksi ei?",
+		"fr": "Pourquoi pas ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Miksi} ei huomenna?",
+				"fr": "Pourquoi pas demain ?",
+				"lemma": "miksi",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "No, miksi {ei}?",
+				"fr": "Eh bien, pourquoi pas ?",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "kuka-tuo-on",
+		"kind": "expression",
+		"fi": "Kuka tuo on?",
+		"fr": "Qui est-ce, là-bas ?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kuka} tuo mies on?",
+				"fr": "Qui est cet homme, là-bas ?",
+				"lemma": "kuka",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kuka {tuo} poika on?",
+				"fr": "Qui est ce garçon, là-bas ?",
+				"lemma": "tuo",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "odota-hetki",
+		"kind": "expression",
+		"fi": "Odota hetki!",
+		"fr": "Attends un instant !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Odota {hetki}, minä tulen!",
+				"fr": "Attends un instant, j'arrive !",
+				"lemma": "hetki",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Odota} vielä hetki!",
+				"fr": "Attends encore un instant !",
+				"lemma": "odottaa",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "katso-tata",
+		"kind": "expression",
+		"fi": "Katso tätä!",
+		"fr": "Regarde ça !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Katso {tätä} kuvaa!",
+				"fr": "Regarde cette photo !",
+				"lemma": "tämä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Katso} tätä, Mikko!",
+				"fr": "Regarde ça, Mikko !",
+				"lemma": "katsoa",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "lopeta-heti",
+		"kind": "expression",
+		"fi": "Lopeta heti!",
+		"fr": "Arrête tout de suite !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Lopeta} se heti!",
+				"fr": "Arrête ça tout de suite !",
+				"lemma": "lopettaa",
+				"form": "imp sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "Lopeta {heti} tuo laulu!",
+				"fr": "Arrête tout de suite cette chanson !",
+				"lemma": "heti",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "varo-autoa",
+		"kind": "expression",
+		"fi": "Varo autoa!",
+		"fr": "Attention à la voiture !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Varo {autoa}, Liisa!",
+				"fr": "Attention à la voiture, Liisa !",
+				"lemma": "auto",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Varo} tuota autoa!",
+				"fr": "Attention à cette voiture, là-bas !",
+				"lemma": "varoa",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "apua",
+		"kind": "expression",
+		"fi": "Apua!",
+		"fr": "Au secours !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Apua}, minun laukkuni!",
+				"fr": "Au secours, mon sac !",
+				"lemma": "apu",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Apua}, talo palaa!",
+				"fr": "Au secours, la maison brûle !",
+				"lemma": "apu",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "tule-tanne",
+		"kind": "expression",
+		"fi": "Tule tänne!",
+		"fr": "Viens ici !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tule {tänne} heti!",
+				"fr": "Viens ici tout de suite !",
+				"lemma": "tänne",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tule} tänne istumaan!",
+				"fr": "Viens t'asseoir ici !",
+				"lemma": "tulla",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "mennaan",
+		"kind": "expression",
+		"fi": "Mennään!",
+		"fr": "On y va !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Mennään} jo!",
+				"fr": "Allons-y maintenant !",
+				"lemma": "mennä",
+				"form": "prs pass"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mennään} yhdessä!",
+				"fr": "Allons-y ensemble !",
+				"lemma": "mennä",
+				"form": "prs pass"
+			}
+		]
+	},
+	{
+		"id": "mennaan-kotiin",
+		"kind": "expression",
+		"fi": "Mennään kotiin!",
+		"fr": "Rentrons à la maison !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mennään {kotiin} nyt!",
+				"fr": "Rentrons à la maison maintenant !",
+				"lemma": "koti",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mennään} jo kotiin!",
+				"fr": "Allez, rentrons à la maison !",
+				"lemma": "mennä",
+				"form": "prs pass"
+			}
+		]
+	},
+	{
+		"id": "aloitetaan",
+		"kind": "expression",
+		"fi": "Aloitetaan!",
+		"fr": "Commençons !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Aloitetaan} kurssi!",
+				"fr": "Commençons le cours !",
+				"lemma": "aloittaa",
+				"form": "prs pass"
+			},
+			{
+				"id": "s2",
+				"fi": "{Aloitetaan} nyt heti!",
+				"fr": "Commençons tout de suite !",
+				"lemma": "aloittaa",
+				"form": "prs pass"
+			}
+		]
+	},
+	{
+		"id": "ole-varovainen",
+		"kind": "expression",
+		"fi": "Ole varovainen!",
+		"fr": "Sois prudent !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ole {varovainen} tiellä!",
+				"fr": "Sois prudent sur la route !",
+				"lemma": "varovainen",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ole} varovainen, Anna!",
+				"fr": "Sois prudente, Anna !",
+				"lemma": "olla",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "ala-huoli",
+		"kind": "expression",
+		"fi": "Älä huoli!",
+		"fr": "Ne t'inquiète pas !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Älä {huoli}, kaikki järjestyy!",
+				"fr": "Ne t'inquiète pas, tout va s'arranger !",
+				"lemma": "huolia",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Älä} huoli, minä autan!",
+				"fr": "Ne t'inquiète pas, je vais aider !",
+				"lemma": "ei",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "ei-hataa",
+		"kind": "expression",
+		"fi": "Ei hätää!",
+		"fr": "Pas de panique !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ei {hätää}, minä odotan.",
+				"fr": "Pas de panique, j'attends.",
+				"lemma": "hätä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ei} mitään hätää!",
+				"fr": "Aucune raison de paniquer !",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "ala-unohda",
+		"kind": "expression",
+		"fi": "Älä unohda!",
+		"fr": "N'oublie pas !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Älä {unohda} avainta!",
+				"fr": "N'oublie pas la clé !",
+				"lemma": "unohtaa",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Älä} unohda passia!",
+				"fr": "N'oublie pas le passeport !",
+				"lemma": "ei",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "ala-koske-siihen",
+		"kind": "expression",
+		"fi": "Älä koske siihen!",
+		"fr": "N'y touche pas !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Älä {koske} siihen koiraan!",
+				"fr": "Ne touche pas à ce chien !",
+				"lemma": "koskea",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "Älä koske {siihen}, Pekka!",
+				"fr": "N'y touche pas, Pekka !",
+				"lemma": "se",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "ole-hiljaa",
+		"kind": "expression",
+		"fi": "Ole hiljaa!",
+		"fr": "Tais-toi !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ole {hiljaa} vähän aikaa!",
+				"fr": "Tais-toi un moment !",
+				"lemma": "hiljaa",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ole} nyt hiljaa!",
+				"fr": "Tais-toi maintenant !",
+				"lemma": "olla",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "anna-se-minulle",
+		"kind": "expression",
+		"fi": "Anna se minulle!",
+		"fr": "Donne-le-moi !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Anna se {minulle} heti!",
+				"fr": "Donne-le-moi tout de suite !",
+				"lemma": "minä",
+				"form": "sg all"
+			},
+			{
+				"id": "s2",
+				"fi": "{Anna} se kirja minulle!",
+				"fr": "Donne-moi ce livre !",
+				"lemma": "antaa",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "se-on-minun",
+		"kind": "expression",
+		"fi": "Se on minun.",
+		"fr": "C'est à moi.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ei, se on {minun}!",
+				"fr": "Non, c'est à moi !",
+				"lemma": "minä",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Se laukku {on} minun.",
+				"fr": "Ce sac est à moi.",
+				"lemma": "olla",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "sulje-ovi",
+		"kind": "expression",
+		"fi": "Sulje ovi!",
+		"fr": "Ferme la porte !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Sulje {ovi}, on kylmä!",
+				"fr": "Ferme la porte, il fait froid !",
+				"lemma": "ovi",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Sulje} se ovi!",
+				"fr": "Ferme cette porte !",
+				"lemma": "sulkea",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "avaa-ikkuna",
+		"kind": "expression",
+		"fi": "Avaa ikkuna!",
+		"fr": "Ouvre la fenêtre !",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Avaa tuo {ikkuna}!",
+				"fr": "Ouvre cette fenêtre !",
+				"lemma": "ikkuna",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Avaa} keittiön ikkuna!",
+				"fr": "Ouvre la fenêtre de la cuisine !",
+				"lemma": "avata",
+				"form": "imp sg2"
+			}
+		]
+	},
+	{
+		"id": "minun-mielestani",
+		"kind": "expression",
+		"fi": "Minun mielestäni.",
+		"fr": "À mon avis.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {mielestäni} se on kallis.",
+				"fr": "À mon avis, c'est cher.",
+				"lemma": "mieli",
+				"form": "sg ela poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Minun} mielestäni Turku on kaunis.",
+				"fr": "À mon avis, Turku est belle.",
+				"lemma": "minä",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "ei-koskaan",
+		"kind": "expression",
+		"fi": "Ei koskaan.",
+		"fr": "Jamais.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En juo {koskaan} kahvia.",
+				"fr": "Je ne bois jamais de café.",
+				"lemma": "koskaan",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän {ei} koskaan myöhästy.",
+				"fr": "Il n'est jamais en retard.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "ei-viela",
+		"kind": "expression",
+		"fi": "Ei vielä.",
+		"fr": "Pas encore.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juna ei tule {vielä}.",
+				"fr": "Le train n'arrive pas encore.",
+				"lemma": "vielä",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Anna {ei} ole vielä kotona.",
+				"fr": "Anna n'est pas encore à la maison.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "ei-enaa",
+		"kind": "expression",
+		"fi": "Ei enää.",
+		"fr": "Plus maintenant. (c'est fini)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En asu {enää} Helsingissä.",
+				"fr": "Je n'habite plus à Helsinki.",
+				"lemma": "enää",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Nyt {ei} enää sada.",
+				"fr": "Maintenant, il ne pleut plus.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "ei-mitaan",
+		"kind": "expression",
+		"fi": "Ei mitään.",
+		"fr": "Rien.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "En kuule {mitään}.",
+				"fr": "Je n'entends rien.",
+				"lemma": "mikään",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Laukussa {ei} ole mitään.",
+				"fr": "Il n'y a rien dans le sac.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "ei-kukaan",
+		"kind": "expression",
+		"fi": "Ei kukaan.",
+		"fr": "Personne.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kukaan} ei ole kotona.",
+				"fr": "Personne n'est à la maison.",
+				"lemma": "kukaan",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Täällä {ei} asu kukaan.",
+				"fr": "Personne n'habite ici.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "ei-missaan",
+		"kind": "expression",
+		"fi": "Ei missään.",
+		"fr": "Nulle part.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Avain ei ole {missään}.",
+				"fr": "La clé n'est nulle part.",
+				"lemma": "missään",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Kissaa {ei} näy missään.",
+				"fr": "On ne voit le chat nulle part.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "yha-enemman",
+		"kind": "expression",
+		"fi": "Yhä enemmän.",
+		"fr": "De plus en plus.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Luen {yhä} enemmän.",
+				"fr": "Je lis de plus en plus.",
+				"lemma": "yhä",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän puhuu suomea yhä {enemmän}.",
+				"fr": "Il parle de plus en plus finnois.",
+				"lemma": "enemmän",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ennen-kaikkea",
+		"kind": "expression",
+		"fi": "Ennen kaikkea.",
+		"fr": "Avant tout.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ennen {kaikkea} tarvitsen unta.",
+				"fr": "Avant tout, j'ai besoin de sommeil.",
+				"lemma": "kaikki",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ennen} kaikkea olen äiti.",
+				"fr": "Avant tout, je suis mère.",
+				"lemma": "ennen",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "joka-tapauksessa",
+		"kind": "expression",
+		"fi": "Joka tapauksessa.",
+		"fr": "De toute façon.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tulen joka {tapauksessa}.",
+				"fr": "Je viens de toute façon.",
+				"lemma": "tapaus",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Joka} tapauksessa olen kotona.",
+				"fr": "De toute façon, je suis à la maison.",
+				"lemma": "joka",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "itse-asiassa",
+		"kind": "expression",
+		"fi": "Itse asiassa.",
+		"fr": "En fait.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Itse {asiassa} olen väsynyt.",
+				"fr": "En fait, je suis fatigué.",
+				"lemma": "asia",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Itse} asiassa hän on opettaja.",
+				"fr": "En fait, elle est professeure.",
+				"lemma": "itse",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "niin-kuin-aina",
+		"kind": "expression",
+		"fi": "Niin kuin aina.",
+		"fr": "Comme toujours.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hän on myöhässä, niin kuin {aina}.",
+				"fr": "Il est en retard, comme toujours.",
+				"lemma": "aina",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Juon teetä niin {kuin} aina.",
+				"fr": "Je bois du thé comme toujours.",
+				"lemma": "kuin",
+				"form": "inv"
+			}
+		]
+	}
+]
