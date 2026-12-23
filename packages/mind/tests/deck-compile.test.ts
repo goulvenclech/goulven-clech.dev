@@ -272,6 +272,14 @@ describe("parseDeckSources", () => {
 			"kahvi is not a single word",
 		],
 		[
+			"an expression note of one word",
+			{
+				...sources,
+				notes: [kahvi, { ...laskun, fi: "Saisinko" }],
+			},
+			"saisinko-laskun is not an expression",
+		],
+		[
 			"a sentence without a blank",
 			withSentence({ fi: "Juon kahvia." }),
 			'"fi"',
@@ -403,6 +411,11 @@ describe("parseDeckSources", () => {
 		[
 			"a place that does not say inner or outer",
 			{ ...sources, nouns: [{ ...coffee, classes: ["place"] }] },
+			"noun kahvi must say inner or outer",
+		],
+		[
+			"a noun that says inner without being a place",
+			{ ...sources, nouns: [{ ...coffee, place: "inner" }] },
 			"noun kahvi must say inner or outer",
 		],
 		[
