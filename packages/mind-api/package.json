@@ -6,7 +6,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "wrangler dev",
-		"db": "docker run --rm --detach --name mind-libsql --publish 127.0.0.1:8089:8080 --volume ./.cache/libsql:/var/lib/sqld ghcr.io/tursodatabase/libsql-server:v0.24.33",
+		"db": "docker run --rm --detach --name mind-libsql --publish 127.0.0.1:8089:8080 --volume mind-libsql:/var/lib/sqld ghcr.io/tursodatabase/libsql-server:v0.24.33",
 		"db:stop": "docker stop mind-libsql",
 		"typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
 		"test": "vitest run",
