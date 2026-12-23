@@ -3,7 +3,10 @@
  * and its generator stay behind this module: nothing else reads them.
  */
 
-/** One card per note and type, each with its own FSRS track. */
+/**
+ * One card per note and type, each with its own FSRS track. A lesson mixes
+ * the three types.
+ */
 export const CARD_TYPES = ["listen", "write", "cloze"] as const
 export type CardType = (typeof CARD_TYPES)[number]
 
@@ -21,14 +24,14 @@ export interface ListenExercise extends ExerciseBase {
 	/** Site-absolute URL of the clip. */
 	audio: string
 	fi: string
-	fr: string
-	example?: { fi: string; fr: string; audio?: string }
+	en: string
+	example?: { fi: string; en: string; audio?: string }
 }
 
-/** Read French, type the Finnish. */
+/** Read English, type the Finnish. */
 export interface WriteExercise extends ExerciseBase {
 	type: "write"
-	fr: string
+	en: string
 	answer: string
 	audio?: string
 }
@@ -41,7 +44,7 @@ export interface ClozeExercise extends ExerciseBase {
 	/** Dictionary form of the answer, shown in brackets after the blank. */
 	hint?: string
 	answer: string
-	fr: string
+	en: string
 	/** Absent for generated sentences: only fixed ones are recorded. */
 	audio?: string
 }
@@ -52,13 +55,16 @@ export interface DeckNote {
 	id: string
 	kind: "word" | "expression"
 	fi: string
-	fr: string
+	en: string
 	/** Order of introduction, most useful first. */
 	rank: number
 }
 
+/** A pack: what one lesson button on the home screen opens. */
 export interface Deck {
 	id: string
+	/** The pack's name on its lesson button, e.g. "Finnish". */
+	title: string
 	notes: readonly DeckNote[]
 	/**
 	 * Every exercise the note can produce for a type, in a stable order:
