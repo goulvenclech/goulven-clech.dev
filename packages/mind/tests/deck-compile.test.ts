@@ -239,17 +239,17 @@ describe("parseDeckSources", () => {
 		["a reused sentence id", withSentence({ id: "s2" })],
 		["a repeated sentence", withSentence({ fi: "{Kahvi} on kuumaa." })],
 		[
-			"the same entry in another case",
+			"the same entry",
 			{
 				...withKahvi({
-					fi: "saisinko laskun",
+					fi: "Saisinko laskun?",
 					kind: "expression",
 					sentences: kahvi.sentences.map((one) => ({ ...one, lemma: "kahvi" })),
 				}),
 				nouns: [],
 			},
 		],
-		["the same English prompt", withKahvi({ en: "Could I have the bill" })],
+		["the same English prompt", withKahvi({ en: "Could I have the bill?" })],
 		["an unranked note", { ...sources, order: ["kahvi"] }],
 		["a rank without a note", { ...sources, order: [...sources.order, "tee"] }],
 		[

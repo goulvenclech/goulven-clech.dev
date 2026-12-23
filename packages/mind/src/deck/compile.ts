@@ -173,11 +173,11 @@ function noteProblems({ notes, order }: DeckSources): string[] {
 		...order
 			.filter((id) => !ids.includes(id))
 			.map((id) => `${id} is ranked but does not exist`),
-		// A typed answer needs one right answer.
-		...duplicates(notes.map((note) => comparable(note.fi))).map(
+		// Exact repeats only: `sameAnswers` applies the app's rule in the tests.
+		...duplicates(notes.map((note) => note.fi)).map(
 			(fi) => `two notes teach "${fi}"`,
 		),
-		...duplicates(notes.map((note) => comparable(note.en))).map(
+		...duplicates(notes.map((note) => note.en)).map(
 			(en) => `two notes ask for "${en}"`,
 		),
 		...duplicates(clipTexts(notes).sentences).map(
@@ -253,9 +253,6 @@ function missingForms(
 				`noun ${noun.note} needs ${role} and "${slot}" for ${pattern.id}`,
 		)
 }
-
-const comparable = (text: string): string =>
-	text.toLowerCase().replace(/[ .!?]+$/, "")
 
 function duplicates(values: readonly string[]): string[] {
 	const seen = new Set<string>()

@@ -7,6 +7,7 @@ import {
 import { generatedClozes } from "../../src/deck/compiled.ts"
 import type { ClozeExercise } from "../../src/deck/exercise.ts"
 import type { DeckSources, NounSource, Role } from "../../src/deck/schema.ts"
+import { compareAnswer } from "../../src/engine/answer.ts"
 import { readingKey, type Reading } from "./morphology.ts"
 
 /**
@@ -68,6 +69,25 @@ export interface Claim extends Reading {
 export interface Sentence {
 	where: string
 	fi: string
+}
+
+/**
+ * Pairs the app would take for one answer. Comparing every pair takes seconds,
+ * so only texts with the same letters, accents aside, reach the engine. An
+ * engine that forgave a different letter would need a wider group.
+ */
+export function sameAnswers(texts: readonly string[]): [string, string][] {
+	const groups = new Map<string, string[]>()
+	const pairs: [string, string][] = []
+	for (const text of texts) {
+		const letters = text.normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "")
+		const key = letters.toLowerCase()
+		const group = groups.get(key) ?? []
+		for (const other of group)
+			if (compareAnswer(text, other).correct) pairs.push([other, text])
+		groups.set(key, [...group, text])
+	}
+	return pairs
 }
 
 export const wordsOf = (text: string): string[] =>

@@ -8,6 +8,7 @@ import {
 	claimProblems,
 	claimsOf,
 	generatedExercises,
+	sameAnswers,
 	unknownWords,
 	type Attestation,
 	type Claim,
@@ -40,7 +41,9 @@ import {
 	startSession,
 	submitAnswer,
 } from "$src/engine"
+import { cardKey } from "$src/engine/progress"
 import { DAILY_NEW_CARDS } from "$src/engine/queue"
+import { chooseExercise } from "$src/engine/variants"
 import type { ReviewEntry } from "$src/log/schema"
 import { uuid } from "./helpers/log"
 
@@ -74,12 +77,16 @@ describe("the Finnish deck", () => {
 		compileDeck("fi", finnishSources, { voice: "test", clips }),
 	)
 
+	const cards = deck.notes.flatMap(({ id }) =>
+		CARD_TYPES.map((type) => ({
+			key: cardKey(deck.id, id, type),
+			type,
+			exercises: deck.exercises(id, type),
+		})),
+	)
+
 	it("gives every note its three cards", () => {
-		for (const { id } of deck.notes) {
-			for (const type of CARD_TYPES) {
-				expect(deck.exercises(id, type), `${id} ${type}`).not.toHaveLength(0)
-			}
-		}
+		expect(cards.filter(({ exercises }) => exercises.length === 0)).toEqual([])
 	})
 
 	it("fills ten lessons of the engine", () => {
@@ -106,8 +113,8 @@ describe("the Finnish deck", () => {
 				session = next
 			}
 		}
-		const cards = new Set(log.map(({ note, type }) => `${note}:${type}`))
-		expect(cards.size).toBe(10 * DAILY_NEW_CARDS)
+		const played = new Set(log.map(({ note, type }) => `${note}:${type}`))
+		expect(played.size).toBe(10 * DAILY_NEW_CARDS)
 	})
 
 	it("uses only words Voikko knows", () => {
@@ -208,14 +215,52 @@ describe("the Finnish deck", () => {
 		).toEqual([])
 	})
 
+	it.each(["fi", "en"] as const)(
+		"gives no two notes the same %s for the app",
+		(side) => {
+			expect(sameAnswers(sources.notes.map((note) => note[side]))).toEqual([])
+		},
+	)
+
+	it("compares answers as the app does", () => {
+		const texts = ["Kiitos!", "tuli", "tuuli", "kiitos", "väri", "vari"]
+		expect(sameAnswers(texts)).toEqual([["Kiitos!", "kiitos"]])
+	})
+
+	it("opens every card on its easiest exercise", () => {
+		const first = cards.map(({ key, exercises }) =>
+			chooseExercise(exercises, { key, passes: 0, variants: [] }),
+		)
+		expect(first.filter(({ tier }) => tier !== 1)).toEqual([])
+	})
+
+	it("brings a failed gap back on another sentence", () => {
+		const repeated = cards
+			.filter(({ type }) => type === "cloze")
+			.filter(({ key, exercises }) => {
+				const failed = chooseExercise(exercises, {
+					key,
+					passes: 0,
+					variants: [],
+				})
+				const next = chooseExercise(exercises, {
+					key,
+					passes: 0,
+					variants: [failed.variant],
+				})
+				return next.variant === failed.variant
+			})
+		expect(repeated.map(({ key }) => key)).toEqual([])
+	})
+
 	it("never asks the same blank twice on a card", () => {
 		const fixed = sources.notes.flatMap(({ id, sentences }) =>
 			sentences.map((sentence) => ({ noteId: id, ...clozeOf(sentence) })),
 		)
-		const cards = [...fixed, ...generated].map(
+		const asked = [...fixed, ...generated].map(
 			({ noteId, before, after }) => `${noteId}: ${before}…${after}`,
 		)
-		expect(cards.filter((card, index) => cards.indexOf(card) < index)).toEqual(
+		expect(asked.filter((card, index) => asked.indexOf(card) < index)).toEqual(
 			[],
 		)
 	})
