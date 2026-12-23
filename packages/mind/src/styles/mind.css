@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "../client/brazier/brazier.css";
+@import "./home.css";
 
 /* Libron v0.33, the unmodified release files. SIL OFL 1.1, see /fonts/LICENSE.txt. */
 @font-face {
@@ -38,10 +40,8 @@
 	--soft: light-dark(#675f57, #a59d94);
 	--rule: light-dark(#dcd7d0, #3b3631);
 	--pencil: light-dark(#2447c6, #93abff);
-	--lift: light-dark(
-		0 1px 2px rgb(60 45 30 / 0.07),
-		inset 0 1px 0 rgb(255 255 255 / 0.04)
-	);
+	--edge: light-dark(#fefdfc, #4d463e);
+	--edge-line: light-dark(#b5aca1, #161412);
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--press: transform 140ms var(--ease-out);
 }
@@ -138,7 +138,6 @@ kbd {
 .sheet {
 	--in: 24px;
 	background: var(--sheet);
-	box-shadow: var(--lift);
 	border-radius: 28px;
 	padding: 12px var(--in) 20px;
 	display: grid;

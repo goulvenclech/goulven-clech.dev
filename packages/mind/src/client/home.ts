@@ -25,9 +25,11 @@ export type HomeNotice =
 export interface HomeModel {
 	fire: FlameState
 	packs: PackModel[]
-	/** Whether a review was logged today, in any pack. */
-	litToday: boolean
 }
+
+/** Whether a review was logged today, in any pack, on any device. */
+export const isLitOn = (day: string, { reviews }: Progress): boolean =>
+	reviews.some((review) => review.day === day)
 
 export function homeModel({
 	packs,
@@ -44,7 +46,6 @@ export function homeModel({
 	const { flame, lessons } = homeSummary({ decks, progress, today })
 	return {
 		fire: flame.state,
-		litToday: progress.reviews.some(({ day }) => day === today),
 		packs: packs.map(({ id, title }): PackModel => {
 			const lesson = lessons.find(({ deck }) => deck === id)
 			if (!lesson) {

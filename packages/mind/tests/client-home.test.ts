@@ -23,7 +23,6 @@ describe("homeModel", () => {
 	it("counts what is left, and says nothing of a lesson that never was", () => {
 		expect(modelOf(deckOf(3))).toEqual({
 			fire: "out",
-			litToday: false,
 			packs: [
 				{
 					id: "fi",
@@ -39,14 +38,13 @@ describe("homeModel", () => {
 	it("tells a finished pack from one with nothing due", () => {
 		const done = modelOf(deckOf(1), [review(TODAY, { note: "note-1" })])
 		expect(done.packs[0].state).toBe("done")
-		expect(done).toMatchObject({ fire: "full", litToday: true })
+		expect(done).toMatchObject({ fire: "full" })
 
 		const passedAll = (["listen", "write", "cloze"] as const).map((type) =>
 			review("2026-03-09", { note: "note-1", type }),
 		)
 		const idle = modelOf(deckOf(1), passedAll)
 		expect(idle.packs[0]).toMatchObject({ state: "idle", daysSinceLesson: 1 })
-		expect(idle.litToday).toBe(false)
 	})
 
 	it("keeps the fire lit while the cards load, or fail to", () => {

@@ -3,6 +3,9 @@ import type { FlameState } from "$src/engine"
 
 const cards = (count: number) => (count === 1 ? "1 card" : `${count} cards`)
 
+const daysAgo = (days: number) =>
+	days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`
+
 /** Every word of the interface. Finnish only ever comes from a deck. */
 export const strings = {
 	app: "Mind",
@@ -13,12 +16,15 @@ export const strings = {
 		out: "The fire is out",
 	} satisfies Record<FlameState, string>,
 	pack: {
-		leftToday: (count: number) => `${cards(count)} left today`,
+		/** What a pack's button says in one go. */
+		name: (title: string, count: number, days: number | null) =>
+			`${title}, ${cards(count)} left today` +
+			(days === null ? "" : `, last lesson ${daysAgo(days).toLowerCase()}`),
+		loading: "Loading the cards",
 		done: "Done for today",
 		nothingDue: "No cards today",
 		lastLesson: "Last lesson",
-		daysAgo: (days: number) =>
-			days === 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`,
+		daysAgo,
 		failed: "The cards didn’t load.",
 	},
 	notice: {

@@ -10,9 +10,10 @@ import {
 	takeAbandoned,
 } from "$src/store"
 import { createPlayer, type Player, type Sound } from "./audio"
+import { PAUSED } from "./brazier"
 import { el } from "./dom"
-import { homeModel, homeNotice, type DeckSlot } from "./home"
-import { homeView, storageView } from "./homeView"
+import { homeModel, homeNotice, isLitOn, type DeckSlot } from "./home"
+import { createHome, noticeText, storageView, type Home } from "./homeView"
 import { createJournal } from "./journal"
 import { keyAction, type KeyPress } from "./keyboard"
 import {
@@ -39,8 +40,6 @@ interface OpenLesson {
 	deck: Deck
 	day: string
 	notice: LessonNotice
-	/** Whether the fire was lit before it, by an earlier lesson today. */
-	litBefore: boolean
 }
 
 /** Home and lesson are one page: a page load would lose the right to play sound. */
@@ -101,12 +100,14 @@ export async function startApp(
 
 	// Home
 
-	/** What home shows now: a sync that changes nothing must not redraw it. */
-	let shownHome: string | null = null
+	/** Home while it is on screen. */
+	let home: Home | null = null
+	/** The last lesson gave the day's first answer, and home has yet to show it. */
+	let relit = false
 
-	function renderHome({ litBefore = true } = {}) {
+	function renderHome() {
 		if (!progress) {
-			shownHome = null
+			home = null
 			return show(storageView({ onRetry: () => void refresh() }))
 		}
 		// Taking the count clears it: not while nobody is looking.
@@ -119,27 +120,36 @@ export async function startApp(
 			abandoned,
 			sync: lastSync,
 		})
-		const next = JSON.stringify([model, notice])
-		if (next === shownHome) return
-		shownHome = next
-		show(
-			homeView({
-				model,
-				relit: !litBefore && model.litToday,
-				notice,
+		if (!home) {
+			home = createHome({
 				onOpen: openPack,
 				onReload: (id) => void loadPack(id),
 				onPassword: () => askPassword(() => void refresh()),
-			}),
-		)
+			})
+			show(home.element)
+		}
+		// Not lit after all if that answer could not be stored.
+		home.update({
+			model,
+			notice,
+			relit: relit && isLitOn(today(), progress),
+		})
+		relit = false
+		sayOnce(notice ? noticeText(notice) : "")
+	}
+
+	/** « show » has emptied the region: a notice there from the start counts too. */
+	function sayOnce(text: string) {
+		if (live.textContent === text) return
+		live.replaceChildren(...(text ? [el("p", {}, text)] : []))
 	}
 
 	/** Reads what other tabs, devices and lessons added. */
-	async function refresh(options?: { litBefore: boolean }) {
+	async function refresh() {
 		await saveAnswers()
 		// A read that fails later on must not take back what is on screen.
 		progress = await readLog().then(replayLog, () => progress)
-		if (!open && !root.querySelector("dialog")) renderHome(options)
+		if (!open && !root.querySelector("dialog")) renderHome()
 	}
 
 	async function loadPack(id: string) {
@@ -194,14 +204,17 @@ export async function startApp(
 		if (session.phase.kind === "done")
 			return open ? leaveLesson() : renderHome()
 		if (!open) history.pushState({ lesson: true }, "")
-		const litBefore = homeModel({ packs, slots, progress, today: day }).litToday
 		const lesson = createLesson({
 			session,
-			record: journal.record,
+			record(entry) {
+				// Read now: another device may have lit it since the lesson opened.
+				relit ||= !progress || !isLitOn(entry.day, progress)
+				journal.record(entry)
+			},
 			onChange: () => onLessonChange(lesson),
 		})
-		open = { lesson, deck, day, notice, litBefore }
-		shownHome = null
+		open = { lesson, deck, day, notice }
+		home = null
 		shownCard = null
 		player.preload(clipsOf(session))
 		onLessonChange(lesson)
@@ -260,11 +273,12 @@ export async function startApp(
 
 	async function closeLesson() {
 		if (!open) return
-		const { litBefore } = open
+		const { deck } = open
 		open = null
 		leaving = false
 		player.stop()
-		await refresh({ litBefore })
+		await refresh()
+		home?.focusPack(deck.id)
 		void exchange()
 	}
 
@@ -291,6 +305,10 @@ export async function startApp(
 	})
 	addEventListener("offline", showConnection)
 	document.addEventListener("visibilitychange", async () => {
+		document.documentElement.classList.toggle(
+			PAUSED,
+			document.visibilityState === "hidden",
+		)
 		if (document.visibilityState === "hidden") {
 			player.stop()
 			return void exchange()

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="bz" data-state="full" viewBox="0 0 240 236" aria-hidden="true">
+  <path class="bz-smoke" data-on="embers" d="M124 118C108 96 141 80 126 56C117 41 131 30 125 12"/>
+  <g class="bz-coals">
+    <path d="M47 158L50 146L62 141L74 144L79 158Z"/>
+    <path d="M75 158L73 142L84 132L101 130L110 141L112 158Z"/>
+    <path d="M108 158L110 139L121 127L137 129L147 140L144 158Z"/>
+    <path d="M141 158L146 143L156 135L172 139L176 158Z"/>
+    <path d="M173 158L175 148L184 144L194 158Z"/>
+  </g>
+  <g class="bz-fire" data-on="full">
+    <g class="bz-sway" style="transform-origin: 72px 162px">
+      <path d="M62 78C66 100 43 108 43 134C43 151 55 162 72 162C91 162 101 149 98 130C95 109 74 101 62 78Z"/>
+    </g>
+    <g class="bz-sway" style="transform-origin: 169px 162px">
+      <path d="M184 58C186 84 145 100 145 134C145 152 156 162 170 162C186 162 197 151 197 134C197 110 184 94 184 58Z"/>
+    </g>
+    <g class="bz-sway" style="transform-origin: 120px 162px">
+      <path d="M112 2C126 40 164 64 164 112C164 144 146 162 120 162C93 162 76 143 76 115C76 74 119 58 112 2Z"/>
+      <path class="bz-core" d="M114 78C121 101 142 111 142 135C142 152 133 162 120 162C106 162 97 152 97 137C97 115 116 106 114 78Z"/>
+    </g>
+  </g>
+  <g class="bz-fire" data-on="weakened">
+    <g class="bz-sway" style="transform-origin: 120px 162px">
+      <path d="M125 82C126 101 143 111 143 132C143 149 134 162 120 162C106 162 97 150 97 135C97 114 122 106 125 82Z"/>
+      <path class="bz-core" d="M121.500 119C122.500 129 131 133 131 144C131 154 127 162 120 162C113 162 109 155 109 146C109 135 120.500 130 121.500 119Z"/>
+    </g>
+  </g>
+  <g class="bz-ink">
+    <path d="M15 150H225Q227 150 226.300 153C218 184 176 199 138 201C138 214 147 220 163 222Q166 222.500 166 225V230Q166 232 164 232H76Q74 232 74 230V225Q74 222.500 77 222C93 220 102 214 102 201C64 199 22 184 13.700 153Q13 150 15 150Z"/>
+    <path class="bz-page" d="M27 161H213V163H27Z"/>
+  </g>
+</svg>

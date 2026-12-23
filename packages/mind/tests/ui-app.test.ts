@@ -448,6 +448,113 @@ describe("a lesson", () => {
 	})
 })
 
+describe("home after a lesson", () => {
+	/** happy-dom has no history to go back through. */
+	const leave = async () => {
+		press("Escape")
+		dispatchEvent(new PopStateEvent("popstate"))
+		await vi.waitFor(() => expect($(".home [data-focus]")).not.toBeNull())
+	}
+	const isCatching = () => $(".brazier svg")!.classList.contains("is-catching")
+
+	it("lights the fire once, with the day's first answer", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		expect(isCatching()).toBe(false)
+
+		button("Finnish").click()
+		await leave()
+		expect(isCatching()).toBe(false)
+
+		button("Finnish").click()
+		await settle()
+		answer("tuuli")
+		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
+		await leave()
+		expect(isCatching()).toBe(true)
+
+		button("Finnish").click()
+		await settle()
+		answer("talo")
+		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(2))
+		await leave()
+		expect(isCatching()).toBe(false)
+	})
+
+	it("leaves the fire to the device that lit it", async () => {
+		await open()
+		button("Finnish").click()
+		$<HTMLInputElement>("#password")!.value = "secret"
+		$<HTMLFormElement>("dialog form")!.requestSubmit()
+		await vi.waitFor(() => expect($(".lesson")).not.toBeNull())
+		worker.insert(review(today(), { note: "talo", type: "listen" }))
+		show("visible")
+		await vi.waitFor(async () => expect(await readLog()).toHaveLength(1))
+		await settle()
+		await leave()
+		expect($(".brazier svg")!.dataset.state).toBe("full")
+		expect(isCatching()).toBe(false)
+	})
+
+	it("reads out what is wrong as home opens", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		blockStorage()
+		await settle()
+		answer("tuuli")
+		await vi.waitFor(() =>
+			expect(page()).toContain("This answer wasn’t saved."),
+		)
+		await leave()
+		expect(live()).toMatch(/^Some answers aren’t saved yet/)
+		expect(isCatching()).toBe(false)
+	})
+
+	it("keeps the fire and the focus while a sync ends", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		await leave()
+		const fire = $(".brazier svg")
+		vi.stubGlobal("fetch", async () => {
+			throw new TypeError("offline")
+		})
+		await appendEntries([
+			review(today(), { note: "tuuli", type: "write", grade: "good" }),
+		])
+		dispatchEvent(new Event("online"))
+		await vi.waitFor(() =>
+			expect($(".status")!.textContent).toMatch(/^You’re offline/),
+		)
+		expect($(".pack b")!.textContent).toBe("1")
+		expect(document.activeElement).toBe($(".pack"))
+		expect($(".brazier svg")!.dataset.state).toBe("full")
+		expect($(".brazier svg")).toBe(fire)
+	})
+
+	it("holds the fire still while nobody is looking", async () => {
+		await open()
+		show("hidden")
+		expect(document.documentElement.classList).toContain("is-paused")
+		show("visible")
+		expect(document.documentElement.classList).not.toContain("is-paused")
+	})
+
+	it("loads the cards again when asked", async () => {
+		signIn()
+		const load = vi.fn(async () => deck)
+		load.mockRejectedValueOnce(new Error("offline"))
+		await open({ load })
+		expect(page()).toContain("The cards didn’t load.")
+		button("Try again").click()
+		await vi.waitFor(() => expect($("button.pack")).not.toBeNull())
+	})
+})
+
 describe("sync", () => {
 	it("keeps the count of refused answers until someone can read it", async () => {
 		signIn()
