@@ -5,6 +5,8 @@ allowBuilds:
   "@parcel/watcher": true
   esbuild: true
   sharp: true
+  # wrangler runs the workerd binary straight from its platform package, without this postinstall.
+  workerd: false
 
 overrides:
   # @netlify/zip-it-and-ship-it pins @vercel/nft 1.3.1 (glob 13) and needs minimatch ^10, both inside

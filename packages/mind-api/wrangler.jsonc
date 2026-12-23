@@ -1,0 +1,31 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "mind-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-17",
+	"workers_dev": true,
+	"preview_urls": false,
+	"send_metrics": false,
+	"secrets": {
+		"required": [
+			"CATALOGUE_PASSWORD",
+			"MIND_SYNC_SECRET",
+			"TURSO_URL",
+			"TURSO_TOKEN",
+		],
+	},
+	// Each Cloudflare location keeps its own count.
+	"ratelimits": [
+		{
+			"name": "AUTH_RATE_LIMIT",
+			"namespace_id": "4324",
+			"simple": { "limit": 10, "period": 60 },
+		},
+	],
+	// Errors only: invocation logs would keep client IPs for days.
+	"observability": {
+		"enabled": true,
+		"logs": { "invocation_logs": false },
+	},
+	"dev": { "port": 8787 },
+}

@@ -16,6 +16,7 @@
 		"deck:review": "node scripts/deck/review.ts"
 	},
 	"dependencies": {
+		"ts-fsrs": "6.0.1",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
