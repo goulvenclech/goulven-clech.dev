@@ -15,7 +15,6 @@ import { review, uuid } from "./helpers/log"
 import { memoryStorage } from "./helpers/memoryStorage"
 import { fakeWorker } from "./helpers/worker"
 
-const CURSOR_KEY = `mind-sync-cursor-v${LOG_WIRE_VERSION}`
 const local = review("2026-01-01", { id: uuid(1) })
 const remote = review("2026-01-02", { id: uuid(2) })
 const many = (count: number, from = 100) =>
@@ -47,6 +46,7 @@ beforeEach(async () => {
 	worker.requests.length = 0
 })
 afterEach(() => {
+	vi.restoreAllMocks()
 	vi.unstubAllGlobals()
 	vi.unstubAllEnvs()
 })
@@ -228,36 +228,116 @@ describe("when the backend fails", () => {
 })
 
 describe("pull cursor", () => {
-	it("starts over when the server log was rebuilt", async () => {
-		localStorage.setItem(CURSOR_KEY, "999")
+	it("goes with the log when the browser loses it, not with the token", async () => {
+		await appendEntries([local])
 		worker.insert(remote)
-		expect((await sync()).pulled).toBe(1)
-		expect(pulls()).toEqual(["999", "0"])
+		await sync()
+		globalThis.indexedDB = new IDBFactory()
+		expect(await sync()).toMatchObject({ pulled: 2, authRequired: false })
+		expect(await readLog()).toEqual([local, remote])
+	})
+
+	it("recovers a lost log even after a new answer", async () => {
+		await appendEntries([local])
+		worker.insert(remote)
+		await sync()
+		globalThis.indexedDB = new IDBFactory()
+		const answer = review("2026-01-04", { id: uuid(4) })
+		await appendEntries([answer])
+		expect(await sync()).toMatchObject({ pulled: 2, pushed: 1 })
+		expect(await readLog()).toEqual([local, remote, answer])
+	})
+
+	it("starts over when the server log was rebuilt, and fills it again", async () => {
+		const older = review("2025-12-31", { id: uuid(3) })
+		await appendEntries([local, older])
+		await sync()
+		worker.requests.length = 0
+		worker.rows.length = 0
+		worker.insert(remote)
+		expect(await sync()).toMatchObject({ pulled: 1, pending: 2 })
+		expect(pulls()).toEqual(["2", "0"])
+
+		expect(await sync()).toMatchObject({ pushed: 2, pending: 0 })
+		expect(worker.rows.map(({ entry }) => entry)).toEqual([
+			remote,
+			local,
+			older,
+		])
+	})
+
+	it("fills a server that lost everything", async () => {
+		await appendEntries([local])
+		await sync()
+		worker.rows.length = 0
+		expect(await sync()).toMatchObject({ pulled: 0, pending: 1 })
+		expect(await sync()).toMatchObject({ pushed: 1, pending: 0 })
+		expect(worker.rows.map(({ entry }) => entry)).toEqual([local])
+	})
+
+	it("asks again for a page this device could not store", async () => {
+		worker.insert(remote)
+		vi.spyOn(IDBObjectStore.prototype, "add").mockImplementationOnce(() => {
+			throw new DOMException("disk full", "QuotaExceededError")
+		})
+		expect(await sync()).toMatchObject({ offline: true, pulled: 0 })
+		expect(await sync()).toMatchObject({ offline: false, pulled: 1 })
+		expect(await readLog()).toEqual([remote])
+	})
+
+	it("remembers to start over when the network drops halfway", async () => {
+		await appendEntries([local])
+		await sync()
+		worker.requests.length = 0
+		worker.rows.length = 0
+		worker.answer = (_method, url) =>
+			url.searchParams.get("since") === "0"
+				? new Response("{}", { status: 503 })
+				: undefined
+		expect(await sync()).toMatchObject({ offline: true, pending: 1 })
+		worker.answer = undefined
+		worker.insert(remote)
+		expect(await sync()).toMatchObject({ pushed: 1, pulled: 1 })
+		expect(pulls()).toEqual(["1", "0", "0"])
 	})
 
 	it("starts over under a new wire version, to recover dropped entries", async () => {
-		localStorage.setItem(`mind-sync-cursor-v${LOG_WIRE_VERSION - 1}`, "1")
 		worker.insert(remote)
-		expect((await sync()).pulled).toBe(1)
+		await sync()
+		vi.resetModules()
+		vi.doMock("$src/log/schema", async (original) => ({
+			...(await original<typeof import("$src/log/schema")>()),
+			LOG_WIRE_VERSION: LOG_WIRE_VERSION + 1,
+		}))
+		const updated = await import("$src/store")
+		vi.doUnmock("$src/log/schema")
+		await updated.sync()
+		expect(pulls()).toEqual(["0", "0"])
 	})
 
 	it("moves past an entry this version cannot read", async () => {
-		worker.insert({ ...remote, id: uuid(8), schemaVersion: 2 } as never, remote)
-		expect((await sync()).pulled).toBe(1)
-		expect(localStorage.getItem(CURSOR_KEY)).toBe("2")
+		worker.insert({ ...remote, id: uuid(8), schemaVersion: 2 } as never)
+		expect((await sync()).pulled).toBe(0)
+		await sync()
+		expect(pulls()).toEqual(["0", "1"])
 	})
 
 	it.each([
 		["no cursor", { entries: [], max: 5 }],
 		["no max", { entries: [], cursor: 5 }],
-		["a cursor that stands still", { entries: [], cursor: 0, max: 5 }],
-		["a negative max", { entries: [], cursor: 0, max: -1 }],
-		["no entries", { cursor: 1, max: 1 }],
-	])("ends on a malformed page: %s", async (_case, body) => {
-		worker.answer = () => new Response(JSON.stringify(body))
+		["an empty max", { entries: [], cursor: 5, max: null }],
+		["a cursor between two rows", { entries: [], cursor: 5.5, max: 5.5 }],
+		["a cursor that stands still", { entries: [], cursor: 1, max: 5 }],
+		["no entries", { cursor: 5, max: 5 }],
+	])("changes nothing on a malformed page: %s", async (_case, body) => {
+		await appendEntries([local])
 		await sync()
-		expect(worker.requests).toHaveLength(1)
-		expect(localStorage.getItem(CURSOR_KEY)).toBeNull()
+		worker.requests.length = 0
+		worker.answer = () => new Response(JSON.stringify(body))
+		expect(await sync()).toMatchObject({ pulled: 0, pending: 0 })
+		worker.answer = undefined
+		await sync()
+		expect(pulls()).toEqual(["1", "1"])
 	})
 })
 

@@ -1,11 +1,12 @@
-import { LOG_WIRE_VERSION } from "$src/log/schema"
 import { apiBase, LOG_PAGE } from "./api"
 import {
 	clearOutbox,
 	mergeEntries,
 	outboxEntries,
 	pendingCount,
+	readCursor,
 	recordRefusal,
+	restartSync,
 } from "./logStore"
 
 /**
@@ -14,7 +15,6 @@ import {
  */
 
 const TOKEN_KEY = "mind-sync-token"
-const CURSOR_KEY = `mind-sync-cursor-v${LOG_WIRE_VERSION}`
 const ABANDONED_KEY = "mind-sync-abandoned"
 
 // 400 is the Worker refusing the data itself. Any other failure (an outage, a
@@ -169,8 +169,7 @@ async function pull(
 	token: string,
 	outcome: SyncResult,
 ): Promise<void> {
-	let cursor = Number(storageGet(CURSOR_KEY) ?? 0)
-	if (!Number.isInteger(cursor) || cursor < 0) cursor = 0
+	let cursor = await readCursor()
 	for (;;) {
 		const response = await fetch(`${url}?since=${cursor}`, {
 			headers: { authorization: `Bearer ${token}` },
@@ -181,27 +180,28 @@ async function pull(
 			return
 		}
 		if (!response.ok) throw new Error(`pull failed (${response.status})`)
-		const body = (await response.json()) as {
+		const page = (await response.json()) as {
 			entries: unknown[]
 			cursor: number
 			max: number
 		}
-		const next = Number(body.cursor)
-		const max = Number(body.max)
-		if (body.entries.length === 0 && cursor > 0 && cursor > max) {
-			// The server log was rebuilt and rowids restarted below the cursor:
-			// re-pull from scratch, the by-id union converges.
+		// The cursor is stored: a broken one would break every later pull.
+		if (![page.cursor, page.max].every(Number.isSafeInteger))
+			throw new Error("malformed pull")
+		if (page.entries.length === 0 && cursor > 0 && cursor > page.max) {
+			// The server log was rebuilt and rowids restarted below the cursor.
+			// Both ways are unions by id, so sending it all again converges.
+			await restartSync()
 			cursor = 0
-			storageSet(CURSOR_KEY, "0")
 			continue
 		}
-		outcome.pulled += await mergeEntries(body.entries)
-		// A malformed response (NaN compares false) or a cursor that stops
-		// advancing must end the loop, and never be persisted.
-		if (!Number.isFinite(next) || !Number.isFinite(max) || next <= cursor)
-			return
-		cursor = next
-		storageSet(CURSOR_KEY, String(cursor))
-		if (cursor >= max) return
+		// A cursor that stops advancing must end the loop.
+		const advances = page.cursor > cursor
+		outcome.pulled += await mergeEntries(
+			page.entries,
+			advances ? page.cursor : undefined,
+		)
+		if (!advances || page.cursor >= page.max) return
+		cursor = page.cursor
 	}
 }
