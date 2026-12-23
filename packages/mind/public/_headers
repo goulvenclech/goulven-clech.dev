@@ -1,3 +1,0 @@
-# Astro names these files after their content.
-/_astro/*
-  Cache-Control: public, max-age=31556952, immutable
