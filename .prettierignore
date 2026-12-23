@@ -3,3 +3,4 @@ src/content/README
 packages/*/dist
 .claude/worktrees
 packages/*/data/**/*.generated.json
+packages/*/.wrangler
