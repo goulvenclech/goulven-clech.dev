@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 import { clipFile } from "../scripts/audio/clip"
 import {
+	RECIPE,
+	currentRecord,
 	formatRecords,
 	manifestOf,
 	overridesSchema,
@@ -26,8 +28,10 @@ const record = (text: string, over: Partial<ClipRecord> = {}): ClipRecord => ({
 	neighbour: "",
 	ctc: text,
 	whisper: text,
+	referee: "",
 	agreement: 2,
 	passed: true,
+	recipe: RECIPE,
 	...over,
 })
 
@@ -61,6 +65,42 @@ describe("manifestOf", () => {
 	})
 })
 
+describe("currentRecord", () => {
+	const refused = record("bussi", { passed: false })
+	const accepted = { sha256: refused.sha256, reason: "loanword b" }
+
+	it("keeps a clip that is still up to date", () => {
+		const kept = record("tuuli")
+		expect(currentRecord(VOICE, "tuuli", {}, kept)).toEqual(kept)
+	})
+
+	it.each([
+		["was never rendered", undefined, {}],
+		["was made by another recipe", record("WC", { recipe: RECIPE - 1 }), {}],
+		["is now respelled", record("WC"), { WC: { spoken: "vee see" } }],
+		["was made by another voice", record("WC", { file: "0" }), {}],
+	])("asks for a new clip when it %s", (_case, stored, overrides) => {
+		expect(currentRecord(VOICE, "WC", overrides, stored)).toBeNull()
+	})
+
+	it("accepts a refused clip only while an override names that very file", () => {
+		const accept = (sha256: string) =>
+			currentRecord(
+				VOICE,
+				"bussi",
+				{ bussi: { accepted: { ...accepted, sha256 } } },
+				refused,
+			)?.accepted
+		expect(accept(refused.sha256)).toBe("loanword b")
+		expect(accept("f".repeat(64))).toBeUndefined()
+	})
+
+	it("forgets an acceptance the overrides withdrew", () => {
+		const once = { ...refused, accepted: "loanword b" }
+		expect(currentRecord(VOICE, "bussi", {}, once)?.accepted).toBeUndefined()
+	})
+})
+
 describe("the screen records", () => {
 	it("survive a round trip through the file, sorted by text", () => {
 		const [b, a] = [record("tuuli"), record("Mitä kuuluu?")]
@@ -76,10 +116,7 @@ describe("the committed Finnish data", () => {
 			expect(file, text).toBe(clipFile(manifest.voice, text))
 	})
 
-	it("overrides only with a respelling or a reason", () => {
-		for (const [text, override] of Object.entries(
-			overridesSchema.parse(overrides),
-		))
-			expect(override.spoken ?? override.accepted, text).toBeTruthy()
+	it("has valid overrides", () => {
+		expect(() => overridesSchema.parse(overrides)).not.toThrow()
 	})
 })

@@ -1,6 +1,8 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { existsSync, readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
-import { formatRecords, parseRecords, type ClipRecord } from "./records.ts"
+import { CACHE } from "./python.ts"
+import { parseRecords, type ClipRecord } from "./records.ts"
 
 /** Must name the voice `engine.py` speaks with; the render checks it. */
 export const VOICE = "fi_FI-harri-medium"
@@ -8,14 +10,29 @@ export const VOICE = "fi_FI-harri-medium"
 const path = (relative: string): string =>
 	fileURLToPath(new URL(relative, import.meta.url))
 
-/** The audio repository, mounted as a submodule and served by the site. */
-export const STORE = path("../../public/audio/")
-export const CLIPS = `${STORE}fi/`
 export const MANIFEST = path("../../data/fi/audio.generated.json")
-const RECORDS = `${STORE}fi.screen.jsonl`
+
+/** A folder of clips and the records of their screens. */
+export interface Shelf {
+	clips: string
+	records: string
+}
+
+/** The audio repository, mounted as a submodule and served by the site. */
+const REPOSITORY = path("../../public/audio/")
+export const STORE: Shelf = {
+	clips: `${REPOSITORY}fi/`,
+	records: `${REPOSITORY}fi.screen.jsonl`,
+}
+
+/** Every clip rendered on this machine, the refused ones included. */
+export const WORKSHOP: Shelf = {
+	clips: `${CACHE}/fi/`,
+	records: `${CACHE}/fi.screen.jsonl`,
+}
 
 export function requireStore(): void {
-	if (existsSync(`${STORE}.git`)) return
+	if (existsSync(`${REPOSITORY}.git`)) return
 	throw new Error(
 		"The audio submodule is not checked out. Run once from the repository root:\n" +
 			"git submodule update --init packages/mind/public/audio\n" +
@@ -26,8 +43,20 @@ export function requireStore(): void {
 	)
 }
 
-export const readRecords = (): ClipRecord[] =>
-	existsSync(RECORDS) ? parseRecords(readFileSync(RECORDS, "utf8")) : []
+/** Records by text. A text rendered twice keeps its last record. */
+export const readRecords = ({ records }: Shelf): Map<string, ClipRecord> =>
+	new Map(
+		existsSync(records)
+			? parseRecords(readFileSync(records, "utf8")).map((record) => [
+					record.text,
+					record,
+				])
+			: [],
+	)
 
-export const writeRecords = (records: readonly ClipRecord[]): void =>
-	writeFileSync(RECORDS, formatRecords(records))
+/** Whether the shelf still holds the very file that was screened. */
+export const holds = ({ clips }: Shelf, record: ClipRecord): boolean =>
+	existsSync(clips + record.file) &&
+	createHash("sha256")
+		.update(readFileSync(clips + record.file))
+		.digest("hex") === record.sha256

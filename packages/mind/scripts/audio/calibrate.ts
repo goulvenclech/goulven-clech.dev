@@ -1,7 +1,7 @@
 /**
  * Measures the screen on the hard cases of `pilot.json` and rewrites
  * `pilot.tsv`, the evidence behind its thresholds. Rerun it after any change
- * to the voice, the recognisers or a threshold. The clips stay in the cache.
+ * to the voice, the recognisers, or a threshold. The clips stay in the cache.
  *
  *     node scripts/audio/calibrate.ts
  */

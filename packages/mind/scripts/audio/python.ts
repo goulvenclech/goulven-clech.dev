@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import { mkdirSync } from "node:fs"
 import { homedir } from "node:os"
 
-/** The environment, the voice and the models (about 7 GB) live here. */
+/** The environment, the voice, and the models (about 10 GB) live here. */
 export const CACHE = `${homedir()}/.cache/mind-tools/audio`
 
 /** Run a script of this folder in its locked environment. */

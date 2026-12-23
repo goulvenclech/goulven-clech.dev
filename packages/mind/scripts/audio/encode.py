@@ -52,11 +52,37 @@ def _afconvert(*arguments: str) -> None:
     subprocess.run(["afconvert", *arguments], check=True, capture_output=True)
 
 
+def _tidy(path: Path) -> None:
+    """
+    Make the file depend on its sound alone: zero the creation dates, and drop
+    the padding afconvert leaves before the audio (3 kB, a quarter of a word).
+    """
+    data = path.read_bytes()
+    boxes, at = {}, 0
+    while at < len(data):
+        size = int.from_bytes(data[at : at + 4])
+        boxes[data[at + 4 : at + 8]] = bytearray(data[at : at + size])
+        at += size
+    if list(boxes) != [b"ftyp", b"moov", b"free", b"mdat"]:
+        raise RuntimeError(f"unexpected M4A layout in {path}: {list(boxes)}")
+
+    index = boxes[b"moov"]
+    for header in (b"mvhd", b"tkhd", b"mdhd"):
+        dates = index.index(header) + 8
+        index[dates : dates + 8] = bytes(8)
+    table = index.index(b"stco") + 8
+    for entry in range(int.from_bytes(index[table : table + 4])):
+        offset = slice(table + 4 + 4 * entry, table + 8 + 4 * entry)
+        index[offset] = (int.from_bytes(index[offset]) - len(boxes[b"free"])).to_bytes(4)
+    path.write_bytes(boxes[b"ftyp"] + index + boxes[b"mdat"])
+
+
 def write_m4a(samples: np.ndarray, rate: int, path: Path) -> None:
     with tempfile.TemporaryDirectory() as folder:
         wav = str(Path(folder) / "clip.wav")
         soundfile.write(wav, samples, rate, subtype="PCM_16")
         _afconvert("-f", "m4af", "-d", "aac", "-b", "48000", "-s", "0", wav, str(path))
+    _tidy(path)
 
 
 def read_m4a(path: Path, rate: int = 16_000) -> np.ndarray:

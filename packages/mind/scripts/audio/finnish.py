@@ -28,18 +28,27 @@ def number_words(n: int) -> str:
 
 
 def words(text: str) -> list[str]:
-    """Lower-case words with case, punctuation and digits normalised away."""
-    spelled = re.sub(
-        r"\d+",
-        lambda match: number_words(int(match[0])) if int(match[0]) < 1_000_000 else match[0],
-        text.lower(),
-    )
-    return re.sub(r"[^a-zåäö ]", "", re.sub(r"[\s–—-]+", " ", spelled)).split()
+    """
+    Lower-case words, without punctuation or digits. "z" is written as it is
+    said (pizza, pitsa), so that both spellings of one sound compare equal.
+    """
+    spelled = re.sub("zz?", "ts", re.sub(r"[\s–—-]+", " ", text.lower()))
+    return re.sub(r"[^a-zåäö ]", "", spelled).split()
 
 
 def letters(text: str) -> str:
     """Spaces go too: a recogniser's word breaks say nothing about pronunciation."""
     return "".join(words(text))
+
+
+def wrote(transcript: str, text: str) -> bool:
+    """Whether a recogniser wrote the text, letter for letter. It may use digits."""
+    spelled = re.sub(
+        r"\d+",
+        lambda match: number_words(int(match[0])) if int(match[0]) < 1_000_000 else match[0],
+        transcript,
+    )
+    return letters(spelled) == letters(text)
 
 
 def _word_of_phonemes(word: str) -> str:
@@ -50,11 +59,14 @@ def _word_of_phonemes(word: str) -> str:
 def misread(text: str, phonemes: str) -> list[str]:
     """
     Words the phonemizer does not read as spelled. Finnish changes two sounds
-    at a word break without writing it, and both are expected here: "n" before
-    "p" becomes "m" (en pidä), and some endings double the next consonant
-    (ole hyvä, tule tänne).
+    without writing it, and both are expected here: "n" before "p" becomes "m"
+    (en pidä, eteenpäin), and some endings double the consonant that starts the
+    next word (ole hyvä, tule tänne). Digits are always misread: "3." may be "kolme",
+    "kolmas" or "kolmannessa", and the voice only knows the first.
     """
-    written = words(text)
+    if digits := re.findall(r"\d+", text):
+        return digits
+    written = [word.replace("np", "mp") for word in words(text)]
     spoken = [
         "".join(re.findall("[a-zåäö]", _word_of_phonemes(word)))
         for word in _SILENT.sub("", phonemes).split()
@@ -66,10 +78,12 @@ def misread(text: str, phonemes: str) -> list[str]:
     found = []
     for index, (word, said) in enumerate(zip(written, spoken)):
         following = written[index + 1][0] if index + 1 < len(written) else ""
-        allowed = {word, word + following}
+        allowed = {word}
+        if following and following not in VOWELS:
+            allowed.add(word + following)
         if word.endswith("n") and following == "p":
             allowed.add(word[:-1] + "m")
-        if index:
+        if index and word[0] not in VOWELS:
             allowed |= {word[0] + form for form in allowed}
         if said not in allowed:
             found.append(said)
@@ -79,8 +93,9 @@ def misread(text: str, phonemes: str) -> list[str]:
 def length_neighbours(text: str) -> set[str]:
     """
     Every string one length away: each doubled letter halved, and each single
-    letter doubled where Finnish allows the contrast (a vowel outside a
-    diphthong, a consonant between vowels).
+    letter doubled where Finnish allows the contrast. That is a vowel outside a
+    diphthong, a consonant between vowels (tuli, tulli) and "k", "p", "t" or "s"
+    between a sonorant and a vowel (kansa, kanssa).
     """
     source = " ".join(words(text))
     found = set()
@@ -94,10 +109,12 @@ def length_neighbours(text: str) -> set[str]:
             index += 2
             continue
         lone_vowel = letter in VOWELS and before not in VOWELS and after not in VOWELS
-        between_vowels = (
-            letter not in VOWELS + " dhjv" and before in VOWELS and after in VOWELS
+        consonant = (
+            letter not in VOWELS + " dhjv"
+            and after in VOWELS
+            and (before in VOWELS or (before in "lmnr" and letter in "kpst"))
         )
-        if lone_vowel or between_vowels:
+        if lone_vowel or consonant:
             found.add(source[:index] + letter + source[index:])
         index += 1
     return found

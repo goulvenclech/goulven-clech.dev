@@ -1,7 +1,7 @@
 """
 Speak, encode and screen a list of texts, retrying with the engine's other
-settings until both recognisers agree. Reads a JSON list of {file, text,
-spoken} on stdin, writes the clips to a folder and one JSON record per line:
+settings until one passes. Reads a JSON list of {file, text, spoken} on stdin,
+writes the clips to a folder, and one JSON record per line:
 
     python render.py <voice> <folder> <records.jsonl> < jobs.json
 
@@ -17,8 +17,9 @@ from pathlib import Path
 
 from encode import master, read_m4a, write_m4a
 from engine import ATTEMPTS, VOICE, synthesise
-from finnish import misread
-from screen import MIN_MARGIN, agreement, hear, mistimed, whisper
+from finnish import misread, wrote
+from screen import MIN_MARGIN, hear, referee, whisper
+from timing import mistimed
 
 VOICES = 6
 WHISPERS = 3
@@ -70,18 +71,29 @@ def render(jobs: list[dict], folder: Path, attempts: int = ATTEMPTS) -> list[dic
             worth = [path for path, ok in zip(paths, sound) if ok]
             transcripts = dict(zip(worth, whispers.map(_transcribe, worth, chunksize=2)))
 
-            for job, path, take, h, ok in zip(pending, paths, takes, heard, sound):
-                whispered = transcripts.get(path, "")
-                agreeing = agreement(job["spoken"], h.ctc, whispered)
+            written = [
+                [h.ctc, transcripts.get(path, "")] for h, path in zip(heard, paths)
+            ]
+            votes = [
+                sum(wrote(said, job["spoken"]) for said in both)
+                for job, both in zip(pending, written)
+            ]
+            split = [i for i, ok in enumerate(sound) if ok and votes[i] == 1]
+            rulings = dict(zip(split, referee([clips[i] for i in split])))
+
+            for i, (job, path, take, h) in enumerate(zip(pending, paths, takes, heard)):
+                ruling = rulings.get(i, "")
+                agreeing = votes[i] + wrote(ruling, job["spoken"])
                 record = {
                     **job,
                     **take,
                     "ctc": h.ctc,
-                    "whisper": whispered,
+                    "whisper": written[i][1],
+                    "referee": ruling,
                     "margin": h.margin,
                     "neighbour": h.neighbour,
                     "agreement": agreeing,
-                    "passed": ok and agreeing > 0,
+                    "passed": sound[i] and agreeing == 2,
                 }
                 previous = best.get(job["file"])
                 if previous is None or _rank(record) > _rank(previous):
@@ -89,11 +101,9 @@ def render(jobs: list[dict], folder: Path, attempts: int = ATTEMPTS) -> list[dic
                     best[job["file"]] = record
                 else:
                     path.unlink()
-            pending = [job for job in pending if best[job["file"]]["agreement"] < 2]
-            settled = sum(record["passed"] for record in best.values())
+            pending = [job for job in pending if not best[job["file"]]["passed"]]
             print(
-                f"attempt {attempt + 1}: {settled}/{len(jobs)} pass, "
-                f"{len(pending)} without both recognisers",
+                f"attempt {attempt + 1}: {len(jobs) - len(pending)}/{len(jobs)} pass",
                 file=sys.stderr,
                 flush=True,
             )

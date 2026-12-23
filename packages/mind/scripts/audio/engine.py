@@ -11,6 +11,8 @@ from functools import cache
 import numpy as np
 from huggingface_hub import hf_hub_download
 
+from timing import PUNCTUATION, Segment, segments_of
+
 VOICE = "fi_FI-harri-medium"
 _REPO = "rhasspy/piper-voices"
 _REVISION = "97f2183611472245675bc257b5849a85ad0e853e"
@@ -43,21 +45,7 @@ _SHORT = [(lead_in, 1.0) for lead_in in _LEAD_INS] + [
 _LONG = [("", pace) for pace in (1.0, 1.1, 1.2, 0.95)] + _SHORT[:-4]
 ATTEMPTS = len(_SHORT)
 
-_VOWELS = "aeiouyæøɪʊ"
-_STRESS = "ˈˌʲ"
-_PUNCTUATION = " .,:;!?"
 _SENTENCE_GAP_S = 0.3
-
-
-@dataclass(frozen=True)
-class Segment:
-    """One sound whose length can change the word."""
-
-    sound: str
-    kind: str  # "vowel" or "consonant"
-    long: bool
-    final: bool
-    ms: float
 
 
 @dataclass(frozen=True)
@@ -78,35 +66,6 @@ def _voice():
         if hashlib.file_digest(file, "sha256").hexdigest() != _SHA256:
             raise RuntimeError(f"{os.path.basename(model)} is not the pinned voice")
     return PiperVoice.load(model, config, include_alignments=True)
-
-
-def _segments(sounds: list[tuple[str, float]]) -> tuple[Segment, ...]:
-    """Merge length marks and doubled symbols, keep the sounds that contrast."""
-    runs: list[list] = []
-    for symbol, ms in sounds:
-        if symbol in _STRESS:
-            continue
-        if runs and symbol not in _PUNCTUATION and symbol in ("ː", runs[-1][0][0]):
-            runs[-1][0] += symbol
-            runs[-1][1] += ms
-        else:
-            runs.append([symbol, ms])
-
-    found = []
-    for index, (run, ms) in enumerate(runs):
-        if run[0] in _PUNCTUATION:
-            continue
-        before = runs[index - 1][0][0] if index else " "
-        after = runs[index + 1][0][0] if index + 1 < len(runs) else "."
-        in_vowels = before in _VOWELS, after in _VOWELS
-        if run[0] in _VOWELS and not any(in_vowels):
-            kind = "vowel"
-        elif run[0] not in _VOWELS and all(in_vowels):
-            kind = "consonant"
-        else:
-            continue
-        found.append(Segment(run, kind, len(run) > 1, after in ".!?", round(ms)))
-    return tuple(found)
 
 
 def synthesise(text: str, attempt: int = 0) -> Take:
@@ -134,7 +93,7 @@ def synthesise(text: str, attempt: int = 0) -> Take:
     # Drop the lead-in, then the padding around the text.
     skip = next(i for i, (p, _) in enumerate(timeline) if p == ":") + 1 if lead_in else 0
     spoken = [
-        i for i, (p, _) in enumerate(timeline) if i >= skip and p not in "^$_" + _PUNCTUATION
+        i for i, (p, _) in enumerate(timeline) if i >= skip and p not in "^$_" + PUNCTUATION
     ]
     first, last = spoken[0], spoken[-1]
     start = sum(n for _, n in timeline[:first])
@@ -148,5 +107,5 @@ def synthesise(text: str, attempt: int = 0) -> Take:
         samples=samples[max(0, start - before) : end + after],
         rate=rate,
         phonemes="".join(p for p, _ in sounds),
-        segments=_segments(sounds),
+        segments=segments_of(sounds),
     )

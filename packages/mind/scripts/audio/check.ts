@@ -5,32 +5,30 @@
  *     node scripts/audio/check.ts
  */
 
-import { createHash } from "node:crypto"
-import { existsSync, readFileSync, readdirSync } from "node:fs"
+import { readFileSync, readdirSync } from "node:fs"
 import { audioManifestSchema } from "../../src/deck/audioManifest.ts"
 import { isUsable } from "./records.ts"
-import { CLIPS, MANIFEST, readRecords, requireStore } from "./store.ts"
+import { MANIFEST, STORE, holds, readRecords, requireStore } from "./store.ts"
 
 requireStore()
 const { clips } = audioManifestSchema.parse(
 	JSON.parse(readFileSync(MANIFEST, "utf8")),
 )
-const records = new Map(readRecords().map((record) => [record.file, record]))
-const files = new Set(existsSync(CLIPS) ? readdirSync(CLIPS) : [])
+const records = readRecords(STORE)
 
 const problems = Object.entries(clips).flatMap(([text, file]) => {
-	if (!files.delete(file)) return [`"${text}": ${file} is missing`]
-	const record = records.get(file)
-	if (!record || record.text !== text || !isUsable(record))
+	const record = records.get(text)
+	if (record?.file !== file || !isUsable(record))
 		return [`"${text}": ${file} has no passing screen`]
-	const digest = createHash("sha256")
-		.update(readFileSync(CLIPS + file))
-		.digest("hex")
-	return digest === record.sha256
+	return holds(STORE, record)
 		? []
-		: [`"${text}": ${file} changed since its screen`]
+		: [`"${text}": ${file} is missing or changed since its screen`]
 })
-for (const file of files) problems.push(`${file} is not in the manifest`)
+if (Object.keys(clips).length > 0) {
+	const named = new Set(Object.values(clips))
+	for (const file of readdirSync(STORE.clips))
+		if (!named.has(file)) problems.push(`${file} is not in the manifest`)
+}
 
 console.log(`${Object.keys(clips).length} clips, ${problems.length} problems`)
 for (const problem of problems) console.log(problem)
