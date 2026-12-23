@@ -218,26 +218,6 @@
 		]
 	},
 	{
-		"id": "juoda",
-		"kind": "word",
-		"fi": "juoda",
-		"en": "to drink",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Mitä sinä {juot}?",
-				"en": "What are you (singular) drinking?",
-				"form": "prs sg2"
-			},
-			{
-				"id": "s2",
-				"fi": "En {juo} kahvia.",
-				"en": "I don't drink coffee.",
-				"form": "neg"
-			}
-		]
-	},
-	{
 		"id": "hyva",
 		"kind": "word",
 		"fi": "hyvä",
@@ -416,26 +396,6 @@
 				"fi": "Hän {ei} syö lihaa.",
 				"en": "He doesn't eat meat.",
 				"form": "sg3"
-			}
-		]
-	},
-	{
-		"id": "bussi",
-		"kind": "word",
-		"fi": "bussi",
-		"en": "bus",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Menen töihin {bussilla}.",
-				"en": "I go to work by bus.",
-				"form": "sg ade"
-			},
-			{
-				"id": "s2",
-				"fi": "{Bussi} tulee pian.",
-				"en": "The bus is coming soon.",
-				"form": "sg nom"
 			}
 		]
 	},

@@ -682,28 +682,6 @@
 		]
 	},
 	{
-		"id": "onnea-kokeeseen",
-		"kind": "expression",
-		"fi": "Onnea kokeeseen!",
-		"en": "Good luck in the exam!",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Onnea {kokeeseen}, Pekka!",
-				"en": "Good luck in the exam, Pekka!",
-				"lemma": "koe",
-				"form": "sg ill"
-			},
-			{
-				"id": "s2",
-				"fi": "{Onnea} huomisen kokeeseen!",
-				"en": "Good luck in tomorrow's exam!",
-				"lemma": "onni",
-				"form": "sg par"
-			}
-		]
-	},
-	{
 		"id": "terveisia-ranskasta",
 		"kind": "expression",
 		"fi": "Terveisiä Ranskasta!",

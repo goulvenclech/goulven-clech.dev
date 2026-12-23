@@ -78,32 +78,6 @@
 		]
 	},
 	{
-		"id": "keittio",
-		"kind": "word",
-		"fi": "keittiö",
-		"en": "kitchen",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Isä laittaa ruokaa {keittiössä}.",
-				"en": "Dad is cooking in the kitchen.",
-				"form": "sg ine"
-			},
-			{
-				"id": "s2",
-				"fi": "Menen {keittiöön}.",
-				"en": "I'm going into the kitchen.",
-				"form": "sg ill"
-			},
-			{
-				"id": "s3",
-				"fi": "Meillä on iso {keittiö}.",
-				"en": "We have a big kitchen.",
-				"form": "sg nom"
-			}
-		]
-	},
-	{
 		"id": "kylpyhuone",
 		"kind": "word",
 		"fi": "kylpyhuone",

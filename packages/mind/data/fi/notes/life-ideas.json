@@ -282,32 +282,6 @@
 		]
 	},
 	{
-		"id": "ongelma",
-		"kind": "word",
-		"fi": "ongelma",
-		"en": "problem",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Meillä on pieni {ongelma}.",
-				"en": "We have a small problem.",
-				"form": "sg nom"
-			},
-			{
-				"id": "s2",
-				"fi": "Se ei ole {ongelma}.",
-				"en": "It's not a problem.",
-				"form": "sg nom"
-			},
-			{
-				"id": "s3",
-				"fi": "Hänellä on paljon {ongelmia}.",
-				"en": "She has a lot of problems.",
-				"form": "pl par"
-			}
-		]
-	},
-	{
 		"id": "apu",
 		"kind": "word",
 		"fi": "apu",

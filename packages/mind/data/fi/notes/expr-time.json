@@ -790,27 +790,5 @@
 				"form": "prs sg3"
 			}
 		]
-	},
-	{
-		"id": "ulkona-on-pimeaa",
-		"kind": "expression",
-		"fi": "Ulkona on pimeää.",
-		"en": "It's dark outside. (dark in the partitive)",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Ulkona {on} vielä pimeää.",
-				"en": "It's still dark outside.",
-				"lemma": "olla",
-				"form": "prs sg3"
-			},
-			{
-				"id": "s2",
-				"fi": "{Ulkona} on todella pimeää.",
-				"en": "It's really dark outside.",
-				"lemma": "ulkona",
-				"form": "inv"
-			}
-		]
 	}
 ]

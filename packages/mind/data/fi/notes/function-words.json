@@ -78,32 +78,6 @@
 		]
 	},
 	{
-		"id": "te",
-		"kind": "word",
-		"fi": "te",
-		"en": "you (plural)",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Oletteko {te} suomalaisia?",
-				"en": "Are you (plural) Finnish?",
-				"form": "pl nom"
-			},
-			{
-				"id": "s2",
-				"fi": "Onko {teillä} koira?",
-				"en": "Do you (plural) have a dog?",
-				"form": "pl ade"
-			},
-			{
-				"id": "s3",
-				"fi": "Odotan {teitä} asemalla.",
-				"en": "I'm waiting for you (plural) at the station.",
-				"form": "pl par"
-			}
-		]
-	},
-	{
 		"id": "he",
 		"kind": "word",
 		"fi": "he",

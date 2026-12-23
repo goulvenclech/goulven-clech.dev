@@ -418,28 +418,6 @@
 		]
 	},
 	{
-		"id": "olen-allerginen-pahkinoille",
-		"kind": "expression",
-		"fi": "Olen allerginen pähkinöille.",
-		"en": "I'm allergic to nuts.",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Olen {allerginen} pähkinöille ja kalalle.",
-				"en": "I'm allergic to nuts and fish.",
-				"lemma": "allerginen",
-				"form": "sg nom"
-			},
-			{
-				"id": "s2",
-				"fi": "Ostan pussin {pähkinöitä}.",
-				"en": "I'll buy a bag of nuts.",
-				"lemma": "pähkinä",
-				"form": "pl par"
-			}
-		]
-	},
-	{
 		"id": "se-maistuu-hyvalta",
 		"kind": "expression",
 		"fi": "Se maistuu hyvältä.",
@@ -638,28 +616,6 @@
 		]
 	},
 	{
-		"id": "missa-bussipysakki-on",
-		"kind": "expression",
-		"fi": "Missä bussipysäkki on?",
-		"en": "Where is the bus stop?",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Anteeksi, missä {bussipysäkki} on?",
-				"en": "Excuse me, where is the bus stop?",
-				"lemma": "bussipysäkki",
-				"form": "sg nom"
-			},
-			{
-				"id": "s2",
-				"fi": "{Missä} lähin bussipysäkki on?",
-				"en": "Where is the nearest bus stop?",
-				"lemma": "missä",
-				"form": "inv"
-			}
-		]
-	},
-	{
 		"id": "miten-paasen-keskustaan",
 		"kind": "expression",
 		"fi": "Miten pääsen keskustaan?",
@@ -678,28 +634,6 @@
 				"en": "How do we get to the town centre?",
 				"lemma": "keskusta",
 				"form": "sg ill"
-			}
-		]
-	},
-	{
-		"id": "mihin-tama-bussi-menee",
-		"kind": "expression",
-		"fi": "Mihin tämä bussi menee?",
-		"en": "Where does this bus go?",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "{Mihin} tuo bussi menee?",
-				"en": "Where does that bus go?",
-				"lemma": "mikä",
-				"form": "sg ill"
-			},
-			{
-				"id": "s2",
-				"fi": "Meneekö tämä {bussi} asemalle?",
-				"en": "Does this bus go to the station?",
-				"lemma": "bussi",
-				"form": "sg nom"
 			}
 		]
 	},
@@ -1052,28 +986,6 @@
 				"en": "How far away are you (plural)?",
 				"lemma": "olla",
 				"form": "prs pl2"
-			}
-		]
-	},
-	{
-		"id": "menen-bussilla",
-		"kind": "expression",
-		"fi": "Menen bussilla.",
-		"en": "I'm going by bus.",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Anna menee kotiin {bussilla}.",
-				"en": "Anna goes home by bus.",
-				"lemma": "bussi",
-				"form": "sg ade"
-			},
-			{
-				"id": "s2",
-				"fi": "{Menemme} kaupunkiin bussilla.",
-				"en": "We're going to town by bus.",
-				"lemma": "mennä",
-				"form": "prs pl1"
 			}
 		]
 	},

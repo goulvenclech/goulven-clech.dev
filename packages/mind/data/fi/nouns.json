@@ -217,25 +217,6 @@
 		}
 	},
 	{
-		"note": "baari",
-		"classes": ["place", "venue", "amenity"],
-		"place": "inner",
-		"fi": {
-			"nom": "baari",
-			"par": "baaria",
-			"at": "baarissa",
-			"to": "baariin",
-			"from": "baarista"
-		},
-		"en": {
-			"at": "at the bar",
-			"to": "to the bar",
-			"from": "from the bar",
-			"def": "the bar",
-			"indef": "a bar"
-		}
-	},
-	{
 		"note": "asema",
 		"classes": ["place", "venue", "amenity"],
 		"place": "outer",
@@ -346,19 +327,6 @@
 			"at": "at the market square",
 			"to": "to the market square",
 			"from": "from the market square"
-		}
-	},
-	{
-		"note": "bussi",
-		"classes": ["vehicle", "transit"],
-		"fi": {
-			"ade": "bussilla",
-			"nom": "bussi",
-			"par": "bussia"
-		},
-		"en": {
-			"bare": "bus",
-			"def": "the bus"
 		}
 	},
 	{
@@ -598,17 +566,6 @@
 		}
 	},
 	{
-		"note": "riisi",
-		"classes": ["food"],
-		"fi": {
-			"par": "riisiä",
-			"ela": "riisistä"
-		},
-		"en": {
-			"bare": "rice"
-		}
-	},
-	{
 		"note": "suklaa",
 		"classes": ["food"],
 		"fi": {
@@ -690,36 +647,6 @@
 		}
 	},
 	{
-		"note": "jaatelo",
-		"classes": ["food", "order"],
-		"fi": {
-			"par": "jäätelöä",
-			"ela": "jäätelöstä",
-			"gen": "jäätelön",
-			"nom": "jäätelö"
-		},
-		"en": {
-			"bare": "ice cream",
-			"indef": "an ice cream",
-			"plural": "ice creams",
-			"def": "the ice cream"
-		}
-	},
-	{
-		"note": "voileipa",
-		"classes": ["order"],
-		"fi": {
-			"gen": "voileivän",
-			"par": "voileipää",
-			"nom": "voileipä"
-		},
-		"en": {
-			"indef": "a sandwich",
-			"plural": "sandwiches",
-			"def": "the sandwich"
-		}
-	},
-	{
 		"note": "pulla",
 		"classes": ["order"],
 		"fi": {
@@ -771,16 +698,6 @@
 		},
 		"en": {
 			"plural": "apples"
-		}
-	},
-	{
-		"note": "banaani",
-		"classes": ["fruit"],
-		"fi": {
-			"par": "banaania"
-		},
-		"en": {
-			"plural": "bananas"
 		}
 	},
 	{

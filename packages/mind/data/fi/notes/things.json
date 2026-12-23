@@ -164,32 +164,6 @@
 		]
 	},
 	{
-		"id": "raha",
-		"kind": "word",
-		"fi": "raha",
-		"en": "money",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Minulla ei ole {rahaa}.",
-				"en": "I don't have any money.",
-				"form": "sg par"
-			},
-			{
-				"id": "s2",
-				"fi": "Tarvitsen {rahaa} matkaan.",
-				"en": "I need money for the trip.",
-				"form": "sg par"
-			},
-			{
-				"id": "s3",
-				"fi": "{Raha} ei ole tärkein asia.",
-				"en": "Money isn't the most important thing.",
-				"form": "sg nom"
-			}
-		]
-	},
-	{
 		"id": "kortti",
 		"kind": "word",
 		"fi": "kortti",

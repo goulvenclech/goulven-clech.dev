@@ -556,26 +556,6 @@
 		]
 	},
 	{
-		"id": "baari",
-		"kind": "word",
-		"fi": "baari",
-		"en": "bar",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "{Baari} on vielä kiinni.",
-				"en": "The bar is still closed.",
-				"form": "sg nom"
-			},
-			{
-				"id": "s2",
-				"fi": "Pekka istuu {baarissa}.",
-				"en": "Pekka is sitting in the bar.",
-				"form": "sg ine"
-			}
-		]
-	},
-	{
 		"id": "pankki",
 		"kind": "word",
 		"fi": "pankki",

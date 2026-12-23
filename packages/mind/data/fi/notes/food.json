@@ -332,26 +332,6 @@
 		]
 	},
 	{
-		"id": "riisi",
-		"kind": "word",
-		"fi": "riisi",
-		"en": "rice",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Syömme usein {riisiä}.",
-				"en": "We often eat rice.",
-				"form": "sg par"
-			},
-			{
-				"id": "s2",
-				"fi": "{Riisi} on jo valmista.",
-				"en": "The rice is already ready.",
-				"form": "sg nom"
-			}
-		]
-	},
-	{
 		"id": "pasta",
 		"kind": "word",
 		"fi": "pasta",
@@ -550,26 +530,6 @@
 		]
 	},
 	{
-		"id": "banaani",
-		"kind": "word",
-		"fi": "banaani",
-		"en": "banana",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Otan mukaan {banaanin}.",
-				"en": "I'll take a banana with me.",
-				"form": "sg gen"
-			},
-			{
-				"id": "s2",
-				"fi": "Minulla ei ole {banaania}.",
-				"en": "I don't have a banana.",
-				"form": "sg par"
-			}
-		]
-	},
-	{
 		"id": "appelsiini",
 		"kind": "word",
 		"fi": "appelsiini",
@@ -665,26 +625,6 @@
 				"id": "s2",
 				"fi": "Voitko antaa minulle {suolan}?",
 				"en": "Can you pass me the salt?",
-				"form": "sg gen"
-			}
-		]
-	},
-	{
-		"id": "jaatelo",
-		"kind": "word",
-		"fi": "jäätelö",
-		"en": "ice cream",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Lapset syövät {jäätelöä}.",
-				"en": "The children are eating ice cream.",
-				"form": "sg par"
-			},
-			{
-				"id": "s2",
-				"fi": "Ostan sinulle {jäätelön}.",
-				"en": "I'll buy you an ice cream.",
 				"form": "sg gen"
 			}
 		]
@@ -889,26 +829,6 @@
 				"id": "s2",
 				"fi": "En halua {pizzaa} tänään.",
 				"en": "I don't want pizza today.",
-				"form": "sg par"
-			}
-		]
-	},
-	{
-		"id": "voileipa",
-		"kind": "word",
-		"fi": "voileipä",
-		"en": "sandwich",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Teen itselleni yhden {voileivän}.",
-				"en": "I'll make myself one sandwich.",
-				"form": "sg gen"
-			},
-			{
-				"id": "s2",
-				"fi": "Syön kaksi {voileipää}.",
-				"en": "I'll eat two sandwiches.",
 				"form": "sg par"
 			}
 		]

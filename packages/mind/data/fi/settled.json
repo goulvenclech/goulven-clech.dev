@@ -174,20 +174,6 @@
 			"reason": "Wiktionary adds pyyti, a dialect form."
 		},
 		{
-			"lemma": "riisi",
-			"form": "sg ela",
-			"answer": "riisistä",
-			"overrules": ["wiktionary"],
-			"reason": "The food: riidestä belongs to riisi, an old word."
-		},
-		{
-			"lemma": "riisi",
-			"form": "sg par",
-			"answer": "riisiä",
-			"overrules": ["wiktionary"],
-			"reason": "The food: riittä belongs to riisi, an old word."
-		},
-		{
 			"lemma": "sanomalehti",
 			"form": "sg ela",
 			"answer": "sanomalehdestä",
@@ -398,8 +384,8 @@
 			"source": "Finnish reviews, 2026-12-23"
 		},
 		{
-			"item": "bussi, laiva, laukku",
-			"question": "linja-auto, vene or kassi could answer the same English.",
+			"item": "laiva, laukku",
+			"question": "vene or kassi could answer the same English.",
 			"ruling": "The sentence belongs to the card of the noun, and the deck teaches one Finnish word per English entry.",
 			"source": "Finnish review, 2026-12-23"
 		},

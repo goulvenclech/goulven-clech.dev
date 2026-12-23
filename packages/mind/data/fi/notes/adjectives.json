@@ -222,26 +222,6 @@
 		]
 	},
 	{
-		"id": "ruma",
-		"kind": "word",
-		"fi": "ruma",
-		"en": "ugly",
-		"sentences": [
-			{
-				"id": "s1",
-				"fi": "Tuo vanha lamppu on {ruma}.",
-				"en": "That old lamp is ugly.",
-				"form": "sg nom"
-			},
-			{
-				"id": "s2",
-				"fi": "En osta noin {rumaa} takkia.",
-				"en": "I'm not buying such an ugly coat.",
-				"form": "sg par"
-			}
-		]
-	},
-	{
 		"id": "kallis",
 		"kind": "word",
 		"fi": "kallis",
