@@ -7,33 +7,12 @@ import {
 	manifestOf,
 	overridesSchema,
 	parseRecords,
-	type ClipRecord,
 } from "../scripts/audio/records"
+import { VOICE } from "../scripts/audio/store"
 import overrides from "../scripts/audio/overrides.fi.json"
 import manifestJson from "../data/fi/audio.generated.json"
 import { audioManifestSchema } from "$src/deck/audioManifest"
-
-const VOICE = "fi_FI-harri-medium"
-
-const record = (text: string, over: Partial<ClipRecord> = {}): ClipRecord => ({
-	file: clipFile(VOICE, text),
-	text,
-	spoken: text,
-	sha256: "0".repeat(64),
-	attempt: 0,
-	ms: 800,
-	misread: [],
-	mistimed: [],
-	margin: 12.5,
-	neighbour: "",
-	ctc: text,
-	whisper: text,
-	referee: "",
-	agreement: 2,
-	passed: true,
-	recipe: RECIPE,
-	...over,
-})
+import { record } from "./audio-records"
 
 describe("clipFile", () => {
 	it("never changes for a voice and a text, or every clip would be orphaned", () => {
