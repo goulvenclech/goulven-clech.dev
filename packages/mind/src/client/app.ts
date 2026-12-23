@@ -166,11 +166,11 @@ export async function startApp(
 	async function exchange() {
 		await saveAnswers()
 		// It only rejects on a site built without its API address.
-		const { offline, pending } = await sync().catch(async () => ({
-			offline: true,
+		const { pending } = await sync().catch(async () => ({
 			pending: await pendingCount().catch(() => 0),
 		}))
-		lastSync = { offline, pending }
+		// Not the store's own `offline`: it also means a server that is down.
+		lastSync = { offline: !navigator.onLine, pending }
 		await refresh()
 	}
 

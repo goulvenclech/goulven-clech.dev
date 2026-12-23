@@ -565,7 +565,9 @@ describe("home after a lesson", () => {
 		])
 		dispatchEvent(new Event("online"))
 		await vi.waitFor(() =>
-			expect($(".status")!.textContent).toMatch(/^You’re offline/),
+			expect($(".status")!.textContent).toMatch(
+				/^Some answers haven’t synced yet/,
+			),
 		)
 		expect($(".pack b")!.textContent).toBe("1")
 		expect(document.activeElement).toBe($(".pack"))
@@ -624,6 +626,18 @@ describe("sync", () => {
 				expect(worker.requests.length).toBeGreaterThan(before),
 			)
 		}
+	})
+
+	it.each([
+		["the server is down", true, "Some answers haven’t synced yet."],
+		["there is no connection", false, "You’re offline."],
+	])("says why answers wait when %s", async (_, onLine, reason) => {
+		vi.spyOn(navigator, "onLine", "get").mockReturnValue(onLine)
+		signIn()
+		await passYesterday("listen")
+		worker.answer = () => new Response("", { status: 500 })
+		await open()
+		await vi.waitFor(() => expect(page()).toContain(reason))
 	})
 
 	it("opens a lesson on a site built without its address", async () => {
