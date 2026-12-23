@@ -195,6 +195,13 @@ describe("the daily limits", () => {
 		expect(countOf(queue, "write")).toBe(10)
 	})
 
+	it("keep the most overdue of a backlog, whatever their rank", () => {
+		const log = [...passed("listen", 1, 10, 3), ...passed("listen", 11, 40, 5)]
+		const kept = queued(log)
+		expect(kept).toHaveLength(30)
+		expect(new Set(kept)).toEqual(new Set(names("listen", 11, 40)))
+	})
+
 	it("count what was already done today", () => {
 		const log = [...passed("listen", 1, 40, 5), ...passed("listen", 1, 12, 0)]
 		expect(queued(log)).toEqual(names("listen", 13, 30))
