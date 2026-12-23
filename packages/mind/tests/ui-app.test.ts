@@ -598,31 +598,31 @@ describe("home after a lesson", () => {
 		dispatchEvent(new PopStateEvent("popstate"))
 		await vi.waitFor(() => expect($(".home [data-focus]")).not.toBeNull())
 	}
-	const isCatching = () => $(".brazier svg")!.classList.contains("is-catching")
+	const earlierFire = () => $(".brazier svg")!.dataset.from
 
 	it("lights the fire once, with the day's first answer", async () => {
 		signIn()
 		await passYesterday("listen")
 		await open()
-		expect(isCatching()).toBe(false)
+		expect(earlierFire()).toBeUndefined()
 
 		button("Finnish").click()
 		await leave()
-		expect(isCatching()).toBe(false)
+		expect(earlierFire()).toBeUndefined()
 
 		button("Finnish").click()
 		await settle()
 		answer("tuuli")
 		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
 		await leave()
-		expect(isCatching()).toBe(true)
+		expect(earlierFire()).toBe("full")
 
 		button("Finnish").click()
 		await settle()
 		answer("talo")
 		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(2))
 		await leave()
-		expect(isCatching()).toBe(false)
+		expect(earlierFire()).toBeUndefined()
 	})
 
 	it("leaves the fire to the device that lit it", async () => {
@@ -637,7 +637,29 @@ describe("home after a lesson", () => {
 		await settle()
 		await leave()
 		expect($(".brazier svg")!.dataset.state).toBe("full")
-		expect(isCatching()).toBe(false)
+		expect(earlierFire()).toBeUndefined()
+	})
+
+	it("does not light a new day's fire with the answer of the day before", async () => {
+		signIn()
+		vi.useFakeTimers({ toFake: ["Date"] })
+		try {
+			await passYesterday("listen")
+			await open()
+			button("Finnish").click()
+			await settle()
+			answer("tuuli")
+			await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
+			vi.setSystemTime(Date.now() + 24 * 3_600_000)
+			worker.insert(review(today(), { note: "talo", type: "listen" }))
+			show("visible")
+			await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
+			await leave()
+			expect($(".brazier svg")!.dataset.state).toBe("full")
+			expect(earlierFire()).toBeUndefined()
+		} finally {
+			vi.useRealTimers()
+		}
 	})
 
 	it("reads out what is wrong as home opens", async () => {
@@ -653,7 +675,7 @@ describe("home after a lesson", () => {
 		)
 		await leave()
 		expect(live()).toMatch(/^Some answers aren’t saved yet/)
-		expect(isCatching()).toBe(false)
+		expect(earlierFire()).toBeUndefined()
 	})
 
 	it("keeps the fire and the focus while a sync ends", async () => {

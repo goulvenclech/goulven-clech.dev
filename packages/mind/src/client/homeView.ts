@@ -1,4 +1,5 @@
-import { brazier } from "./brazier"
+import type { FlameState } from "$src/engine"
+import { brazier, HOLD } from "./brazier"
 import { el, spoken } from "./dom"
 import type { HomeModel, HomeNotice, PackModel } from "./home"
 import { icons } from "./icons"
@@ -14,8 +15,8 @@ export interface HomeActions {
 export interface HomeShown {
 	model: HomeModel
 	notice: HomeNotice
-	/** The fire just came back, with the first lesson of the day. */
-	relit?: boolean
+	/** The fire before the lesson that lit it again, for a home that opens on it. */
+	relitFrom?: FlameState
 }
 
 export interface Home {
@@ -42,9 +43,17 @@ export function createHome(actions: HomeActions): Home {
 		target?.focus({ preventScroll: true })
 	}
 
-	const showFire = whenChanged((state: HomeModel["fire"], relit: boolean) =>
-		fire.replaceChildren(brazier(state, { catching: relit })),
-	)
+	const opened = performance.now()
+	let shown: { state: FlameState; from?: FlameState; at: number } | undefined
+	const showFire = (state: FlameState, relitFrom?: FlameState) => {
+		if (state === shown?.state) return
+		const at = performance.now()
+		// The new day, then a sync: the eye is still on the fire before both.
+		const isHeld = shown?.from && at - shown.at < HOLD * 1000
+		const from = isHeld ? shown?.from : (shown?.state ?? relitFrom)
+		fire.replaceChildren(brazier(state, { from, opened }))
+		shown = { state, from, at }
+	}
 	const showPacks = whenChanged((models: PackModel[]) => {
 		const focused = document.activeElement?.closest("li")
 		const index = focused ? [...packs.children].indexOf(focused) : -1
@@ -61,8 +70,8 @@ export function createHome(actions: HomeActions): Home {
 
 	return {
 		element: el("div", { class: "home" }, fire, packs, status),
-		update({ model, notice, relit = false }) {
-			showFire(model.fire, relit)
+		update({ model, notice, relitFrom }) {
+			showFire(model.fire, relitFrom)
 			showPacks(model.packs)
 			showStatus(notice, model.packs)
 		},

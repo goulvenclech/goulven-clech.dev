@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { HomeNotice, PackModel } from "$src/client/home"
 import { createHome, type HomeActions } from "$src/client/homeView"
 import type { FlameState } from "$src/engine"
@@ -19,6 +19,7 @@ beforeEach(() => {
 	document.body.innerHTML = ""
 	actions = { onOpen: vi.fn(), onReload: vi.fn(), onPassword: vi.fn() }
 })
+afterEach(() => vi.unstubAllGlobals())
 
 function homeOf(
 	packs: PackModel[],
@@ -29,11 +30,11 @@ function homeOf(
 ) {
 	const home = createHome(actions as HomeActions)
 	document.body.append(home.element)
-	const update = (next: PackModel[], shown: HomeNotice = notice) =>
-		home.update({
-			model: { fire, packs: next },
-			notice: shown,
-		})
+	const update = (
+		next: PackModel[],
+		shown: HomeNotice = notice,
+		nextFire: FlameState = fire,
+	) => home.update({ model: { fire: nextFire, packs: next }, notice: shown })
 	update(packs)
 	return { ...home, update }
 }
@@ -109,15 +110,37 @@ describe("the fire", () => {
 		expect($(".brazier svg")!.getAttribute("data-state")).toBe(fire)
 	})
 
+	const drawn = () => ({
+		flame: $(".bz-fire")!.getAttribute("d") !== "",
+		smoke: $(".bz-smoke")!.getAttribute("d") !== "",
+	})
+
 	it.each([
-		["full", ["full"]],
-		["weakened", ["weakened"]],
-		["embers", ["embers"]],
-		["out", []],
-	] as const)("draws only what belongs to %s", (fire, parts) => {
+		["full", { flame: true, smoke: false }],
+		["weakened", { flame: true, smoke: false }],
+		["embers", { flame: false, smoke: true }],
+		["out", { flame: false, smoke: false }],
+	] as const)("shows its flames or its smoke when %s", (fire, parts) => {
 		homeOf([pack()], { fire })
-		const drawn = [...document.querySelectorAll(".brazier [data-on]")]
-		expect(drawn.map((part) => part.getAttribute("data-on"))).toEqual(parts)
+		expect(drawn()).toEqual(parts)
+	})
+
+	it("still burns for a moment when home, left open, finds it in embers", () => {
+		const home = homeOf([pack()], { fire: "weakened" })
+		home.update([pack()], null, "embers")
+		expect($("[role=img]")!.getAttribute("aria-label")).toBe(
+			"Only embers are left",
+		)
+		expect(drawn()).toEqual({ flame: true, smoke: false })
+	})
+
+	it("changes at once for those who asked for less motion", () => {
+		vi.stubGlobal("matchMedia", (query: string) => ({
+			matches: query === "(prefers-reduced-motion: reduce)",
+		}))
+		const home = homeOf([pack()], { fire: "weakened" })
+		home.update([pack()], null, "embers")
+		expect(drawn()).toEqual({ flame: false, smoke: true })
 	})
 })
 

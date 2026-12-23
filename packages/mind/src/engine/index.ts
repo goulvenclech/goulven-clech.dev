@@ -16,7 +16,7 @@
  */
 export { localDay } from "$src/dates"
 export type { Comparison, DiffPart } from "./answer"
-export type { Flame, FlameState } from "./flame"
+export { flameOf, type Flame, type FlameState } from "./flame"
 export { replayLog, type Progress } from "./progress"
 export {
 	continueSession,

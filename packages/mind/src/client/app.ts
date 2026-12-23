@@ -1,5 +1,12 @@
 import type { Deck } from "$src/deck/exercise"
-import { localDay, replayLog, startSession, type Progress } from "$src/engine"
+import {
+	flameOf,
+	localDay,
+	replayLog,
+	startSession,
+	type FlameState,
+	type Progress,
+} from "$src/engine"
 import {
 	appendEntries,
 	readLog,
@@ -101,8 +108,8 @@ export async function startApp(
 
 	/** Home while it is on screen. */
 	let home: Home | null = null
-	/** The last lesson gave the day's first answer, and home has yet to show it. */
-	let relit = false
+	/** The fire before the day's first answer, until home has shown it. */
+	let relitFrom: FlameState | undefined
 
 	function renderHome() {
 		if (!progress) {
@@ -131,9 +138,9 @@ export async function startApp(
 		home.update({
 			model,
 			notice,
-			relit: relit && isLitOn(today(), progress),
+			relitFrom: isLitOn(today(), progress) ? relitFrom : undefined,
 		})
-		relit = false
+		relitFrom = undefined
 		sayOnce(notice ? noticeText(notice) : "")
 	}
 
@@ -193,6 +200,8 @@ export async function startApp(
 
 	/** Starts in the tap itself, or a phone would not open its keyboard. */
 	function startLesson(id: string, notice: LessonNotice = offlineNotice()) {
+		// Left open overnight, the last lesson may have lit yesterday's.
+		relitFrom = undefined
 		const deck = slots.get(id)
 		if (!progress || !deck || typeof deck === "string") return renderHome()
 		const day = today()
@@ -204,7 +213,8 @@ export async function startApp(
 			session,
 			record(entry) {
 				// Read now: another device may have lit it since the lesson opened.
-				relit ||= !progress || !isLitOn(entry.day, progress)
+				if (progress && !isLitOn(entry.day, progress))
+					relitFrom ??= flameOf(progress, entry.day).state
 				journal.record(entry)
 			},
 			onChange: () => onLessonChange(lesson),
