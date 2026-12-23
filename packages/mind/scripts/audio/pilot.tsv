@@ -1,0 +1,189 @@
+clip	checked against	verdict	wav2vec2	whisper	margin	nearest	attempt	sounds
+tuli	tuli	pass	tuli	Tuli.	7.4	tuuli	1	
+tuuli	tuuli	pass	tuuli	Tuuli.	8.9	tuulii	1	
+tulli	tulli	pass	tulli	Tulli!	8.5	tullii	1	
+kuka	kuka	pass	kuka	Kuka?	8.8	kukka	1	
+kukka	kukka	pass	kukka	Kukka	5.6	kukkaa	1	
+muta	muta	pass	muta	Mutta...	7.6	muuta	8	
+mutta	mutta	pass	mutta	Mutta...	9.6	muttaa	2	
+muuta	muuta	pass	muuta	Muuta.	9.5	muta	1	
+tapan	tapan	pass	tapan	Tapan.	6.5	tapaan	2	
+tapaan	tapaan	pass	tapaan	Tapaan.	7.1	taapaan	2	
+taka	taka	pass	taka	Taka.	5.7	takka	3	
+takka	takka	pass	takka	Takka.	7.9	takkaa	2	
+mato	mato	pass	mato	Mato.	8.3	matto	2	
+matto	matto	pass	matto	Mattu.	9.7	mattoo	6	
+sata	sata	pass	sata	Sata.	8.6	satta	1	
+sataa	sataa	pass	sataa	Sataa.	3.1	sata	4	
+satta	satta	pass	satta	Satta.	5.4	saatta	3	
+tili	tili	pass	tili	Tili.	5.8	tiili	1	
+tiili	tiili	pass	tiili	Tiili.	7.8	tiilii	1	
+tilli	tilli	pass	tilli	Tilli	8.1	tillii	1	
+kisa	kisa	pass	kisa	Kisa.	6.2	kiisa	4	
+kissa	kissa	pass	kissa	Kissa.	8.6	kissaa	1	
+kiisa	kiisa	pass	kiisa	Kiisa	8.9	kiisaa	2	
+kato	kato	pass	kato	Kato.	8.7	katoo	1	
+katto	katto	pass	katto	Katto!	8.8	kattoo	1	
+kaato	kaato	pass	kaato	Kaato.	7.9	kaatoo	1	
+kana	kana	pass	kana	Kana.	7.9	kanaa	2	
+kanaa	kanaa	pass	kanaa	Kanaa.	8.5	kana	2	
+kanna	kanna	pass	kanna	Kanna.	5.4	kannaa	1	
+tapa	tapa	pass	tapa	Tapa.	8.1	tapaa	2	
+tapaa	tapaa	pass	tapaa	Papa.	7.7	tapa	15	
+tappaa	tappaa	pass	tappaa	Tappaa.	7.6	tappa	2	
+kylä	kylä	pass	kylä	Kyllä.	10.1	kylää	4	
+kyllä	kyllä	pass	kyllä	Kyllä.	9.2	kylä	1	
+tule	tule	pass	tule	Tule!	9.3	tulee	1	
+tulee	tulee	pass	tulee	Tulee!	7.7	tule	1	
+sika	sika	pass	sika	Sika.	6.8	sikaa	1	
+siika	siika	pass	siika	Siika.	7.5	siikka	1	
+palo	palo	pass	palo	Palo.	8.9	pallo	2	
+pallo	pallo	pass	pallo	Pallo.	8.2	palo	1	
+valo	valo	pass	valo	Valo.	6.0	vallo	2	
+vallo	vallo	pass	vallo	Vallo	9.0	valo	2	
+puro	puro	pass	puro	Puro.	8.1	puroo	1	
+puuro	puuro	pass	puuro	Puuro	7.4	puuroo	6	
+lasi	lasi	pass	lasi	Lasi	4.3	lassi	3	
+lassi	lassi	pass	lassi	Lassi.	8.5	lassii	1	
+koko	koko	pass	koko	Koko.	8.6	kokoo	1	
+kokko	kokko	pass	kokko	Kokko.	7.9	kokkoo	7	
+pula	pula	pass	pula	Pula.	9.3	pulaa	1	
+pulla	pulla	pass	pulla	Pulla!	8.3	pula	1	
+talon	talon	pass	talon	Talon.	9.6	tallon	2	
+taloon	taloon	pass	taloon	Taloon.	8.2	talon	1	
+Tuli on kuuma.	Tuli on kuuma.	pass	tuli on kuuma	Tuli on kuuma.	9.5	tuli on kuma	1	
+Tuuli on kuuma.	Tuuli on kuuma.	pass	tuuli on kuuma	Tuuli on kuuma.	9.8	tuuli on kuumaa	1	
+Kuka on kaunis?	Kuka on kaunis?	pass	kuka on kaunis	Kuka on kaunis?	9.8	kuuka on kaunis	1	
+Kukka on kaunis?	Kukka on kaunis?	pass	kukka on kaunis	Kukka on kaunis.	4.9	kukkaa on kaunis	1	
+Minä tapan hänet.	Minä tapan hänet.	pass	minä tapan hänet	Minä tapan hänet.	10.3	minä tapan hännet	1	
+Minä tapaan hänet.	Minä tapaan hänet.	pass	minä tapaan hänet	Minä tapaan hänet.	8.7	minä tapan hänet	3	
+Mato on lattialla.	Mato on lattialla.	pass	mato on lattialla	Mato on lattialla.	4.2	maato on lattialla	4	
+Matto on lattialla.	Matto on lattialla.	pass	matto on lattialla	Matto on lattialla.	9.4	mato on lattialla	1	
+Se on kylä.	Se on kylä.	pass	se on kylä	Se on kylä.	10.2	se on kyllä	2	
+Se on kyllä.	Se on kyllä.	pass	se on kyllä	Se on kyllä.	9.7	se on kylä	1	
+Hän tule kotiin.	Hän tule kotiin.	pass	hän tule kotiin	Hän tule kotiin.	9.3	hän tule kotin	8	
+Hän tulee kotiin.	Hän tulee kotiin.	pass	hän tulee kotiin	Hän tulee kotiin.	9.5	hän tulee kotin	1	
+yö	yö	pass	yö	Yö.	99.0		4	
+työ	työ	pass	työ	Työ.	99.0		3	
+tee	tee	pass	tee	Tee.	3.3	te	2	
+maa	maa	pass	maa	Maa.	8.5	ma	2	
+hän	hän	pass	hän	Hän.	9.8	hään	1	
+kaksi	kaksi	pass	kaksi	2.	5.5	kaksii	1	
+kahdeksan	kahdeksan	pass	kahdeksan	Kahdeksan.	10.8	kahdeksaan	1	
+yksitoista	yksitoista	pass	yksitoista	11.	9.8	yksittoista	1	
+kaksikymmentä	kaksikymmentä	pass	kaksikymmentä	20.	10.3	kaksikymentä	1	
+äiti	äiti	pass	äiti	Äiti.	8.6	äitii	2	
+päivä	päivä	pass	päivä	Päivä.	9.6	päivää	2	
+leipä	leipä	pass	leipä	Leipä	9.5	leipää	1	
+hyvä	hyvä	pass	hyvä	Hyvä.	9.6	hyvää	3	
+vesi	vesi	pass	vesi	Vesi	9.0	vesii	2	
+viikko	viikko	pass	viikko	Viikko.	6.6	viikkoo	2	
+vuosi	vuosi	pass	huosi	Vuosi.	9.4	vuosii	14	
+ystävä	ystävä	pass	ystävä	Ystävä.	10.7	ystävää	1	
+lääkäri	lääkäri	pass	lääkäri	Lääkäri.	9.1	läkäri	1	
+jääkaappi	jääkaappi	pass	jää kaappi	Jääkaappi	6.4	jäkaappi	3	
+bussi	bussi	REFUSED	pussi	Pussi.	8.4	bussii	15	
+hotelli	hotelli	pass	hotelli	Hotelli	9.0	hoteli	1	
+banaani	banaani	pass	panaani	Banaani	5.6	banaanii	11	
+Helsinki	Helsinki	pass	helsinki	Helsinki	8.7	helsinkii	1	
+Suomi	Suomi	pass	suomi	Suomi	9.1	suomii	1	
+Ranska	Ranska	pass	ranska	Ranska	7.6	raanska	9	
+Turku	Turku	pass	turku	Turku	8.2	turkuu	1	
+Hei!	Hei!	pass	hei	Hei!	99.0		3	
+Moi!	Moi!	pass	moi	Moi!	99.0		1	
+Onnea!	Onnea!	pass	onnea	Onnea.	9.1	onea	2	
+Terve!	Terve!	pass	terve	Terve!	8.2	tervee	2	
+Kiitos!	Kiitos!	pass	kiitos	Kiitos.	10.1	kitos	1	
+Anteeksi!	Anteeksi!	pass	anteeksi	Anteeksi.	8.2	anteksi	1	
+Hyvää yötä!	Hyvää yötä!	pass	hyvää yötä	Hyvää yötä!	9.2	hyvä yötä	1	
+Hyvää päivää!	Hyvää päivää!	pass	hyvää päivää	Hyvää päivää!	3.5	hyvää päivä	4	
+Tule tänne!	Tule tänne!	pass	tule tänne	Tule tänne!	7.5	tulee tänne	1	
+Ole hyvä.	Ole hyvä.	pass	ole hyvä	Ole hyvä!	10.4	oole hyvä	1	
+Mitä kuuluu?	Mitä kuuluu?	pass	mitä kuuluu	Mitä kuuluu?	9.3	mitä kuulu	1	
+Missä vessa on?	Missä vessa on?	pass	missä vessa on	Missä vessa on?	9.8	missä vesa on	5	
+Puhutko englantia?	Puhutko englantia?	pass	puhutko englantia	Puhutko englantia?	11.1	puhutkoo englantia	1	
+Paljonko tämä maksaa?	Paljonko tämä maksaa?	pass	paljonko tämä maksaa	Paljonko tämä maksaa?	9.9	paljonko tämä maksa	1	
+Kello on puoli seitsemän.	Kello on puoli seitsemän.	pass	kello on puoli seitsemän	Kello on puoli seitsemän.	9.1	kelo on puoli seitsemän	1	
+Kello on 12.	Kello on 12.	pass	kello on kaksitoista	Kello on kaksitoista.	9.5	kelo on kaksitoista	1	
+En pidä kahvista.	En pidä kahvista.	pass	en pidä kahvista	En pidä kahvista.	10.5	en pidä kahvistaa	1	
+Yöllä on pimeää.	Yöllä on pimeää.	pass	yöllä on pimeää	Yöllä on pimeä.	4.9	yöllä on pimeä	2	
+Syön aamupalaa kotona.	Syön aamupalaa kotona.	pass	syön aamu palaa kotona	Syön aamupalaa kotona.	9.0	syön aamupallaa kotona	1	
+Äiti työskentelee sairaalassa.	Äiti työskentelee sairaalassa.	pass	äiti työskentelee sairaalassa	Äiti työskentelee sairaalassa.	8.9	äiti työskentelee sairaalasa	1	
+Pekka ja Liisa asuvat Tampereella.	Pekka ja Liisa asuvat Tampereella.	pass	pekka ja liisa asuvat tampereella	Pekka ja Liisa asuvat Tampereella.	7.3	pekka ja liisa asuvat tamperella	7	
+Hei! Hauska tavata.	Hei! Hauska tavata.	pass	hei hauska tavata	Hei! Hauska tavata!	7.7	hei hauskaa tavata	9	
+tuli	tuuli	refused	tuli	Tuli.	-7.4	tuli	1	
+tuuli	tuli	refused	tuuli	Tuuli.	-9.4	tuuli	1	
+tuli	tulli	refused	tuli	Tuli.	-9.6	tuli	1	
+tulli	tuli	refused	tulli	Tulli!	-9.2	tulli	1	
+tuuli	tulli	refused	tuuli	Tuuli.	-2.3	tuli	1	
+tulli	tuuli	refused	tulli	Tulli!	-1.9	tuli	1	
+kuka	kukka	refused	kuka	Kuka?	-8.8	kuka	1	
+kukka	kuka	refused	kukka	Kukka	-8.0	kukka	1	
+muta	mutta	refused	muta	Mutta...	-7.9	muta	8	
+mutta	muta	refused	mutta	Mutta...	-9.8	mutta	2	
+muta	muuta	refused	muta	Mutta...	-7.6	muta	8	
+muuta	muta	refused	muuta	Muuta.	-9.5	muuta	1	
+mutta	muuta	refused	mutta	Mutta...	-2.4	muta	2	
+muuta	mutta	refused	muuta	Muuta.	-1.9	muta	1	
+tapan	tapaan	refused	tapan	Tapan.	-6.5	tapan	2	
+tapaan	tapan	refused	tapaan	Tapaan.	-7.8	tapaan	2	
+taka	takka	refused	taka	Taka.	-5.7	taka	3	
+takka	taka	refused	takka	Takka.	-8.5	takka	2	
+mato	matto	refused	mato	Mato.	-8.3	mato	2	
+matto	mato	refused	matto	Mattu.	-9.9	matto	6	
+sata	sataa	refused	sata	Sata.	-9.5	sata	1	
+sataa	sata	refused	sataa	Sataa.	-3.1	sataa	4	
+satta	sataa	refused	satta	Satta.	-8.9	sata	3	
+sataa	satta	refused	sataa	Sataa.	-7.5	sata	4	
+tili	tiili	refused	tili	Tili.	-5.8	tili	1	
+tiili	tili	refused	tiili	Tiili.	-8.3	tiili	1	
+tili	tilli	refused	tili	Tili.	-7.4	tili	1	
+tilli	tili	refused	tilli	Tilli	-8.5	tilli	1	
+kisa	kissa	refused	kisa	Kisa.	-8.9	kisa	4	
+kissa	kisa	refused	kissa	Kissa.	-8.8	kissa	1	
+kisa	kiisa	refused	kisa	Kisa.	-6.2	kisa	4	
+kiisa	kisa	refused	kiisa	Kiisa	-9.3	kiisa	2	
+kato	katto	refused	kato	Kato.	-9.5	kato	1	
+katto	kato	refused	katto	Katto!	-9.3	katto	1	
+kato	kaato	refused	kato	Kato.	-9.7	kato	1	
+kaato	kato	refused	kaato	Kaato.	-10.1	kaato	1	
+kana	kanaa	refused	kana	Kana.	-7.9	kana	2	
+kanaa	kana	refused	kanaa	Kanaa.	-8.5	kanaa	2	
+kana	kanna	refused	kana	Kana.	-9.5	kana	2	
+kanna	kana	refused	kanna	Kanna.	-8.5	kanna	1	
+tapa	tapaa	refused	tapa	Tapa.	-8.1	tapa	2	
+tapaa	tapa	refused	tapaa	Papa.	-7.7	tapaa	15	
+tapaa	tappaa	refused	tapaa	Papa.	-9.5	tapaa	15	
+tappaa	tapaa	refused	tappaa	Tappaa.	-8.7	tappaa	2	
+kylä	kyllä	refused	kylä	Kyllä.	-10.2	kylä	4	
+kyllä	kylä	refused	kyllä	Kyllä.	-9.2	kyllä	1	
+tule	tulee	refused	tule	Tule!	-9.3	tule	1	
+tulee	tule	refused	tulee	Tulee!	-7.7	tulee	1	
+sika	siika	refused	sika	Sika.	-7.2	sika	1	
+siika	sika	refused	siika	Siika.	-8.5	siika	1	
+palo	pallo	refused	palo	Palo.	-8.9	palo	2	
+pallo	palo	refused	pallo	Pallo.	-8.2	pallo	1	
+valo	vallo	refused	valo	Valo.	-6.0	valo	2	
+vallo	valo	refused	vallo	Vallo	-9.0	vallo	2	
+puro	puuro	refused	puro	Puro.	-9.0	puro	1	
+puuro	puro	refused	puuro	Puuro	-8.4	puuro	6	
+lasi	lassi	refused	lasi	Lasi	-4.3	lasi	3	
+lassi	lasi	refused	lassi	Lassi.	-9.1	lassi	1	
+koko	kokko	refused	koko	Koko.	-10.9	koko	1	
+kokko	koko	refused	kokko	Kokko.	-8.5	kokko	7	
+pula	pulla	refused	pula	Pula.	-10.4	pula	1	
+pulla	pula	refused	pulla	Pulla!	-8.3	pulla	1	
+talon	taloon	refused	talon	Talon.	-10.8	talon	2	
+taloon	talon	refused	taloon	Taloon.	-8.2	taloon	1	
+Tuli on kuuma.	Tuuli on kuuma.	refused	tuli on kuuma	Tuli on kuuma.	-9.6	tuli on kuuma	1	
+Tuuli on kuuma.	Tuli on kuuma.	refused	tuuli on kuuma	Tuuli on kuuma.	-10.4	tuuli on kuuma	1	
+Kuka on kaunis?	Kukka on kaunis?	refused	kuka on kaunis	Kuka on kaunis?	-10.3	kuka on kaunis	1	
+Kukka on kaunis?	Kuka on kaunis?	refused	kukka on kaunis	Kukka on kaunis.	-7.8	kukka on kaunis	1	
+Minä tapan hänet.	Minä tapaan hänet.	refused	minä tapan hänet	Minä tapan hänet.	-11.1	minä tapan hänet	1	
+Minä tapaan hänet.	Minä tapan hänet.	refused	minä tapaan hänet	Minä tapaan hänet.	-8.7	minä tapaan hänet	3	
+Mato on lattialla.	Matto on lattialla.	refused	mato on lattialla	Mato on lattialla.	-8.5	mato on lattialla	4	
+Matto on lattialla.	Mato on lattialla.	refused	matto on lattialla	Matto on lattialla.	-9.4	matto on lattialla	1	
+Se on kylä.	Se on kyllä.	refused	se on kylä	Se on kylä.	-10.2	se on kylä	2	
+Se on kyllä.	Se on kylä.	refused	se on kyllä	Se on kyllä.	-9.7	se on kyllä	1	
+Hän tule kotiin.	Hän tulee kotiin.	refused	hän tule kotiin	Hän tule kotiin.	-10.6	hän tule kotiin	8	
+Hän tulee kotiin.	Hän tule kotiin.	refused	hän tulee kotiin	Hän tulee kotiin.	-10.3	hän tulee kotiin	1	

@@ -11,7 +11,10 @@
 		"astro": "astro",
 		"typecheck": "astro sync && tsc --noEmit --runExternalCode",
 		"test": "vitest run",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"audio:calibrate": "node scripts/audio/calibrate.ts",
+		"audio:check": "node scripts/audio/check.ts",
+		"audio:generate": "node scripts/audio/generate.ts"
 	},
 	"dependencies": {
 		"zod": "^4.6.7"
