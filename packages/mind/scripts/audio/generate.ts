@@ -152,7 +152,9 @@ for (const record of refused) {
 			`heard "${[record.ctc, record.whisper, record.referee].filter(Boolean).join('", "')}"`,
 			`beats "${record.neighbour}" by ${record.margin}`,
 			...(sounds ? [`sounds: ${sounds}`] : []),
-			WORKSHOP.clips + record.file,
+			holds(WORKSHOP, record)
+				? WORKSHOP.clips + record.file
+				: "not on this machine: drop its line from refused.fi.jsonl to render it",
 			`sha256 ${record.sha256}`,
 		].join("\n  "),
 	)
