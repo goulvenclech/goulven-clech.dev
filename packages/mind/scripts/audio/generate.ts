@@ -128,7 +128,7 @@ writeFileSync(
 console.log(
 	`${kept.length} kept, ${added.length} added, ${stale.length} removed, ${refused.length} refused`,
 )
-const split = added.filter(({ referee }) => referee !== "")
+const split = added.filter(({ passed, referee }) => passed && referee !== "")
 if (split.length > 0) {
 	console.log("\nto listen to, passed by the referee against one recogniser:")
 	for (const { text, ctc, whisper, file } of split)
