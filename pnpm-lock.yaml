@@ -141,6 +141,37 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
+  packages/mind:
+    dependencies:
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      "@astrojs/ts-content-mapper":
+        specifier: ^0.2.1
+        version: 0.2.1
+      "@tailwindcss/vite":
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      astro:
+        specifier: ^7.5.2
+        version: 7.5.2(@netlify/blobs@11.1.13(supports-color@7.2.0))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      fake-indexeddb:
+        specifier: ^6.2.9
+        version: 6.2.9
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
 packages:
   "@11ty/eleventy-fetch@6.0.1":
     resolution:
@@ -10037,7 +10068,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
   "@vitest/istanbul-lib-coverage@2.1.2": {}
 

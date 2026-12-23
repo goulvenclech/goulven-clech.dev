@@ -1,0 +1,18 @@
+{
+	"extends": "astro/tsconfigs/strict",
+	"include": [".astro/types.d.ts", "src/**/*", "tests/**/*"],
+	"exclude": ["dist"],
+	"compilerOptions": {
+		"moduleResolution": "Bundler",
+		"paths": {
+			"$src/*": ["./src/*"],
+			"$assets/*": ["./src/assets/*"]
+		}
+	},
+	"contentMappers": [
+		{
+			"package": "@astrojs/ts-content-mapper",
+			"extensions": [".astro"]
+		}
+	]
+}

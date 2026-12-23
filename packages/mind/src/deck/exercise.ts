@@ -1,0 +1,68 @@
+/**
+ * What the deck hands to the engine and the interface. The deck's own files
+ * and its generator stay behind this module: nothing else reads them.
+ */
+
+/** One card per note and type, each with its own FSRS track. */
+export const CARD_TYPES = ["listen", "write", "cloze"] as const
+export type CardType = (typeof CARD_TYPES)[number]
+
+interface ExerciseBase {
+	noteId: string
+	/** Stable within a note and type; written on the review entry. */
+	variant: string
+	/** 1 is the easiest; a card's variants widen as it is passed. */
+	tier: number
+}
+
+/** Hear Finnish, recall the meaning, grade yourself. */
+export interface ListenExercise extends ExerciseBase {
+	type: "listen"
+	/** Site-absolute URL of the clip. */
+	audio: string
+	fi: string
+	fr: string
+	example?: { fi: string; fr: string; audio?: string }
+}
+
+/** Read French, type the Finnish. */
+export interface WriteExercise extends ExerciseBase {
+	type: "write"
+	fr: string
+	answer: string
+	audio?: string
+}
+
+/** Type the missing word of a Finnish sentence. */
+export interface ClozeExercise extends ExerciseBase {
+	type: "cloze"
+	before: string
+	after: string
+	/** Dictionary form of the answer, shown in brackets after the blank. */
+	hint?: string
+	answer: string
+	fr: string
+	/** Absent for generated sentences: only fixed ones are recorded. */
+	audio?: string
+}
+
+export type Exercise = ListenExercise | WriteExercise | ClozeExercise
+
+export interface DeckNote {
+	id: string
+	kind: "word" | "expression"
+	fi: string
+	fr: string
+	/** Order of introduction, most useful first. */
+	rank: number
+}
+
+export interface Deck {
+	id: string
+	notes: readonly DeckNote[]
+	/**
+	 * Every exercise the note can produce for a type, in a stable order:
+	 * lower tiers first. Never empty for a note the deck lists.
+	 */
+	exercises(noteId: string, type: CardType): readonly Exercise[]
+}
