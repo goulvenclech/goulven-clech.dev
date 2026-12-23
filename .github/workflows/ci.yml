@@ -77,3 +77,7 @@ jobs:
       # Root vitest only globs tests/. `-r` skips the root, whose `test` watches.
       - name: Run tests (packages)
         run: pnpm -r run test
+
+      # Needs the clip files themselves, which the tests do not read.
+      - name: Check the Mind clips
+        run: pnpm --filter @goulven-clech/mind audio:check
