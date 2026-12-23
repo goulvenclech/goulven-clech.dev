@@ -1,6 +1,6 @@
 # Mind
 
-Personal flashcard app at [mind.goulvenclech.workers.dev](https://mind.goulvenclech.workers.dev), with one pack for now: Finnish at level A1. A static Astro site. The pack is JSON compiled at build time, the sound is one small file per text, and the runtime state is an append-only log of reviews in the browser's IndexedDB.
+Personal flashcard app at [mind.goulven-clech.dev](https://mind.goulven-clech.dev), with one pack for now: Finnish at level A1. A static Astro site. The pack is JSON compiled at build time, the sound is one small file per text, and the runtime state is an append-only log of reviews in the browser's IndexedDB.
 
 ## How it works
 

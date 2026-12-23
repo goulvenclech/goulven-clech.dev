@@ -1,7 +1,7 @@
 {
 	"name": "@goulven-clech/mind",
 	"version": "0.1.0",
-	"description": "Flashcard app at mind.goulvenclech.workers.dev — static Astro, review log in IndexedDB.",
+	"description": "Flashcard app at mind.goulven-clech.dev — static Astro, review log in IndexedDB.",
 	"type": "module",
 	"private": true,
 	"scripts": {

@@ -3,6 +3,9 @@
 	"name": "mind",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-17",
+	"routes": [{ "pattern": "mind.goulven-clech.dev", "custom_domain": true }],
+	// The first address. A browser keeps its log per address, so answers it
+	// has not synced there can only leave through it.
 	"workers_dev": true,
 	"preview_urls": false,
 	// The built site, served without running the Worker. So is the 404 page

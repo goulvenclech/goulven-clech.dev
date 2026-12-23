@@ -1,6 +1,6 @@
 # Mind API
 
-The Cloudflare Worker behind [Mind](../mind), the flashcard app at `mind.goulvenclech.workers.dev`. It serves the built site and runs three API routes in front of a Turso database: it holds the two secrets a static site cannot, the shared password and the database token.
+The Cloudflare Worker behind [Mind](../mind), the flashcard app at `mind.goulven-clech.dev`. It serves the built site and runs three API routes in front of a Turso database: it holds the two secrets a static site cannot, the shared password and the database token.
 
 ## How it works
 
@@ -57,7 +57,7 @@ From `packages/mind-api`, with the [Turso CLI](https://docs.turso.tech/cli/insta
    pnpm wrangler secret put TURSO_TOKEN
    ```
 
-3. Build Mind and deploy it with the Worker. Check that the output lists `AUTH_RATE_LIMIT`. The `workers.dev` address it prints is the site's.
+3. Build Mind and deploy it with the Worker. Check that the output lists `AUTH_RATE_LIMIT` and both [addresses](#addresses).
 
    ```sh
    pnpm release
@@ -65,10 +65,8 @@ From `packages/mind-api`, with the [Turso CLI](https://docs.turso.tech/cli/insta
 
 A later `pnpm release` uploads only the files that changed. A new `CATALOGUE_PASSWORD` on the main site has to be set here too.
 
-To move the site to `mind.goulven-clech.dev`, the DNS zone of `goulven-clech.dev` has to be on Cloudflare first. Then add the domain to [wrangler.jsonc](./wrangler.jsonc) and release:
+## Addresses
 
-```jsonc
-"routes": [{ "pattern": "mind.goulven-clech.dev", "custom_domain": true }],
-```
+Mind lives at `mind.goulven-clech.dev`, a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in [wrangler.jsonc](./wrangler.jsonc). A release creates its DNS record and its certificate, as long as the `goulven-clech.dev` zone is on the same Cloudflare account. To remove it, delete it in the dashboard: a release without the line leaves it in place.
 
-A browser keeps its log and its token per address. Finish a lesson online at the old address, so that every answer is synced, then enter the password at the new one: the whole log comes back.
+`mind.goulvenclech.workers.dev`, the first address, still serves the same app and the same log. It does not redirect, because a browser keeps its log and its token per address: answers it has not synced can only leave through the old one. To move a device, open the old address online and enter the password there if it says that sync is off. Once the page has had a few seconds and no message says that answers haven't synced, enter the password at the new address. The whole log comes back.
