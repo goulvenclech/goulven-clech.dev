@@ -18,7 +18,7 @@ Cloudflare's documentation does not say whether the rate limiting binding is par
 
 ## Local development
 
-`pnpm db` needs Docker. It runs libSQL's own server on port 8089 and keeps its data in `.cache/`.
+`pnpm db` needs Docker. It runs libSQL's own server on port 8089 and keeps its data in a Docker volume named `mind-libsql`, since Docker cannot always mount a folder of the repository (`docker volume rm mind-libsql` empties it).
 
 ```sh
 pnpm install                      # from the repository root

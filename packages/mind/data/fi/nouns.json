@@ -1,0 +1,1432 @@
+[
+	{
+		"note": "kauppa",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "kauppa",
+			"par": "kauppaa",
+			"at": "kaupassa",
+			"to": "kauppaan",
+			"from": "kaupasta"
+		},
+		"en": {
+			"at": "at the shop",
+			"to": "to the shop",
+			"from": "from the shop",
+			"def": "the shop",
+			"indef": "a shop"
+		}
+	},
+	{
+		"note": "ravintola",
+		"classes": ["place", "venue", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "ravintola",
+			"par": "ravintolaa",
+			"at": "ravintolassa",
+			"to": "ravintolaan",
+			"from": "ravintolasta"
+		},
+		"en": {
+			"at": "at the restaurant",
+			"to": "to the restaurant",
+			"from": "from the restaurant",
+			"def": "the restaurant",
+			"indef": "a restaurant"
+		}
+	},
+	{
+		"note": "kahvila",
+		"classes": ["place", "venue"],
+		"place": "inner",
+		"fi": {
+			"at": "kahvilassa",
+			"to": "kahvilaan",
+			"from": "kahvilasta"
+		},
+		"en": {
+			"at": "at the café",
+			"to": "to the café",
+			"from": "from the café"
+		}
+	},
+	{
+		"note": "koulu",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "koulu",
+			"par": "koulua",
+			"at": "koulussa",
+			"to": "kouluun",
+			"from": "koulusta"
+		},
+		"en": {
+			"at": "at school",
+			"to": "to school",
+			"from": "from school",
+			"def": "the school",
+			"indef": "a school"
+		}
+	},
+	{
+		"note": "kirjasto",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "kirjasto",
+			"par": "kirjastoa",
+			"at": "kirjastossa",
+			"to": "kirjastoon",
+			"from": "kirjastosta"
+		},
+		"en": {
+			"at": "at the library",
+			"to": "to the library",
+			"from": "from the library",
+			"def": "the library",
+			"indef": "a library"
+		}
+	},
+	{
+		"note": "pankki",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "pankki",
+			"par": "pankkia",
+			"at": "pankissa",
+			"to": "pankkiin",
+			"from": "pankista"
+		},
+		"en": {
+			"at": "at the bank",
+			"to": "to the bank",
+			"from": "from the bank",
+			"def": "the bank",
+			"indef": "a bank"
+		}
+	},
+	{
+		"note": "sairaala",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "sairaala",
+			"par": "sairaalaa",
+			"at": "sairaalassa",
+			"to": "sairaalaan",
+			"from": "sairaalasta"
+		},
+		"en": {
+			"at": "at the hospital",
+			"to": "to the hospital",
+			"from": "from the hospital",
+			"def": "the hospital",
+			"indef": "a hospital"
+		}
+	},
+	{
+		"note": "apteekki",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "apteekki",
+			"par": "apteekkia",
+			"at": "apteekissa",
+			"to": "apteekkiin",
+			"from": "apteekista"
+		},
+		"en": {
+			"at": "at the pharmacy",
+			"to": "to the pharmacy",
+			"from": "from the pharmacy",
+			"def": "the pharmacy",
+			"indef": "a pharmacy"
+		}
+	},
+	{
+		"note": "museo",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "museo",
+			"par": "museota",
+			"at": "museossa",
+			"to": "museoon",
+			"from": "museosta"
+		},
+		"en": {
+			"at": "at the museum",
+			"to": "to the museum",
+			"from": "from the museum",
+			"def": "the museum",
+			"indef": "a museum"
+		}
+	},
+	{
+		"note": "kirkko",
+		"classes": ["place", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "kirkko",
+			"par": "kirkkoa",
+			"at": "kirkossa",
+			"to": "kirkkoon",
+			"from": "kirkosta"
+		},
+		"en": {
+			"at": "at church",
+			"to": "to church",
+			"from": "from church",
+			"def": "the church",
+			"indef": "a church"
+		}
+	},
+	{
+		"note": "puisto",
+		"classes": ["place", "venue", "amenity"],
+		"place": "inner",
+		"fi": {
+			"nom": "puisto",
+			"par": "puistoa",
+			"at": "puistossa",
+			"to": "puistoon",
+			"from": "puistosta"
+		},
+		"en": {
+			"at": "in the park",
+			"to": "to the park",
+			"from": "from the park",
+			"def": "the park",
+			"indef": "a park"
+		}
+	},
+	{
+		"note": "hotelli",
+		"classes": ["amenity"],
+		"fi": {
+			"nom": "hotelli",
+			"par": "hotellia"
+		},
+		"en": {
+			"def": "the hotel",
+			"indef": "a hotel"
+		}
+	},
+	{
+		"note": "asema",
+		"classes": ["place", "venue", "amenity"],
+		"place": "outer",
+		"fi": {
+			"nom": "asema",
+			"par": "asemaa",
+			"at": "asemalla",
+			"to": "asemalle",
+			"from": "asemalta"
+		},
+		"en": {
+			"at": "at the station",
+			"to": "to the station",
+			"from": "from the station",
+			"def": "the station",
+			"indef": "a station"
+		}
+	},
+	{
+		"note": "lentokentta",
+		"classes": ["place", "venue", "amenity"],
+		"place": "outer",
+		"fi": {
+			"nom": "lentokenttä",
+			"par": "lentokenttää",
+			"at": "lentokentällä",
+			"to": "lentokentälle",
+			"from": "lentokentältä"
+		},
+		"en": {
+			"at": "at the airport",
+			"to": "to the airport",
+			"from": "from the airport",
+			"def": "the airport",
+			"indef": "an airport"
+		}
+	},
+	{
+		"note": "keskusta",
+		"classes": ["place", "venue"],
+		"place": "inner",
+		"fi": {
+			"at": "keskustassa",
+			"to": "keskustaan",
+			"from": "keskustasta"
+		},
+		"en": {
+			"at": "in the town centre",
+			"to": "to the town centre",
+			"from": "from the town centre"
+		}
+	},
+	{
+		"note": "metsa",
+		"classes": ["place", "venue"],
+		"place": "inner",
+		"fi": {
+			"at": "metsässä",
+			"to": "metsään",
+			"from": "metsästä"
+		},
+		"en": {
+			"at": "in the forest",
+			"to": "to the forest",
+			"from": "from the forest"
+		}
+	},
+	{
+		"note": "puutarha",
+		"classes": ["place", "venue"],
+		"place": "inner",
+		"fi": {
+			"at": "puutarhassa",
+			"to": "puutarhaan",
+			"from": "puutarhasta"
+		},
+		"en": {
+			"at": "in the garden",
+			"to": "to the garden",
+			"from": "from the garden"
+		}
+	},
+	{
+		"note": "sauna",
+		"classes": ["place", "venue"],
+		"place": "inner",
+		"fi": {
+			"at": "saunassa",
+			"to": "saunaan",
+			"from": "saunasta"
+		},
+		"en": {
+			"at": "in the sauna",
+			"to": "to the sauna",
+			"from": "from the sauna"
+		}
+	},
+	{
+		"note": "tori",
+		"classes": ["place", "venue"],
+		"place": "outer",
+		"fi": {
+			"at": "torilla",
+			"to": "torille",
+			"from": "torilta"
+		},
+		"en": {
+			"at": "at the market square",
+			"to": "to the market square",
+			"from": "from the market square"
+		}
+	},
+	{
+		"note": "juna",
+		"classes": ["vehicle", "transit"],
+		"fi": {
+			"ade": "junalla",
+			"nom": "juna",
+			"par": "junaa"
+		},
+		"en": {
+			"bare": "train",
+			"def": "the train"
+		}
+	},
+	{
+		"note": "metro",
+		"classes": ["vehicle", "transit"],
+		"fi": {
+			"ade": "metrolla",
+			"nom": "metro",
+			"par": "metroa"
+		},
+		"en": {
+			"bare": "metro",
+			"def": "the metro"
+		}
+	},
+	{
+		"note": "raitiovaunu",
+		"classes": ["vehicle", "transit"],
+		"fi": {
+			"ade": "raitiovaunulla",
+			"nom": "raitiovaunu",
+			"par": "raitiovaunua"
+		},
+		"en": {
+			"bare": "tram",
+			"def": "the tram"
+		}
+	},
+	{
+		"note": "laiva",
+		"classes": ["vehicle", "transit"],
+		"fi": {
+			"ade": "laivalla",
+			"nom": "laiva",
+			"par": "laivaa"
+		},
+		"en": {
+			"bare": "ship",
+			"def": "the ship"
+		}
+	},
+	{
+		"note": "lentokone",
+		"classes": ["vehicle", "transit"],
+		"fi": {
+			"ade": "lentokoneella",
+			"nom": "lentokone",
+			"par": "lentokonetta"
+		},
+		"en": {
+			"bare": "plane",
+			"def": "the plane"
+		}
+	},
+	{
+		"note": "taksi",
+		"classes": ["vehicle"],
+		"fi": {
+			"ade": "taksilla"
+		},
+		"en": {
+			"bare": "taxi"
+		}
+	},
+	{
+		"note": "auto",
+		"classes": ["vehicle"],
+		"fi": {
+			"ade": "autolla"
+		},
+		"en": {
+			"bare": "car"
+		}
+	},
+	{
+		"note": "polkupyora",
+		"classes": ["vehicle"],
+		"fi": {
+			"ade": "polkupyörällä"
+		},
+		"en": {
+			"bare": "bicycle"
+		}
+	},
+	{
+		"note": "kahvi",
+		"classes": ["drink", "order"],
+		"fi": {
+			"par": "kahvia",
+			"ela": "kahvista",
+			"gen": "kahvin",
+			"nom": "kahvi"
+		},
+		"en": {
+			"bare": "coffee",
+			"indef": "a coffee",
+			"plural": "coffees",
+			"def": "the coffee"
+		}
+	},
+	{
+		"note": "tee",
+		"classes": ["drink", "order"],
+		"fi": {
+			"par": "teetä",
+			"ela": "teestä",
+			"gen": "teen",
+			"nom": "tee"
+		},
+		"en": {
+			"bare": "tea",
+			"indef": "a tea",
+			"plural": "teas",
+			"def": "the tea"
+		}
+	},
+	{
+		"note": "olut",
+		"classes": ["drink", "order"],
+		"fi": {
+			"par": "olutta",
+			"ela": "oluesta",
+			"gen": "oluen",
+			"nom": "olut"
+		},
+		"en": {
+			"bare": "beer",
+			"indef": "a beer",
+			"plural": "beers",
+			"def": "the beer"
+		}
+	},
+	{
+		"note": "mehu",
+		"classes": ["drink", "order"],
+		"fi": {
+			"par": "mehua",
+			"ela": "mehusta",
+			"gen": "mehun",
+			"nom": "mehu"
+		},
+		"en": {
+			"bare": "juice",
+			"indef": "a juice",
+			"plural": "juices",
+			"def": "the juice"
+		}
+	},
+	{
+		"note": "vesi",
+		"classes": ["drink"],
+		"fi": {
+			"par": "vettä",
+			"ela": "vedestä"
+		},
+		"en": {
+			"bare": "water"
+		}
+	},
+	{
+		"note": "maito",
+		"classes": ["drink"],
+		"fi": {
+			"par": "maitoa",
+			"ela": "maidosta"
+		},
+		"en": {
+			"bare": "milk"
+		}
+	},
+	{
+		"note": "viini",
+		"classes": ["drink"],
+		"fi": {
+			"par": "viiniä",
+			"ela": "viinistä"
+		},
+		"en": {
+			"bare": "wine"
+		}
+	},
+	{
+		"note": "leipa",
+		"classes": ["food"],
+		"fi": {
+			"par": "leipää",
+			"ela": "leivästä"
+		},
+		"en": {
+			"bare": "bread"
+		}
+	},
+	{
+		"note": "juusto",
+		"classes": ["food"],
+		"fi": {
+			"par": "juustoa",
+			"ela": "juustosta"
+		},
+		"en": {
+			"bare": "cheese"
+		}
+	},
+	{
+		"note": "liha",
+		"classes": ["food"],
+		"fi": {
+			"par": "lihaa",
+			"ela": "lihasta"
+		},
+		"en": {
+			"bare": "meat"
+		}
+	},
+	{
+		"note": "kala",
+		"classes": ["food"],
+		"fi": {
+			"par": "kalaa",
+			"ela": "kalasta"
+		},
+		"en": {
+			"bare": "fish"
+		}
+	},
+	{
+		"note": "suklaa",
+		"classes": ["food"],
+		"fi": {
+			"par": "suklaata",
+			"ela": "suklaasta"
+		},
+		"en": {
+			"bare": "chocolate"
+		}
+	},
+	{
+		"note": "lohi",
+		"classes": ["food"],
+		"fi": {
+			"par": "lohta",
+			"ela": "lohesta"
+		},
+		"en": {
+			"bare": "salmon"
+		}
+	},
+	{
+		"note": "kakku",
+		"classes": ["food"],
+		"fi": {
+			"par": "kakkua",
+			"ela": "kakusta"
+		},
+		"en": {
+			"bare": "cake"
+		}
+	},
+	{
+		"note": "salaatti",
+		"classes": ["food", "order"],
+		"fi": {
+			"par": "salaattia",
+			"ela": "salaatista",
+			"gen": "salaatin",
+			"nom": "salaatti"
+		},
+		"en": {
+			"bare": "salad",
+			"indef": "a salad",
+			"plural": "salads",
+			"def": "the salad"
+		}
+	},
+	{
+		"note": "keitto",
+		"classes": ["food", "order"],
+		"fi": {
+			"par": "keittoa",
+			"ela": "keitosta",
+			"gen": "keiton",
+			"nom": "keitto"
+		},
+		"en": {
+			"bare": "soup",
+			"indef": "a soup",
+			"plural": "soups",
+			"def": "the soup"
+		}
+	},
+	{
+		"note": "pizza",
+		"classes": ["food", "order"],
+		"fi": {
+			"par": "pizzaa",
+			"ela": "pizzasta",
+			"gen": "pizzan",
+			"nom": "pizza"
+		},
+		"en": {
+			"bare": "pizza",
+			"indef": "a pizza",
+			"plural": "pizzas",
+			"def": "the pizza"
+		}
+	},
+	{
+		"note": "pulla",
+		"classes": ["order"],
+		"fi": {
+			"gen": "pullan",
+			"par": "pullaa",
+			"nom": "pulla"
+		},
+		"en": {
+			"indef": "a bun",
+			"plural": "buns",
+			"def": "the bun"
+		}
+	},
+	{
+		"note": "voi",
+		"classes": ["staple"],
+		"fi": {
+			"par": "voita"
+		},
+		"en": {
+			"bare": "butter"
+		}
+	},
+	{
+		"note": "sokeri",
+		"classes": ["staple"],
+		"fi": {
+			"par": "sokeria"
+		},
+		"en": {
+			"bare": "sugar"
+		}
+	},
+	{
+		"note": "suola",
+		"classes": ["staple"],
+		"fi": {
+			"par": "suolaa"
+		},
+		"en": {
+			"bare": "salt"
+		}
+	},
+	{
+		"note": "omena",
+		"classes": ["fruit"],
+		"fi": {
+			"par": "omenaa"
+		},
+		"en": {
+			"plural": "apples"
+		}
+	},
+	{
+		"note": "appelsiini",
+		"classes": ["fruit"],
+		"fi": {
+			"par": "appelsiinia"
+		},
+		"en": {
+			"plural": "oranges"
+		}
+	},
+	{
+		"note": "peruna",
+		"classes": ["fruit"],
+		"fi": {
+			"par": "perunaa"
+		},
+		"en": {
+			"plural": "potatoes"
+		}
+	},
+	{
+		"note": "tomaatti",
+		"classes": ["fruit"],
+		"fi": {
+			"par": "tomaattia"
+		},
+		"en": {
+			"plural": "tomatoes"
+		}
+	},
+	{
+		"note": "kirja",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "kirja",
+			"par": "kirjaa",
+			"gen": "kirjan"
+		},
+		"en": {
+			"def": "the book",
+			"indef": "a book",
+			"plural": "books",
+			"bare": "book"
+		}
+	},
+	{
+		"note": "kyna",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "kynä",
+			"par": "kynää",
+			"gen": "kynän"
+		},
+		"en": {
+			"def": "the pen",
+			"indef": "a pen",
+			"plural": "pens",
+			"bare": "pen"
+		}
+	},
+	{
+		"note": "laukku",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "laukku",
+			"par": "laukkua",
+			"gen": "laukun"
+		},
+		"en": {
+			"def": "the bag",
+			"indef": "a bag",
+			"plural": "bags",
+			"bare": "bag"
+		}
+	},
+	{
+		"note": "reppu",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "reppu",
+			"par": "reppua",
+			"gen": "repun"
+		},
+		"en": {
+			"def": "the backpack",
+			"indef": "a backpack",
+			"plural": "backpacks",
+			"bare": "backpack"
+		}
+	},
+	{
+		"note": "lompakko",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "lompakko",
+			"par": "lompakkoa",
+			"gen": "lompakon"
+		},
+		"en": {
+			"def": "the wallet",
+			"indef": "a wallet",
+			"plural": "wallets",
+			"bare": "wallet"
+		}
+	},
+	{
+		"note": "puhelin",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "puhelin",
+			"par": "puhelinta",
+			"gen": "puhelimen"
+		},
+		"en": {
+			"def": "the phone",
+			"indef": "a phone",
+			"plural": "phones",
+			"bare": "phone"
+		}
+	},
+	{
+		"note": "tietokone",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "tietokone",
+			"par": "tietokonetta",
+			"gen": "tietokoneen"
+		},
+		"en": {
+			"def": "the computer",
+			"indef": "a computer",
+			"plural": "computers",
+			"bare": "computer"
+		}
+	},
+	{
+		"note": "avain",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "avain",
+			"par": "avainta",
+			"gen": "avaimen"
+		},
+		"en": {
+			"def": "the key",
+			"indef": "a key",
+			"plural": "keys",
+			"bare": "key"
+		}
+	},
+	{
+		"note": "takki",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "takki",
+			"par": "takkia",
+			"gen": "takin"
+		},
+		"en": {
+			"def": "the coat",
+			"indef": "a coat",
+			"plural": "coats",
+			"bare": "coat"
+		}
+	},
+	{
+		"note": "sateenvarjo",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "sateenvarjo",
+			"par": "sateenvarjoa",
+			"gen": "sateenvarjon"
+		},
+		"en": {
+			"def": "the umbrella",
+			"indef": "an umbrella",
+			"plural": "umbrellas",
+			"bare": "umbrella"
+		}
+	},
+	{
+		"note": "lahja",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "lahja",
+			"par": "lahjaa",
+			"gen": "lahjan"
+		},
+		"en": {
+			"def": "the present",
+			"indef": "a present",
+			"plural": "presents",
+			"bare": "present"
+		}
+	},
+	{
+		"note": "lippu",
+		"classes": ["thing", "belonging"],
+		"fi": {
+			"nom": "lippu",
+			"par": "lippua",
+			"gen": "lipun"
+		},
+		"en": {
+			"def": "the ticket",
+			"indef": "a ticket",
+			"plural": "tickets",
+			"bare": "ticket"
+		}
+	},
+	{
+		"note": "lamppu",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "lamppu",
+			"par": "lamppua",
+			"gen": "lampun"
+		},
+		"en": {
+			"def": "the lamp",
+			"indef": "a lamp",
+			"plural": "lamps",
+			"bare": "lamp"
+		}
+	},
+	{
+		"note": "tuoli",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "tuoli",
+			"par": "tuolia",
+			"gen": "tuolin"
+		},
+		"en": {
+			"def": "the chair",
+			"indef": "a chair",
+			"plural": "chairs",
+			"bare": "chair"
+		}
+	},
+	{
+		"note": "poyta",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "pöytä",
+			"par": "pöytää",
+			"gen": "pöydän"
+		},
+		"en": {
+			"def": "the table",
+			"indef": "a table",
+			"plural": "tables",
+			"bare": "table"
+		}
+	},
+	{
+		"note": "sohva",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "sohva",
+			"par": "sohvaa",
+			"gen": "sohvan"
+		},
+		"en": {
+			"def": "the sofa",
+			"indef": "a sofa",
+			"plural": "sofas",
+			"bare": "sofa"
+		}
+	},
+	{
+		"note": "peli",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "peli",
+			"par": "peliä",
+			"gen": "pelin"
+		},
+		"en": {
+			"def": "the game",
+			"indef": "a game",
+			"plural": "games",
+			"bare": "game"
+		}
+	},
+	{
+		"note": "pallo",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "pallo",
+			"par": "palloa",
+			"gen": "pallon"
+		},
+		"en": {
+			"def": "the ball",
+			"indef": "a ball",
+			"plural": "balls",
+			"bare": "ball"
+		}
+	},
+	{
+		"note": "kuppi",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "kuppi",
+			"par": "kuppia",
+			"gen": "kupin"
+		},
+		"en": {
+			"def": "the cup",
+			"indef": "a cup",
+			"plural": "cups",
+			"bare": "cup"
+		}
+	},
+	{
+		"note": "lautanen",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "lautanen",
+			"par": "lautasta",
+			"gen": "lautasen"
+		},
+		"en": {
+			"def": "the plate",
+			"indef": "a plate",
+			"plural": "plates",
+			"bare": "plate"
+		}
+	},
+	{
+		"note": "veitsi",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "veitsi",
+			"par": "veistä",
+			"gen": "veitsen"
+		},
+		"en": {
+			"def": "the knife",
+			"indef": "a knife",
+			"plural": "knives",
+			"bare": "knife"
+		}
+	},
+	{
+		"note": "lusikka",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "lusikka",
+			"par": "lusikkaa",
+			"gen": "lusikan"
+		},
+		"en": {
+			"def": "the spoon",
+			"indef": "a spoon",
+			"plural": "spoons",
+			"bare": "spoon"
+		}
+	},
+	{
+		"note": "mekko",
+		"classes": ["thing"],
+		"fi": {
+			"nom": "mekko",
+			"par": "mekkoa",
+			"gen": "mekon"
+		},
+		"en": {
+			"def": "the dress",
+			"indef": "a dress",
+			"plural": "dresses",
+			"bare": "dress"
+		}
+	},
+	{
+		"note": "koira",
+		"classes": ["pet"],
+		"fi": {
+			"nom": "koira",
+			"par": "koiraa"
+		},
+		"en": {
+			"indef": "a dog",
+			"bare": "dog"
+		}
+	},
+	{
+		"note": "kissa",
+		"classes": ["pet"],
+		"fi": {
+			"nom": "kissa",
+			"par": "kissaa"
+		},
+		"en": {
+			"indef": "a cat",
+			"bare": "cat"
+		}
+	},
+	{
+		"note": "hevonen",
+		"classes": ["pet"],
+		"fi": {
+			"nom": "hevonen",
+			"par": "hevosta"
+		},
+		"en": {
+			"indef": "a horse",
+			"bare": "horse"
+		}
+	},
+	{
+		"note": "laakari",
+		"classes": ["person", "known"],
+		"fi": {
+			"nom": "lääkäri",
+			"par": "lääkäriä",
+			"all": "lääkärille",
+			"gen": "lääkärin"
+		},
+		"en": {
+			"indef": "a doctor",
+			"def": "the doctor"
+		}
+	},
+	{
+		"note": "opettaja",
+		"classes": ["person", "known"],
+		"fi": {
+			"nom": "opettaja",
+			"par": "opettajaa",
+			"all": "opettajalle",
+			"gen": "opettajan"
+		},
+		"en": {
+			"indef": "a teacher",
+			"def": "the teacher"
+		}
+	},
+	{
+		"note": "naapuri",
+		"classes": ["person", "known"],
+		"fi": {
+			"nom": "naapuri",
+			"par": "naapuria",
+			"all": "naapurille",
+			"gen": "naapurin"
+		},
+		"en": {
+			"indef": "a neighbour",
+			"def": "the neighbour"
+		}
+	},
+	{
+		"note": "asiakas",
+		"classes": ["person", "known"],
+		"fi": {
+			"nom": "asiakas",
+			"par": "asiakasta",
+			"all": "asiakkaalle",
+			"gen": "asiakkaan"
+		},
+		"en": {
+			"indef": "a customer",
+			"def": "the customer"
+		}
+	},
+	{
+		"note": "myyja",
+		"classes": ["person", "known"],
+		"fi": {
+			"nom": "myyjä",
+			"par": "myyjää",
+			"all": "myyjälle",
+			"gen": "myyjän"
+		},
+		"en": {
+			"indef": "a shop assistant",
+			"def": "the shop assistant"
+		}
+	},
+	{
+		"note": "lapsi",
+		"classes": ["person", "known"],
+		"fi": {
+			"nom": "lapsi",
+			"par": "lasta",
+			"all": "lapselle",
+			"gen": "lapsen"
+		},
+		"en": {
+			"indef": "a child",
+			"def": "the child"
+		}
+	},
+	{
+		"note": "nainen",
+		"classes": ["known"],
+		"fi": {
+			"par": "naista",
+			"all": "naiselle",
+			"gen": "naisen"
+		},
+		"en": {
+			"def": "the woman"
+		}
+	},
+	{
+		"note": "mies",
+		"classes": ["known"],
+		"fi": {
+			"par": "miestä",
+			"all": "miehelle",
+			"gen": "miehen"
+		},
+		"en": {
+			"def": "the man"
+		}
+	},
+	{
+		"note": "opiskelija",
+		"classes": ["person"],
+		"fi": {
+			"nom": "opiskelija"
+		},
+		"en": {
+			"indef": "a student"
+		}
+	},
+	{
+		"note": "ystava",
+		"classes": ["person"],
+		"fi": {
+			"nom": "ystävä"
+		},
+		"en": {
+			"indef": "a friend"
+		}
+	},
+	{
+		"note": "maanantai",
+		"classes": ["day"],
+		"fi": {
+			"ess": "maanantaina"
+		},
+		"en": {
+			"bare": "Monday"
+		}
+	},
+	{
+		"note": "tiistai",
+		"classes": ["day"],
+		"fi": {
+			"ess": "tiistaina"
+		},
+		"en": {
+			"bare": "Tuesday"
+		}
+	},
+	{
+		"note": "keskiviikko",
+		"classes": ["day"],
+		"fi": {
+			"ess": "keskiviikkona"
+		},
+		"en": {
+			"bare": "Wednesday"
+		}
+	},
+	{
+		"note": "torstai",
+		"classes": ["day"],
+		"fi": {
+			"ess": "torstaina"
+		},
+		"en": {
+			"bare": "Thursday"
+		}
+	},
+	{
+		"note": "perjantai",
+		"classes": ["day"],
+		"fi": {
+			"ess": "perjantaina"
+		},
+		"en": {
+			"bare": "Friday"
+		}
+	},
+	{
+		"note": "lauantai",
+		"classes": ["day"],
+		"fi": {
+			"ess": "lauantaina"
+		},
+		"en": {
+			"bare": "Saturday"
+		}
+	},
+	{
+		"note": "sunnuntai",
+		"classes": ["day"],
+		"fi": {
+			"ess": "sunnuntaina"
+		},
+		"en": {
+			"bare": "Sunday"
+		}
+	},
+	{
+		"note": "tammikuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "tammikuussa"
+		},
+		"en": {
+			"bare": "January"
+		}
+	},
+	{
+		"note": "helmikuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "helmikuussa"
+		},
+		"en": {
+			"bare": "February"
+		}
+	},
+	{
+		"note": "maaliskuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "maaliskuussa"
+		},
+		"en": {
+			"bare": "March"
+		}
+	},
+	{
+		"note": "huhtikuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "huhtikuussa"
+		},
+		"en": {
+			"bare": "April"
+		}
+	},
+	{
+		"note": "toukokuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "toukokuussa"
+		},
+		"en": {
+			"bare": "May"
+		}
+	},
+	{
+		"note": "kesakuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "kesäkuussa"
+		},
+		"en": {
+			"bare": "June"
+		}
+	},
+	{
+		"note": "heinakuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "heinäkuussa"
+		},
+		"en": {
+			"bare": "July"
+		}
+	},
+	{
+		"note": "elokuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "elokuussa"
+		},
+		"en": {
+			"bare": "August"
+		}
+	},
+	{
+		"note": "syyskuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "syyskuussa"
+		},
+		"en": {
+			"bare": "September"
+		}
+	},
+	{
+		"note": "lokakuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "lokakuussa"
+		},
+		"en": {
+			"bare": "October"
+		}
+	},
+	{
+		"note": "marraskuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "marraskuussa"
+		},
+		"en": {
+			"bare": "November"
+		}
+	},
+	{
+		"note": "joulukuu",
+		"classes": ["month"],
+		"fi": {
+			"ine": "joulukuussa"
+		},
+		"en": {
+			"bare": "December"
+		}
+	}
+]

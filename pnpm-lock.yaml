@@ -156,6 +156,9 @@ importers:
       "@tailwindcss/vite":
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      "@types/node":
+        specifier: ^26.6.12
+        version: 26.6.12
       astro:
         specifier: ^7.5.2
         version: 7.5.2(@netlify/blobs@11.1.13(supports-color@10.2.2))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
