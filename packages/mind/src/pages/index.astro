@@ -1,18 +1,57 @@
 ---
-// Scaffold only: the interface lot replaces this page.
+import "$src/styles/mind.css"
+import { strings } from "$src/client/strings"
+
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#f0641a" d="M11.2 1c1.4 4 5.800 6.400 5.800 11.200A5.100 5.100 0 0 1 12 17.300a5 5 0 0 1-4.800-5.100C7.200 8.200 11.800 6.600 11.200 1Z"/><path fill="#8a8178" d="M2 16h20c-.8 3.400-4.600 5-8 5.200V23h-4v-1.800C6.600 21 2.800 19.400 2 16Z"/></svg>`
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+		/>
+		<meta name="description" content="Personal flashcards." />
+		<!-- Personal app: keep it out of search results. -->
 		<meta name="robots" content="noindex" />
-		<title>Mind</title>
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: light)"
+			content="#f2eee9"
+		/>
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: dark)"
+			content="#161412"
+		/>
+		<link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(ICON)}`} />
+		{["Regular", "Italic"].map((style) => (
+			<link
+				rel="preload"
+				href={`/fonts/Libron-${style}.woff2`}
+				as="font"
+				type="font/woff2"
+				crossorigin
+			/>
+		))}
+		<title>{strings.app}</title>
 	</head>
 	<body>
-		<main>
-			<h1>Mind</h1>
-		</main>
+		<h1 class="sr-only">{strings.app}</h1>
+		<main id="app"></main>
+		<div id="live" class="sr-only" aria-live="polite"></div>
+		<script>
+			import { startApp } from "$src/client/app"
+			import { followKeyboard } from "$src/client/viewport"
+
+			followKeyboard()
+
+			void startApp(
+				document.getElementById("app")!,
+				document.getElementById("live")!,
+			)
+		</script>
 	</body>
 </html>
