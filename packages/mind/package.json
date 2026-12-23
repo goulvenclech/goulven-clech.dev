@@ -13,7 +13,10 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"deck:attest": "node scripts/deck/attest.ts",
-		"deck:review": "node scripts/deck/review.ts"
+		"deck:review": "node scripts/deck/review.ts",
+		"audio:calibrate": "node scripts/audio/calibrate.ts",
+		"audio:check": "node scripts/audio/check.ts",
+		"audio:generate": "node scripts/audio/generate.ts"
 	},
 	"dependencies": {
 		"ts-fsrs": "6.0.1",
