@@ -1,7 +1,7 @@
 ---
 import Block from "../Block.astro"
-import { describeError, fetchJsonWithBuildCache } from "$src/buildFetch"
-import { probeImageSize, resolveRedirectChain } from "../../imageUtils"
+import { fetchJsonWithBuildCache } from "$src/buildFetch"
+import { fetchImageWithBuildCache } from "$src/imageUtils"
 
 /**
  * Used to present a book as a card, also a link to Google Shopping that book.
@@ -30,30 +30,19 @@ const result = await fetchJsonWithBuildCache<Record<string, any>>({
 
 const book = result[bibkey]
 
-// Cover URL for the book — resolve redirects so Astro's image pipeline gets a direct URL
-const coverLookupUrl = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`
-const coverUrl = await resolveRedirectChain(coverLookupUrl).catch(
-	(error: unknown) => {
-		throw new Error(
-			`Open Library cover lookup from BookBlock failed for ${coverLookupUrl}: ${describeError(error)}`,
-			{ cause: error },
-		)
-	},
-)
-
-// Open Library covers vary in ratio, probe the real one so the layout doesn't
-// shift when the browser loads the file. 2:3 is only a fallback.
-const coverSize = (await probeImageSize(coverUrl)) ?? {
-	width: 600,
-	height: 900,
-}
+const cover = await fetchImageWithBuildCache({
+	// Without `default=false`, a missing cover is a blank pixel, not a 404.
+	url: `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`,
+	service: "Open Library",
+	block: "BookBlock",
+})
 ---
 
 <Block
-	image={coverUrl}
+	image={cover.src}
 	to={book.info_url}
-	imageWidth={coverSize.width}
-	imageHeight={coverSize.height}
+	imageWidth={cover.width}
+	imageHeight={cover.height}
 >
 	<h3
 		id={book.details.title}

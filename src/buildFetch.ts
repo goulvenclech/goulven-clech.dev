@@ -14,13 +14,16 @@ const STALE_UP_TO_MS = STALE_UP_TO_DAYS * DAY_MS
 const TIMEOUT_MS = 60_000
 const SECRET_PARAM = /([?&])key=[^&#]*(&?)/g
 
-export interface BuildFetchRequest<T> {
+export interface BuildFetchRequest {
 	url: string
 	service: string
 	block: string
+	cacheDirectory?: string
+}
+
+export interface JsonBuildFetchRequest<T> extends BuildFetchRequest {
 	/** Rejects a successful response that lacks what the block renders, so it never replaces a good cached one. */
 	isUsable: (data: T) => boolean
-	cacheDirectory?: string
 }
 
 interface CacheEntry<T> {
@@ -38,18 +41,32 @@ export function redactUrl(url: string): string {
 	)
 }
 
-/**
- * Fetches JSON at build time, cached for a day. Throws when the service fails
- * and no recent cached response exists, so the build fails rather than render
- * an empty block.
- */
-export async function fetchJsonWithBuildCache<T>({
-	url,
-	service,
-	block,
+export function fetchJsonWithBuildCache<T>({
 	isUsable,
-	cacheDirectory = DEFAULT_CACHE_DIRECTORY,
-}: BuildFetchRequest<T>): Promise<T> {
+	...request
+}: JsonBuildFetchRequest<T>): Promise<T> {
+	return fetchWithBuildCache(request, async (response) => {
+		const data = (await response.json()) as T
+		if (!isUsable(data))
+			throw new Error("the response lacks the data the block renders")
+		return data
+	})
+}
+
+/**
+ * Throws when the service fails and no recent cached response exists, so the
+ * build fails rather than render an empty block. `read` returns what to cache,
+ * as JSON, and throws on a response the block can't use.
+ */
+export async function fetchWithBuildCache<T>(
+	{
+		url,
+		service,
+		block,
+		cacheDirectory = DEFAULT_CACHE_DIRECTORY,
+	}: BuildFetchRequest,
+	read: (response: Response) => Promise<T>,
+): Promise<T> {
 	const displayUrl = redactUrl(url)
 	const cacheFile = path.join(
 		cacheDirectory,
@@ -74,9 +91,7 @@ export async function fetchJsonWithBuildCache<T>({
 			throw new Error(
 				`HTTP ${response.status} ${response.statusText}`.trimEnd(),
 			)
-		const data = (await response.json()) as T
-		if (!isUsable(data))
-			throw new Error("the response lacks the data the block renders")
+		const data = await read(response)
 		await mkdir(cacheDirectory, { recursive: true })
 		await writeFile(
 			cacheFile,
@@ -112,7 +127,7 @@ async function readCacheEntry<T>(file: string): Promise<CacheEntry<T> | null> {
 }
 
 // Node's fetch rejects with a bare "fetch failed" and keeps the reason in `cause`.
-export function describeError(error: unknown): string {
+function describeError(error: unknown): string {
 	if (!(error instanceof Error)) return String(error)
 	return error.cause instanceof Error
 		? `${error.message} (${error.cause.message})`

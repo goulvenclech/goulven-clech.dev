@@ -1,151 +1,84 @@
-import { describe, it, expect, vi, beforeEach, type Mock } from "vitest"
+// @vitest-environment node
+import { mkdtemp, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import path from "node:path"
 import sharp from "sharp"
-// @ts-ignore - Please EleventyFetch type your shit 🙏
-import EleventyFetch from "@11ty/eleventy-fetch"
-import {
-	resolveRedirectChain,
-	clearRedirectCache,
-	probeImageSize,
-	clearImageSizeCache,
-} from "../src/imageUtils"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { fetchImageWithBuildCache } from "../src/imageUtils"
 
-vi.mock("@11ty/eleventy-fetch", () => ({ default: vi.fn() }))
-const eleventyFetchMock = EleventyFetch as unknown as Mock
+const DAY_MS = 24 * 60 * 60 * 1000
 
-beforeEach(() => {
-	clearRedirectCache()
-	clearImageSizeCache()
+let cacheDirectory: string
+
+beforeEach(async () => {
+	cacheDirectory = await mkdtemp(path.join(tmpdir(), "build-image-"))
+	vi.useFakeTimers({ toFake: ["Date"] })
+	vi.setSystemTime(new Date("2026-11-01T00:00:00Z"))
+	vi.spyOn(console, "info").mockImplementation(() => {})
+})
+
+afterEach(async () => {
+	vi.useRealTimers()
 	vi.restoreAllMocks()
-	eleventyFetchMock.mockReset()
+	await rm(cacheDirectory, { recursive: true, force: true })
 })
 
-describe("resolveRedirectChain", () => {
-	it("returns the same URL when there is no redirect", async () => {
-		const url = "https://example.com/image.jpg"
-		vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
-			url,
-			ok: true,
-			body: { cancel: vi.fn() },
-		} as unknown as Response)
-
-		const result = await resolveRedirectChain(url)
-
-		expect(result).toBe(url)
-		expect(fetch).toHaveBeenCalledWith(url, {
-			method: "HEAD",
-			redirect: "follow",
-		})
+const fetchCover = () =>
+	fetchImageWithBuildCache({
+		url: "https://covers.openlibrary.org/b/isbn/123-L.jpg",
+		service: "Open Library",
+		block: "BookBlock",
+		cacheDirectory,
 	})
 
-	it("returns the final URL after redirects", async () => {
-		const originalUrl = "https://covers.openlibrary.org/b/isbn/123-L.jpg"
-		const finalUrl = "https://ia800100.us.archive.org/image.jpg"
-		vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
-			url: finalUrl,
-			ok: true,
-			body: { cancel: vi.fn() },
-		} as unknown as Response)
+const respondWith = (body: BodyInit | null, status = 200) =>
+	vi
+		.spyOn(globalThis, "fetch")
+		.mockReset()
+		.mockResolvedValue(new Response(body, { status }))
 
-		const result = await resolveRedirectChain(originalUrl)
+const blank = (width: number, height: number) =>
+	sharp({ create: { width, height, channels: 3, background: "#fff" } })
 
-		expect(result).toBe(finalUrl)
-	})
+const bytesOf = (src: string) => Buffer.from(src.split(",")[1]!, "base64")
 
-	it("uses the cache on subsequent calls for the same URL", async () => {
-		const url = "https://covers.openlibrary.org/b/isbn/456-L.jpg"
-		const finalUrl = "https://ia600200.us.archive.org/image.jpg"
-		const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
-			url: finalUrl,
-			ok: true,
-			body: { cancel: vi.fn() },
-		} as unknown as Response)
+describe("fetchImageWithBuildCache", () => {
+	it("returns the image itself with its real size", async () => {
+		const png = await blank(120, 180).png().toBuffer()
+		respondWith(new Uint8Array(png))
 
-		await resolveRedirectChain(url)
-		const result = await resolveRedirectChain(url)
+		const { src, width, height } = await fetchCover()
 
-		expect(result).toBe(finalUrl)
-		expect(fetchSpy).toHaveBeenCalledTimes(1)
-	})
-
-	it("rejects an error status instead of returning it as an image URL, and does not cache it", async () => {
-		const url = "https://covers.openlibrary.org/b/isbn/789-L.jpg"
-		const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
-			url,
-			ok: false,
-			status: 503,
-			statusText: "Service Unavailable",
-			body: { cancel: vi.fn() },
-		} as unknown as Response)
-
-		await expect(resolveRedirectChain(url)).rejects.toThrow(
-			"HTTP 503 Service Unavailable",
-		)
-		await expect(resolveRedirectChain(url)).rejects.toThrow()
-		expect(fetchSpy).toHaveBeenCalledTimes(2)
-	})
-})
-
-function pngBuffer(width: number, height: number): Promise<Buffer> {
-	return sharp({
-		create: { width, height, channels: 3, background: "#fff" },
-	})
-		.png()
-		.toBuffer()
-}
-
-describe("probeImageSize", () => {
-	it("returns the real pixel dimensions of the fetched image", async () => {
-		eleventyFetchMock.mockResolvedValueOnce(await pngBuffer(120, 180))
-
-		const size = await probeImageSize("https://example.com/cover.png")
-
-		expect(size).toEqual({ width: 120, height: 180 })
-		expect(eleventyFetchMock).toHaveBeenCalledWith(
-			"https://example.com/cover.png",
-			{
-				duration: "1d",
-				type: "buffer",
-			},
-		)
+		expect({ width, height }).toEqual({ width: 120, height: 180 })
+		expect(src).toMatch(/^data:image\/png;base64,/)
+		expect(bytesOf(src).equals(png)).toBe(true)
 	})
 
 	it("reports EXIF-rotated JPEGs as browsers display them", async () => {
-		const rotated = await sharp({
-			create: { width: 40, height: 30, channels: 3, background: "#fff" },
-		})
+		const rotated = await blank(40, 30)
 			.jpeg()
 			.withMetadata({ orientation: 6 })
 			.toBuffer()
-		eleventyFetchMock.mockResolvedValueOnce(rotated)
+		respondWith(new Uint8Array(rotated))
 
-		const size = await probeImageSize("https://example.com/rotated.jpg")
-
-		expect(size).toEqual({ width: 30, height: 40 })
+		expect(await fetchCover()).toMatchObject({ width: 30, height: 40 })
 	})
 
-	it("returns null when the fetch fails", async () => {
-		eleventyFetchMock.mockRejectedValueOnce(new Error("HTTP 404"))
+	it("reuses the previous build's image during an outage", async () => {
+		const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+		respondWith(new Uint8Array(await blank(120, 180).png().toBuffer()))
+		const cover = await fetchCover()
 
-		const size = await probeImageSize("https://example.com/missing.png")
-
-		expect(size).toBeNull()
+		respondWith(null, 504)
+		vi.setSystemTime(Date.now() + 2 * DAY_MS)
+		expect(await fetchCover()).toEqual(cover)
+		expect(warn).toHaveBeenCalledWith(expect.stringContaining("HTTP 504"))
 	})
 
-	it("returns null when the payload is not an image", async () => {
-		eleventyFetchMock.mockResolvedValueOnce(Buffer.from("nope"))
-
-		const size = await probeImageSize("https://example.com/not-an-image")
-
-		expect(size).toBeNull()
-	})
-
-	it("uses the cache on subsequent calls for the same URL", async () => {
-		eleventyFetchMock.mockResolvedValueOnce(await pngBuffer(30, 40))
-
-		await probeImageSize("https://example.com/cached.png")
-		const size = await probeImageSize("https://example.com/cached.png")
-
-		expect(size).toEqual({ width: 30, height: 40 })
-		expect(eleventyFetchMock).toHaveBeenCalledTimes(1)
+	it("fails without a cached image, whether the host is down or sends no image", async () => {
+		respondWith(null, 504)
+		await expect(fetchCover()).rejects.toThrow("HTTP 504")
+		respondWith("<h1>Under maintenance</h1>")
+		await expect(fetchCover()).rejects.toThrow("No cached response")
 	})
 })

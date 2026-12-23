@@ -1,8 +1,7 @@
 ---
 import Block from "../Block.astro"
 import StarRating from "./StarRating.astro"
-import { parseAmazonImageSize } from "./amazonUtils"
-import { probeImageSize } from "../../imageUtils"
+import { fetchImageWithBuildCache } from "$src/imageUtils"
 
 /**
  * Used to present an Amazon product as a card, also a link that product.
@@ -22,19 +21,18 @@ interface Props {
 
 const { id, name, brand, img, price, rating, ratings_total } = Astro.props
 
-// The `_SL{n}_` URL hint only encodes the longest edge, so it can't give a
-// trustworthy aspect ratio — probe the real dimensions and only fall back
-// to the (square) hint if the fetch fails.
-const probedDimensions = await probeImageSize(img)
-const imageDimensions = probedDimensions ?? parseAmazonImageSize(img)
-const AMAZON_FALLBACK_SIZE = 1500
+const image = await fetchImageWithBuildCache({
+	url: img,
+	service: "Amazon",
+	block: "AmazonBlock",
+})
 ---
 
 <Block
-	image={img}
+	image={image.src}
 	to={`https://www.amazon.fr/gp/product/${id}/`}
-	imageWidth={imageDimensions?.width ?? AMAZON_FALLBACK_SIZE}
-	imageHeight={imageDimensions?.height ?? AMAZON_FALLBACK_SIZE}
+	imageWidth={image.width}
+	imageHeight={image.height}
 >
 	<h3
 		id={name}

@@ -83,6 +83,13 @@ export async function generatePlaceholder(
 
 const service: LocalImageServiceWithPlaceholder = {
 	...sharpService,
+	// Astro leaves a remote image as is when its URL comes back unchanged. The
+	// `data:` protocol stays out of the config: `/_image` would then return any
+	// SVG, scripts included, from this domain.
+	getURL: (options, imageConfig, logger) =>
+		typeof options.src === "string" && options.src.startsWith("data:")
+			? `${options.src}#`
+			: sharpService.getURL(options, imageConfig, logger),
 	generatePlaceholder,
 }
 

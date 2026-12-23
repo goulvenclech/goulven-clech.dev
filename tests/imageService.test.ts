@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { getBitmapDimensions } from "../src/imageService"
+import imageService, { getBitmapDimensions } from "../src/imageService"
 
 describe("getBitmapDimensions", () => {
 	it("keeps a square ratio", () => {
@@ -29,5 +29,24 @@ describe("getBitmapDimensions", () => {
 			width: Infinity,
 			height: 0,
 		})
+	})
+})
+
+describe("getURL", () => {
+	const urlOf = (src: string) =>
+		imageService.getURL(
+			{ src },
+			{ domains: [], remotePatterns: [] } as never,
+			console as never,
+		)
+
+	it("changes the URL of an inlined image", async () => {
+		const inlined = "data:image/png;base64,AAAA"
+		expect(await urlOf(inlined)).not.toBe(inlined)
+	})
+
+	it("leaves an image from a host the config doesn't allow", async () => {
+		const src = "https://example.com/cover.png"
+		expect(await urlOf(src)).toBe(src)
 	})
 })

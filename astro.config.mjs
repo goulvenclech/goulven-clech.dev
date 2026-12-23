@@ -50,11 +50,9 @@ export default defineConfig({
 			"maps.googleapis.com",
 			"places.googleapis.com",
 			"lh3.googleusercontent.com",
-			"covers.openlibrary.org",
 			"m.media-amazon.com",
 		],
 		remotePatterns: [
-			{ hostname: "**.us.archive.org" },
 			// Per store, so /_image can't transcode any Shopify merchant's files.
 			...[
 				"/s/files/1/0220/1594/**",
