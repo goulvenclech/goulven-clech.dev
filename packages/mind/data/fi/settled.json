@@ -1,0 +1,417 @@
+{
+	"tokens": [],
+	"lemmas": [
+		{
+			"lemma": "hiukset",
+			"readAs": "hius",
+			"reason": "Voikko files plural-only nouns under their singular."
+		},
+		{
+			"lemma": "housut",
+			"readAs": "housu",
+			"reason": "Voikko files plural-only nouns under their singular."
+		},
+		{
+			"lemma": "kuka",
+			"readAs": "ken",
+			"reason": "The two share one inflection: kuka takes the forms of ken outside the nominative."
+		},
+		{
+			"lemma": "parempi",
+			"readAs": "hyvä",
+			"reason": "Voikko files the comparative under its adjective."
+		},
+		{
+			"lemma": "seistä",
+			"readAs": "seisoa",
+			"reason": "Two infinitives of one verb; the present forms belong to both."
+		},
+		{
+			"lemma": "terveiset",
+			"readAs": "terveinen",
+			"reason": "Voikko files plural-only nouns under their singular."
+		}
+	],
+	"forms": [
+		{
+			"lemma": "he",
+			"form": "pl gen",
+			"answer": "heidän",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary adds a rare or old form that no one has to type."
+		},
+		{
+			"lemma": "he",
+			"form": "pl nom",
+			"answer": "he",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary adds a rare or old form that no one has to type."
+		},
+		{
+			"lemma": "hitaasti",
+			"form": "inv",
+			"answer": "hitaammin",
+			"overrules": ["omorfi", "voikko"],
+			"reason": "The comparative of the adverb, which no notation here names."
+		},
+		{
+			"lemma": "koti",
+			"form": "inv",
+			"answer": "kotona",
+			"overrules": ["omorfi", "voikko"],
+			"reason": "A fixed place form on the old stem koto-; the regular essive is kotina."
+		},
+		{
+			"lemma": "kuka",
+			"form": "sg gen",
+			"answer": "kenen",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary adds a rare or old form that no one has to type."
+		},
+		{
+			"lemma": "kuka",
+			"form": "sg par",
+			"answer": "ketä",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary adds a rare or old form that no one has to type."
+		},
+		{
+			"lemma": "kukaan",
+			"form": "sg nom",
+			"answer": "kukaan",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary adds a rare or old form that no one has to type."
+		},
+		{
+			"lemma": "kuusi",
+			"form": "sg ill",
+			"answer": "kuuteen",
+			"overrules": ["wiktionary"],
+			"reason": "The number: kuuseen belongs to kuusi, the spruce."
+		},
+		{
+			"lemma": "kuusi",
+			"form": "sg par",
+			"answer": "kuutta",
+			"overrules": ["wiktionary"],
+			"reason": "The number: kuusta belongs to kuusi, the spruce."
+		},
+		{
+			"lemma": "lumi",
+			"form": "sg par",
+			"answer": "lunta",
+			"overrules": ["spellings", "wiktionary"],
+			"reason": "lumea is accepted beside it but rare, and nobody says sataa lumea."
+		},
+		{
+			"lemma": "lähin",
+			"form": "sg nom sup",
+			"answer": "lähin",
+			"overrules": ["omorfi"],
+			"reason": "Omorfi files the superlative as a plain adjective."
+		},
+		{
+			"lemma": "mikä",
+			"form": "sg ill",
+			"answer": "mihin",
+			"overrules": ["spellings"],
+			"reason": "Omorfi files minne here too, a separate word that the hint mikä does not lead to."
+		},
+		{
+			"lemma": "minä",
+			"form": "sg ade",
+			"answer": "minulla",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary merges the pronoun with the noun minä, the self (minän)."
+		},
+		{
+			"lemma": "minä",
+			"form": "sg all",
+			"answer": "minulle",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary merges the pronoun with the noun minä, the self (minän)."
+		},
+		{
+			"lemma": "minä",
+			"form": "sg ela",
+			"answer": "minusta",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary merges the pronoun with the noun minä, the self (minän)."
+		},
+		{
+			"lemma": "minä",
+			"form": "sg gen",
+			"answer": "minun",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary merges the pronoun with the noun minä, the self (minän)."
+		},
+		{
+			"lemma": "minä",
+			"form": "sg par",
+			"answer": "minua",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary merges the pronoun with the noun minä, the self (minän)."
+		},
+		{
+			"lemma": "pahoillaan",
+			"form": "inv poss1sg",
+			"answer": "pahoillani",
+			"overrules": ["omorfi", "voikko"],
+			"reason": "An adverb with a possessive ending. Voikko and Omorfi read the plural of paha, or give the ending without the class."
+		},
+		{
+			"lemma": "paraneminen",
+			"form": "sg par",
+			"answer": "paranemista",
+			"overrules": ["voikko"],
+			"reason": "Voikko lacks the noun; Omorfi and Wiktionary agree on the form."
+		},
+		{
+			"lemma": "pyytää",
+			"form": "pst sg3",
+			"answer": "pyysi",
+			"overrules": ["wiktionary"],
+			"reason": "Wiktionary adds pyyti, a dialect form."
+		},
+		{
+			"lemma": "sanomalehti",
+			"form": "sg ela",
+			"answer": "sanomalehdestä",
+			"overrules": ["omorfi"],
+			"reason": "Omorfi only knows it as a compound; Voikko and Wiktionary agree on the form."
+		},
+		{
+			"lemma": "sanomalehti",
+			"form": "sg par",
+			"answer": "sanomalehteä",
+			"overrules": ["omorfi"],
+			"reason": "Omorfi only knows it as a compound; Voikko and Wiktionary agree on the form."
+		},
+		{
+			"lemma": "suomi",
+			"form": "sg par",
+			"answer": "suomea",
+			"overrules": ["spellings"],
+			"reason": "Omorfi also inflects suomi like a recent loan (suomia); Voikko and Wiktionary only have suomea."
+		},
+		{
+			"lemma": "suomi",
+			"form": "sg tra",
+			"answer": "suomeksi",
+			"overrules": ["spellings"],
+			"reason": "Omorfi also inflects suomi like a recent loan (suomiksi); Voikko and Wiktionary only have suomeksi."
+		},
+		{
+			"lemma": "sää",
+			"form": "sg ela",
+			"answer": "säästä",
+			"overrules": ["wiktionary"],
+			"reason": "The weather: susta belongs to sää, a spoken form of sinä."
+		},
+		{
+			"lemma": "tavata",
+			"form": "prs sg1",
+			"answer": "tapaan",
+			"overrules": ["wiktionary"],
+			"reason": "To meet: tavaan belongs to tavata, to spell out."
+		},
+		{
+			"lemma": "tavata",
+			"form": "pst sg1",
+			"answer": "tapasin",
+			"overrules": ["wiktionary"],
+			"reason": "To meet: tavasin belongs to tavata, to spell out."
+		},
+		{
+			"lemma": "tärkeä",
+			"form": "pl nom sup",
+			"answer": "tärkeimmät",
+			"overrules": ["omorfi"],
+			"reason": "Omorfi files the superlative as an adjective of its own, tärkein."
+		},
+		{
+			"lemma": "viini",
+			"form": "sg ela",
+			"answer": "viinistä",
+			"overrules": ["omorfi", "wiktionary"],
+			"reason": "The drink. Omorfi only lists viini, the quiver, whose elative is viinestä, and Wiktionary has both words."
+		},
+		{
+			"lemma": "viini",
+			"form": "sg par",
+			"answer": "viiniä",
+			"overrules": ["omorfi", "wiktionary"],
+			"reason": "The drink. Omorfi only lists viini, the quiver, whose partitive is viintä, and Wiktionary has both words."
+		},
+		{
+			"lemma": "voida",
+			"form": "neg",
+			"answer": "voi",
+			"overrules": ["spellings"],
+			"reason": "Omorfi also generates voiko, which is the question form; Voikko only has voi."
+		},
+		{
+			"lemma": "vuosi",
+			"form": "sg ess",
+			"answer": "vuonna",
+			"overrules": ["omorfi", "wiktionary"],
+			"reason": "The essive used in dates, an adverb to Omorfi. Wiktionary's table has the regular vuotena, which only means \"as a year\"."
+		},
+		{
+			"lemma": "äiti",
+			"form": "sg all",
+			"answer": "äidille",
+			"overrules": ["omorfi", "wiktionary"],
+			"reason": "Omorfi 0.9.12 tags the whole word as dialectal. Wiktionary lists the rare äitille beside äidille, the form Voikko reads."
+		},
+		{
+			"lemma": "äiti",
+			"form": "sg nom",
+			"answer": "äiti",
+			"overrules": ["omorfi"],
+			"reason": "Omorfi 0.9.12 tags the whole word as dialectal; Voikko and Wiktionary agree on the form."
+		},
+		{
+			"lemma": "äiti",
+			"form": "sg nom poss1sg",
+			"answer": "äitini",
+			"overrules": ["omorfi"],
+			"reason": "Omorfi 0.9.12 tags the whole word as dialectal; Voikko agrees on the form."
+		},
+		{
+			"lemma": "joka",
+			"form": "inv",
+			"answer": "joka",
+			"overrules": ["omorfi"],
+			"reason": "Omorfi files the uninflected joka (chaque) under the relative pronoun. The deck only uses joka päivä and the like."
+		},
+		{
+			"lemma": "nukkua",
+			"form": "ma ill",
+			"answer": "nukkumaan",
+			"overrules": ["spellings"],
+			"reason": "Omorfi cannot generate the form and Wiktionary has no cell for it. Regular, with one spelling."
+		},
+		{
+			"lemma": "syödä",
+			"form": "ma ill",
+			"answer": "syömään",
+			"overrules": ["spellings"],
+			"reason": "Omorfi cannot generate the form and Wiktionary has no cell for it. Regular, with one spelling."
+		},
+		{
+			"lemma": "kävellä",
+			"form": "e",
+			"answer": "kävellen",
+			"overrules": ["spellings"],
+			"reason": "Omorfi cannot generate the form and Wiktionary has no cell for it. Regular, with one spelling."
+		},
+		{
+			"lemma": "pää",
+			"form": "sg nom poss1sg",
+			"answer": "pääni",
+			"overrules": ["spellings"],
+			"reason": "Omorfi cannot generate the form and Wiktionary has no cell for it. Regular, with one spelling."
+		},
+		{
+			"lemma": "pää",
+			"form": "sg ill poss1sg",
+			"answer": "päähäni",
+			"overrules": ["spellings"],
+			"reason": "Omorfi cannot generate the form and Wiktionary has no cell for it. Regular, with one spelling."
+		},
+		{
+			"lemma": "työ",
+			"form": "sg tra poss2sg",
+			"answer": "työksesi",
+			"overrules": ["spellings"],
+			"reason": "Omorfi cannot generate the form and Wiktionary has no cell for it. Regular, with one spelling."
+		}
+	],
+	"language": [
+		{
+			"item": "ei s1",
+			"question": "Can the blank of \"{Ei}, en tule tänään.\" also be \"En\"?",
+			"ruling": "Yes, an answer may agree with the person, so the sentence became \"{Ei}, kiitos.\"",
+			"source": "Finnish review, 2026-12-23"
+		},
+		{
+			"item": "milloin, miten, paljonko",
+			"question": "Koska, kuinka or mitä could often stand in the same blank.",
+			"ruling": "Kept on the cards of these three words, since the deck teaches none of the others with that meaning. No generated sentence blanks them.",
+			"source": "Finnish reviews, 2026-12-23"
+		},
+		{
+			"item": "hotelli, kaupunki, toimisto, yliopisto",
+			"question": "Is one hotellissa or hotellilla, kaupungissa or kaupungilla?",
+			"ruling": "Both, so these nouns fill no place pattern.",
+			"source": "Finnish review, 2026-12-23"
+		},
+		{
+			"item": "kerros",
+			"question": "Which floor is toinen kerros?",
+			"ruling": "The British first floor: Finnish counts the ground floor.",
+			"source": "Finnish and translation reviews, 2026-12-23"
+		},
+		{
+			"item": "sisko, äiti, vaimo",
+			"question": "Does \"my sister\" call for siskoni or sisko?",
+			"ruling": "For siskoni. A blank without the ending gets an English without the possessive: Mum, Dad.",
+			"source": "Finnish review, 2026-12-23"
+		},
+		{
+			"item": "kiitos",
+			"question": "Is kiitoksia as good as kiitos?",
+			"ruling": "It is, but the card asks for kiitos, the only one the deck teaches.",
+			"source": "Fairness review, 2026-12-23"
+		},
+		{
+			"item": "syödä, tehdä, tarvita and the like",
+			"question": "Whole object or partitive (Syön aamiaisen, aamiaista)?",
+			"ruling": "Often both, so a blank on an object sits where only one is right: after a negation, a number, koko or yhden.",
+			"source": "Fairness review, 2026-12-23"
+		},
+		{
+			"item": "sairas, vapaa, valmis",
+			"question": "Olen sairas or olen sairaana?",
+			"ruling": "Both, so the blank is on another word or before a noun.",
+			"source": "Fairness review, 2026-12-23"
+		},
+		{
+			"item": "apteekki, kauppa, kirjasto, kirkko, koulu, museo, pankki, sairaala",
+			"question": "Is one koulussa or koululla?",
+			"ruling": "koulussa for being, going and coming, the everyday answer. For a meeting point or directions koululla and koululle are as natural, so these nouns stay out of those patterns.",
+			"source": "Finnish reviews, 2026-12-23"
+		},
+		{
+			"item": "laiva, laukku",
+			"question": "vene or kassi could answer the same English.",
+			"ruling": "The sentence belongs to the card of the noun, and the deck teaches one Finnish word per English entry.",
+			"source": "Finnish review, 2026-12-23"
+		},
+		{
+			"item": "synonyms of an entry",
+			"question": "päivällinen or illallinen for dinner, kuitenkin or silti for however?",
+			"ruling": "Both, but the prompt only sets apart the words the deck teaches. For the others there is the \"I was right\" button.",
+			"source": "English review, 2026-12-23"
+		},
+		{
+			"item": "onko-lahella-hotellia",
+			"question": "Onko tässä lähellä pankkia or pankki?",
+			"ruling": "Both, so the generated sentence is negative, where only the partitive is right.",
+			"source": "English review, 2026-12-23"
+		},
+		{
+			"item": "kaanny-oikealle, kaanny-vasemmalle",
+			"question": "Käänny oikealle or Käänny oikeaan?",
+			"ruling": "Both are standard, oikealle is the usual one and the one taught. The \"I was right\" button covers the other.",
+			"source": "English review, 2026-12-23"
+		},
+		{
+			"item": "word order of an expression",
+			"question": "Missä vessa on? or Missä on vessa?",
+			"ruling": "Often both. A cue names the last word where a reader found the other order as common, the \"I was right\" button covers the rest.",
+			"source": "English review, 2026-12-23"
+		}
+	]
+}

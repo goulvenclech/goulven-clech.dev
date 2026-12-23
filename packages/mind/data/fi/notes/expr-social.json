@@ -1,0 +1,1438 @@
+[
+	{
+		"id": "hyvaa-paivaa",
+		"kind": "expression",
+		"fi": "Hyvää päivää!",
+		"en": "Good day! (a daytime greeting)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Hyvää} päivää, Anna!",
+				"en": "Good day, Anna!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Hyvää {päivää} kaikille!",
+				"en": "Good day to everyone!",
+				"lemma": "päivä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-iltaa",
+		"kind": "expression",
+		"fi": "Hyvää iltaa!",
+		"en": "Good evening!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {iltaa}, Mikko!",
+				"en": "Good evening, Mikko!",
+				"lemma": "ilta",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hyvää} iltaa kaikille!",
+				"en": "Good evening to everyone!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hei-hei",
+		"kind": "expression",
+		"fi": "Hei hei!",
+		"en": "Bye bye!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Hei} hei, Liisa!",
+				"en": "Bye bye, Liisa!",
+				"lemma": "hei",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Hei {hei}, kaikki!",
+				"en": "Bye bye, everyone!",
+				"lemma": "hei",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "nahdaan-pian",
+		"kind": "expression",
+		"fi": "Nähdään pian!",
+		"en": "See you soon!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Nähdään} pian, Anna!",
+				"en": "See you soon, Anna!",
+				"lemma": "nähdä",
+				"form": "prs pass"
+			},
+			{
+				"id": "s2",
+				"fi": "Nähdään {pian} Helsingissä!",
+				"en": "See you soon in Helsinki!",
+				"lemma": "pian",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "nahdaan-taas",
+		"kind": "expression",
+		"fi": "Nähdään taas!",
+		"en": "See you again!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nähdään {taas}, Pekka!",
+				"en": "See you again, Pekka!",
+				"lemma": "taas",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Nähdään} taas ensi kesänä!",
+				"en": "See you again next summer!",
+				"lemma": "nähdä",
+				"form": "prs pass"
+			}
+		]
+	},
+	{
+		"id": "nahdaan-myohemmin",
+		"kind": "expression",
+		"fi": "Nähdään myöhemmin!",
+		"en": "See you later!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Nähdään {myöhemmin}, Mikko!",
+				"en": "See you later, Mikko!",
+				"lemma": "myöhemmin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Nähdään} myöhemmin kahvilassa!",
+				"en": "See you later at the café!",
+				"lemma": "nähdä",
+				"form": "prs pass"
+			}
+		]
+	},
+	{
+		"id": "kiitos-samoin",
+		"kind": "expression",
+		"fi": "Kiitos samoin!",
+		"en": "Thanks, likewise!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kiitos {samoin}, Liisa!",
+				"en": "Thanks, likewise, Liisa!",
+				"lemma": "samoin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kiitos} samoin, hauskaa iltaa!",
+				"en": "Thanks, likewise, have a fun evening!",
+				"lemma": "kiitos",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kiitos-avusta",
+		"kind": "expression",
+		"fi": "Kiitos avusta!",
+		"en": "Thanks for the help!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kiitos {avusta}, Anna!",
+				"en": "Thanks for the help, Anna!",
+				"lemma": "apu",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kiitos} suuresta avusta!",
+				"en": "Thank you for the great help!",
+				"lemma": "kiitos",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kiitos-kaikesta",
+		"kind": "expression",
+		"fi": "Kiitos kaikesta!",
+		"en": "Thanks for everything!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kiitos {kaikesta}, äiti!",
+				"en": "Thanks for everything, Mum!",
+				"lemma": "kaikki",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kiitos} kaikesta ja näkemiin!",
+				"en": "Thanks for everything and goodbye!",
+				"lemma": "kiitos",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kiitos-ruoasta",
+		"kind": "expression",
+		"fi": "Kiitos ruoasta!",
+		"en": "Thanks for the food!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kiitos {herkullisesta} ruoasta!",
+				"en": "Thanks for the delicious food!",
+				"lemma": "herkullinen",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kiitos} ruoasta, Liisa!",
+				"en": "Thanks for the food, Liisa!",
+				"lemma": "kiitos",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kiitos-kutsusta",
+		"kind": "expression",
+		"fi": "Kiitos kutsusta!",
+		"en": "Thanks for the invitation!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kiitos {kutsusta}, Pekka!",
+				"en": "Thanks for the invitation, Pekka!",
+				"lemma": "kutsu",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kiitos} kutsusta, tulen mielelläni!",
+				"en": "Thanks for the invitation, I'd love to come!",
+				"lemma": "kiitos",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "olkaa-hyva",
+		"kind": "expression",
+		"fi": "Olkaa hyvä.",
+		"en": "Here you are. (polite)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olkaa {hyvä}, rouva Virtanen.",
+				"en": "You're welcome, Mrs Virtanen.",
+				"lemma": "hyvä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Olkaa} hyvä ja istukaa.",
+				"en": "Please, do sit down. (polite)",
+				"lemma": "olla",
+				"form": "imp pl2"
+			}
+		]
+	},
+	{
+		"id": "ei-kesta",
+		"kind": "expression",
+		"fi": "Ei kestä.",
+		"en": "Don't mention it.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ei {kestä}, Anna.",
+				"en": "Don't mention it, Anna.",
+				"lemma": "kestää",
+				"form": "neg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ei} kestä, autan mielelläni.",
+				"en": "Don't mention it, I'm happy to help.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "ei-se-mitaan",
+		"kind": "expression",
+		"fi": "Ei se mitään.",
+		"en": "Never mind, it's nothing.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ei se {mitään}, Mikko.",
+				"en": "Never mind, it's nothing, Mikko.",
+				"lemma": "mikään",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Ei} se mitään, minulla on aikaa.",
+				"en": "Never mind, I have time.",
+				"lemma": "ei",
+				"form": "sg3"
+			}
+		]
+	},
+	{
+		"id": "minulle-kuuluu-hyvaa",
+		"kind": "expression",
+		"fi": "Minulle kuuluu hyvää.",
+		"en": "I'm doing well.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Minulle} kuuluu hyvää, kiitos.",
+				"en": "I'm doing well, thank you.",
+				"lemma": "minä",
+				"form": "sg all"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulle {kuuluu} oikein hyvää.",
+				"en": "I'm doing very well.",
+				"lemma": "kuulua",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "enta-sina",
+		"kind": "expression",
+		"fi": "Entä sinä?",
+		"en": "What about you (singular)?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen väsynyt, entä {sinä}?",
+				"en": "I'm tired, what about you (singular)?",
+				"lemma": "sinä",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Entä} sinä, Liisa?",
+				"en": "What about you, Liisa?",
+				"lemma": "entä",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "hauska-tavata",
+		"kind": "expression",
+		"fi": "Hauska tavata!",
+		"en": "Nice to meet you!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hauska {tavata}, Anna!",
+				"en": "Nice to meet you, Anna!",
+				"lemma": "tavata",
+				"form": "inf"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hauska} tavata teidät!",
+				"en": "Nice to meet you!",
+				"lemma": "hauska",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "tervetuloa-suomeen",
+		"kind": "expression",
+		"fi": "Tervetuloa Suomeen!",
+		"en": "Welcome to Finland!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tervetuloa {Suomeen}, Anna!",
+				"en": "Welcome to Finland, Anna!",
+				"lemma": "Suomi",
+				"form": "sg ill"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tervetuloa} taas Suomeen!",
+				"en": "Welcome back to Finland!",
+				"lemma": "tervetuloa",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "tervetuloa-meille",
+		"kind": "expression",
+		"fi": "Tervetuloa meille!",
+		"en": "Welcome to our home!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tervetuloa {meille}, Pekka!",
+				"en": "Welcome to our home, Pekka!",
+				"lemma": "me",
+				"form": "pl all"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tervetuloa} meille syömään!",
+				"en": "Welcome to our home for a meal!",
+				"lemma": "tervetuloa",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-viikonloppua",
+		"kind": "expression",
+		"fi": "Hyvää viikonloppua!",
+		"en": "Have a good weekend!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {viikonloppua}, Mikko!",
+				"en": "Have a nice weekend, Mikko!",
+				"lemma": "viikonloppu",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Oikein {hyvää} viikonloppua teille!",
+				"en": "A very good weekend to you!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-matkaa",
+		"kind": "expression",
+		"fi": "Hyvää matkaa!",
+		"en": "Have a good trip!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {matkaa} Turkuun!",
+				"en": "Have a good trip to Turku!",
+				"lemma": "matka",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hyvää} matkaa kotiin!",
+				"en": "Have a good trip home!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-ruokahalua",
+		"kind": "expression",
+		"fi": "Hyvää ruokahalua!",
+		"en": "Enjoy your meal!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {ruokahalua} kaikille!",
+				"en": "Enjoy your meal, everyone!",
+				"lemma": "ruokahalu",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hyvää} ruokahalua, lapset!",
+				"en": "Enjoy your meal, children!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-syntymapaivaa",
+		"kind": "expression",
+		"fi": "Hyvää syntymäpäivää!",
+		"en": "Happy birthday!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {syntymäpäivää}, Liisa!",
+				"en": "Happy birthday, Liisa!",
+				"lemma": "syntymäpäivä",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hyvää} syntymäpäivää, isä!",
+				"en": "Happy birthday, Dad!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "paljon-onnea",
+		"kind": "expression",
+		"fi": "Paljon onnea!",
+		"en": "Many congratulations!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Paljon {onnea}, Anna!",
+				"en": "Many congratulations, Anna!",
+				"lemma": "onni",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Paljon} onnea uuteen kotiin!",
+				"en": "Many congratulations on the new home!",
+				"lemma": "paljon",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-joulua",
+		"kind": "expression",
+		"fi": "Hyvää joulua!",
+		"en": "Merry Christmas!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {joulua} koko perheelle!",
+				"en": "Merry Christmas to the whole family!",
+				"lemma": "joulu",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hyvää} joulua, Pekka!",
+				"en": "Merry Christmas, Pekka!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-uutta-vuotta",
+		"kind": "expression",
+		"fi": "Hyvää uutta vuotta!",
+		"en": "Happy New Year!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää uutta {vuotta}, Anna!",
+				"en": "Happy New Year, Anna!",
+				"lemma": "vuosi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Hyvää {uutta} vuotta kaikille!",
+				"en": "Happy New Year to everyone!",
+				"lemma": "uusi",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-paasiaista",
+		"kind": "expression",
+		"fi": "Hyvää pääsiäistä!",
+		"en": "Happy Easter!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {pääsiäistä}, Mikko!",
+				"en": "Happy Easter, Mikko!",
+				"lemma": "pääsiäinen",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hyvää} pääsiäistä teille!",
+				"en": "Happy Easter to you!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hyvaa-jatkoa",
+		"kind": "expression",
+		"fi": "Hyvää jatkoa!",
+		"en": "All the best for the future!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hyvää {jatkoa}, Pekka!",
+				"en": "All the best for the future, Pekka!",
+				"lemma": "jatko",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hyvää} jatkoa teille!",
+				"en": "All the best to you for the future!",
+				"lemma": "hyvä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "hauskaa-iltaa",
+		"kind": "expression",
+		"fi": "Hauskaa iltaa!",
+		"en": "Have a fun evening!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hauskaa {iltaa} teille!",
+				"en": "Have a fun evening, all of you!",
+				"lemma": "ilta",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Hauskaa} iltaa, Liisa!",
+				"en": "Have a fun evening, Liisa!",
+				"lemma": "hauska",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "pida-hauskaa",
+		"kind": "expression",
+		"fi": "Pidä hauskaa!",
+		"en": "Have fun! (singular)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Pidä} hauskaa Turussa!",
+				"en": "Have fun in Turku! (singular)",
+				"lemma": "pitää",
+				"form": "imp sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "Pidä {hauskaa} juhlissa!",
+				"en": "Have fun at the party!",
+				"lemma": "hauska",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "kauniita-unia",
+		"kind": "expression",
+		"fi": "Kauniita unia!",
+		"en": "Sweet dreams!",
+		"cue": "literally beautiful",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kauniita {unia}, Anna!",
+				"en": "Sweet dreams, Anna!",
+				"lemma": "uni",
+				"form": "pl par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kauniita} unia, pikku Mikko!",
+				"en": "Sweet dreams, little Mikko!",
+				"cue": "literally beautiful",
+				"lemma": "kaunis",
+				"form": "pl par"
+			}
+		]
+	},
+	{
+		"id": "terveisia-ranskasta",
+		"kind": "expression",
+		"fi": "Terveisiä Ranskasta!",
+		"en": "Greetings from France!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Terveisiä {Ranskasta}, äiti!",
+				"en": "Greetings from France, Mum!",
+				"lemma": "Ranska",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Terveisiä {kaikille} Ranskasta!",
+				"en": "Greetings to everyone from France!",
+				"lemma": "kaikki",
+				"form": "pl all"
+			}
+		]
+	},
+	{
+		"id": "pikaista-paranemista",
+		"kind": "expression",
+		"fi": "Pikaista paranemista!",
+		"en": "Get well soon!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pikaista {paranemista}, Liisa!",
+				"en": "Get well soon, Liisa!",
+				"lemma": "paraneminen",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Pikaista} paranemista sinulle!",
+				"en": "A speedy recovery to you!",
+				"lemma": "pikainen",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "olen-pahoillani",
+		"kind": "expression",
+		"fi": "Olen pahoillani.",
+		"en": "I'm sorry.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {pahoillani}, Anna.",
+				"en": "I'm sorry, Anna.",
+				"lemma": "pahoillaan",
+				"form": "inv poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Olemme} pahoillamme virheestä.",
+				"en": "We are sorry about the mistake.",
+				"lemma": "olla",
+				"form": "prs pl1"
+			}
+		]
+	},
+	{
+		"id": "olen-myohassa",
+		"kind": "expression",
+		"fi": "Olen myöhässä.",
+		"en": "I'm late.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {myöhässä}, anteeksi!",
+				"en": "I'm late, sorry!",
+				"lemma": "myöhässä",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Anteeksi, {olen} vähän myöhässä.",
+				"en": "Sorry, I'm a bit late.",
+				"lemma": "olla",
+				"form": "prs sg1"
+			}
+		]
+	},
+	{
+		"id": "tule-sisaan",
+		"kind": "expression",
+		"fi": "Tule sisään!",
+		"en": "Come in! (singular)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Tule} sisään, Mikko!",
+				"en": "Come in, Mikko! (singular)",
+				"lemma": "tulla",
+				"form": "imp sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "Tule {sisään} ja istu!",
+				"en": "Come in and sit down!",
+				"lemma": "sisään",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "istu-alas",
+		"kind": "expression",
+		"fi": "Istu alas!",
+		"en": "Sit down! (singular)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Istu} alas, Pekka!",
+				"en": "Sit down, Pekka! (singular)",
+				"lemma": "istua",
+				"form": "imp sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "Istu {alas} ja odota.",
+				"en": "Sit down and wait.",
+				"lemma": "alas",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "ota-lisaa",
+		"kind": "expression",
+		"fi": "Ota lisää!",
+		"en": "Have some more! (singular)",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Ota} lisää kahvia!",
+				"en": "Have some more coffee! (singular)",
+				"lemma": "ottaa",
+				"form": "imp sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "Ota {lisää} kakkua, Anna.",
+				"en": "Have some more cake, Anna.",
+				"lemma": "lisää",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "minun-nimeni-on-anna",
+		"kind": "expression",
+		"fi": "Minun nimeni on Anna.",
+		"en": "My name is Anna.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minun {nimeni} on Liisa.",
+				"en": "My name is Liisa.",
+				"lemma": "nimi",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Hei, minun nimeni {on} Mikko.",
+				"en": "Hi, my name is Mikko.",
+				"lemma": "olla",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "mika-sinun-nimesi-on",
+		"kind": "expression",
+		"fi": "Mikä sinun nimesi on?",
+		"en": "What is your (singular) name?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Anteeksi, mikä sinun {nimesi} on?",
+				"en": "Excuse me, what is your (singular) name?",
+				"lemma": "nimi",
+				"form": "sg nom poss2sg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mikä} teidän nimenne on?",
+				"en": "What is your name?",
+				"lemma": "mikä",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "mista-olet-kotoisin",
+		"kind": "expression",
+		"fi": "Mistä olet kotoisin?",
+		"en": "Where are you (singular) from?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Mistä} Anna on kotoisin?",
+				"en": "Where is Anna from?",
+				"lemma": "mikä",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Mistä te {olette} kotoisin?",
+				"en": "Where are you (plural) from?",
+				"lemma": "olla",
+				"form": "prs pl2"
+			}
+		]
+	},
+	{
+		"id": "olen-kotoisin-ranskasta",
+		"kind": "expression",
+		"fi": "Olen kotoisin Ranskasta.",
+		"en": "I'm from France.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {kotoisin} Ranskasta, Pariisista.",
+				"en": "I'm from France, from Paris.",
+				"lemma": "kotoisin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän on kotoisin {Suomesta}.",
+				"en": "He is from Finland.",
+				"lemma": "Suomi",
+				"form": "sg ela"
+			}
+		]
+	},
+	{
+		"id": "olen-ranskalainen",
+		"kind": "expression",
+		"fi": "Olen ranskalainen.",
+		"en": "I'm French.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {ranskalainen} opiskelija.",
+				"en": "I'm a French student.",
+				"lemma": "ranskalainen",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Oletko} sinäkin ranskalainen?",
+				"en": "Are you (singular) French too?",
+				"lemma": "olla",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "asun-helsingissa",
+		"kind": "expression",
+		"fi": "Asun Helsingissä.",
+		"en": "I live in Helsinki.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Asun nyt {Helsingissä}.",
+				"en": "I live in Helsinki now.",
+				"lemma": "Helsinki",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "{Asun} Helsingissä perheeni kanssa.",
+				"en": "I live in Helsinki with my family.",
+				"lemma": "asua",
+				"form": "prs sg1"
+			}
+		]
+	},
+	{
+		"id": "asun-yksin",
+		"kind": "expression",
+		"fi": "Asun yksin.",
+		"en": "I live alone.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Asun} yksin Tampereella.",
+				"en": "I live alone in Tampere.",
+				"lemma": "asua",
+				"form": "prs sg1"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän asuu {yksin}.",
+				"en": "She lives alone.",
+				"lemma": "yksin",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "kuinka-vanha-olet",
+		"kind": "expression",
+		"fi": "Kuinka vanha olet?",
+		"en": "How old are you (singular)?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kuinka {vanha} sinä olet?",
+				"en": "How old are you?",
+				"lemma": "vanha",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Kuinka} vanha hän on?",
+				"en": "How old is he?",
+				"lemma": "kuinka",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "olen-kolmekymmenta-vuotta-vanha",
+		"kind": "expression",
+		"fi": "Olen kolmekymmentä vuotta vanha.",
+		"en": "I'm thirty years old.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen jo kolmekymmentä {vuotta} vanha.",
+				"en": "I'm already thirty years old.",
+				"lemma": "vuosi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän on kolmekymmentä vuotta {vanha}.",
+				"en": "She is thirty years old.",
+				"lemma": "vanha",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "mita-teet-tyoksesi",
+		"kind": "expression",
+		"fi": "Mitä teet työksesi?",
+		"en": "What do you (singular) do for a living?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä sinä teet {työksesi}?",
+				"en": "What do you (singular) do for a living?",
+				"lemma": "työ",
+				"form": "sg tra poss2sg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mitä} teet työksesi, Anna?",
+				"en": "What do you do for a living, Anna?",
+				"lemma": "mikä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "olen-toissa-pankissa",
+		"kind": "expression",
+		"fi": "Olen töissä pankissa.",
+		"en": "I work at a bank.",
+		"cue": "starting with olen, ending with the bank",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen töissä {pankissa} Turussa.",
+				"en": "I work at a bank in Turku.",
+				"lemma": "pankki",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Hän {on} töissä pankissa.",
+				"en": "He works at a bank.",
+				"lemma": "olla",
+				"form": "prs sg3"
+			}
+		]
+	},
+	{
+		"id": "opiskelen-suomea",
+		"kind": "expression",
+		"fi": "Opiskelen suomea.",
+		"en": "I study Finnish.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Opiskelen {suomea} koulussa.",
+				"en": "I study Finnish at school.",
+				"lemma": "suomi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Opiskeletko} sinä suomea?",
+				"en": "Are you (singular) studying Finnish?",
+				"lemma": "opiskella",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "olen-naimisissa",
+		"kind": "expression",
+		"fi": "Olen naimisissa.",
+		"en": "I'm married.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {naimisissa} Mikon kanssa.",
+				"en": "I'm married to Mikko.",
+				"lemma": "naimisissa",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "{Oletko} sinä naimisissa?",
+				"en": "Are you (singular) married?",
+				"lemma": "olla",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "olen-sinkku",
+		"kind": "expression",
+		"fi": "Olen sinkku.",
+		"en": "I'm single.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Naapurini on nuori {sinkku}.",
+				"en": "My neighbour is a young single person.",
+				"lemma": "sinkku",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Oletko} sinä sinkku?",
+				"en": "Are you (singular) single?",
+				"lemma": "olla",
+				"form": "prs sg2 ko"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-kaksi-lasta",
+		"kind": "expression",
+		"fi": "Minulla on kaksi lasta.",
+		"en": "I have two children.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on jo kaksi {lasta}.",
+				"en": "I already have two children.",
+				"lemma": "lapsi",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Minulla} on kaksi pientä lasta.",
+				"en": "I have two small children.",
+				"lemma": "minä",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "minulla-ei-ole-lapsia",
+		"kind": "expression",
+		"fi": "Minulla ei ole lapsia.",
+		"en": "I don't have any children.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla ei ole vielä {lapsia}.",
+				"en": "I don't have any children yet.",
+				"lemma": "lapsi",
+				"form": "pl par"
+			},
+			{
+				"id": "s2",
+				"fi": "Hänellä ei {ole} lapsia.",
+				"en": "She doesn't have any children.",
+				"lemma": "olla",
+				"form": "neg"
+			}
+		]
+	},
+	{
+		"id": "tama-on-vaimoni",
+		"kind": "expression",
+		"fi": "Tämä on vaimoni.",
+		"en": "This is my wife.",
+		"cue": "with the word for this",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on {vaimoni} Anna.",
+				"en": "This is my wife, Anna.",
+				"lemma": "vaimo",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Tämä} nainen on vaimoni.",
+				"en": "This woman is my wife.",
+				"lemma": "tämä",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "tama-on-mieheni",
+		"kind": "expression",
+		"fi": "Tämä on mieheni.",
+		"en": "This is my husband.",
+		"cue": "with the word for this",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tämä on {mieheni} Pekka.",
+				"en": "This is my husband, Pekka.",
+				"lemma": "mies",
+				"form": "sg nom poss1sg"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä on mieheni, {hän} on lääkäri.",
+				"en": "This is my husband, he is a doctor.",
+				"lemma": "hän",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "syntymapaivani-on-toukokuussa",
+		"kind": "expression",
+		"fi": "Syntymäpäiväni on toukokuussa.",
+		"en": "My birthday is in May.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minunkin syntymäpäiväni on {toukokuussa}.",
+				"en": "My birthday is in May too.",
+				"lemma": "toukokuu",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Minun {syntymäpäiväni} on huhtikuussa.",
+				"en": "My birthday is in April.",
+				"lemma": "syntymäpäivä",
+				"form": "sg nom poss1sg"
+			}
+		]
+	},
+	{
+		"id": "onko-sinulla-sisaruksia",
+		"kind": "expression",
+		"fi": "Onko sinulla sisaruksia?",
+		"en": "Do you (singular) have any brothers or sisters?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Onko sinulla {sisaruksia}, Anna?",
+				"en": "Do you have any brothers or sisters, Anna?",
+				"lemma": "sisarus",
+				"form": "pl par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Onko} teillä sisaruksia?",
+				"en": "Do you have any brothers or sisters?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
+			}
+		]
+	},
+	{
+		"id": "onko-sinulla-lemmikkia",
+		"kind": "expression",
+		"fi": "Onko sinulla lemmikkiä?",
+		"en": "Do you (singular) have a pet?",
+		"cue": "pet in the partitive",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla ei ole {lemmikkiä}.",
+				"en": "I don't have a pet.",
+				"lemma": "lemmikki",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Onko} teillä lemmikkiä?",
+				"en": "Do you have a pet?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
+			}
+		]
+	},
+	{
+		"id": "minulla-on-koira",
+		"kind": "expression",
+		"fi": "Minulla on koira.",
+		"en": "I have a dog.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Minulla on pieni {koira}.",
+				"en": "I have a small dog.",
+				"lemma": "koira",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "{Minulla} on kotona koira.",
+				"en": "I have a dog at home.",
+				"lemma": "minä",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "mita-harrastat",
+		"kind": "expression",
+		"fi": "Mitä harrastat?",
+		"en": "What are your (singular) hobbies?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mitä sinä {harrastat}?",
+				"en": "What are your (singular) hobbies?",
+				"lemma": "harrastaa",
+				"form": "prs sg2"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mitä} harrastat vapaa-ajalla?",
+				"en": "What do you do for hobbies in your free time?",
+				"lemma": "mikä",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mika-on-lempivarisi",
+		"kind": "expression",
+		"fi": "Mikä on lempivärisi?",
+		"en": "What is your (singular) favourite colour?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Mikä on {lempivärisi}, Liisa?",
+				"en": "What is your (singular) favourite colour, Liisa?",
+				"lemma": "lempiväri",
+				"form": "sg nom poss2sg"
+			},
+			{
+				"id": "s2",
+				"fi": "{Mikä} on teidän lempivärinne?",
+				"en": "What is your favourite colour?",
+				"lemma": "mikä",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kuka-siella",
+		"kind": "expression",
+		"fi": "Kuka siellä?",
+		"en": "Who's there?",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kuka} siellä on?",
+				"en": "Who is there?",
+				"lemma": "kuka",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Kuka {siellä} oven takana on?",
+				"en": "Who is there behind the door?",
+				"lemma": "siellä",
+				"form": "inv"
+			}
+		]
+	},
+	{
+		"id": "hyvin-tehty",
+		"kind": "expression",
+		"fi": "Hyvin tehty!",
+		"en": "Well done!",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Hyvin} tehty, Mikko!",
+				"en": "Well done, Mikko!",
+				"lemma": "hyvin",
+				"form": "inv"
+			},
+			{
+				"id": "s2",
+				"fi": "Todella hyvin {tehty}, lapset!",
+				"en": "Really well done, children!",
+				"lemma": "tehty",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "olet-mukava",
+		"kind": "expression",
+		"fi": "Olet mukava.",
+		"en": "You (singular) are nice.",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olet todella {mukava}.",
+				"en": "You are really nice.",
+				"lemma": "mukava",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Sinä {olet} mukava ihminen.",
+				"en": "You (singular) are a nice person.",
+				"lemma": "olla",
+				"form": "prs sg2"
+			}
+		]
+	}
+]

@@ -1,6 +1,6 @@
 {
 	"extends": "astro/tsconfigs/strict",
-	"include": [".astro/types.d.ts", "src/**/*", "tests/**/*"],
+	"include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "scripts/**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
 		"moduleResolution": "Bundler",
