@@ -66,7 +66,6 @@ afterEach(() => {
 	listeners.abort()
 	vi.restoreAllMocks()
 	vi.unstubAllGlobals()
-	vi.unstubAllEnvs()
 })
 
 const $ = <E extends HTMLElement>(selector: string) =>
@@ -745,13 +744,5 @@ describe("sync", () => {
 		worker.answer = () => new Response("", { status: 500 })
 		await open()
 		await vi.waitFor(() => expect(page()).toContain(reason))
-	})
-
-	it("opens a lesson on a site built without its address", async () => {
-		signIn()
-		vi.stubEnv("DEV", false)
-		await open()
-		button("Finnish").click()
-		expect($(".lesson")).not.toBeNull()
 	})
 })

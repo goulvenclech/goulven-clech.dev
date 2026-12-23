@@ -48,7 +48,6 @@ beforeEach(async () => {
 afterEach(() => {
 	vi.restoreAllMocks()
 	vi.unstubAllGlobals()
-	vi.unstubAllEnvs()
 })
 
 describe("login", () => {

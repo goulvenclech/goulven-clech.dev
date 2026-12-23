@@ -103,10 +103,7 @@ export function passwordDialog({
 		if (!field.value) return refuse(text.empty)
 		onSubmit?.()
 		wait(text.checking)
-		// It only rejects on a site built without its API address.
-		const result = await authenticate(field.value).catch(
-			() => "offline" as const,
-		)
+		const result = await authenticate(field.value)
 		if (!dialog.isConnected) return
 		if (result !== "ok") return refuse(text.refused[result])
 		wait(text.syncing)

@@ -2,7 +2,6 @@ import type { Deck } from "$src/deck/exercise"
 import { localDay, replayLog, startSession, type Progress } from "$src/engine"
 import {
 	appendEntries,
-	pendingCount,
 	readLog,
 	requestSyncToken,
 	sync,
@@ -165,10 +164,7 @@ export async function startApp(
 
 	async function exchange() {
 		await saveAnswers()
-		// It only rejects on a site built without its API address.
-		const { pending } = await sync().catch(async () => ({
-			pending: await pendingCount().catch(() => 0),
-		}))
+		const { pending } = await sync()
 		// Not the store's own `offline`: it also means a server that is down.
 		lastSync = { offline: !navigator.onLine, pending }
 		await refresh()
