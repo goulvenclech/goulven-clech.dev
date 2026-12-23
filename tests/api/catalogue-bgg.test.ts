@@ -210,4 +210,14 @@ describe("fetchBoardGame", () => {
 
 		expect((await fetchBoardGame(13))?.image).toBe(mediumCover)
 	})
+
+	it("decodes the apostrophes BGG escapes", async () => {
+		const xml = `<items><item id="191189"><name type="primary" value="Aeon&#039;s End"/></item></items>`
+		vi.stubGlobal(
+			"fetch",
+			vi.fn().mockResolvedValueOnce({ ok: true, text: async () => xml }),
+		)
+
+		expect((await fetchBoardGame(191189))?.name).toBe("Aeon's End")
+	})
 })

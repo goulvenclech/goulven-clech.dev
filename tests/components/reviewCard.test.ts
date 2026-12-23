@@ -210,4 +210,37 @@ describe("ReviewCard", () => {
 
 		card.remove()
 	})
+
+	it("shows markup from outside sources as text", () => {
+		const markup = `<img src="x" onerror="alert(1)"> & "quotes"`
+		const card = new ReviewCard().setReviewData(
+			mockReview({
+				source_name: markup,
+				source_img: `x" onerror="alert(1)`,
+				comment: markup,
+				emotions: [1],
+			}),
+			new Map([[1, { id: 1, emoji: "🤗", name: markup }]]),
+		)
+
+		expect(card.querySelectorAll("img")).toHaveLength(1)
+		expect(card.querySelector("[onerror]")).toBeNull()
+		expect(card.querySelector("h3")!.textContent).toBe(markup)
+		expect(card.querySelector("i")!.textContent).toBe(markup)
+		expect(card.textContent).toContain(`« ${markup} »`)
+		expect(card.querySelector("img")!.alt).toBe(`Cover for ${markup}`)
+	})
+
+	it.each(["javascript:alert(1)", "data:text/html,x", `"><b>x</b>`])(
+		"never links to %s",
+		(source_link) => {
+			const card = new ReviewCard().setReviewData(
+				mockReview({ source_link }),
+				testEmotionsMap,
+			)
+
+			expect(card.querySelector("a")!.getAttribute("href")).toBe("#")
+			expect(card.querySelector("b")).toBeNull()
+		},
+	)
 })

@@ -11,6 +11,8 @@ const BGG_IMAGES_TIMEOUT_MS = 5000
 const parser = new XMLParser({
 	ignoreAttributes: false,
 	attributeNamePrefix: "",
+	// BGG writes apostrophes as `&#039;`, which the parser skips by default.
+	htmlEntities: true,
 })
 
 export interface BggLink {

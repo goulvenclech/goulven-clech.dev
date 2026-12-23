@@ -2,6 +2,9 @@ import { formatDate } from "$src/dateUtils"
 import { ratingText } from "$src/catalogue/reviewUtils"
 import type { Emotion, Review } from "$src/catalogue/apiTypes"
 
+// Links come from outside services: `javascript:` must not run.
+const WEB_ADDRESS = /^https?:\/\//i
+
 /**
  * A web component to display a review card
  */
@@ -29,32 +32,61 @@ export class ReviewCard extends HTMLElement {
 	private render() {
 		if (!this.review) return
 
-		const url = this.review.source_link || "#"
-		const date = formatDate(new Date(this.review.inserted_at))
-		const image = this.review.source_img
-			? this.review.source_img
-			: "https://picsum.photos/seed/" + this.review.source_id + "/800"
+		const { review } = this
+		const title = review.source_name || review.source_id
 
-		const reviewEmotionNames = this.review.emotions
+		const link = document.createElement("a")
+		link.className = "card"
+		link.href = WEB_ADDRESS.test(review.source_link) ? review.source_link : "#"
+		link.target = "_blank"
+		link.rel = "noopener"
+
+		const img = document.createElement("img")
+		img.loading = "lazy"
+		img.decoding = "async"
+		img.alt = `Cover for ${title}`
+		img.src =
+			review.source_img || `https://picsum.photos/seed/${review.source_id}/800`
+
+		const cover = document.createElement("div")
+		cover.className = "card-image"
+		cover.append(img)
+
+		const heading = document.createElement("h3")
+		heading.textContent = title
+
+		const feeling = document.createElement("p")
+		feeling.append(
+			`${ratingText(review.rating, review.source)}, felt `,
+			...this.emotionNodes(review.emotions),
+			".",
+		)
+
+		const date = document.createElement("span")
+		date.className = "whitespace-nowrap"
+		date.textContent = `–\u00a0${formatDate(new Date(review.inserted_at))}`
+
+		const comment = document.createElement("p")
+		comment.append(`« ${review.comment} » `, date)
+
+		const article = document.createElement("article")
+		article.append(heading, feeling, comment)
+
+		link.append(cover, article)
+		this.replaceChildren(link)
+	}
+
+	private emotionNodes(ids: number[]): (string | HTMLElement)[] {
+		const names = ids
 			.map((id) => this.emotionsMap.get(id)?.name)
-			.filter((name): name is string => !!name)
-			.map((name) => `<i>${name}</i>`)
-			.join(", ")
+			.filter((name) => name !== undefined)
+		if (names.length === 0) return ["various emotions"]
 
-		const emotionsText = reviewEmotionNames || "various emotions"
-
-		this.innerHTML = `
-      <a href="${url}" target="_blank" rel="noopener" class="card">
-        <div class="card-image">
-          <img src="${image}" loading="lazy" decoding="async" alt="Cover for ${this.review.source_name || this.review.source_id}" />
-        </div>
-        <article>
-          <h3>${this.review.source_name || this.review.source_id}</h3>
-          <p><span>${ratingText(this.review.rating, this.review.source)}, felt ${emotionsText}.</span></p>
-          <p>« ${this.review.comment} » <span class="whitespace-nowrap">–&nbsp;${date}</span></p>
-        </article>
-      </a>
-    `
+		return names.flatMap((name, index) => {
+			const emotion = document.createElement("i")
+			emotion.textContent = name
+			return index === 0 ? [emotion] : [", ", emotion]
+		})
 	}
 }
 
