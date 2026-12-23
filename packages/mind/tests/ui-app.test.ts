@@ -308,6 +308,8 @@ describe("a lesson", () => {
 		button("Finnish").click()
 		$<HTMLInputElement>(".field")!.value = "tuu"
 		expect(fieldDescription()).toBe("<b>tuuli</b> On gap (tuuli).")
+		// The card already shows the sentence, around the field.
+		expect($<HTMLElement>("#sentence")!.hidden).toBe(true)
 	})
 
 	it("keeps a correction without a sound on screen when Space is pressed", async () => {
