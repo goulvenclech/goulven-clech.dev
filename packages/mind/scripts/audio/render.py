@@ -1,8 +1,9 @@
 """
 Speak, encode and screen a list of texts, retrying with the engine's other
 settings until both recognisers write it back. Only a text they never agree on
-goes to the referee, with its best attempt. Reads a JSON list of {file, text,
-spoken} on stdin, writes the clips to a folder, and one JSON record per line:
+goes to the referee, with its best attempt after a pause. Reads a JSON list of
+{file, text, spoken} on stdin, writes the clips to a folder, and one JSON record
+per line:
 
     python render.py <voice> <folder> <records.jsonl> < jobs.json
 
@@ -17,7 +18,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from encode import master, read_m4a, write_m4a
-from engine import ATTEMPTS, VOICE, synthesise
+from engine import ATTEMPTS, VOICE, is_running, synthesise
 from finnish import misread, wrote
 from screen import MIN_MARGIN, hear, referee, whisper
 from timing import mistimed
@@ -83,7 +84,10 @@ def render(jobs: list[dict], folder: Path, attempts: int = ATTEMPTS) -> list[dic
                     "agreement": votes,
                     "passed": ok and votes == 2,
                 }
-                rank = (ok, votes, h.margin)
+                # A running cut can sound like an extra first consonant ("uin",
+                # "kuin"), so one doubt about it is enough.
+                trusted = ok and (votes == 2 or not is_running(attempt))
+                rank = (trusted, votes, h.margin)
                 if job["file"] not in best or rank > ranks[job["file"]]:
                     path.replace(folder / job["file"])
                     best[job["file"]] = record
@@ -97,7 +101,7 @@ def render(jobs: list[dict], folder: Path, attempts: int = ATTEMPTS) -> list[dic
                 flush=True,
             )
 
-    split = [file for file, (sound, votes, _) in ranks.items() if sound and votes == 1]
+    split = [file for file, (trusted, votes, _) in ranks.items() if trusted and votes == 1]
     for file, ruling in zip(split, referee([read_m4a(folder / file) for file in split])):
         record = best[file]
         record["referee"] = ruling

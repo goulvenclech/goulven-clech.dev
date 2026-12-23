@@ -12,7 +12,7 @@ tapaan	tapaan	pass	tapaan	Tapaan.		7.1	taapaan	2
 taka	taka	pass	taka	Taka.		5.7	takka	3	
 takka	takka	pass	takka	Takka.		7.9	takkaa	2	
 mato	mato	pass	mato	Mato.		8.3	matto	2	
-matto	matto	pass	matto	Mattu.	matto	9.7	mattoo	6	
+matto	matto	pass	matto	Matto.		6.6	mattoo	17	
 sata	sata	pass	sata	Sata.		8.6	satta	1	
 sataa	sataa	pass	sataa	Sataa.		3.1	sata	4	
 satta	satta	pass	satta	Satta.		5.4	saatta	3	
@@ -29,8 +29,8 @@ kana	kana	pass	kana	Kana.		7.9	kanaa	2
 kanaa	kanaa	pass	kanaa	Kanaa.		8.5	kana	2	
 kanna	kanna	pass	kanna	Kanna.		5.4	kannaa	1	
 tapa	tapa	pass	tapa	Tapa.		8.1	tapaa	2	
-tapaa	tapaa	pass	tapaa	Papa.	tapaa	7.7	tapa	15	
-tappaa	tappaa	pass	tappaa	Tappaa.		7.5	tappa	2	
+tapaa	tapaa	pass	tapaa	Tapaa.		5.5	taapaa	20	
+tappaa	tappaa	pass	tappaa	Tappaa.		7.6	tappa	2	
 kylä	kylä	pass	kylä	Kyllä.	kylä	10.1	kylää	4	
 kyllä	kyllä	pass	kyllä	Kyllä.		9.2	kylä	1	
 tule	tule	pass	tule	Tule!		9.3	tulee	1	
@@ -54,7 +54,7 @@ taloon	taloon	pass	taloon	Taloon.		8.2	talon	1
 kansa	kansa	pass	kansa	Kansa		9.7	kansaa	1	
 kanssa	kanssa	pass	kanssa	Kanssa.		4.8	kansa	13	
 valta	valta	pass	valta	Valta.		9.3	valtaa	1	
-valtta	valtta	pass	valtta	Valtta		8.9	valttaa	1	
+valtta	valtta	pass	valtta	Valtta		8.8	valttaa	1	
 arki	arki	REFUSED	arki			7.9	arkki	6	ɪ 139 ms
 arkki	arkki	pass	arkki	Arkki		7.8	arkkii	1	
 Tuli on kuuma.	Tuli on kuuma.	pass	tuli on kuuma	Tuli on kuuma.		9.5	tuli on kuma	1	
@@ -84,7 +84,7 @@ leipä	leipä	pass	leipä	Leipä		9.5	leipää	1
 hyvä	hyvä	pass	hyvä	Hyvä.		9.6	hyvää	3	
 vesi	vesi	pass	vesi	Vesi		9.0	vesii	2	
 viikko	viikko	pass	viikko	Viikko.		6.6	viikkoo	2	
-vuosi	vuosi	REFUSED	huosi	Vuosi.	huosi	9.4	vuosii	14	
+vuosi	vuosi	pass	vuosi	Vuosi.		6.1	vuosii	17	
 ystävä	ystävä	pass	ystävä	Ystävä.		10.7	ystävää	1	
 lääkäri	lääkäri	pass	lääkäri	Lääkäri.		9.1	läkäri	1	
 jääkaappi	jääkaappi	pass	jää kaappi	Jääkaappi		6.4	jäkaappi	3	
@@ -112,90 +112,90 @@ Paljonko tämä maksaa?	Paljonko tämä maksaa?	pass	paljonko tämä maksaa	Palj
 Kello on puoli seitsemän.	Kello on puoli seitsemän.	pass	kello on puoli seitsemän	Kello on puoli seitsemän.		9.1	kelo on puoli seitsemän	1	
 Kello on kaksitoista.	Kello on kaksitoista.	pass	kello on kaksitoista	Kello on kaksitoista.		9.5	kelo on kaksitoista	1	
 En pidä kahvista.	En pidä kahvista.	pass	en pidä kahvista	En pidä kahvista.		10.5	en pidä kahvistaa	1	
-Yöllä on pimeää.	Yöllä on pimeää.	REFUSED	yöllä on pimeää	Yöllä on pimeä.	hyöllä on pimeää	4.9	yöllä on pimeä	2	
-Syön aamupalaa kotona.	Syön aamupalaa kotona.	pass	syön aamupalaa kotona	Syön aamupalaa kotona.		9.0	syön aamupallaa kotona	1	
-Äiti työskentelee sairaalassa.	Äiti työskentelee sairaalassa.	pass	äiti työskentelee sairaalassa	Äiti työskentelee sairaalassa.		9.1	äiti työskentelee sairaalasa	1	
+Yöllä on pimeää.	Yöllä on pimeää.	pass	yöllä on pimeää	Yöllä on pimeää.		5.8	yöllä on pimeä	18	
+Syön aamupalaa kotona.	Syön aamupalaa kotona.	pass	syön aamu palaa kotona	Syön aamupalaa kotona.		9.0	syön aamupallaa kotona	1	
+Äiti työskentelee sairaalassa.	Äiti työskentelee sairaalassa.	pass	äiti työskentelee sairaalassa	Äiti työskentelee sairaalassa.		8.9	äiti työskentelee sairaalasa	1	
 Pekka ja Liisa asuvat Tampereella.	Pekka ja Liisa asuvat Tampereella.	pass	pekka ja liisa asuvat tampereella	Pekka ja Liisa asuvat Tampereella.		7.3	pekka ja liisa asuvat tamperella	7	
 Hei! Hauska tavata.	Hei! Hauska tavata.	pass	hei hauska tavata	Hei! Hauska tavata!		7.7	hei hauskaa tavata	9	
 tuli	tuuli	refused	tuli			-3.4	tuli	8	uː 81 ms
 tuuli	tuli	refused	tuuli			-6.1	tuuli	15	u 209 ms
-tuli	tulli	refused	tuli			-7.8	tuli	8	ll 58 ms
+tuli	tulli	refused	tuli			-7.4	tuli	20	ll 46 ms
 tulli	tuli	refused	tulli			-7.9	tulli	16	l 232 ms
 tuuli	tulli	refused	tuuli			-2.3	tuli	1	u 186 ms, ll 81 ms
-tulli	tuuli	refused	tulli			-1.9	tuli	1	uː 58 ms, l 186 ms
-kuka	kukka	refused	kuka			-6.9	kuka	15	kː 93 ms, a 139 ms
-kukka	kuka	refused	kukka			-7.2	kukka	14	k 221 ms
-muta	mutta	refused	muuta			-4.9	muta	10	tː 116 ms
-mutta	muta	refused	mutta			-9.5	mutta	1	t 163 ms
-muta	muuta	refused	muuta	Mutta...	muta	3.7	muta	10	uː 46 ms
+tulli	tuuli	refused	i tulli			-0.7	tuli	21	uː 58 ms, l 139 ms
+kuka	kukka	refused	kuulka			-4.6	kuka	23	kː 58 ms
+kukka	kuka	refused	kukka			-5.6	kukka	20	k 197 ms
+muta	mutta	refused	muuta			-2.6	muutta	20	tː 70 ms
+mutta	muta	refused	mutta			-8.4	mutta	17	t 174 ms
+muta	muuta	refused	muuta	Muuta.		4.3	muutaa	20	uː 46 ms
 muuta	muta	refused	muuta			-7.6	muuta	10	u 186 ms
-mutta	muuta	refused	mutta			-1.2	muta	5	uː 81 ms, t 174 ms
+mutta	muuta	refused	mutta			-1.1	muta	24	uː 70 ms, t 174 ms
 muuta	mutta	refused	muuta			-1.9	muta	1	u 186 ms, tː 70 ms
-tapan	tapaan	refused	papaan	Paapan.		4.0	taapaan	10	p 128 ms, aː 104 ms
-tapaan	tapan	refused	papaan			-7.0	tapaan	12	a 244 ms
+tapan	tapaan	refused	papaan	Paapan.		3.9	taapaan	10	p 128 ms, aː 104 ms
+tapaan	tapan	refused	a tapaan			-4.6	tapaan	22	a 197 ms
 taka	takka	refused	paka			-4.5	taka	6	kː 81 ms
 takka	taka	refused	patka			-5.0	takka	12	k 290 ms
-mato	matto	refused	muato			-4.4	mato	13	tː 116 ms
-matto	mato	refused	matto			-9.4	matto	1	t 209 ms
+mato	matto	refused	maato			-3.9	mato	23	tː 93 ms
+matto	mato	refused	matto			-7.8	matto	18	t 221 ms
 sata	sataa	refused	sata			-2.7	sata	10	aː 104 ms
 sataa	sata	refused	sataa			-2.2	sataa	5	a 244 ms
 satta	sataa	refused	satta			-4.3	sata	15	t 255 ms, aː 139 ms
-sataa	satta	refused	sataa			-4.3	sata	10	tː 128 ms, a 221 ms
-tili	tiili	refused	tili			-4.2	tili	12	iː 70 ms
-tiili	tili	refused	tiili			-8.1	tiili	15	i 221 ms
-tili	tilli	refused	tili			-7.3	tili	10	ll 104 ms
-tilli	tili	refused	tilli			-8.1	tilli	16	l 232 ms
+sataa	satta	refused	sataa			-3.6	sata	24	tː 93 ms, a 255 ms
+tili	tiili	refused	tili			-3.0	tili	22	iː 70 ms
+tiili	tili	refused	tiili			-7.3	tiili	17	i 163 ms
+tili	tilli	refused	tili			-6.1	tili	24	ll 58 ms
+tilli	tili	refused	tilli			-7.0	tilli	17	l 151 ms
 kisa	kissa	refused	kiisa			-4.8	kisa	9	ss 93 ms
-kissa	kisa	refused	kissa			-8.3	kissa	5	s 186 ms
+kissa	kisa	refused	kissa			-4.0	kissa	20	s 197 ms
 kisa	kiisa	refused	kiisa			2.9	kiisaa	9	iː 104 ms
 kiisa	kisa	refused	kiisa			-8.0	kiisa	10	i 209 ms
 kato	katto	refused	kato			-6.9	kato	3	tː 81 ms
-katto	kato	refused	katto			-9.0	katto	9	t 232 ms
-kato	kaato	refused	kato			-5.6	kato	5	aː 70 ms
-kaato	kato	refused	kaato			-9.1	kaato	15	a 221 ms
-kana	kanaa	refused	kana			-5.0	kana	12	n 128 ms, aː 70 ms
+katto	kato	refused	i katto			-8.1	katto	21	t 197 ms
+kato	kaato	refused	i kato			-3.7	kato	19	aː 58 ms
+kaato	kato	refused	i kaato			-8.8	kaato	17	a 163 ms
+kana	kanaa	refused	i kana			-0.6	kana	24	aː 81 ms
 kanaa	kana	refused	kana			0.6	kanaa	12	a 186 ms
 kana	kanna	refused	kana			-3.7	kana	12	nn 128 ms
 kanna	kana	refused	kana	Koma.	kana	6.9	kanaa	12	n 151 ms
-tapa	tapaa	refused	tapa			-6.5	tapa	9	aː 116 ms
-tapaa	tapa	refused	tapaa			-6.8	tapaa	1	a 255 ms
-tapaa	tappaa	refused	tapaa			-8.5	tapaa	8	pː 104 ms
-tappaa	tapaa	refused	tattaa			-4.5	tappaa	13	p 267 ms
-kylä	kyllä	refused	kylä			-7.9	kylä	13	ll 104 ms
-kyllä	kylä	refused	kyllä			-8.7	kyllä	2	l 186 ms
-tule	tulee	refused	tule			-8.3	tule	3	eː 58 ms
-tulee	tule	refused	tulee			-6.0	tulee	6	e 232 ms
+tapa	tapaa	refused	i tapa			-2.0	tapa	17	aː 104 ms
+tapaa	tapa	refused	a tapaa			-5.3	tapaa	22	a 232 ms
+tapaa	tappaa	refused	papaa			-4.4	tapaa	18	pː 93 ms
+tappaa	tapaa	refused	tattaa			1.4	tappaa	22	p 209 ms
+kylä	kyllä	refused	kylä			-0.3	kylä	20	ll 58 ms
+kyllä	kylä	refused	kyllä			-8.4	kyllä	24	l 151 ms
+tule	tulee	refused	tule			-1.0	tule	22	eː 70 ms
+tulee	tule	refused	pulee			-5.6	tulee	18	e 186 ms
 sika	siika	refused	sika			-2.8	sika	14	iː 81 ms, a 163 ms
 siika	sika	refused	siika			-7.2	siika	9	i 174 ms, a 139 ms
 palo	pallo	refused	palo			-3.6	palo	7	ll 139 ms
-pallo	palo	refused	pallo			-6.5	pallo	16	l 290 ms
+pallo	palo	refused	palle			-6.0	pallo	23	l 186 ms
 valo	vallo	refused	vallo			1.6	vaallo	13	a 197 ms, o 139 ms
-vallo	valo	refused	pallo			-7.4	vallo	8	l 244 ms
-puro	puuro	refused	puro			-7.0	puro	11	uː 46 ms
+vallo	valo	refused	pallo			-7.5	vallo	8	l 244 ms
+puro	puuro	refused	puro			-4.8	puro	17	uː 46 ms
 puuro	puro	refused	puro			1.0	puuro	12	o 186 ms
 lasi	lassi	refused	lasi			-4.2	lasi	9	ss 116 ms
-lassi	lasi	refused	lassi			-8.6	lassi	15	s 221 ms
-koko	kokko	refused	koko			-8.0	koko	12	kː 81 ms
-kokko	koko	refused	kokko			-7.1	kokko	6	k 232 ms
-pula	pulla	refused	pula			-8.6	pula	4	ll 104 ms
+lassi	lasi	refused	passi			-7.8	lassi	20	s 163 ms
+koko	kokko	refused	koko			-6.8	koko	19	kː 58 ms
+kokko	koko	refused	i kokko			-6.2	kokko	24	k 209 ms
+pula	pulla	refused	pula			-6.4	pula	20	ll 58 ms
 pulla	pula	refused	pula	Pulla.	pulla	5.6	pulla	6	l 174 ms
-talon	taloon	refused	paloon	Paloon.		3.4	talloon	16	l 139 ms, oː 128 ms
-taloon	talon	refused	paloon			-7.7	taloon	6	o 186 ms
-kansa	kanssa	refused	kansa			-12.3	kansa	14	ss 81 ms
+talon	taloon	refused	taloon	Talon.		5.7	talon	17	oː 104 ms
+taloon	talon	refused	taloo			-5.4	taloon	23	o 197 ms
+kansa	kanssa	refused	a kansa			-9.5	kansa	20	ss 70 ms
 kanssa	kansa	refused	kansa	Kansa.		4.6	kanssa	11	s 151 ms
 valta	valtta	refused	vauta			-8.5	valta	12	a 151 ms, tː 70 ms
-valtta	valta	refused	valtta			-4.9	valtta	4	t 197 ms
+valtta	valta	refused	valtta			-3.8	valtta	20	t 163 ms
 arki	arkki	refused	arkkii			-0.4	arkkii	12	kː 81 ms, ɪ 163 ms
 arkki	arki	refused	arkki			-6.6	arkki	4	k 197 ms
 Tuli on kuuma.	Tuuli on kuuma.	refused	tuli on kuuma			-3.3	tuli on kuuma	8	uː 46 ms, m 116 ms
-Tuuli on kuuma.	Tuli on kuuma.	refused	tuuli on kuuma			-7.4	tuuli on kuuma	8	u 128 ms
+Tuuli on kuuma.	Tuli on kuuma.	refused	tuuli on kuuma			-6.8	tuuli on kuuma	8	u 128 ms
 Kuka on kaunis?	Kukka on kaunis?	refused	kuka on kaunes			-9.3	kuka on kaunis	16	kː 58 ms
 Kukka on kaunis?	Kuka on kaunis?	refused	kukkoa on kaunis			-7.4	kukka on kaunis	7	k 186 ms
-Minä tapan hänet.	Minä tapaan hänet.	refused	minä tapan hänet			-9.0	minä tapan hänet	8	
+Minä tapan hänet.	Minä tapaan hänet.	refused	minä tapan hänet			-4.9	minä tapan hänet	22	
 Minä tapaan hänet.	Minä tapan hänet.	refused	minä tapaan hänet			-3.9	minä tapaan hänet	6	
-Mato on lattialla.	Matto on lattialla.	refused	mato on lattialla			-6.9	mato on lattialla	5	tː 70 ms
+Mato on lattialla.	Matto on lattialla.	refused	mato on lattialla			-4.9	mato on lattialla	17	tː 58 ms
 Matto on lattialla.	Mato on lattialla.	refused	maton lattialla			1.4	matto on lattialla	13	t 116 ms
 Se on kylä.	Se on kyllä.	refused	se on kylä			-7.6	se on kylä	9	
-Se on kyllä.	Se on kylä.	refused	se on kyllä			-9.5	se on kyllä	3	l 209 ms
+Se on kyllä.	Se on kylä.	refused	se on kyllä			-9.2	se on kyllä	17	l 186 ms
 Hän tule kotiin.	Hän tulee kotiin.	refused	hän tule kotiin			-5.2	hän tule kotiin	15	eː 35 ms
 Hän tulee kotiin.	Hän tule kotiin.	refused	hän tulee kotiin			-9.3	hän tulee kotiin	3	e 128 ms

@@ -20,7 +20,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from encode import master, read_m4a, write_m4a
-from engine import ATTEMPTS, synthesise
+from engine import ATTEMPTS, is_running, synthesise
 from finnish import wrote
 from render import VOICES, render
 from screen import MIN_MARGIN, hear, referee, whisper
@@ -88,7 +88,8 @@ def _wrong_clips(pairs: list[list[str]]) -> list[tuple]:
         # Asked even when the timing already refuses, to measure each gate alone.
         whispered = whisper(clip) if clear else ""
         votes = wrote(result.ctc, claimed) + wrote(whispered, claimed)
-        ruling = referee([clip])[0] if clear and votes == 1 else ""
+        split = clear and votes == 1 and not is_running(attempt)
+        ruling = referee([clip])[0] if split else ""
         votes += wrote(ruling, claimed)
         believed = clear and votes == 2
         passed = believed and not sounds

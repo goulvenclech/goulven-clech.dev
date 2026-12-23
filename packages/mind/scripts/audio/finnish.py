@@ -9,7 +9,9 @@ _UNITS = (
 ).split()
 
 # How the phonemizer writes sounds whose Finnish letter differs.
-_LETTER_OF = str.maketrans({"æ": "ä", "ø": "ö", "ɪ": "i", "ʊ": "u", "ɡ": "g", "ŋ": "n"})
+_LETTER_OF = str.maketrans(
+    {"æ": "ä", "ø": "ö", "ɪ": "i", "ʊ": "u", "ɡ": "g", "ŋ": "n", "ʃ": "sh"}
+)
 _SILENT = re.compile("[ˈˌʲ]")
 
 

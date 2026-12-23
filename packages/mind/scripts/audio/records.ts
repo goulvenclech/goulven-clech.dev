@@ -6,7 +6,7 @@ import { clipFile } from "./clip.ts"
  * Bump it when the voice, the lead-ins, or the screen change. Every stored clip
  * is then rendered and judged again.
  */
-export const RECIPE = 2
+export const RECIPE = 3
 
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 

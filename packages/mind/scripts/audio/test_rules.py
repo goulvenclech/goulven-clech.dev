@@ -57,6 +57,7 @@ class Misread(unittest.TestCase):
     def test_accepts_a_text_read_as_written(self):
         self.assertEqual(misread("tuuli", "tˈuːlɪ."), [])
         self.assertEqual(misread("kengät", "kˈeŋŋæt."), [])
+        self.assertEqual(misread("shakki", "ʃˈakːɪ."), [])
         self.assertEqual(misread("Helsinki", "hˈelsɪŋkɪ."), [])
 
     def test_accepts_the_changes_finnish_leaves_unwritten(self):
