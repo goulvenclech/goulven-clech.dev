@@ -331,8 +331,11 @@ export async function startApp(
 			const target = [...root.querySelectorAll<HTMLElement>("[data-key]")].find(
 				({ dataset }) => dataset.key === action.key,
 			)
-			if (!target) return
-			target.click()
+			// In a lesson Space only replays. With no sound to play, the browser
+			// would press the focused button, and skip what is being read.
+			const isIdleReplay = open && action.key === " "
+			if (!target && !isIdleReplay) return
+			target?.click()
 		}
 		if (action.kind === "leave") leaveLesson()
 		event.preventDefault()

@@ -22,6 +22,7 @@ import { ANSWER_LINE, SENTENCE_LINE, sizeClass } from "./typesetting"
 
 const text = strings.lesson
 const PROMPT_ID = "prompt"
+const SENTENCE_ID = "sentence"
 /** Past it, one line through the word reads better than a drawn stroke. */
 const MAX_DRAWN_STRIKE = 6
 const MAX_WHOLE_STRIKE = 9
@@ -316,14 +317,15 @@ const inSentence = (exercise: TypedExercise, ...answer: Child[]): Child[] =>
 		? [exercise.before, ...answer, exercise.after]
 		: answer
 
+const hintText = ({ hint }: ClozeExercise) => (hint ? ` (${hint})` : "")
+
 /** One size for the question and its correction, so the line stays put. */
 function answerSize(exercise: TypedExercise, typed = ""): string {
 	const longest =
 		typed.length > exercise.answer.length ? typed : exercise.answer
 	if (exercise.type === "write") return sizeClass(longest, ANSWER_LINE)
-	const hint = exercise.hint ? ` (${exercise.hint})` : ""
 	const size = sizeClass(
-		exercise.before + longest + exercise.after + hint,
+		exercise.before + longest + exercise.after + hintText(exercise),
 		SENTENCE_LINE,
 	)
 	return `is-line ${size === "is-long" ? "" : size}`
@@ -372,6 +374,7 @@ function questionFace({ lesson }: LessonScreen, exercise: TypedExercise): Face {
 						...inSentence(exercise, field, ...hintOf(exercise)),
 					)
 				: field,
+			cloze && sentenceWithGap(exercise),
 		),
 		more: el(
 			"div",
@@ -394,6 +397,14 @@ function questionFace({ lesson }: LessonScreen, exercise: TypedExercise): Face {
 const hintOf = ({ hint }: ClozeExercise): Child[] =>
 	hint ? [" ", el("span", { class: "aside" }, `(${hint})`)] : []
 
+/** The field's description; the sentence on screen holds the field itself. */
+const sentenceWithGap = (exercise: ClozeExercise) =>
+	el(
+		"span",
+		{ id: SENTENCE_ID, lang: "fi", hidden: true },
+		exercise.before + text.gap + hintText(exercise) + exercise.after,
+	)
+
 type Field = HTMLInputElement | HTMLTextAreaElement
 
 /** The browser must not correct an answer, nor suggest one. */
@@ -414,7 +425,8 @@ function answerField(exercise: TypedExercise): Field {
 		enterkeyhint: "done",
 		maxlength: String(Math.max(40, answer.length + 20)),
 		"aria-label": text.field,
-		"aria-describedby": PROMPT_ID,
+		"aria-describedby":
+			type === "cloze" ? `${PROMPT_ID} ${SENTENCE_ID}` : PROMPT_ID,
 		[FOCUS_ATTRIBUTE]: "field",
 	}
 	if (type === "cloze" || answer.length <= ANSWER_LINE)
