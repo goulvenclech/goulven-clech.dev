@@ -222,10 +222,15 @@ kbd {
 .given.has-audio.is-wrap {
 	line-height: 1.15;
 }
-.aside {
+.aside,
+.cue {
 	color: var(--soft);
 	font-size: 0.8em;
 	letter-spacing: 0;
+}
+/* What to write, when the English allows more than one answer. */
+.cue {
+	display: block;
 }
 .ear {
 	width: 48px;

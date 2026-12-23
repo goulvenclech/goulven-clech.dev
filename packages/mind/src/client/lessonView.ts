@@ -302,8 +302,13 @@ function meaningFace(
 type TypedExercise = WriteExercise | ClozeExercise
 type Child = Node | string
 
-const promptOf = ({ en }: TypedExercise) =>
-	el("p", { class: `given ${sizeClass(en)}`, id: PROMPT_ID }, ...withAsides(en))
+const promptOf = ({ en, cue = "" }: TypedExercise) =>
+	el(
+		"p",
+		{ class: `given ${sizeClass(en + cue)}`, id: PROMPT_ID },
+		...withAsides(en),
+		cue && el("span", { class: "cue" }, ` ${cue}`),
+	)
 
 /** The sentence around a cloze answer; nothing around a written one. */
 const inSentence = (exercise: TypedExercise, ...answer: Child[]): Child[] =>

@@ -241,6 +241,43 @@ describe("a lesson", () => {
 		expect(await answersToday()).toHaveLength(4)
 	})
 
+	it.each(["write", "cloze"] as const)(
+		"says how to word a %s answer, until the card is over",
+		async (type) => {
+			signIn()
+			await passYesterday(
+				"listen",
+				...(type === "cloze" ? ["write" as const] : []),
+			)
+			const cue = "starting with minulla"
+			const cued: Deck = {
+				...deck,
+				exercises: (noteId, asked) =>
+					deck
+						.exercises(noteId, asked)
+						.map((exercise) =>
+							exercise.type === type ? { ...exercise, cue } : exercise,
+						),
+			}
+			await open({ load: async () => cued })
+			button("Finnish").click()
+			for (let card = 0; card < 4 && !page().includes(cue); card++) {
+				await settle()
+				answer("x")
+				await settle()
+				press("r")
+			}
+			const prompt = $(".field")!.getAttribute("aria-describedby")!
+			expect($(`#${prompt}`)!.textContent).toMatch(
+				/<\/b> starting with minulla$/,
+			)
+			await settle()
+			answer("x")
+			expect(live()).toContain("You wrote x.")
+			expect($(`#${prompt}`)!.textContent).toContain(cue)
+		},
+	)
+
 	it("hides nothing when a clip is missing, and can go on without it", async () => {
 		signIn()
 		const audio = await open()
