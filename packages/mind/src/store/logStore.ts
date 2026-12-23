@@ -1,4 +1,8 @@
-import { logEntrySchema, type LogEntry } from "$src/log/schema"
+import {
+	LOG_WIRE_VERSION,
+	logEntrySchema,
+	type LogEntry,
+} from "$src/log/schema"
 
 /**
  * IndexedDB adapter for the append-only log, the only persisted runtime
@@ -7,10 +11,15 @@ import { logEntrySchema, type LogEntry } from "$src/log/schema"
  */
 
 const DB_NAME = "mind"
-const DB_VERSION = 1
+const DB_VERSION = 2
 const STORE = "log"
 /** Entry id → how many times the server refused it. */
 const OUTBOX = "outbox"
+/**
+ * Wire version → how far the server log was pulled. Next to the entries it
+ * accounts for: kept elsewhere, it would outlive them and hide them for good.
+ */
+const CURSOR = "cursor"
 
 function result<T>(request: IDBRequest<T>): Promise<T> {
 	return new Promise((resolve, reject) => {
@@ -32,9 +41,12 @@ async function withDatabase<T>(
 	use: (db: IDBDatabase) => Promise<T>,
 ): Promise<T> {
 	const request = indexedDB.open(DB_NAME, DB_VERSION)
-	request.onupgradeneeded = () => {
-		request.result.createObjectStore(STORE, { keyPath: "id" })
-		request.result.createObjectStore(OUTBOX)
+	request.onupgradeneeded = ({ oldVersion }) => {
+		if (oldVersion < 1) {
+			request.result.createObjectStore(STORE, { keyPath: "id" })
+			request.result.createObjectStore(OUTBOX)
+		}
+		request.result.createObjectStore(CURSOR)
 	}
 	const db = await result(request)
 	try {
@@ -75,19 +87,18 @@ export async function appendEntries(
 /**
  * Union by id, returning how many entries were new. Nothing is queued for
  * push: merged entries only ever come from a pull, so they are already
- * upstream.
+ * upstream. The cursor moves with the page it follows, or not at all.
  */
 export async function mergeEntries(
 	candidates: readonly unknown[],
+	cursor?: number,
 ): Promise<number> {
 	const valid = candidates.flatMap((candidate) => {
 		const parsed = logEntrySchema.safeParse(candidate)
 		return parsed.success ? [parsed.data] : []
 	})
-	if (valid.length === 0) return 0
-
 	return withDatabase(async (db) => {
-		const transaction = db.transaction(STORE, "readwrite")
+		const transaction = db.transaction([STORE, CURSOR], "readwrite")
 		const store = transaction.objectStore(STORE)
 		const known = new Set(await result(store.getAllKeys()))
 		let added = 0
@@ -97,8 +108,31 @@ export async function mergeEntries(
 			store.add(entry)
 			added++
 		}
+		if (cursor !== undefined)
+			transaction.objectStore(CURSOR).put(cursor, LOG_WIRE_VERSION)
 		await settled(transaction)
 		return added
+	})
+}
+
+export function readCursor(): Promise<number> {
+	return withDatabase(async (db) => {
+		const store = db.transaction(CURSOR).objectStore(CURSOR)
+		return (await result<number | undefined>(store.get(LOG_WIRE_VERSION))) ?? 0
+	})
+}
+
+/**
+ * For a server log that was rebuilt: pull it from the start, and push back
+ * all this device holds, since the server may have lost any of it.
+ */
+export function restartSync(): Promise<void> {
+	return withDatabase(async (db) => {
+		const transaction = db.transaction([STORE, OUTBOX, CURSOR], "readwrite")
+		const ids = await result(transaction.objectStore(STORE).getAllKeys())
+		for (const id of ids) transaction.objectStore(OUTBOX).put(0, id)
+		transaction.objectStore(CURSOR).delete(LOG_WIRE_VERSION)
+		await settled(transaction)
 	})
 }
 

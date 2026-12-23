@@ -8,6 +8,7 @@ import {
 	mergeEntries,
 	outboxEntries,
 	pendingCount,
+	readCursor,
 	readLog,
 	recordRefusal,
 } from "$src/store/logStore"
@@ -77,6 +78,22 @@ describe("mergeEntries", () => {
 		expect(await mergeEntries([null, "x", future, first])).toBe(1)
 		expect(await readLog()).toEqual([first])
 	})
+})
+
+it("keeps the log and the queue of a database made before the cursor", async () => {
+	const request = indexedDB.open("mind", 1)
+	request.onupgradeneeded = () => {
+		request.result.createObjectStore("log", { keyPath: "id" }).add(first)
+		request.result.createObjectStore("outbox").add(0, first.id)
+	}
+	await new Promise((resolve) => (request.onsuccess = resolve))
+	request.result.close()
+
+	expect(await readLog()).toEqual([first])
+	expect(await outboxEntries()).toEqual([first])
+	expect(await readCursor()).toBe(0)
+	await mergeEntries([second], 7)
+	expect(await readCursor()).toBe(7)
 })
 
 describe("outbox", () => {
