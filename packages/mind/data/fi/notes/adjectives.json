@@ -693,9 +693,9 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Olemme matkan jälkeen {väsyneitä}.",
-				"en": "We are tired after the journey.",
-				"form": "pl par"
+				"fi": "Lapset näyttävät {väsyneiltä}.",
+				"en": "The children look tired.",
+				"form": "pl abl"
 			},
 			{
 				"id": "s3",
@@ -1179,7 +1179,7 @@
 		"id": "suomalainen",
 		"kind": "word",
 		"fi": "suomalainen",
-		"en": "Finnish",
+		"en": "Finnish (person, adjective)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1205,7 +1205,7 @@
 		"id": "ranskalainen",
 		"kind": "word",
 		"fi": "ranskalainen",
-		"en": "French",
+		"en": "French (person, adjective)",
 		"sentences": [
 			{
 				"id": "s1",

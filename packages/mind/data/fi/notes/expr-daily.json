@@ -3,7 +3,7 @@
 		"id": "minulla-on-jano",
 		"kind": "expression",
 		"fi": "Minulla on jano.",
-		"en": "I'm thirsty.",
+		"en": "I'm thirsty. (starting with minulla)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -14,10 +14,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Onko {sinulla} jano?",
-				"en": "Are you (singular) thirsty?",
-				"lemma": "sinä",
-				"form": "sg ade"
+				"fi": "{Onko} sinulla jano?",
+				"en": "Are you thirsty?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
 			}
 		]
 	},
@@ -25,7 +25,7 @@
 		"id": "minulla-on-kylma",
 		"kind": "expression",
 		"fi": "Minulla on kylmä.",
-		"en": "I'm cold.",
+		"en": "I'm cold. (starting with minulla)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -36,10 +36,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Täällä {minulla} on kylmä.",
+				"fi": "Täällä minulla {on} kylmä.",
 				"en": "I'm cold in here.",
-				"lemma": "minä",
-				"form": "sg ade"
+				"lemma": "olla",
+				"form": "prs sg3"
 			}
 		]
 	},
@@ -47,7 +47,7 @@
 		"id": "minulla-on-kuuma",
 		"kind": "expression",
 		"fi": "Minulla on kuuma.",
-		"en": "I'm hot.",
+		"en": "I'm hot. (starting with minulla)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -69,7 +69,7 @@
 		"id": "minulla-on-kiire",
 		"kind": "expression",
 		"fi": "Minulla on kiire.",
-		"en": "I'm in a hurry.",
+		"en": "I'm in a hurry. (starting with minulla)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -80,10 +80,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Aamulla {minulla} on aina kiire.",
+				"fi": "Aamulla minulla on {aina} kiire.",
 				"en": "In the morning I'm always in a hurry.",
-				"lemma": "minä",
-				"form": "sg ade"
+				"lemma": "aina",
+				"form": "inv"
 			}
 		]
 	},
@@ -157,7 +157,7 @@
 		"id": "minulla-on-kuumetta",
 		"kind": "expression",
 		"fi": "Minulla on kuumetta.",
-		"en": "I have a temperature.",
+		"en": "I have a temperature. (temperature in the partitive)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -168,10 +168,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "{Minulla} on taas kuumetta.",
+				"fi": "Minulla {on} taas kuumetta.",
 				"en": "I have a temperature again.",
-				"lemma": "minä",
-				"form": "sg ade"
+				"lemma": "olla",
+				"form": "prs sg3"
 			}
 		]
 	},
@@ -421,7 +421,7 @@
 		"id": "minulla-on-ikava-sinua",
 		"kind": "expression",
 		"fi": "Minulla on ikävä sinua.",
-		"en": "I miss you (singular).",
+		"en": "I miss you (singular). (starting with minulla, ending with you)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -531,7 +531,7 @@
 		"id": "minulla-on-tylsaa",
 		"kind": "expression",
 		"fi": "Minulla on tylsää.",
-		"en": "I'm bored.",
+		"en": "I'm bored. (starting with minulla)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -542,10 +542,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Kotona {minulla} on tylsää.",
+				"fi": "Kotona minulla {on} tylsää.",
 				"en": "I'm bored at home.",
-				"lemma": "minä",
-				"form": "sg ade"
+				"lemma": "olla",
+				"form": "prs sg3"
 			}
 		]
 	},
@@ -553,7 +553,7 @@
 		"id": "se-on-hauskaa",
 		"kind": "expression",
 		"fi": "Se on hauskaa.",
-		"en": "It's fun.",
+		"en": "It's fun. (an activity, in general)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -575,7 +575,7 @@
 		"id": "se-on-kiinnostavaa",
 		"kind": "expression",
 		"fi": "Se on kiinnostavaa.",
-		"en": "It's interesting.",
+		"en": "It's interesting. (in general)",
 		"sentences": [
 			{
 				"id": "s1",

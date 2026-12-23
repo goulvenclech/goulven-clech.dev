@@ -487,7 +487,7 @@
 		"id": "minulla-on-nalka",
 		"kind": "expression",
 		"fi": "Minulla on nälkä.",
-		"en": "I'm hungry.",
+		"en": "I'm hungry. (starting with minulla)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -498,10 +498,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Onko {sinulla} nälkä?",
-				"en": "Are you (singular) hungry?",
-				"lemma": "sinä",
-				"form": "sg ade"
+				"fi": "{Onko} sinulla nälkä?",
+				"en": "Are you hungry?",
+				"lemma": "olla",
+				"form": "prs sg3 ko"
 			}
 		]
 	},

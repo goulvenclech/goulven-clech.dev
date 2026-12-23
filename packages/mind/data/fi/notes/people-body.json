@@ -641,8 +641,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Lippu maksaa {aikuiselle} kymmenen euroa.",
-				"en": "A ticket costs ten euros for an adult.",
+				"fi": "Annan lipun {aikuiselle}.",
+				"en": "I'll give the ticket to an adult.",
 				"form": "sg all"
 			}
 		]

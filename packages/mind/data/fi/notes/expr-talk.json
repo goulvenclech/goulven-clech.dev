@@ -47,19 +47,19 @@
 		"id": "en-osaa-sanoa",
 		"kind": "expression",
 		"fi": "En osaa sanoa.",
-		"en": "I couldn't say.",
+		"en": "I can't say. (with the verb to know how)",
 		"sentences": [
 			{
 				"id": "s1",
 				"fi": "En osaa {sanoa}, miksi.",
-				"en": "I couldn't say why.",
+				"en": "I can't say why.",
 				"lemma": "sanoa",
 				"form": "inf"
 			},
 			{
 				"id": "s2",
 				"fi": "En {osaa} sanoa vielä.",
-				"en": "I couldn't say yet.",
+				"en": "I can't say yet.",
 				"lemma": "osata",
 				"form": "neg"
 			}
@@ -157,7 +157,7 @@
 		"id": "voitko-toistaa",
 		"kind": "expression",
 		"fi": "Voitko toistaa?",
-		"en": "Can you (singular) repeat that?",
+		"en": "Can you (singular) repeat that? (two words)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1411,7 +1411,7 @@
 		"id": "ei-missaan",
 		"kind": "expression",
 		"fi": "Ei missään.",
-		"en": "Nowhere.",
+		"en": "Nowhere. (location)",
 		"sentences": [
 			{
 				"id": "s1",

@@ -334,21 +334,6 @@
 		}
 	},
 	{
-		"note": "ranta",
-		"classes": ["place", "venue"],
-		"place": "outer",
-		"fi": {
-			"at": "rannalla",
-			"to": "rannalle",
-			"from": "rannalta"
-		},
-		"en": {
-			"at": "at the beach",
-			"to": "to the beach",
-			"from": "from the beach"
-		}
-	},
-	{
 		"note": "tori",
 		"classes": ["place", "venue"],
 		"place": "outer",

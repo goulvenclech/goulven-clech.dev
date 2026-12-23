@@ -201,7 +201,7 @@
 		"id": "voinko-sovittaa-tata",
 		"kind": "expression",
 		"fi": "Voinko sovittaa tätä?",
-		"en": "Can I try this on? (clothes)",
+		"en": "Can I try this on? (clothes, this in the partitive)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -223,7 +223,7 @@
 		"id": "mika-koko-tama-on",
 		"kind": "expression",
 		"fi": "Mikä koko tämä on?",
-		"en": "What size is this?",
+		"en": "What size is this? (what in its basic form)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -806,10 +806,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Käänny kaupan jälkeen {oikealle}!",
+				"fi": "Käänny {kaupan} jälkeen oikealle!",
 				"en": "Turn right after the shop!",
-				"lemma": "oikea",
-				"form": "sg all"
+				"lemma": "kauppa",
+				"form": "sg gen"
 			}
 		]
 	},
@@ -993,7 +993,7 @@
 		"id": "huone-yhdelle-hengelle",
 		"kind": "expression",
 		"fi": "Huone yhdelle hengelle.",
-		"en": "A room for one person.",
+		"en": "A room for one person. (starting with huone)",
 		"sentences": [
 			{
 				"id": "s1",

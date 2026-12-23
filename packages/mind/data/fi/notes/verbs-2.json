@@ -34,7 +34,7 @@
 			{
 				"id": "s1",
 				"fi": "{Unohdin} avaimet kotiin.",
-				"en": "I forgot the keys at home.",
+				"en": "I left the keys at home. (forgot them there)",
 				"form": "pst sg1"
 			},
 			{
@@ -973,7 +973,7 @@
 		"id": "yrittaa",
 		"kind": "word",
 		"fi": "yrittää",
-		"en": "to try",
+		"en": "to try (attempt)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1013,7 +1013,7 @@
 		"id": "tyoskennella",
 		"kind": "word",
 		"fi": "työskennellä",
-		"en": "to work",
+		"en": "to work (do a job)",
 		"sentences": [
 			{
 				"id": "s1",

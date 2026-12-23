@@ -1081,7 +1081,7 @@
 		"id": "olen-toissa-pankissa",
 		"kind": "expression",
 		"fi": "Olen töissä pankissa.",
-		"en": "I work at a bank.",
+		"en": "I work at a bank. (starting with olen, ending with the bank)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1092,10 +1092,10 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Hän on {töissä} pankissa.",
+				"fi": "Hän {on} töissä pankissa.",
 				"en": "He works at a bank.",
-				"lemma": "työ",
-				"form": "pl ine"
+				"lemma": "olla",
+				"form": "prs sg3"
 			}
 		]
 	},
@@ -1213,7 +1213,7 @@
 		"id": "tama-on-vaimoni",
 		"kind": "expression",
 		"fi": "Tämä on vaimoni.",
-		"en": "This is my wife.",
+		"en": "This is my wife. (with the word for this)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1235,7 +1235,7 @@
 		"id": "tama-on-mieheni",
 		"kind": "expression",
 		"fi": "Tämä on mieheni.",
-		"en": "This is my husband.",
+		"en": "This is my husband. (with the word for this)",
 		"sentences": [
 			{
 				"id": "s1",

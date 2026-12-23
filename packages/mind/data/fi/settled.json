@@ -414,6 +414,12 @@
 			"question": "Onko tässä lähellä pankkia or pankki?",
 			"ruling": "Both, so the generated sentence is negative, where only the partitive is right.",
 			"source": "English review, 2026-12-23"
+		},
+		{
+			"item": "kaanny-oikealle, kaanny-vasemmalle",
+			"question": "Käänny oikealle or Käänny oikeaan?",
+			"ruling": "Both are standard, oikealle is the usual one and the one taught. The \"I was right\" button covers the other.",
+			"source": "English review, 2026-12-23"
 		}
 	]
 }

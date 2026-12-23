@@ -837,7 +837,7 @@
 			{
 				"id": "s2",
 				"fi": "{Kyllä}, olen jo valmis.",
-				"en": "Yes, I'm ready already.",
+				"en": "Yes, I'm already ready.",
 				"form": "inv"
 			},
 			{
@@ -1566,8 +1566,8 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Odotan sinua {täällä}.",
-				"en": "I'm waiting for you here.",
+				"fi": "Asun nyt {täällä} Suomessa.",
+				"en": "I live here in Finland now.",
 				"form": "inv"
 			}
 		]
@@ -1648,7 +1648,7 @@
 		"id": "lahella",
 		"kind": "word",
 		"fi": "lähellä",
-		"en": "near, close by",
+		"en": "near, close by (location)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1674,7 +1674,7 @@
 		"id": "kaukana",
 		"kind": "word",
 		"fi": "kaukana",
-		"en": "far away",
+		"en": "far away (location)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1772,7 +1772,7 @@
 		"id": "takana",
 		"kind": "word",
 		"fi": "takana",
-		"en": "behind",
+		"en": "behind (location)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1792,7 +1792,7 @@
 		"id": "vieressa",
 		"kind": "word",
 		"fi": "vieressä",
-		"en": "next to, beside",
+		"en": "next to, beside (location)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1812,7 +1812,7 @@
 		"id": "alla",
 		"kind": "word",
 		"fi": "alla",
-		"en": "under",
+		"en": "under (location)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1832,7 +1832,7 @@
 		"id": "paalla",
 		"kind": "word",
 		"fi": "päällä",
-		"en": "on top of",
+		"en": "on top of (location)",
 		"sentences": [
 			{
 				"id": "s1",

@@ -871,9 +871,9 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Aloitan koulun ensi {syksynä}.",
-				"en": "I'll start school next autumn.",
-				"form": "sg ess"
+				"fi": "Pidän {syksystä}.",
+				"en": "I like autumn.",
+				"form": "sg ela"
 			}
 		]
 	},
@@ -959,7 +959,7 @@
 		"id": "juhla",
 		"kind": "word",
 		"fi": "juhla",
-		"en": "celebration, party",
+		"en": "celebration, party (singular word)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -1251,8 +1251,8 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Pekka tulee kello {seitsemän}.",
-				"en": "Pekka is coming at seven o'clock.",
+				"fi": "Kello on jo {seitsemän}.",
+				"en": "It's already seven o'clock.",
 				"form": "sg nom"
 			}
 		]
@@ -1343,8 +1343,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Menen nukkumaan kello {yksitoista}.",
-				"en": "I'm going to bed at eleven o'clock.",
+				"fi": "Minulla on {yksitoista} euroa.",
+				"en": "I have eleven euros.",
 				"form": "sg nom"
 			},
 			{
@@ -1375,8 +1375,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Syömme lounasta kello {kaksitoista}.",
-				"en": "We have lunch at twelve o'clock.",
+				"fi": "Luokassa on {kaksitoista} lasta.",
+				"en": "There are twelve children in the class.",
 				"form": "sg nom"
 			},
 			{

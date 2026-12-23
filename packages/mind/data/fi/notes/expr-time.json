@@ -179,7 +179,7 @@
 		"id": "kello-kahdeksan-aamulla",
 		"kind": "expression",
 		"fi": "Kello kahdeksan aamulla.",
-		"en": "At eight o'clock in the morning.",
+		"en": "At eight o'clock in the morning. (starting with kello)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -190,9 +190,9 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Herään kello {kahdeksan} aamulla.",
+				"fi": "Herään {kello} kahdeksan aamulla.",
 				"en": "I wake up at eight in the morning.",
-				"lemma": "kahdeksan",
+				"lemma": "kello",
 				"form": "sg nom"
 			}
 		]
@@ -311,7 +311,7 @@
 		"id": "koko-paivan",
 		"kind": "expression",
 		"fi": "Koko päivän.",
-		"en": "The whole day.",
+		"en": "For the whole day.",
 		"sentences": [
 			{
 				"id": "s1",
@@ -619,7 +619,7 @@
 		"id": "tanaan-on-kylma",
 		"kind": "expression",
 		"fi": "Tänään on kylmä.",
-		"en": "It's cold today.",
+		"en": "It's cold today. (dictionary form of cold)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -751,7 +751,7 @@
 		"id": "ulkona-on-pakkasta",
 		"kind": "expression",
 		"fi": "Ulkona on pakkasta.",
-		"en": "It's freezing outside.",
+		"en": "It's freezing outside. (frost in the partitive)",
 		"sentences": [
 			{
 				"id": "s1",
@@ -795,7 +795,7 @@
 		"id": "ulkona-on-pimeaa",
 		"kind": "expression",
 		"fi": "Ulkona on pimeää.",
-		"en": "It's dark outside.",
+		"en": "It's dark outside. (dark in the partitive)",
 		"sentences": [
 			{
 				"id": "s1",
