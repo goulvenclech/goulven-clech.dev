@@ -575,7 +575,7 @@
 		"id": "missa-vessa-on",
 		"kind": "expression",
 		"fi": "Missä vessa on?",
-		"en": "Where's the toilet?",
+		"en": "Where's the toilet? (ending in on)",
 		"sentences": [
 			{
 				"id": "s1",

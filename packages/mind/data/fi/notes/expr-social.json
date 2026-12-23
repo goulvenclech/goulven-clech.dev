@@ -1301,7 +1301,7 @@
 		"id": "onko-sinulla-lemmikkia",
 		"kind": "expression",
 		"fi": "Onko sinulla lemmikkiä?",
-		"en": "Do you (singular) have a pet?",
+		"en": "Do you (singular) have a pet? (pet in the partitive)",
 		"sentences": [
 			{
 				"id": "s1",

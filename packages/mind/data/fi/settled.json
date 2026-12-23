@@ -420,6 +420,12 @@
 			"question": "Käänny oikealle or Käänny oikeaan?",
 			"ruling": "Both are standard, oikealle is the usual one and the one taught. The \"I was right\" button covers the other.",
 			"source": "English review, 2026-12-23"
+		},
+		{
+			"item": "word order of an expression",
+			"question": "Missä vessa on? or Missä on vessa?",
+			"ruling": "Often both. A hint names the last word where a reader found the other order as common, the \"I was right\" button covers the rest.",
+			"source": "English review, 2026-12-23"
 		}
 	]
 }

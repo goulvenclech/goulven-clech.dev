@@ -949,7 +949,7 @@
 		"id": "onko-lahella-hotellia",
 		"kind": "expression",
 		"fi": "Onko tässä lähellä hotellia?",
-		"en": "Is there a hotel near here?",
+		"en": "Is there a hotel near here? (hotel in the partitive, at the end)",
 		"sentences": [
 			{
 				"id": "s1",

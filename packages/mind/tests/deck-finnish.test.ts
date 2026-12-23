@@ -33,6 +33,16 @@ import {
 import { openDeck } from "$src/deck/compiled"
 import { CARD_TYPES } from "$src/deck/exercise"
 import { finnishSources } from "$src/deck/finnish"
+import {
+	continueSession,
+	gradeAnswer,
+	replayLog,
+	startSession,
+	submitAnswer,
+} from "$src/engine"
+import { DAILY_NEW_CARDS } from "$src/engine/queue"
+import type { ReviewEntry } from "$src/log/schema"
+import { uuid } from "./helpers/log"
 
 const attestation: Attestation = attestationJson
 const settled = settledJson as Settled
@@ -53,19 +63,51 @@ const claim = (change: Partial<Claim>): Claim => ({
 })
 
 describe("the Finnish deck", () => {
+	const texts = clipTexts(sources.notes)
+	const clips = Object.fromEntries(
+		[...texts.entries, ...texts.sentences].map((text) => [
+			text,
+			"0123456789abcdef.m4a",
+		]),
+	)
+	const deck = openDeck(
+		compileDeck("fi", finnishSources, { voice: "test", clips }),
+	)
+
 	it("gives every note its three cards", () => {
-		const { entries, sentences: spoken } = clipTexts(sources.notes)
-		const clips = Object.fromEntries(
-			[...entries, ...spoken].map((text) => [text, "0123456789abcdef.m4a"]),
-		)
-		const deck = openDeck(
-			compileDeck("fi", finnishSources, { voice: "test", clips }),
-		)
 		for (const { id } of deck.notes) {
 			for (const type of CARD_TYPES) {
 				expect(deck.exercises(id, type), `${id} ${type}`).not.toHaveLength(0)
 			}
 		}
+	})
+
+	it("fills ten lessons of the engine", () => {
+		const log: ReviewEntry[] = []
+		for (let day = 1; day <= 10; day++) {
+			const today = `2027-01-${String(day).padStart(2, "0")}`
+			let session = startSession({ deck, progress: replayLog(log), today })
+			while (session.phase.kind !== "done") {
+				const { kind, exercise } = session.phase
+				if (kind !== "test") {
+					session = continueSession(session)
+					continue
+				}
+				const stamp = {
+					id: uuid(log.length),
+					at: `${today}T08:00:00.000Z`,
+					day: today,
+				}
+				const { session: next, entry } =
+					exercise.type === "listen"
+						? gradeAnswer(session, { grade: "good", stamp })
+						: submitAnswer(session, { typed: exercise.answer, stamp })
+				log.push(entry)
+				session = next
+			}
+		}
+		const cards = new Set(log.map(({ note, type }) => `${note}:${type}`))
+		expect(cards.size).toBe(10 * DAILY_NEW_CARDS)
 	})
 
 	it("uses only words Voikko knows", () => {

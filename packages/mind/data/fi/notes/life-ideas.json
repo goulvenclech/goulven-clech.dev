@@ -119,8 +119,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Onko sinulla {kysymys}?",
-				"en": "Do you have a question?",
+				"fi": "Se on hyvä {kysymys}.",
+				"en": "That's a good question.",
 				"form": "sg nom"
 			},
 			{
