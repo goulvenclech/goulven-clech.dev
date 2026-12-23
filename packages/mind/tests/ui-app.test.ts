@@ -1,0 +1,650 @@
+// @vitest-environment happy-dom
+import "fake-indexeddb/auto"
+import { IDBFactory } from "fake-indexeddb"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { startApp } from "$src/client/app"
+import type { Player, Sound } from "$src/client/audio"
+import { SETTLE_MS } from "$src/client/lesson"
+import type { Pack } from "$src/client/packs"
+import type { Deck, Exercise } from "$src/deck/exercise"
+import { addDays, localDay } from "$src/dates"
+import { appendEntries, readLog } from "$src/store"
+import { review } from "./helpers/log"
+import { memoryStorage } from "./helpers/memoryStorage"
+import { fakeWorker } from "./helpers/worker"
+
+const today = () => localDay(new Date())
+const yesterday = () => addDays(today(), -1)
+
+/** Two notes, with answers that would be markup if anything let them. */
+const deck: Deck = {
+	id: "fi",
+	title: "Finnish",
+	notes: ["tuuli", "talo"].map((id, index) => ({
+		id,
+		kind: "word",
+		fi: id,
+		en: `<b>${id}</b>`,
+		rank: index + 1,
+	})),
+	exercises(noteId, type): Exercise[] {
+		const base = { noteId, variant: "entry", tier: 1, en: `<b>${noteId}</b>` }
+		if (type === "listen")
+			return [{ ...base, type, fi: noteId, audio: `/${noteId}.m4a` }]
+		if (type === "write") return [{ ...base, type, answer: noteId }]
+		return [{ ...base, type, before: "On ", answer: noteId, after: "." }]
+	},
+}
+const pack = (load: Pack["load"] = async () => deck): Pack => ({
+	id: "fi",
+	title: "Finnish",
+	load,
+})
+
+let worker: ReturnType<typeof fakeWorker>
+let listeners: AbortController
+
+beforeEach(() => {
+	worker = fakeWorker()
+	vi.stubGlobal("indexedDB", new IDBFactory())
+	vi.stubGlobal("localStorage", memoryStorage())
+	vi.stubGlobal("fetch", worker.fetch)
+	history.replaceState(null, "")
+	document.documentElement.className = ""
+	document.body.innerHTML = `<main id="app"></main><div id="live"></div>`
+	// The app lives as long as its page: end it with the test.
+	listeners = new AbortController()
+	for (const target of [window, document]) {
+		const add = target.addEventListener.bind(target)
+		vi.spyOn(target, "addEventListener").mockImplementation(
+			(type: string, listener: unknown) =>
+				add(type, listener as EventListener, { signal: listeners.signal }),
+		)
+	}
+})
+afterEach(() => {
+	listeners.abort()
+	vi.restoreAllMocks()
+	vi.unstubAllGlobals()
+	vi.unstubAllEnvs()
+})
+
+const $ = <E extends HTMLElement>(selector: string) =>
+	document.querySelector<E>(selector)
+const page = () => $("#app")!.textContent!
+const live = () => $("#live")!.textContent!
+const button = (label: string) => {
+	const found = [...document.querySelectorAll("button")].find(
+		({ textContent, ariaLabel }) =>
+			textContent?.includes(label) || ariaLabel?.includes(label),
+	)
+	if (!found) throw new Error(`no « ${label} » in: ${page()}`)
+	return found
+}
+/** Returns whether the browser may still act on the key. */
+const press = (key: string, options: KeyboardEventInit = {}) =>
+	document.activeElement!.dispatchEvent(
+		new KeyboardEvent("keydown", {
+			key,
+			bubbles: true,
+			cancelable: true,
+			...options,
+		}),
+	)
+const show = (state: "hidden" | "visible") => {
+	vi.spyOn(document, "visibilityState", "get").mockReturnValue(state)
+	document.dispatchEvent(new Event("visibilitychange"))
+}
+/** Storage that refuses everything, until the returned function is called. */
+function blockStorage() {
+	const stored = globalThis.indexedDB
+	vi.stubGlobal("indexedDB", {
+		open: () => {
+			throw new Error("blocked")
+		},
+	})
+	return () => vi.stubGlobal("indexedDB", stored)
+}
+const answersToday = async () =>
+	(await readLog()).filter(({ day }) => day === today())
+/** The page ignores a tap that comes too soon after a change. */
+const settle = () =>
+	new Promise((resolve) => setTimeout(resolve, SETTLE_MS + 10))
+const answer = (text: string) => {
+	const field = $<HTMLInputElement>(".field")!
+	field.value = text
+	field.dispatchEvent(new Event("input", { bubbles: true }))
+	field.form!.requestSubmit()
+}
+
+function silentPlayer(sound: Sound = "idle") {
+	let onChange: (sound: Sound) => void = () => {}
+	const player = {
+		sound,
+		unlock: vi.fn(),
+		preload: vi.fn(),
+		play: vi.fn(async () => {}),
+		stop: vi.fn(),
+	} satisfies Player
+	return {
+		player,
+		factory: (listener: typeof onChange) => {
+			onChange = listener
+			return player
+		},
+		become(next: Sound) {
+			player.sound = next
+			onChange(next)
+		},
+	}
+}
+
+async function open({ load }: { load?: Pack["load"] } = {}) {
+	const audio = silentPlayer()
+	await startApp($("#app")!, $("#live")!, {
+		packs: [pack(load)],
+		player: audio.factory,
+	})
+	return audio
+}
+
+const signIn = () => localStorage.setItem("mind-sync-token", worker.token)
+const passYesterday = (...types: ("listen" | "write")[]) =>
+	appendEntries(
+		["tuuli", "talo"].flatMap((note) =>
+			types.map((type) => review(yesterday(), { note, type })),
+		),
+	)
+
+describe("the password", () => {
+	it("stands between the first tap and the first card", async () => {
+		const { player } = await open()
+		button("Finnish").click()
+		expect(player.unlock).toHaveBeenCalledOnce()
+		// happy-dom does not act on it; browsers focus the close button without.
+		expect($("#password")!.hasAttribute("autofocus")).toBe(true)
+
+		const submit = () => $<HTMLFormElement>("dialog form")!.requestSubmit()
+		submit()
+		expect($(".note")!.textContent).toBe("Type your password first.")
+
+		$<HTMLInputElement>("#password")!.value = "nope"
+		submit()
+		await vi.waitFor(() =>
+			expect($(".note")!.textContent).toBe("Wrong password. Try again."),
+		)
+		$<HTMLInputElement>("#password")!.value = "secret"
+		submit()
+		await vi.waitFor(() => expect($(".lesson")).not.toBeNull())
+		expect($("dialog")).toBeNull()
+		expect(player.play).toHaveBeenCalledExactlyOnceWith("/tuuli.m4a")
+	})
+
+	it("says when the server cannot be reached", async () => {
+		await open()
+		vi.stubGlobal("fetch", async () => {
+			throw new TypeError("offline")
+		})
+		button("Finnish").click()
+		$<HTMLInputElement>("#password")!.value = "secret"
+		$<HTMLFormElement>("dialog form")!.requestSubmit()
+		await vi.waitFor(() =>
+			expect($(".note")!.textContent).toMatch(/^Couldn’t reach the server/),
+		)
+		button("Continue")
+	})
+
+	it("starts from what the other devices did", async () => {
+		worker.insert(
+			...["tuuli", "talo"].map((note) =>
+				review(yesterday(), { note, type: "listen" }),
+			),
+		)
+		await open()
+		button("Finnish").click()
+		$<HTMLInputElement>("#password")!.value = "secret"
+		$<HTMLFormElement>("dialog form")!.requestSubmit()
+		await vi.waitFor(() => expect($(".lesson")).not.toBeNull())
+		expect(page()).toContain("Write")
+	})
+})
+
+describe("a lesson", () => {
+	it("runs on the keyboard alone, and ends at home with all of it saved", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		expect(page()).toContain("<b>tuuli</b>")
+		expect(document.activeElement).toBe($(".field"))
+		expect(button("I don’t know").textContent).toContain("Enter")
+
+		await settle()
+		answer("tuli")
+		expect(live()).toBe("You wrote tuli.Answer tuuli")
+		await settle()
+		press("r")
+		expect(page()).toContain("<b>talo</b>")
+		await settle()
+		answer("<i>talo")
+		expect($(".cut")!.textContent).toBe("<i>")
+		await settle()
+		document.activeElement!.closest("form")!.requestSubmit()
+		await settle()
+		answer("Talo")
+		expect(live()).toBe("Right.talo")
+		await settle()
+		document.activeElement!.closest("form")!.requestSubmit()
+
+		await vi.waitFor(() => expect($(".home")).not.toBeNull())
+		await vi.waitFor(() => expect(worker.rows).toHaveLength(6))
+		expect(await answersToday()).toHaveLength(4)
+	})
+
+	it.each(["write", "cloze"] as const)(
+		"says how to word a %s answer, until the card is over",
+		async (type) => {
+			signIn()
+			await passYesterday(
+				"listen",
+				...(type === "cloze" ? ["write" as const] : []),
+			)
+			const cue = "starting with minulla"
+			const cued: Deck = {
+				...deck,
+				exercises: (noteId, asked) =>
+					deck
+						.exercises(noteId, asked)
+						.map((exercise) =>
+							exercise.type === type ? { ...exercise, cue } : exercise,
+						),
+			}
+			await open({ load: async () => cued })
+			button("Finnish").click()
+			for (let card = 0; card < 4 && !page().includes(cue); card++) {
+				await settle()
+				answer("x")
+				await settle()
+				press("r")
+			}
+			const prompt = $(".field")!.getAttribute("aria-describedby")!
+			expect($(`#${prompt}`)!.textContent).toMatch(
+				/<\/b> starting with minulla$/,
+			)
+			await settle()
+			answer("x")
+			expect(live()).toContain("You wrote x.")
+			expect($(`#${prompt}`)!.textContent).toContain(cue)
+		},
+	)
+
+	it("hides nothing when a clip is missing, and can go on without it", async () => {
+		signIn()
+		const audio = await open()
+		button("Finnish").click()
+		audio.become("failed")
+		expect($(".says")!.textContent).toBe("The sound didn’t play.")
+		audio.become("idle")
+		await settle()
+		button("Next").click()
+		await settle()
+		button("Next").click()
+		audio.become("failed")
+		expect(page()).toContain("Try again, or read it instead.")
+		await settle()
+		button("Read it instead").click()
+		expect($(".stage")!.textContent).toBe("tuuli")
+		await settle()
+		button("Show the answer").click()
+		press("Enter")
+		expect($("[role=group]")!.getAttribute("aria-label")).toBe(
+			"Did you know it?",
+		)
+	})
+
+	it("stops on an answer it could not store, and stores that same one", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		const unblock = blockStorage()
+		await settle()
+		answer("tuuli")
+		await vi.waitFor(() =>
+			expect(page()).toContain("This answer wasn’t saved."),
+		)
+		button("Try again").click()
+		await settle()
+		expect(page()).toContain("This answer wasn’t saved.")
+		// The connection has its own line, but not on this screen.
+		const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false)
+		dispatchEvent(new Event("offline"))
+		expect($(".says")!.textContent).toBe("")
+		online.mockReturnValue(true)
+		dispatchEvent(new Event("online"))
+		unblock()
+		button("Try again").click()
+		await vi.waitFor(() => expect(live()).toBe("Right.tuuli"))
+		expect(await answersToday()).toMatchObject([
+			{ answer: "tuuli", grade: "good" },
+		])
+	})
+
+	it("does not take a second tap on « Try again » for the card behind it", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		const unblock = blockStorage()
+		await settle()
+		answer("x")
+		await vi.waitFor(() =>
+			expect(page()).toContain("This answer wasn’t saved."),
+		)
+		await settle()
+		unblock()
+		button("Try again").click()
+		await vi.waitFor(() => expect(live()).toContain("You wrote x."))
+		button("Next").click()
+		expect(live()).toContain("You wrote x.")
+	})
+
+	it("still stores and sends an answer left behind on that screen", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		const unblock = blockStorage()
+		await settle()
+		answer("tuuli")
+		await vi.waitFor(() =>
+			expect(page()).toContain("This answer wasn’t saved."),
+		)
+		press("Escape")
+		dispatchEvent(new PopStateEvent("popstate"))
+		await vi.waitFor(() => expect($(".home")).not.toBeNull())
+		unblock()
+		show("hidden")
+		await vi.waitFor(() => expect(worker.rows).toHaveLength(3))
+		expect(await answersToday()).toHaveLength(1)
+	})
+
+	it("leaves an open card alone when another device's answers arrive", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		$<HTMLInputElement>(".field")!.value = "tuu"
+		worker.insert(review(yesterday(), { note: "talo", type: "write" }))
+		show("visible")
+		await vi.waitFor(async () => expect(await readLog()).toHaveLength(3))
+		await settle()
+		expect($<HTMLInputElement>(".field")!.value).toBe("tuu")
+	})
+
+	it("ignores a held Enter, and stops the sound of the card it leaves", async () => {
+		signIn()
+		const { player } = await open()
+		button("Finnish").click()
+		expect(press("Enter", { repeat: true })).toBe(false)
+		expect(press("Enter")).toBe(true)
+		player.stop.mockClear()
+		await settle()
+		button("Next").click()
+		expect(player.stop).toHaveBeenCalledOnce()
+	})
+
+	it("grades with the digit keys of a keyboard that shifts them", async () => {
+		signIn()
+		await open()
+		button("Finnish").click()
+		for (const label of ["Next", "Next", "Show the answer"]) {
+			await settle()
+			button(label).click()
+		}
+		await settle()
+		press("é", { code: "Digit2" })
+		await vi.waitFor(async () =>
+			expect(await answersToday()).toMatchObject([{ grade: "good" }]),
+		)
+	})
+
+	it("goes on with Enter after a click took the focus away", async () => {
+		signIn()
+		await open()
+		button("Finnish").click()
+		await settle()
+		$(".ear")!.focus()
+		press("Enter")
+		expect(page()).toContain("talo")
+		await settle()
+		;(document.activeElement as HTMLElement).blur()
+		press("Enter")
+		expect(page()).toContain("Show the answer")
+	})
+
+	it("goes back only once, however often it is left", async () => {
+		signIn()
+		await open()
+		const back = vi.spyOn(history, "back").mockImplementation(() => {})
+		button("Finnish").click()
+		press("Escape")
+		press("Escape")
+		expect(back).toHaveBeenCalledOnce()
+	})
+
+	it("keeps the answer being typed when the connection drops", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		$<HTMLInputElement>(".field")!.value = "tuu"
+		vi.spyOn(navigator, "onLine", "get").mockReturnValue(false)
+		dispatchEvent(new Event("offline"))
+		expect($(".says")!.textContent).toBe("Offline, answers saved")
+		expect($<HTMLInputElement>(".field")!.value).toBe("tuu")
+	})
+
+	it("starts over with the new day's cards after a night in the background", async () => {
+		signIn()
+		vi.useFakeTimers({ toFake: ["Date"] })
+		try {
+			await open()
+			button("Finnish").click()
+			vi.setSystemTime(Date.now() + 24 * 3_600_000)
+			// One failed read must not take the lesson down.
+			const unblock = blockStorage()
+			document.dispatchEvent(new Event("visibilitychange"))
+			await vi.waitFor(() =>
+				expect($(".says")!.textContent).toBe("New day, new lesson"),
+			)
+			unblock()
+		} finally {
+			vi.useRealTimers()
+		}
+	})
+
+	it("closes with Escape, and with the browser's back", async () => {
+		signIn()
+		await open()
+		// happy-dom has no history to go back through.
+		const back = vi
+			.spyOn(history, "back")
+			.mockImplementation(
+				() => void dispatchEvent(new PopStateEvent("popstate")),
+			)
+		const escape = () => press("Escape")
+		for (const leave of [escape, () => history.back(), escape, escape]) {
+			back.mockClear()
+			button("Finnish").click()
+			expect($(".lesson")).not.toBeNull()
+			leave()
+			expect(back).toHaveBeenCalledOnce()
+			await vi.waitFor(() => expect($(".home")).not.toBeNull())
+		}
+	})
+})
+
+describe("home after a lesson", () => {
+	/** happy-dom has no history to go back through. */
+	const leave = async () => {
+		press("Escape")
+		dispatchEvent(new PopStateEvent("popstate"))
+		await vi.waitFor(() => expect($(".home [data-focus]")).not.toBeNull())
+	}
+	const isCatching = () => $(".brazier svg")!.classList.contains("is-catching")
+
+	it("lights the fire once, with the day's first answer", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		expect(isCatching()).toBe(false)
+
+		button("Finnish").click()
+		await leave()
+		expect(isCatching()).toBe(false)
+
+		button("Finnish").click()
+		await settle()
+		answer("tuuli")
+		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
+		await leave()
+		expect(isCatching()).toBe(true)
+
+		button("Finnish").click()
+		await settle()
+		answer("talo")
+		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(2))
+		await leave()
+		expect(isCatching()).toBe(false)
+	})
+
+	it("leaves the fire to the device that lit it", async () => {
+		await open()
+		button("Finnish").click()
+		$<HTMLInputElement>("#password")!.value = "secret"
+		$<HTMLFormElement>("dialog form")!.requestSubmit()
+		await vi.waitFor(() => expect($(".lesson")).not.toBeNull())
+		worker.insert(review(today(), { note: "talo", type: "listen" }))
+		show("visible")
+		await vi.waitFor(async () => expect(await readLog()).toHaveLength(1))
+		await settle()
+		await leave()
+		expect($(".brazier svg")!.dataset.state).toBe("full")
+		expect(isCatching()).toBe(false)
+	})
+
+	it("reads out what is wrong as home opens", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		blockStorage()
+		await settle()
+		answer("tuuli")
+		await vi.waitFor(() =>
+			expect(page()).toContain("This answer wasn’t saved."),
+		)
+		await leave()
+		expect(live()).toMatch(/^Some answers aren’t saved yet/)
+		expect(isCatching()).toBe(false)
+	})
+
+	it("keeps the fire and the focus while a sync ends", async () => {
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		await leave()
+		const fire = $(".brazier svg")
+		vi.stubGlobal("fetch", async () => {
+			throw new TypeError("offline")
+		})
+		await appendEntries([
+			review(today(), { note: "tuuli", type: "write", grade: "good" }),
+		])
+		dispatchEvent(new Event("online"))
+		await vi.waitFor(() =>
+			expect($(".status")!.textContent).toMatch(
+				/^Some answers haven’t synced yet/,
+			),
+		)
+		expect($(".pack b")!.textContent).toBe("1")
+		expect(document.activeElement).toBe($(".pack"))
+		expect($(".brazier svg")!.dataset.state).toBe("full")
+		expect($(".brazier svg")).toBe(fire)
+	})
+
+	it("holds the fire still while nobody is looking", async () => {
+		await open()
+		show("hidden")
+		expect(document.documentElement.classList).toContain("is-paused")
+		show("visible")
+		expect(document.documentElement.classList).not.toContain("is-paused")
+	})
+
+	it("loads the cards again when asked", async () => {
+		signIn()
+		const load = vi.fn(async () => deck)
+		load.mockRejectedValueOnce(new Error("offline"))
+		await open({ load })
+		expect(page()).toContain("The cards didn’t load.")
+		button("Try again").click()
+		await vi.waitFor(() => expect($("button.pack")).not.toBeNull())
+	})
+})
+
+describe("sync", () => {
+	it("keeps the count of refused answers until someone can read it", async () => {
+		signIn()
+		await open()
+		show("hidden")
+		localStorage.setItem("mind-sync-abandoned", "2")
+		const before = worker.requests.length
+		dispatchEvent(new Event("online"))
+		await vi.waitFor(() =>
+			expect(worker.requests.length).toBeGreaterThan(before),
+		)
+		await settle()
+		expect(localStorage.getItem("mind-sync-abandoned")).toBe("2")
+		show("visible")
+		await vi.waitFor(() =>
+			expect(localStorage.getItem("mind-sync-abandoned")).toBeNull(),
+		)
+	})
+
+	it("tries again when the connection returns, or the page does", async () => {
+		signIn()
+		await open()
+		for (const wake of [
+			() => dispatchEvent(new Event("online")),
+			() => show("visible"),
+		]) {
+			const before = worker.requests.length
+			wake()
+			await vi.waitFor(() =>
+				expect(worker.requests.length).toBeGreaterThan(before),
+			)
+		}
+	})
+
+	it.each([
+		["the server is down", true, "Some answers haven’t synced yet."],
+		["there is no connection", false, "You’re offline."],
+	])("says why answers wait when %s", async (_, onLine, reason) => {
+		vi.spyOn(navigator, "onLine", "get").mockReturnValue(onLine)
+		signIn()
+		await passYesterday("listen")
+		worker.answer = () => new Response("", { status: 500 })
+		await open()
+		await vi.waitFor(() => expect(page()).toContain(reason))
+	})
+
+	it("opens a lesson on a site built without its address", async () => {
+		signIn()
+		vi.stubEnv("DEV", false)
+		await open()
+		button("Finnish").click()
+		expect($(".lesson")).not.toBeNull()
+	})
+})
