@@ -6,7 +6,7 @@
  * file, by digest. Only a refused entry is an error: a sentence may stay
  * silent. An interrupted run resumes where it stopped.
  *
- *     node scripts/audio/generate.ts texts.json
+ *     node scripts/audio/generate.ts
  */
 
 import {
@@ -18,7 +18,8 @@ import {
 	rmSync,
 	writeFileSync,
 } from "node:fs"
-import { z } from "zod"
+import { clipTexts } from "../../src/deck/compile.ts"
+import { readDeck } from "../deck/files.ts"
 import { clipFile } from "./clip.ts"
 import { CACHE, runPython } from "./python.ts"
 import {
@@ -64,12 +65,7 @@ function render(texts: readonly string[]): void {
 }
 
 requireStore()
-const [source] = process.argv.slice(2)
-if (!source) throw new Error("Usage: generate.ts <texts.json>")
-const text = z.string().regex(/\S/)
-const { entries, sentences } = z
-	.strictObject({ entries: z.array(text).nonempty(), sentences: z.array(text) })
-	.parse(JSON.parse(readFileSync(source, "utf8")))
+const { entries, sentences } = clipTexts(readDeck().notes)
 const entryTexts = new Set(entries)
 const texts = [...new Set([...entries, ...sentences])]
 
