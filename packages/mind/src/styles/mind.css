@@ -80,6 +80,17 @@ svg {
 	flex: none;
 }
 
+/* The 404 page. */
+.lost {
+	min-height: 100dvh;
+	padding: 24px;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 28px;
+	text-align: center;
+}
+
 /* Buttons. Filled goes on; outlined is a real alternative, never a link. */
 .btn {
 	min-height: 54px;

@@ -1,58 +1,21 @@
 ---
-import "$src/styles/mind.css"
+import Page from "$src/layouts/Page.astro"
 import { strings } from "$src/client/strings"
-
-/** One flame of the brazier, in tones that hold on light and dark tabs. */
-const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#e8502a" d="M7.500 15C4.600 10.800 9.800 8.600 11.500 5.400C12.600 3.300 12.200 1.800 11.300 .5C15.300 2.300 18.200 5.700 17.300 9.600C16.800 11.700 16.300 13 17.700 15Z"/><path fill="#8a8178" d="M1 16.500h22c-.7 4-5 7-11 7s-10.300-3-11-7Z"/></svg>`
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
-		/>
-		<meta name="description" content="Personal flashcards." />
-		<!-- Personal app: keep it out of search results. -->
-		<meta name="robots" content="noindex" />
-		<meta
-			name="theme-color"
-			media="(prefers-color-scheme: light)"
-			content="#f2eee9"
-		/>
-		<meta
-			name="theme-color"
-			media="(prefers-color-scheme: dark)"
-			content="#161412"
-		/>
-		<link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(ICON)}`} />
-		{["Regular", "Italic"].map((style) => (
-			<link
-				rel="preload"
-				href={`/fonts/Libron-${style}.woff2`}
-				as="font"
-				type="font/woff2"
-				crossorigin
-			/>
-		))}
-		<title>{strings.app}</title>
-	</head>
-	<body>
-		<h1 class="sr-only">{strings.app}</h1>
-		<main id="app"></main>
-		<div id="live" class="sr-only" aria-live="polite"></div>
-		<script>
-			import { startApp } from "$src/client/app"
-			import { followKeyboard } from "$src/client/viewport"
+<Page>
+	<h1 class="sr-only">{strings.app}</h1>
+	<main id="app"></main>
+	<div id="live" class="sr-only" aria-live="polite"></div>
+	<script>
+		import { startApp } from "$src/client/app"
+		import { followKeyboard } from "$src/client/viewport"
 
-			followKeyboard()
+		followKeyboard()
 
-			void startApp(
-				document.getElementById("app")!,
-				document.getElementById("live")!,
-			)
-		</script>
-	</body>
-</html>
+		void startApp(
+			document.getElementById("app")!,
+			document.getElementById("live")!,
+		)
+	</script>
+</Page>

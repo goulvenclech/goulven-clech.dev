@@ -1,7 +1,6 @@
 import type { Client } from "@libsql/client/web"
 import { bearerToken, deriveSyncToken, safeEqual } from "./auth"
 import { clientKey } from "./clientKey"
-import { corsHeaders, preflight } from "./cors"
 import {
 	CREATE_LOG,
 	LOG_PAGE,
@@ -31,9 +30,9 @@ type Handler = (
 const MAX_AUTH_BYTES = 1024
 
 const ROUTES = new Map<string, Map<string, Handler>>([
-	["/auth", new Map([["POST", issueToken]])],
+	["/api/auth", new Map([["POST", issueToken]])],
 	[
-		"/log",
+		"/api/log",
 		new Map([
 			["GET", pullEntries],
 			["POST", pushEntries],
@@ -48,9 +47,6 @@ export async function handleRequest(
 ): Promise<Response> {
 	const response = await route(request, env, connect)
 	response.headers.set("Cache-Control", "no-store")
-	// On errors too: without these the browser hides the status from the client.
-	for (const [name, value] of Object.entries(corsHeaders(request)))
-		response.headers.set(name, value)
 	return response
 }
 
@@ -63,13 +59,10 @@ async function route(
 	const methods = ROUTES.get(pathname)
 	if (!methods) return failure(404, "Not Found")
 
-	const allowedMethods = [...methods.keys(), "OPTIONS"].join(", ")
-	if (request.method === "OPTIONS") return preflight(request, allowedMethods)
-
 	const handler = methods.get(request.method)
 	if (!handler) {
 		const response = failure(405, "Method Not Allowed")
-		response.headers.set("Allow", allowedMethods)
+		response.headers.set("Allow", [...methods.keys()].join(", "))
 		return response
 	}
 

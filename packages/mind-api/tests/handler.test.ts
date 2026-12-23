@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import { handleRequest, type Env } from "../src/handler"
 
 const PASSWORD = "correct horse"
-const SITE = "https://mind.goulven-clech.dev"
 
 const env: Env = {
 	CATALOGUE_PASSWORD: PASSWORD,
@@ -25,7 +24,7 @@ function send(
 ): Promise<Response> {
 	const { env: overrides, ...rest } = init
 	return handleRequest(
-		new Request(`https://mind-api.example${path}`, rest),
+		new Request(`https://mind.example${path}`, rest),
 		{ ...env, ...overrides },
 		connect,
 	)
@@ -37,7 +36,7 @@ const noDatabase = () => {
 
 const signIn = (password: unknown, overrides?: Partial<Env>) =>
 	send(
-		"/auth",
+		"/api/auth",
 		{ method: "POST", body: JSON.stringify({ password }), env: overrides },
 		noDatabase,
 	)
@@ -51,7 +50,7 @@ async function tokenFor(overrides?: Partial<Env>): Promise<string> {
 const bearer = async () => ({ authorization: `Bearer ${await tokenFor()}` })
 
 const push = async (entries: unknown) =>
-	send("/log", {
+	send("/api/log", {
 		method: "POST",
 		headers: await bearer(),
 		body: JSON.stringify({ entries }),
@@ -59,7 +58,7 @@ const push = async (entries: unknown) =>
 
 const pull = async (since?: number | string) => {
 	const query = since === undefined ? "" : `?since=${since}`
-	return send(`/log${query}`, { headers: await bearer() })
+	return send(`/api/log${query}`, { headers: await bearer() })
 }
 
 const review = (id: string) => ({ id, kind: "review", answer: "hyvää päivää" })
@@ -99,7 +98,11 @@ describe("POST /auth", () => {
 		["a password that is not a string", '{"password":1}'],
 		["an oversized body", JSON.stringify({ password: "x".repeat(2000) })],
 	])("rejects %s", async (_, body) => {
-		const response = await send("/auth", { method: "POST", body }, noDatabase)
+		const response = await send(
+			"/api/auth",
+			{ method: "POST", body },
+			noDatabase,
+		)
 		expect(response.status).toBe(400)
 	})
 
@@ -108,7 +111,7 @@ describe("POST /auth", () => {
 		const spies = methods.map((name) =>
 			vi.spyOn(console, name).mockImplementation(() => {}),
 		)
-		await send("/auth", { method: "POST", body: "password=hunter2" })
+		await send("/api/auth", { method: "POST", body: "password=hunter2" })
 		for (const spy of spies) {
 			expect(spy).not.toHaveBeenCalled()
 			spy.mockRestore()
@@ -122,9 +125,9 @@ describe("POST /auth", () => {
 		})
 
 		const attemptFrom = (ip: string) =>
-			send("/auth", {
+			send("/api/auth", {
 				method: "POST",
-				headers: { "cf-connecting-ip": ip, origin: SITE },
+				headers: { "cf-connecting-ip": ip },
 				body: JSON.stringify({ password: PASSWORD }),
 				env: {
 					AUTH_RATE_LIMIT: {
@@ -159,7 +162,6 @@ describe("POST /auth", () => {
 
 				const limited = await attemptFrom(sameClient)
 				expect(limited.status).toBe(429)
-				expect(limited.headers.get("Access-Control-Allow-Origin")).toBe(SITE)
 				expect((await attemptFrom(otherClient)).status).toBe(200)
 			},
 		)
@@ -182,7 +184,11 @@ describe("the token gate", () => {
 			{ authorization: `Bearer ${PASSWORD}` },
 			{ authorization: `Bearer ${revoked}` },
 		]) {
-			const response = await send("/log", { method, headers, body }, noDatabase)
+			const response = await send(
+				"/api/log",
+				{ method, headers, body },
+				noDatabase,
+			)
 			expect(response.status).toBe(401)
 		}
 	})
@@ -197,10 +203,12 @@ describe("an unconfigured secret", () => {
 				const unset = { [name]: value }
 				const headers = await bearer()
 				expect((await signIn(unset[name] ?? "", unset)).status).not.toBe(200)
-				expect((await send("/log", { headers, env: unset })).status).toBe(500)
+				expect((await send("/api/log", { headers, env: unset })).status).toBe(
+					500,
+				)
 				expect((await signIn(PASSWORD, unset)).status).toBe(500)
 				expect(logged).toHaveBeenLastCalledWith(
-					"POST /auth failed:",
+					"POST /api/auth failed:",
 					`${name} is not configured`,
 				)
 			}
@@ -333,7 +341,7 @@ describe("POST /log", () => {
 				controller.close()
 			},
 		})
-		await send("/log", {
+		await send("/api/log", {
 			method: "POST",
 			headers: await bearer(),
 			body,
@@ -345,7 +353,12 @@ describe("POST /log", () => {
 	it("rejects a body that is not JSON or never ends", async () => {
 		const headers = await bearer()
 		const attempt = (body: string | ReadableStream) =>
-			send("/log", { method: "POST", headers, body, duplex: "half" } as never)
+			send("/api/log", {
+				method: "POST",
+				headers,
+				body,
+				duplex: "half",
+			} as never)
 		expect((await attempt("not json")).status).toBe(400)
 
 		const endless = new ReadableStream({
@@ -358,65 +371,34 @@ describe("POST /log", () => {
 describe("a failing database", () => {
 	it("answers 500 without leaking why", async () => {
 		const logged = vi.spyOn(console, "error").mockImplementation(() => {})
-		const headers = { ...(await bearer()), origin: SITE }
-		const response = await send("/log", { headers }, () => {
+		const headers = await bearer()
+		const response = await send("/api/log", { headers }, () => {
 			throw new Error("SQLITE_BUSY")
 		})
 		expect(response.status).toBe(500)
-		expect(response.headers.get("Access-Control-Allow-Origin")).toBe(SITE)
 		expect(await response.text()).not.toContain("SQLITE_BUSY")
-		expect(logged).toHaveBeenCalledWith("GET /log failed:", "SQLITE_BUSY")
+		expect(logged).toHaveBeenCalledWith("GET /api/log failed:", "SQLITE_BUSY")
 		logged.mockRestore()
 	})
 })
 
-describe("CORS", () => {
-	const preflight = (path: string, origin: string) =>
-		send(path, { method: "OPTIONS", headers: { origin } }, noDatabase)
-
-	it.each([SITE, "http://localhost:4324", "http://localhost:4325"])(
-		"lets %s read responses, refusals included",
-		async (origin) => {
-			const response = await send("/log", { headers: { origin } }, noDatabase)
-			expect(response.status).toBe(401)
-			expect(response.headers.get("Access-Control-Allow-Origin")).toBe(origin)
-			expect(response.headers.get("Vary")).toBe("Origin")
-		},
-	)
-
-	it.each([
-		"https://evil.example",
-		"https://body.goulven-clech.dev",
-		"https://mind.goulven-clech.dev.evil.example",
-		"http://mind.goulven-clech.dev",
-		"null",
-	])("gives %s nothing", async (origin) => {
-		for (const response of [
-			await send("/log", { headers: { origin } }, noDatabase),
-			await preflight("/log", origin),
-		])
+describe("a page of another origin", () => {
+	it.each(["GET", "POST", "OPTIONS"])(
+		"gets no CORS header on %s, so its browser shows it nothing",
+		async (method) => {
+			const headers = { origin: "https://evil.example" }
+			const response = await send("/api/log", { method, headers }, noDatabase)
 			expect(
 				[...response.headers.keys()].filter((name) =>
 					name.startsWith("access-control-"),
 				),
 			).toEqual([])
-	})
-
-	it("answers a preflight with what the route takes", async () => {
-		const response = await preflight("/log", SITE)
-		expect(response.status).toBe(204)
-		expect(response.headers.get("Access-Control-Allow-Origin")).toBe(SITE)
-		expect(response.headers.get("Access-Control-Allow-Methods")).toBe(
-			"GET, POST, OPTIONS",
-		)
-		expect(response.headers.get("Access-Control-Allow-Headers")).toBe(
-			"authorization, content-type",
-		)
-	})
+		},
+	)
 })
 
 describe("anything else", () => {
-	it.each(["/", "/log/", "/auth/x", "/favicon.ico"])(
+	it.each(["/api", "/api/", "/api/log/", "/api/auth/x", "/log", "/auth"])(
 		"answers 404 on %s",
 		async (path) => {
 			const response = await send(path, {}, noDatabase)
@@ -426,8 +408,9 @@ describe("anything else", () => {
 	)
 
 	it.each([
-		["GET", "/auth", "POST, OPTIONS"],
-		["DELETE", "/log", "GET, POST, OPTIONS"],
+		["GET", "/api/auth", "POST"],
+		["DELETE", "/api/log", "GET, POST"],
+		["OPTIONS", "/api/log", "GET, POST"],
 	])("answers 405 on %s %s", async (method, path, allow) => {
 		const response = await send(path, { method }, noDatabase)
 		expect(response.status).toBe(405)

@@ -41,6 +41,11 @@ export const strings = {
 			"Mind can’t open its storage in this browser. Allow storage for this site, then try again.",
 	},
 	retry: "Try again",
+	/** The page served for an address that leads nowhere. */
+	lost: {
+		message: "This page doesn’t exist.",
+		home: "Open Mind",
+	},
 	password: {
 		enter: "Enter password",
 		title: "Password",

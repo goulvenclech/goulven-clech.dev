@@ -7,7 +7,13 @@ export function fakeWorker({
 	token = "good-token",
 }: { page?: number; token?: string } = {}) {
 	const rows: { rowid: number; entry: { id: string } }[] = []
-	const requests: { method: string; url: URL; authorization?: string }[] = []
+	const requests: {
+		method: string
+		/** As the client wrote it, before any origin was added. */
+		address: string
+		url: URL
+		authorization?: string
+	}[] = []
 	const json = (body: unknown, status = 200) =>
 		new Response(JSON.stringify(body), { status })
 
@@ -27,15 +33,16 @@ export function fakeWorker({
 			return inserted
 		},
 		async fetch(input: string, init: RequestInit = {}): Promise<Response> {
-			const url = new URL(input)
+			// The client names no origin: the site and its API share one.
+			const url = new URL(input, "https://mind.example")
 			const method = init.method ?? "GET"
 			const authorization =
 				new Headers(init.headers).get("authorization") ?? undefined
-			requests.push({ method, url, authorization })
+			requests.push({ method, address: input, url, authorization })
 			const staged = worker.answer?.(method, url)
 			if (staged) return staged
 
-			if (url.pathname === "/auth") {
+			if (url.pathname === "/api/auth") {
 				const { password } = JSON.parse(String(init.body))
 				return password === "secret"
 					? json({ token: worker.token })

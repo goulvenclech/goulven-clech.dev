@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { apiBase, LOG_PAGE } from "./api"
+import { API, LOG_PAGE } from "./api"
 import {
 	clearOutbox,
 	mergeEntries,
@@ -55,7 +55,7 @@ const dropToken = (refused: string): void => {
 export type AuthResult = "ok" | "unauthorized" | "rate-limited" | "offline"
 
 export async function requestSyncToken(password: string): Promise<AuthResult> {
-	const url = `${apiBase()}/auth`
+	const url = `${API}/auth`
 	const response = await fetch(url, {
 		method: "POST",
 		headers: { "content-type": "application/json" },
@@ -104,7 +104,7 @@ export interface SyncResult {
 
 /** Push and pull are independent: a failing push must never block a pull. */
 export async function sync(): Promise<SyncResult> {
-	const url = `${apiBase()}/log`
+	const url = `${API}/log`
 	const outcome: SyncResult = {
 		pulled: 0,
 		pushed: 0,

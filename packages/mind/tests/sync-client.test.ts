@@ -480,25 +480,12 @@ describe("two devices, after the server lost entries", () => {
 })
 
 describe("API address", () => {
-	it("is the local Worker in development", async () => {
+	it("is on the origin that serves the site", async () => {
+		await requestSyncToken("secret")
 		await sync()
-		expect(worker.requests[0].url.origin).toBe("http://localhost:8787")
-	})
-
-	it("comes from the build variable", async () => {
-		vi.stubEnv("PUBLIC_MIND_API_URL", "https://api.example.com/")
-		await sync()
-		expect(worker.requests[0].url.href).toBe(
-			"https://api.example.com/log?since=0",
-		)
-	})
-
-	it("fails loudly on a site built without it", async () => {
-		vi.stubEnv("DEV", false)
-		await expect(sync()).rejects.toThrow("PUBLIC_MIND_API_URL")
-		await expect(requestSyncToken("secret")).rejects.toThrow(
-			"PUBLIC_MIND_API_URL",
-		)
-		expect(worker.requests).toEqual([])
+		expect(worker.requests.map(({ address }) => address)).toEqual([
+			"/api/auth",
+			"/api/log?since=0",
+		])
 	})
 })
