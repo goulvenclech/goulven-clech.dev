@@ -43,7 +43,6 @@ import {
 	WORKSHOP,
 	holds,
 	readRecords,
-	requireStore,
 	type Shelf,
 } from "./store.ts"
 import overridesJson from "./overrides.fi.json" with { type: "json" }
@@ -67,7 +66,6 @@ function render(texts: readonly string[]): void {
 	appendFileSync(WORKSHOP.records, formatRecords(records))
 }
 
-requireStore()
 const { entries, sentences } = clipTexts(readDeck().notes)
 const entryTexts = new Set(entries)
 const texts = [...new Set([...entries, ...sentences])]

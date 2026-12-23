@@ -1,6 +1,3 @@
 [submodule "src/content"]
 	path = src/content
 	url = git@github.com:goulvenclech/goulven-clech.dev-blog.git
-[submodule "packages/mind/public/audio"]
-	path = packages/mind/public/audio
-	url = https://github.com/goulvenclech/goulven-clech.dev-mind-audio.git

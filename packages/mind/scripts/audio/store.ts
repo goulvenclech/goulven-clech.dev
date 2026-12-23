@@ -18,11 +18,10 @@ export interface Shelf {
 	records: string
 }
 
-/** The audio repository, mounted as a submodule and served by the site. */
-const REPOSITORY = path("../../public/audio/")
+/** The clips the site serves. Their records stay out of `public/`. */
 export const STORE: Shelf = {
-	clips: `${REPOSITORY}fi/`,
-	records: `${REPOSITORY}fi.screen.jsonl`,
+	clips: path("../../public/audio/fi/"),
+	records: path("screen.fi.jsonl"),
 }
 
 /** Every clip rendered on this machine, the refused ones included. */
@@ -36,18 +35,6 @@ export const WORKSHOP: Shelf = {
  * be told from a forgotten run without the clips, and is not rendered again.
  */
 export const REFUSED = { records: path("refused.fi.jsonl") }
-
-export function requireStore(): void {
-	if (existsSync(`${REPOSITORY}.git`)) return
-	throw new Error(
-		"The audio submodule is not checked out. Run once from the repository root:\n" +
-			"git submodule update --init packages/mind/public/audio\n" +
-			"While its GitHub repository does not exist, fetch the local one:\n" +
-			"git -c protocol.file.allow=always" +
-			" -c submodule.packages/mind/public/audio.url=<path to goulven-clech.dev-mind-audio>" +
-			" submodule update --init packages/mind/public/audio",
-	)
-}
 
 /** Records by text. A text rendered twice keeps its last record. */
 export const readRecords = ({
