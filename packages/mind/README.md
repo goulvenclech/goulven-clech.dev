@@ -25,12 +25,14 @@ A lesson needs the sync backend. Start it from `packages/mind-api` as its [READM
 
 ## Editing the pack
 
-The notes are in `data/fi/notes/`. The tests refuse a note that no tool has attested or that no reviewer has read since its last edit.
+The notes are in `data/fi/notes/`. The tests refuse a note that no tool has attested or that no reviewer has read since its last edit. A note is read twice, in a `finnish` pass and an `english` pass.
 
 ```sh
 sh scripts/deck/setup-tools.sh   # once: Voikko and Omorfi in ~/.cache/mind-tools
 pnpm deck:attest                 # freezes what the tools say about every word
-pnpm deck:review pending finnish out/ 60   # lists what is left to read
+mkdir -p /tmp/mind-review
+pnpm deck:review pending finnish /tmp/mind-review                 # writes what is left to read
+pnpm deck:review record finnish /tmp/mind-review/approved.txt     # keeps its `<item> <hash> ok` lines
 pnpm audio:generate              # renders and screens the missing clips
 pnpm audio:check                 # compares the clips with the manifest
 ```
@@ -39,4 +41,4 @@ pnpm audio:check                 # compares the clips with the manifest
 
 ## Deployment
 
-Its own Netlify site, from the same repository: set the site's **Base directory** to `packages/mind` (the [netlify.toml](./netlify.toml) there takes over), attach the `mind.goulven-clech.dev` domain, and set `PUBLIC_MIND_API_URL` to the URL of the deployed [Mind API](../mind-api/README.md#deployment). Without the audio submodule the site builds but stays silent, so Netlify must be able to read that repository.
+Its own Netlify site, from the same repository: set the site's **Base directory** to `packages/mind` (the [netlify.toml](./netlify.toml) there takes over), attach the `mind.goulven-clech.dev` domain, and set `PUBLIC_MIND_API_URL` to the URL of the deployed [Mind API](../mind-api/README.md#deployment). Netlify clones every submodule and fails the deploy when it cannot read one. Add the site's deploy key to the private `goulven-clech.dev-blog` repository, as for Body. The audio repository is public and linked over HTTPS, so it needs no key.
