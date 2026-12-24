@@ -152,16 +152,19 @@ export const startsWithSound = ({ phase }: Session): boolean =>
 	phase.exercise.type === "listen"
 
 /**
- * Every clip the lesson can need, in the order it will. A sentence that is
- * missed comes back as its word alone, which must play offline too.
+ * Every clip the lesson can need, in the order it will. A card that is missed
+ * comes back as another of its exercises, which must play offline too: a
+ * listen card as its word alone, any other as each of its sentences in turn.
  */
 export const clipsOf = ({ steps }: Session): string[] => [
 	...new Set(
 		steps
-			.flatMap(({ exercise, exercises }) => [
-				exercise.audio,
-				exercise.type === "listen" ? exercises[0].audio : undefined,
-			])
+			.flatMap(({ exercise, exercises }) =>
+				exercise.type === "listen"
+					? [exercise, exercises[0]]
+					: [exercise, ...exercises],
+			)
+			.map(({ audio }) => audio)
 			.filter((audio) => audio !== undefined),
 	),
 ]

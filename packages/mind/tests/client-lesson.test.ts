@@ -2,7 +2,13 @@ import { describe, expect, it, vi } from "vitest"
 import { clipOf, clipsOf, createLesson, SETTLE_MS } from "$src/client/lesson"
 import { addDays } from "$src/dates"
 import type { CardType } from "$src/deck/exercise"
-import { startSession, type Progress } from "$src/engine"
+import {
+	continueSession,
+	startSession,
+	submitAnswer,
+	type Progress,
+	type Session,
+} from "$src/engine"
 import { replayLog } from "$src/engine/progress"
 import type { LogEntry } from "$src/log/schema"
 import { deckOf } from "./helpers/deck"
@@ -239,6 +245,33 @@ describe("clips", () => {
 		})
 		expect(clipOf(session)).toBe("/v2.m4a")
 		expect(clipsOf(session)).toEqual(["/v2.m4a", "/v1.m4a"])
+	})
+
+	it("lists the clip of each sentence a missed gap comes back as", () => {
+		const deck = deckOf(1, { cloze: [1, 1, 1] })
+		const stamp = { id: uuid(1), at: `${TODAY}T10:00:00.000Z`, day: TODAY }
+		const miss = (session: Session) =>
+			continueSession(submitAnswer(session, { typed: "", stamp }).session)
+		const heardAfter = (session: Session) =>
+			clipOf(submitAnswer(session, { typed: "note-1", stamp }).session)
+		const opened = startSession({
+			deck: {
+				...deck,
+				exercises: (note, type) =>
+					deck.exercises(note, type).map((exercise) => ({
+						...exercise,
+						audio: `/${exercise.variant}.m4a`,
+					})),
+			},
+			progress: upTo("cloze"),
+			today: TODAY,
+		})
+		const once = miss(opened)
+		const twice = miss(once)
+		const heard = [opened, once, twice].map(heardAfter)
+
+		expect(new Set(heard).size).toBe(3)
+		expect(clipsOf(opened)).toEqual(expect.arrayContaining(heard))
 	})
 
 	it("lists each clip of the lesson once", () => {
