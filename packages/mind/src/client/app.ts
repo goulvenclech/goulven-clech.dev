@@ -37,7 +37,7 @@ import {
 } from "./lessonView"
 import { packs as allPacks, type Pack } from "./packs"
 import { passwordDialog } from "./passwordDialog"
-import { FOCUS_ATTRIBUTE, showSound } from "./sheet"
+import { FOCUS_ATTRIBUTE, KEEPER_FOCUS, showSound } from "./sheet"
 
 const TABBING = "tabbing"
 
@@ -248,9 +248,10 @@ export async function startApp(
 		show(element, announce)
 	}
 
-	function screenOf({ lesson, notice }: OpenLesson): LessonScreen {
+	function screenOf({ lesson, deck, notice }: OpenLesson): LessonScreen {
 		return {
 			lesson,
+			explain: deck.explain,
 			sound: player.sound,
 			notice,
 			unsaved,
@@ -359,17 +360,19 @@ const today = () => localDay(new Date())
 
 function keyPress(event: KeyboardEvent, tabbed: boolean): KeyPress {
 	const target = event.target instanceof Element ? event.target : null
+	const focused = target?.getAttribute(FOCUS_ATTRIBUTE)
 	return {
 		key: digitOf(event) ?? event.key,
 		repeat: event.repeat,
 		modified: event.metaKey || event.ctrlKey || event.altKey,
-		focus: target?.matches("input, textarea")
-			? "field"
-			: !target?.matches("button")
-				? "none"
-				: target.getAttribute(FOCUS_ATTRIBUTE) === "main"
-					? "main"
-					: "control",
+		focus:
+			target?.matches("input, textarea") && focused !== KEEPER_FOCUS
+				? "field"
+				: !target?.matches("button")
+					? "none"
+					: focused === "main"
+						? "main"
+						: "control",
 		tabbed,
 	}
 }

@@ -72,6 +72,7 @@ export const strings = {
 		offline: "Offline, answers saved",
 		newDay: "New day, new lesson",
 		field: "Your answer in Finnish",
+		heard: "What you heard in Finnish",
 		/** Read out where the sentence has its blank. */
 		gap: "gap",
 		check: "Check",
@@ -81,12 +82,18 @@ export const strings = {
 		wrote: "You wrote",
 		answer: "Answer",
 		right: "Right",
+		/** After the Finnish word that was typed: another word of the pack. */
+		means: (meaning: string) => ` means ${meaning}.`,
+		/** After the Finnish word that was typed: the right word, another form. */
+		otherForm: (typed: string, answer: string) =>
+			` is ${typed}. The answer is ${answer}.`,
 		replay: "Play again",
 		silent: "The sound didn’t play.",
 		silentHelp: "The sound didn’t play. Try again, or read it instead.",
 		read: "Read it instead",
 		reveal: "Show the answer",
 		grade: "Did you know it?",
+		gradeSentence: "Did you understand it?",
 		missed: "Missed",
 		gotIt: "Got it",
 		unsaved: "This answer wasn’t saved.",

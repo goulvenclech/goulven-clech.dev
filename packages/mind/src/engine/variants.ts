@@ -9,15 +9,52 @@ export interface VariantHistory {
 }
 
 /**
+ * Reviews of the word alone before a listen card plays one of its sentences
+ * again. A sentence takes twice the time of the word: one review in three
+ * keeps the lesson's length, where every review would cost a tenth of the
+ * words known after six months.
+ */
+export const WORDS_BETWEEN_SENTENCES = 2
+
+/**
  * Each pass unlocks one more tier. Among what is unlocked, the least reviewed
  * variants come first, and the previous one is only repeated when the note has
  * no other: a locked tier opens early rather than ask the same thing twice.
+ *
+ * A listen card is first the word alone, then also its sentences. It opens no
+ * tier early, and comes back to the word between two sentences.
  */
 export function chooseExercise(
 	exercises: readonly Exercise[],
+	history: VariantHistory,
+): Exercise {
+	if (exercises.length === 0) throw new Error(`no exercise for ${history.key}`)
+	const [word, ...sentences] = exercises
+	if (word.type !== "listen") return leastReviewed(exercises, history)
+	const open = sentences.filter(({ tier }) => tier <= 1 + history.passes)
+	const { variants } = history
+	let wordsSince = 0
+	while (variants.at(-1 - wordsSince) === word.variant) wordsSince++
+	const isSentenceTurn = wordsSince >= WORDS_BETWEEN_SENTENCES
+	return open.length > 0 && isSentenceTurn ? leastReviewed(open, history) : word
+}
+
+/**
+ * What a failed card comes back as, in the same lesson: another variant, and
+ * for a listen card the word alone.
+ */
+export function chooseRetry(
+	exercises: readonly Exercise[],
+	history: VariantHistory,
+): Exercise {
+	const [first] = exercises
+	return first?.type === "listen" ? first : chooseExercise(exercises, history)
+}
+
+function leastReviewed(
+	exercises: readonly Exercise[],
 	{ key, passes, variants }: VariantHistory,
 ): Exercise {
-	if (exercises.length === 0) throw new Error(`no exercise for ${key}`)
 	const last = variants.at(-1)
 	const others = exercises.filter(({ variant }) => variant !== last)
 	const pool = others.length > 0 ? others : exercises

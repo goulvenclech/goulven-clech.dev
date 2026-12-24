@@ -129,6 +129,12 @@ const noteSchema = z.strictObject({
 	fi: finnishText,
 	en: englishText,
 	cue: cueText.optional(),
+	/**
+	 * Other entries of the deck that also answer this note's cards, by a sense
+	 * their own note does not give: `terve` for « hi ». A correction then does
+	 * not call them another word. They are still not the answer.
+	 */
+	also: z.array(finnishText).min(1).optional(),
 	sentences: z.array(sentenceSchema).min(2).max(3),
 })
 export type NoteSource = z.infer<typeof noteSchema>

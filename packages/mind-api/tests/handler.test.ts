@@ -287,6 +287,25 @@ describe("POST /log", () => {
 		expect(await (await pull()).json()).toMatchObject({ entries: [entry] })
 	})
 
+	it("has room for a listen review with the longest text a client keeps", async () => {
+		const heard = {
+			kind: "review",
+			schemaVersion: 1,
+			id: "00000000-0000-4000-8000-000000000001",
+			at: "2026-12-24T08:00:00.000Z",
+			day: "2026-12-24",
+			deck: "fi",
+			note: "tuuli",
+			type: "listen",
+			variant: "s2",
+			grade: "good",
+			answer: "ä".repeat(200),
+			ms: 3_600_000,
+		}
+		expect((await push([heard])).status).toBe(201)
+		expect(await (await pull()).json()).toMatchObject({ entries: [heard] })
+	})
+
 	it("ignores ids it already has and keeps the first version", async () => {
 		await push([review("a")])
 		const replay = await push([{ id: "a", changed: true }, review("b")])

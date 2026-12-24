@@ -175,6 +175,43 @@ describe("a failed card", () => {
 		expect(variants).toEqual(["v2", "v1", "v2", "v1"])
 	})
 
+	it("returns as the word alone when the sentence heard was missed", () => {
+		const twice = [-90, -60].map((days) =>
+			review(addDays(TODAY, days), { note: "note-1", type: "listen" }),
+		)
+		let session = start(twice, deckOf(1, { listen: [1, 3] }))
+		const variants: string[] = []
+		for (let attempt = 0; attempt < 3; attempt++) {
+			if (session.phase.kind !== "test") throw new Error("not testing")
+			variants.push(session.phase.exercise.variant)
+			session = gradeAnswer(session, { grade: "again", stamp: stamp() }).session
+		}
+		expect(variants).toEqual(["v2", "v1", "v1"])
+	})
+
+	it("returns as the word alone in a lesson reopened after it was missed", () => {
+		const heard = (days: number, variant: string, grade: Grade = "good") =>
+			review(addDays(TODAY, days), {
+				note: "note-1",
+				type: "listen",
+				variant,
+				grade,
+			})
+		// Two words since the last sentence: without the miss, a sentence is due.
+		const log = [
+			heard(-90, "v1"),
+			heard(-80, "v1"),
+			heard(-60, "v2"),
+			heard(-30, "v1"),
+			heard(0, "v1", "again"),
+		]
+		const session = start(log, deckOf(1, { listen: [1, 3, 3] }))
+		expect(session.phase).toMatchObject({
+			kind: "test",
+			exercise: { variant: "v1" },
+		})
+	})
+
 	it("comes back in a lesson reopened the same day, without new cards", () => {
 		const log = dueCards(30)
 		const deck = deckOf(60)
@@ -347,6 +384,26 @@ describe("self-graded answers", () => {
 		expect(
 			shown(gradeAnswer(session, { grade: "good", stamp: stamp() }).session),
 		).toBe("test note-1")
+	})
+
+	it("keep what was heard beside the grade, which it never changes", () => {
+		const { entry } = gradeAnswer(listening(1), {
+			grade: "good",
+			heard: "nothing like the word",
+			stamp: stamp(),
+		})
+		expect(entry).toMatchObject({
+			type: "listen",
+			grade: "good",
+			answer: "nothing like the word",
+		})
+		expect(logEntrySchema.safeParse(entry).success).toBe(true)
+		const long = gradeAnswer(listening(1), {
+			grade: "again",
+			heard: "a".repeat(500),
+			stamp: stamp(),
+		}).entry
+		expect(logEntrySchema.safeParse(long).success).toBe(true)
 	})
 })
 

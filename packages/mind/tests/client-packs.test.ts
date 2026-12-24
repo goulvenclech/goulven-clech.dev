@@ -20,9 +20,12 @@ describe("the Finnish pack", () => {
 		)
 		const deck = await finnish.load()
 		expect(deck).toMatchObject({ id: finnish.id, title: finnish.title })
-		expect(deck.exercises("kauppa", "listen")).toMatchObject([
-			{ fi: "kauppa", audio: expect.stringMatching(/^\/audio\/fi\/.+\.m4a$/) },
-		])
+		expect(deck.exercises("kauppa", "listen")[0]).toMatchObject({
+			fi: "kauppa",
+			audio: expect.stringMatching(/^\/audio\/fi\/.+\.m4a$/),
+		})
+		const sentence = deck.exercises("kauppa", "cloze")[1]
+		expect(deck.explain("kaupassa", sentence)).toMatchObject({ kind: "form" })
 	})
 
 	it("fails when the server has no deck, so the home can offer a retry", async () => {

@@ -233,6 +233,19 @@ kbd {
 .given.has-audio.is-wrap {
 	line-height: 1.15;
 }
+/* Beside the sound of a listen card, how to hear it again. */
+.given small {
+	font-size: 17px;
+	letter-spacing: 0;
+	color: var(--soft);
+}
+/* The letters that were missed in what was heard. */
+.given u {
+	text-decoration-color: var(--pencil);
+	text-decoration-thickness: max(2px, 0.07em);
+	text-underline-offset: 0.17em;
+	text-decoration-skip-ink: none;
+}
 .aside,
 .cue {
 	color: var(--soft);
@@ -372,6 +385,51 @@ textarea.field {
 	color: var(--ink);
 	box-shadow: inset 0 0 0 1.5px var(--soft);
 	margin-top: -2px;
+}
+/* An answer and the one line that may follow it; beside a sound, the line
+   runs under both, on the full width. */
+.told {
+	min-width: 0;
+	display: grid;
+	gap: 6px;
+}
+.more.is-told {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	align-content: start;
+	gap: 6px 12px;
+}
+.is-told .told {
+	display: contents;
+}
+.is-told .answer {
+	grid-area: 1 / 1;
+}
+.is-told .ear {
+	grid-area: 1 / 2;
+}
+.is-told .note {
+	grid-column: 1 / -1;
+}
+/* What was heard, under the answer it is compared with. */
+.wrote {
+	margin-top: 10px;
+	font-size: 28px;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	overflow-wrap: anywhere;
+}
+.wrote.is-wrap {
+	font-size: 21px;
+	line-height: 1.6;
+	margin-top: 4px;
+}
+.wrote.is-full {
+	font-size: 18px;
+}
+.why [lang="fi"] {
+	color: var(--ink);
 }
 .answer {
 	font-size: 38px;
@@ -675,6 +733,18 @@ dialog .field {
 	}
 	.given.is-full {
 		font-size: 24px;
+	}
+	.told {
+		gap: 8px;
+	}
+	.wrote {
+		font-size: 34px;
+	}
+	.wrote.is-wrap {
+		font-size: 26px;
+	}
+	.wrote.is-full {
+		font-size: 22px;
 	}
 	.reply {
 		font-size: 72px;

@@ -272,6 +272,7 @@
 		"kind": "word",
 		"fi": "sanomalehti",
 		"en": "newspaper",
+		"also": ["lehti"],
 		"sentences": [
 			{
 				"id": "s1",

@@ -5,13 +5,14 @@ import type {
 	DeckNote,
 	Exercise,
 } from "./exercise.ts"
+import { explainer } from "./explain.ts"
 import type { EnglishSlot, Role } from "./schema.ts"
 
 /**
  * The deck as the browser receives it. `compile.ts` checks everything while
  * the site is built and serialises this shape as JSON; the browser opens it
- * with `openDeck` and trusts it. Keep this module free of runtime imports so
- * that Zod and the source files never reach the client.
+ * with `openDeck` and trusts it. Keep this module free of imports that pull
+ * in Zod or the source files: they must never reach the client.
  *
  * Nouns and patterns travel apart and meet in `openDeck`: their products
  * weigh several times more than their parts.
@@ -23,11 +24,20 @@ export interface CompiledDeck {
 	patterns: CompiledPattern[]
 	/** By note id. */
 	nouns: Record<string, CompiledNoun>
+	forms: CompiledForms
 }
+
+/**
+ * By dictionary form, then by spelling: the form's label in the deck's
+ * notation, or `""` for a form no single name is certain of.
+ */
+export type CompiledForms = Record<string, Record<string, string>>
 
 export interface CompiledNote extends DeckNote {
 	/** For the write card alone, so `DeckNote` does not have it. */
 	cue?: string
+	/** Other entries that also answer this note's cards, for explanations. */
+	also?: string[]
 	audio: string
 	sentences: CompiledSentence[]
 }
@@ -41,6 +51,8 @@ export interface CompiledSentence {
 	en: string
 	cue?: string
 	audio?: string
+	/** The answer's form in the deck's notation: `sg ine`, `prs sg1`. */
+	form: string
 }
 
 export interface CompiledPattern {
@@ -64,6 +76,8 @@ export interface CompiledNoun {
 }
 
 const FIXED_TIER = 1
+/** A sentence is heard once its word alone was recognised twice. */
+const LISTEN_SENTENCE_TIER = 3
 
 export function openDeck(compiled: CompiledDeck): Deck {
 	const notes = new Map(compiled.notes.map((note) => [note.id, note]))
@@ -81,6 +95,7 @@ export function openDeck(compiled: CompiledDeck): Deck {
 			const note = notes.get(noteId)
 			return note ? exercisesOf(compiled, note, type) : []
 		},
+		explain: explainer(compiled),
 	}
 }
 
@@ -106,6 +121,22 @@ function exercisesOf(
 						audio: example.audio,
 					},
 				},
+				...note.sentences.flatMap(({ id, before, answer, after, en, audio }) =>
+					audio
+						? [
+								{
+									noteId: note.id,
+									type,
+									variant: id,
+									tier: LISTEN_SENTENCE_TIER,
+									audio,
+									fi: `${before}${answer}${after}`,
+									en,
+									word: { fi: note.fi, en: note.en },
+								},
+							]
+						: [],
+				),
 			]
 		}
 		case "write":
@@ -121,7 +152,7 @@ function exercisesOf(
 			]
 		case "cloze":
 			return [
-				...note.sentences.map(({ id, ...sentence }) => ({
+				...note.sentences.map(({ id, form: _form, ...sentence }) => ({
 					...sentence,
 					noteId: note.id,
 					type,

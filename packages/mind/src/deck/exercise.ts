@@ -26,6 +26,8 @@ export interface ListenExercise extends ExerciseBase {
 	fi: string
 	en: string
 	example?: { fi: string; en: string; audio?: string }
+	/** The note's word, on a card that plays one of its sentences. */
+	word?: { fi: string; en: string }
 }
 
 /** Read English, type the Finnish. */
@@ -72,7 +74,19 @@ export interface Deck {
 	notes: readonly DeckNote[]
 	/**
 	 * Every exercise the note can produce for a type, in a stable order:
-	 * lower tiers first. Never empty for a note the deck lists.
+	 * lower tiers first, and for a listen card the word alone before its
+	 * sentences. Never empty for a note the deck lists.
 	 */
 	exercises(noteId: string, type: CardType): readonly Exercise[]
+	/**
+	 * What a correction may add about an answer that differs from the
+	 * exercise's own, and only when it is certain; `null` otherwise.
+	 */
+	explain(typed: string, exercise: Exercise): Explanation | null
 }
+
+export type Explanation =
+	/** Another word of the pack. */
+	| { kind: "word"; fi: string; en: string }
+	/** The right word in another form; both forms by name. */
+	| { kind: "form"; fi: string; typedForm: string; answerForm: string }

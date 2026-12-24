@@ -38,7 +38,7 @@ export const reviewEntrySchema = z.strictObject({
 	variant: z.string().min(1).max(64),
 	grade: z.enum(GRADES),
 	// Bounded so client-valid always implies acceptable to the sync gate.
-	/** What was typed, for typed exercises. */
+	/** What was typed: the answer of a typed card, what was heard on a listen card. */
 	answer: z.string().max(200).optional(),
 	/** Time from prompt to answer. */
 	ms: z.number().int().nonnegative().max(3_600_000).optional(),

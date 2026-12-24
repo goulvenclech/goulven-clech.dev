@@ -264,6 +264,7 @@
 		"kind": "word",
 		"fi": "täytyä",
 		"en": "must, to have to",
+		"also": ["pitää"],
 		"sentences": [
 			{
 				"id": "s1",

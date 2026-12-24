@@ -40,5 +40,6 @@ export function deckOf(
 		title: "Pack",
 		notes,
 		exercises: (noteId, type) => exercisesOf(noteId, type, tiers[type]),
+		explain: () => null,
 	}
 }

@@ -10,7 +10,7 @@ import { compareAnswer, type Comparison } from "./answer"
 import { arrangeLesson, returnIndex } from "./order"
 import { cardKey } from "./progress"
 import { buildQueue, type QueuedCard, type QueueInput } from "./queue"
-import { chooseExercise, type VariantHistory } from "./variants"
+import { chooseExercise, chooseRetry, type VariantHistory } from "./variants"
 
 const MAX_ANSWER_LENGTH = 200
 const MAX_DURATION_MS = 3_600_000
@@ -74,7 +74,7 @@ export function startSession(input: QueueInput): Session {
 	const cards = buildQueue(input)
 	const steps = arrangeLesson(cards, today).map(({ kind, card }): Step => ({
 		kind,
-		...prepare(card, deck),
+		...prepare(card, deck, today),
 	}))
 	return moveTo({ deck: deck.id, total: cards.length, passed: 0 }, steps)
 }
@@ -83,6 +83,7 @@ export function startSession(input: QueueInput): Session {
 function prepare(
 	{ note, type, track }: QueuedCard,
 	deck: Deck,
+	today: string,
 ): Omit<Step, "kind"> {
 	const exercises = deck.exercises(note.id, type)
 	const history = {
@@ -90,7 +91,11 @@ function prepare(
 		passes: track?.passes ?? 0,
 		variants: track?.variants ?? [],
 	}
-	return { exercise: chooseExercise(exercises, history), exercises, history }
+	// Failed earlier today, in a lesson that was left: it returns as it would
+	// have there.
+	const isRetry = track?.lastDay === today && track.lastGrade === "again"
+	const choose = isRetry ? chooseRetry : chooseExercise
+	return { exercise: choose(exercises, history), exercises, history }
 }
 
 /** Leaves a card being presented, or the feedback on a typed answer. */
@@ -102,17 +107,30 @@ export function continueSession(session: Session): Session {
 	throw new Error(`nothing to continue from: ${phase.kind}`)
 }
 
-/** Self-graded cards: logs the grade and moves to the next card. */
+/**
+ * Self-graded cards: logs the grade and moves to the next card. `heard` is
+ * what was typed before the answer showed; it is kept and decides nothing.
+ */
 export function gradeAnswer(
 	session: Session,
-	{ grade, ms, stamp }: { grade: Grade; ms?: number; stamp: Stamp },
+	{
+		grade,
+		heard = "",
+		ms,
+		stamp,
+	}: { grade: Grade; heard?: string; ms?: number; stamp: Stamp },
 ): { session: Session; entry: ReviewEntry } {
 	const exercise = testedExercise(session)
 	if (exercise.type !== "listen")
 		throw new Error(`${exercise.type} cards are typed, not self-graded`)
 	return {
 		session: leaveCard(session, grade === "good"),
-		entry: reviewOf(session, exercise, { grade, ms, stamp }),
+		entry: reviewOf(session, exercise, {
+			grade,
+			answer: heard === "" ? undefined : heard.slice(0, MAX_ANSWER_LENGTH),
+			ms,
+			stamp,
+		}),
 	}
 }
 
@@ -209,7 +227,7 @@ function leaveCard(session: Session, passed: boolean): Session {
 		...step.history,
 		variants: [...step.history.variants, step.exercise.variant],
 	}
-	const exercise = chooseExercise(step.exercises, history)
+	const exercise = chooseRetry(step.exercises, history)
 	const index = returnIndex(
 		rest.map((other) => other.exercise.type),
 		exercise.type,

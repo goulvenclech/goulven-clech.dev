@@ -7,6 +7,7 @@ import type {
 	CompiledNoun,
 	CompiledPattern,
 } from "./compiled.ts"
+import { compileForms, type Tokens } from "./forms.ts"
 import {
 	deckSourcesSchema,
 	type DeckSources,
@@ -21,12 +22,15 @@ import {
 /**
  * Turns the deck files into what the browser downloads, or throws with every
  * problem found. Runs while the site is built and in the tests: serve the
- * result as JSON and open it with `openDeck` from `compiled.ts`.
+ * result as JSON and open it with `openDeck` from `compiled.ts`. `tokens` is
+ * what a morphology check read in the deck's words; without it a correction
+ * only knows the forms the deck declares.
  */
 export function compileDeck(
 	id: string,
 	sources: unknown,
 	manifest: AudioManifest,
+	tokens: Tokens = {},
 ): CompiledDeck {
 	const deck = parseDeckSources(sources)
 	const missing = deck.notes
@@ -46,6 +50,7 @@ export function compileDeck(
 			compileNote(byId.get(noteId)!, index + 1, clip),
 		),
 		...compileGenerator(deck),
+		forms: compileForms(deck, tokens),
 	}
 }
 
@@ -118,6 +123,7 @@ function compileNote(
 		fi,
 		en: curlyApostrophes(note.en),
 		cue: note.cue,
+		also: note.also,
 		rank,
 		audio: clip(fi)!,
 		sentences: note.sentences.map((sentence) => {
@@ -131,6 +137,7 @@ function compileNote(
 				en: curlyApostrophes(sentence.en),
 				cue: sentence.cue,
 				audio: clip(plain),
+				form: sentence.form,
 			}
 		}),
 	}
@@ -182,6 +189,15 @@ function noteProblems({ notes, order }: DeckSources): string[] {
 		...duplicates(
 			notes.map(({ en, cue }) => (cue ? `${en} [${cue}]` : en)),
 		).map((prompt) => `two notes ask for "${prompt}"`),
+		...notes.flatMap((note) =>
+			(note.also ?? [])
+				.filter(
+					(fi) => fi === note.fi || !notes.some((other) => other.fi === fi),
+				)
+				.map(
+					(fi) => `${note.id} also takes "${fi}", which no other note teaches`,
+				),
+		),
 		...duplicates(clipTexts(notes).sentences).map(
 			(fi) => `"${fi}" appears twice`,
 		),

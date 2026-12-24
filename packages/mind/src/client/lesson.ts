@@ -18,10 +18,12 @@ export type Side = "sound" | "text" | "answer"
 export interface Lesson {
 	readonly session: Session
 	readonly side: Side
+	/** A typed card's answer, or what was heard on a listen card. */
 	readonly typed: string
 	/** "Read it instead": the Finnish in place of its sound. */
 	readText(): void
-	reveal(): void
+	/** `heard` is what was typed first; it may be empty and never grades. */
+	reveal(heard?: string): void
 	check(typed: string): void
 	grade(grade: Grade): void
 	/** Shows the card again after something covered it, as if it were new. */
@@ -87,7 +89,11 @@ export function createLesson({
 		},
 		resume: () => show(session),
 		readText: () => turn("text"),
-		reveal: () => turn("answer"),
+		reveal(heard = "") {
+			if (tested()?.type !== "listen" || side === "answer") return
+			typed = heard.trim()
+			turn("answer")
+		},
 		check(answer) {
 			const exercise = tested()
 			if (!exercise || exercise.type === "listen") return
@@ -104,6 +110,7 @@ export function createLesson({
 			if (tested()?.type !== "listen" || side !== "answer") return
 			const graded = gradeAnswer(session, {
 				grade,
+				heard: typed,
 				ms: answerTime(),
 				stamp: stamp(),
 			})
@@ -144,11 +151,17 @@ export const startsWithSound = ({ phase }: Session): boolean =>
 	(phase.kind === "learn" || phase.kind === "test") &&
 	phase.exercise.type === "listen"
 
-/** Every clip the lesson can need, in the order it will. */
+/**
+ * Every clip the lesson can need, in the order it will. A sentence that is
+ * missed comes back as its word alone, which must play offline too.
+ */
 export const clipsOf = ({ steps }: Session): string[] => [
 	...new Set(
 		steps
-			.map(({ exercise }) => exercise.audio)
+			.flatMap(({ exercise, exercises }) => [
+				exercise.audio,
+				exercise.type === "listen" ? exercises[0].audio : undefined,
+			])
 			.filter((audio) => audio !== undefined),
 	),
 ]

@@ -34,6 +34,7 @@ const deck: Deck = {
 		if (type === "write") return [{ ...base, type, answer: noteId }]
 		return [{ ...base, type, before: "On ", answer: noteId, after: "." }]
 	},
+	explain: () => null,
 }
 const pack = (load: Pack["load"] = async () => deck): Pack => ({
 	id: "fi",
@@ -478,6 +479,232 @@ describe("a lesson", () => {
 		press(" ")
 		expect(player.play).toHaveBeenCalledTimes(2)
 		expect(player.play).toHaveBeenLastCalledWith("/tuuli.m4a")
+	})
+
+	it("takes what was heard, shows it against the answer, and grades on the meaning", async () => {
+		signIn()
+		await open()
+		button("Finnish").click()
+		for (let card = 0; card < 2; card++) {
+			await settle()
+			button("Next").click()
+		}
+		const field = $<HTMLInputElement>(".field")!
+		expect(document.activeElement).toBe(field)
+		expect(field.getAttribute("aria-label")).toBe("What you heard in Finnish")
+		expect(page()).not.toContain("tuuli")
+		await settle()
+		answer("tuli")
+		expect($(".given [lang=fi]")!.textContent).toBe("tuuli")
+		expect($(".given u")!.textContent).toBe("u")
+		expect(live()).toContain("You wrote tuli.")
+		await settle()
+		press("2")
+		await vi.waitFor(async () =>
+			expect(await answersToday()).toMatchObject([
+				{ type: "listen", grade: "good", answer: "tuli" },
+			]),
+		)
+	})
+
+	it("shows the answer of a listen card with nothing typed", async () => {
+		signIn()
+		await open()
+		button("Finnish").click()
+		for (const label of ["Next", "Next", "Show the answer"]) {
+			await settle()
+			button(label).click()
+		}
+		expect($(".given [lang=fi]")!.textContent).toBe("tuuli")
+		expect(live()).not.toContain("You wrote")
+		expect($(".tick")).toBeNull()
+		await settle()
+		press("1")
+		await vi.waitFor(async () => {
+			const answers = await answersToday()
+			expect(answers).toMatchObject([{ type: "listen", grade: "again" }])
+			expect(answers[0]).not.toHaveProperty("answer")
+		})
+	})
+
+	it("ticks what was heard right, whatever its capitals and full stop", async () => {
+		signIn()
+		await open()
+		button("Finnish").click()
+		for (let card = 0; card < 2; card++) {
+			await settle()
+			button("Next").click()
+		}
+		await settle()
+		answer("Tuuli.")
+		expect($(".given .tick")).not.toBeNull()
+		expect(live()).toMatch(/^Right\. tuuli/)
+		expect(live()).not.toContain("You wrote")
+	})
+
+	it("types a space in what was heard, once there is something to follow", async () => {
+		signIn()
+		const { player } = await open()
+		button("Finnish").click()
+		for (let card = 0; card < 2; card++) {
+			await settle()
+			button("Next").click()
+		}
+		player.play.mockClear()
+		expect(press(" ")).toBe(false)
+		expect(player.play).toHaveBeenCalledOnce()
+		const field = $<HTMLInputElement>(".field")!
+		field.value = "tuuli"
+		field.dispatchEvent(new Event("input", { bubbles: true }))
+		expect(press(" ")).toBe(true)
+		expect(player.play).toHaveBeenCalledOnce()
+	})
+
+	it("plays a sentence of a word heard twice, and asks whether it was understood", async () => {
+		signIn()
+		await appendEntries(
+			[-90, -60].map((days) =>
+				review(addDays(today(), days), {
+					note: "tuuli",
+					type: "listen",
+					variant: "entry",
+				}),
+			),
+		)
+		const spoken: Deck = {
+			...deck,
+			exercises(noteId, type) {
+				const [word, ...others] = deck.exercises(noteId, type)
+				if (word.type !== "listen") return [word, ...others]
+				const sentence = {
+					...word,
+					variant: "s1",
+					tier: 3,
+					audio: `/${noteId}-s1.m4a`,
+					fi: `On ${noteId}.`,
+					en: "It is so.",
+					word: { fi: word.fi, en: "the word" },
+				}
+				return [word, sentence]
+			},
+		}
+		const { player } = await open({ load: async () => spoken })
+		button("Finnish").click()
+		expect(player.preload).toHaveBeenCalledWith(
+			expect.arrayContaining(["/tuuli-s1.m4a", "/tuuli.m4a"]),
+		)
+		// The other note is new, and shown first.
+		await settle()
+		player.play.mockClear()
+		button("Next").click()
+		expect(player.play).toHaveBeenCalledExactlyOnceWith("/tuuli-s1.m4a")
+		await settle()
+		answer("on tuuli")
+		expect($(".given [lang=fi]")!.textContent).toBe("On tuuli.")
+		expect(page()).toContain("the word")
+		expect($("[role=group]")!.getAttribute("aria-label")).toBe(
+			"Did you understand it?",
+		)
+		await settle()
+		press("1")
+		await vi.waitFor(async () =>
+			expect(await answersToday()).toMatchObject([
+				{ note: "tuuli", variant: "s1", grade: "again", answer: "on tuuli" },
+			]),
+		)
+	})
+
+	it("adds to a correction the one line the pack is certain of", async () => {
+		signIn()
+		const explained: Deck = {
+			...deck,
+			explain: (typed) =>
+				typed === "talo"
+					? { kind: "word", fi: "talo", en: "<b>house</b>." }
+					: null,
+		}
+		await open({ load: async () => explained })
+		button("Finnish").click()
+		for (let card = 0; card < 2; card++) {
+			await settle()
+			button("Next").click()
+		}
+		await settle()
+		answer("talo")
+		expect($(".why")!.textContent).toBe("talo means <b>house</b>.")
+		expect(live()).toContain("talo means <b>house</b>.")
+		await settle()
+		press("2")
+		await settle()
+		answer("talu")
+		expect(live()).toContain("You wrote talu.")
+		expect($(".why")).toBeNull()
+	})
+
+	it("names the form that was written, and the one that was asked", async () => {
+		signIn()
+		await passYesterday("listen")
+		const explain: Deck["explain"] = (typed) =>
+			typed !== "talo"
+				? null
+				: {
+						kind: "form",
+						fi: "talo",
+						typedForm: "the basic form",
+						answerForm: "the partitive",
+					}
+		await open({ load: async () => ({ ...deck, explain }) })
+		button("Finnish").click()
+		await settle()
+		answer("talo")
+		const line = "talo is the basic form. The answer is the partitive."
+		expect($(".why")!.textContent).toBe(line)
+		expect(live()).toContain(line)
+	})
+
+	it("holds a phone's keyboard open on the answer, with the keys still the card's", async () => {
+		onTouchScreen()
+		signIn()
+		const { player } = await open()
+		button("Finnish").click()
+		for (let card = 0; card < 2; card++) {
+			await settle()
+			button("Next").click()
+		}
+		await settle()
+		answer("tuli")
+		const keeper = document.activeElement as HTMLInputElement
+		expect(keeper.matches("input")).toBe(true)
+		expect(keeper.getAttribute("aria-label")).toBe("Did you know it?")
+		expect(keeper.hasAttribute("enterkeyhint")).toBe(false)
+		player.play.mockClear()
+		expect(press(" ")).toBe(false)
+		expect(player.play).toHaveBeenCalledOnce()
+		await settle()
+		press("2")
+		await vi.waitFor(async () =>
+			expect(await answersToday()).toMatchObject([{ grade: "good" }]),
+		)
+	})
+
+	it("goes on from a correction with the Enter and R of a phone's keyboard", async () => {
+		onTouchScreen()
+		signIn()
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		await settle()
+		answer("x")
+		expect(document.activeElement!.getAttribute("enterkeyhint")).toBe("next")
+		await settle()
+		expect(press("r")).toBe(false)
+		await vi.waitFor(async () => expect(await readLog()).toHaveLength(4))
+		expect(page()).toContain("<b>talo</b>")
+		await settle()
+		answer("x")
+		await settle()
+		expect(press("Enter")).toBe(false)
+		await vi.waitFor(() => expect(live()).not.toContain("You wrote"))
 	})
 
 	it.each([

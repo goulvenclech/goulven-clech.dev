@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest"
 import { clipOf, clipsOf, createLesson, SETTLE_MS } from "$src/client/lesson"
+import { addDays } from "$src/dates"
 import type { CardType } from "$src/deck/exercise"
 import { startSession, type Progress } from "$src/engine"
 import { replayLog } from "$src/engine/progress"
@@ -61,6 +62,44 @@ describe("a listen card", () => {
 		lesson.grade("good")
 		expect(entries).toMatchObject([{ type: "listen", grade: "good", ms: 1500 }])
 		expect(lesson.session.phase.kind).toBe("done")
+	})
+
+	it("keeps what was heard, and grades on the meaning alone", () => {
+		const { lesson, entries, wait } = lessonOf(nothing)
+		lesson.next()
+		wait()
+		lesson.reveal("  not the word ")
+		expect(lesson.typed).toBe("not the word")
+		expect(lesson.side).toBe("answer")
+		wait()
+		lesson.grade("good")
+		expect(entries).toMatchObject([
+			{ type: "listen", grade: "good", answer: "not the word" },
+		])
+	})
+
+	it("takes nothing typed for an answer too", () => {
+		const { lesson, entries, wait } = lessonOf(nothing)
+		lesson.next()
+		wait()
+		lesson.reveal("   ")
+		wait()
+		lesson.grade("again")
+		expect(entries).toMatchObject([{ type: "listen", grade: "again" }])
+		expect(entries[0]).not.toHaveProperty("answer")
+	})
+
+	it("forgets what was heard when the card returns", () => {
+		const { lesson, wait } = lessonOf(nothing)
+		lesson.next()
+		wait()
+		lesson.reveal("tuli")
+		wait()
+		lesson.grade("again")
+		expect(lesson.typed).toBe("")
+		wait()
+		lesson.reveal()
+		expect(lesson.typed).toBe("")
 	})
 
 	it("can be read when its sound is missing", () => {
@@ -179,6 +218,27 @@ describe("clips", () => {
 		})
 		expect(clipOf(session)).toBeUndefined()
 		expect(clipsOf(session)).toEqual(["/note.m4a"])
+	})
+
+	it("lists the word's clip with its sentence's: a miss brings the word back", () => {
+		const deck = deckOf(1, { listen: [1, 3] })
+		const twice = [-90, -60].map((days) =>
+			review(addDays(TODAY, days), { note: "note-1", type: "listen" }),
+		)
+		const session = startSession({
+			deck: {
+				...deck,
+				exercises: (note, type) =>
+					deck.exercises(note, type).map((exercise) => ({
+						...exercise,
+						audio: `/${exercise.variant}.m4a`,
+					})),
+			},
+			progress: replayLog(twice),
+			today: TODAY,
+		})
+		expect(clipOf(session)).toBe("/v2.m4a")
+		expect(clipsOf(session)).toEqual(["/v2.m4a", "/v1.m4a"])
 	})
 
 	it("lists each clip of the lesson once", () => {

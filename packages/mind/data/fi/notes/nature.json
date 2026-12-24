@@ -4,6 +4,7 @@
 		"kind": "word",
 		"fi": "sää",
 		"en": "weather",
+		"also": ["ilma"],
 		"sentences": [
 			{
 				"id": "s1",

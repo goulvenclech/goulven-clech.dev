@@ -296,6 +296,7 @@
 		"kind": "word",
 		"fi": "milloin",
 		"en": "when (question)",
+		"also": ["koska"],
 		"sentences": [
 			{
 				"id": "s1",
@@ -880,6 +881,7 @@
 		"kind": "word",
 		"fi": "hei",
 		"en": "hi, hello",
+		"also": ["terve"],
 		"sentences": [
 			{
 				"id": "s1",
@@ -1388,6 +1390,7 @@
 		"kind": "word",
 		"fi": "melko",
 		"en": "quite, fairly",
+		"also": ["aika"],
 		"sentences": [
 			{
 				"id": "s1",

@@ -1,3 +1,7 @@
+// Relative, with its extension: the deck scripts load this file under Node,
+// which knows no alias.
+import { clean, FINAL_PUNCTUATION, foldLetter } from "../spelling.ts"
+
 /**
  * `text` is always the canonical spelling, except on `extra`, which only the
  * learner wrote.
@@ -14,16 +18,8 @@ export interface Comparison {
 	diff: readonly DiffPart[]
 }
 
-const FINAL_PUNCTUATION = /[\s.!?]+$/
-
-const clean = (text: string): string =>
-	text.normalize("NFC").replace(/\s+/g, " ").trim()
-
-/** Phone keyboards type a curly apostrophe on their own (vaa’an). */
-const fold = (letter: string): string =>
-	letter === "’" ? "'" : letter.toLowerCase()
-
-const sameLetter = (a: string, b: string): boolean => fold(a) === fold(b)
+const sameLetter = (a: string, b: string): boolean =>
+	foldLetter(a) === foldLetter(b)
 
 /**
  * Every letter, its length and its diacritics count: tuli, tuuli and tulli are

@@ -1,10 +1,12 @@
 import type {
 	ClozeExercise,
 	Exercise,
+	Explanation,
 	ListenExercise,
 	WriteExercise,
 } from "$src/deck/exercise"
 import type { Feedback } from "$src/engine"
+import { compareAnswer, type Comparison } from "$src/engine/answer"
 import type { Sound } from "./audio"
 import { el, spoken } from "./dom"
 import { caretMark, icons, strikeMark } from "./icons"
@@ -14,6 +16,7 @@ import {
 	button,
 	closeButton,
 	FOCUS_ATTRIBUTE,
+	KEEPER_FOCUS,
 	soundButton,
 	withAsides,
 } from "./sheet"
@@ -37,6 +40,8 @@ export interface LessonScreen {
 	unsaved: boolean
 	/** A phone: its keyboard stays up between two typed cards. */
 	touch: boolean
+	/** What a correction may add, when it is certain: `Deck.explain`. */
+	explain: (typed: string, exercise: Exercise) => Explanation | null
 	onLeave: () => void
 	onReplay: () => void
 	onRetrySave: () => void
@@ -184,7 +189,62 @@ function unsavedFace({ onRetrySave }: LessonScreen): Face {
 }
 
 /** Listening, before the answer: the sound is the card. */
-function soundFace(
+function soundFace(screen: LessonScreen, exercise: ListenExercise): Face {
+	const { lesson, sound, onReplay } = screen
+	if (lesson.side === "text" || sound === "failed")
+		return silentFace(screen, exercise)
+
+	// What was heard is typed first. Nothing typed is an answer too.
+	const field = answerField(exercise.fi, {
+		label: text.heard,
+		describedBy: null,
+		inSentence: false,
+	})
+	const key = el("kbd", {}, "Space")
+	const update = () => {
+		key.hidden = field.value !== ""
+		fitField(field)
+	}
+	field.addEventListener("input", update)
+	// Until something is typed, Space still plays the sound: no answer starts
+	// with one. Typed as an element: the two kinds of field share no key event.
+	const typing: HTMLElement = field
+	typing.addEventListener("keydown", (event) => {
+		if (event.key !== " " || field.value !== "") return
+		event.preventDefault()
+		if (!event.repeat) onReplay()
+	})
+	update()
+	return {
+		given: el(
+			"div",
+			{ class: "given has-audio" },
+			soundButton("ear", sound, () => {
+				onReplay()
+				field.focus()
+			}),
+			el("small", { "aria-hidden": "true" }, text.replay, key),
+		),
+		reply: el(
+			"div",
+			{ class: `reply ${sizeClass(exercise.fi, ANSWER_LINE)} is-field` },
+			field,
+		),
+		more: letterKeys(field, update),
+		actions: [
+			el(
+				"button",
+				{ type: "submit", class: "btn is-main", "data-key": "enter" },
+				el("span", {}, text.reveal),
+				el("kbd", { "aria-hidden": "true" }, "Enter"),
+			),
+		],
+		onSubmit: () => lesson.reveal(field.value),
+	}
+}
+
+/** The Finnish read instead of heard, or a sound that failed. */
+function silentFace(
 	{ lesson, sound, onReplay }: LessonScreen,
 	{ fi }: ListenExercise,
 ): Face {
@@ -193,7 +253,7 @@ function soundFace(
 		hint: "Enter",
 		focus: true,
 		key: "enter",
-		onPress: lesson.reveal,
+		onPress: () => lesson.reveal(""),
 	})
 	if (lesson.side === "text")
 		return {
@@ -205,75 +265,113 @@ function soundFace(
 			actions: [reveal],
 			announce: [el("p", { lang: "fi" }, fi)],
 		}
-	const failed = sound === "failed"
 	return {
 		given: el(
 			"div",
 			{ class: "stage" },
 			soundButton("hear", sound, onReplay),
-			failed
-				? el("small", {}, text.silentHelp)
-				: el(
-						"small",
-						{ "aria-hidden": "true" },
-						text.replay,
-						el("kbd", {}, "Space"),
-					),
+			el("small", {}, text.silentHelp),
 		),
-		actions: failed
-			? [
-					button("main", {
-						label: text.read,
-						hint: "Enter",
-						focus: true,
-						key: "enter",
-						onPress: lesson.readText,
-					}),
-				]
-			: [reveal],
-		announce: failed ? [el("p", {}, text.silentHelp)] : [],
+		actions: [
+			button("main", {
+				label: text.read,
+				hint: "Enter",
+				focus: true,
+				key: "enter",
+				onPress: lesson.readText,
+			}),
+		],
+		announce: [el("p", {}, text.silentHelp)],
 	}
 }
 
+/** Nobody hears a comma: what was heard is compared without them. */
+const INNER_MARKS = /[,:]/g
+
+function compareHeard(typed: string, fi: string): Comparison {
+	return compareAnswer(
+		typed.replace(INNER_MARKS, ""),
+		fi.replace(INNER_MARKS, ""),
+	)
+}
+
 /** A new note, or the answer to a listen card. */
-function meaningFace(
-	{ lesson, sound, onReplay }: LessonScreen,
-	{ fi, en, example }: ListenExercise,
-): Face {
+function meaningFace(screen: LessonScreen, exercise: ListenExercise): Face {
+	const { lesson, sound, touch, onReplay, explain } = screen
+	const { fi, en, example, word } = exercise
 	const isNew = lesson.session.phase.kind === "learn"
+	// What was typed shows against the answer, and never grades the card.
+	const heard =
+		isNew || lesson.typed === "" ? null : compareHeard(lesson.typed, fi)
+	const correction =
+		heard && !heard.correct ? correctionOf(lesson.typed, heard) : null
+	const explanation = correction ? explain(lesson.typed, exercise) : null
+	const about = word ?? example
+	const gradeQuestion = word ? text.gradeSentence : text.grade
 	return {
 		given: el(
 			"div",
 			{ class: `given has-audio ${sizeClass(fi)}` },
 			soundButton("ear", sound, onReplay),
-			el("span", { lang: "fi" }, fi),
+			el(
+				"span",
+				{ lang: "fi" },
+				// `search`, not `test`: a global pattern remembers where it stopped.
+				...(correction && fi.search(INNER_MARKS) === -1
+					? underlined(correction.answer)
+					: [fi]),
+				heard?.correct ? el("span", { class: "tick" }, icons.tick()) : null,
+			),
 		),
 		reply: el(
 			"div",
 			{ class: `reply ${sizeClass(en, ANSWER_LINE)}` },
 			el("p", {}, ...withAsides(en)),
 		),
-		more: example
+		more: correction
 			? el(
 					"div",
 					{ class: "more" },
 					el(
-						"p",
-						{ class: "example" },
-						el("span", { lang: "fi" }, example.fi),
-						el("span", { class: "translation" }, example.en),
+						"div",
+						{ class: "told" },
+						el(
+							"p",
+							{ class: `wrote ${sizeClass(lesson.typed)}`, lang: "fi" },
+							spoken(`${text.wrote} `, "en"),
+							spoken(lesson.typed),
+							el(
+								"span",
+								{ class: "marked", "aria-hidden": "true" },
+								...markedWords(correction.wrote),
+							),
+						),
+						explanation && whyOf(explanation),
 					),
 				)
-			: null,
+			: about
+				? el(
+						"div",
+						{ class: "more" },
+						el(
+							"p",
+							{ class: "example" },
+							el("span", { lang: "fi" }, about.fi),
+							el("span", { class: "translation" }, about.en),
+						),
+					)
+				: null,
 		actions: isNew
 			? [nextButton({ onPress: lesson.next })]
 			: [
+					// Every card is typed, so the keyboard stays up here too.
+					...(touch ? [keyboardKeeper(gradeQuestion, null)] : []),
 					el(
 						"div",
 						{
 							class: "acts",
 							role: "group",
-							"aria-label": text.grade,
+							"aria-label": gradeQuestion,
 							tabindex: "-1",
 							[FOCUS_ATTRIBUTE]: "group",
 						},
@@ -294,14 +392,52 @@ function meaningFace(
 					),
 				],
 		announce: [
-			el("p", {}, isNew && `${text.fresh}. `, el("span", { lang: "fi" }, fi)),
+			el(
+				"p",
+				{},
+				isNew && `${text.fresh}. `,
+				// The tick, for who cannot see it.
+				heard?.correct ? `${text.right}. ` : null,
+				el("span", { lang: "fi" }, fi),
+			),
 			el("p", {}, en),
+			...(correction
+				? [
+						el(
+							"p",
+							{},
+							`${text.wrote} `,
+							el("span", { lang: "fi" }, `${lesson.typed}.`),
+						),
+					]
+				: []),
+			...(explanation ? [whyOf(explanation)] : []),
 		],
 	}
 }
 
+/** The answer, with the letters that were wrong or missing. */
+const underlined = (
+	parts: readonly { text: string; corrected: boolean }[],
+): Child[] =>
+	parts.map(({ text, corrected }) => (corrected ? el("u", {}, text) : text))
+
+/** An expression's own full stop would end the line twice. */
+const bare = (words: string): string => words.replace(/[.!?]+$/, "")
+
+/** The one line a correction may add. */
+const whyOf = (explanation: Explanation): HTMLElement =>
+	el(
+		"p",
+		{ class: "note why" },
+		el("span", { lang: "fi" }, bare(explanation.fi)),
+		explanation.kind === "word"
+			? text.means(bare(explanation.en))
+			: text.otherForm(explanation.typedForm, explanation.answerForm),
+	)
+
 type TypedExercise = WriteExercise | ClozeExercise
-type Child = Node | string
+type Child = Node | string | null
 
 const promptOf = ({ en, cue = "" }: TypedExercise) =>
 	el(
@@ -335,7 +471,11 @@ const FINNISH_LETTERS = ["ä", "ö", "å"]
 
 function questionFace({ lesson }: LessonScreen, exercise: TypedExercise): Face {
 	const cloze = exercise.type === "cloze"
-	const field = answerField(exercise)
+	const field = answerField(exercise.answer, {
+		label: text.field,
+		describedBy: cloze ? `${PROMPT_ID} ${SENTENCE_ID}` : PROMPT_ID,
+		inSentence: cloze,
+	})
 	const label = el("span")
 	// An empty answer is allowed, and says so: it logs a miss.
 	const update = () => {
@@ -351,17 +491,6 @@ function questionFace({ lesson }: LessonScreen, exercise: TypedExercise): Face {
 	)
 	update()
 
-	const type = (letter: string) => {
-		const { selectionStart, selectionEnd, value } = field
-		field.setRangeText(
-			letter,
-			selectionStart ?? value.length,
-			selectionEnd ?? value.length,
-			"end",
-		)
-		update()
-		field.focus()
-	}
 	return {
 		given: promptOf(exercise),
 		reply: el(
@@ -376,22 +505,38 @@ function questionFace({ lesson }: LessonScreen, exercise: TypedExercise): Face {
 				: field,
 			cloze && sentenceWithGap(exercise),
 		),
-		more: el(
-			"div",
-			{ class: "more keys" },
-			...FINNISH_LETTERS.map((letter) => {
-				const key = el(
-					"button",
-					{ type: "button", tabindex: "-1", lang: "fi" },
-					letter,
-				)
-				key.addEventListener("click", () => type(letter))
-				return key
-			}),
-		),
+		more: letterKeys(field, update),
 		actions: [submit],
 		onSubmit: () => lesson.check(field.value),
 	}
+}
+
+/** The letters a keyboard may lack, typed where the cursor is. */
+function letterKeys(field: Field, onType: () => void): HTMLElement {
+	const type = (letter: string) => {
+		const { selectionStart, selectionEnd, value } = field
+		field.setRangeText(
+			letter,
+			selectionStart ?? value.length,
+			selectionEnd ?? value.length,
+			"end",
+		)
+		onType()
+		field.focus()
+	}
+	return el(
+		"div",
+		{ class: "more keys" },
+		...FINNISH_LETTERS.map((letter) => {
+			const key = el(
+				"button",
+				{ type: "button", tabindex: "-1", lang: "fi" },
+				letter,
+			)
+			key.addEventListener("click", () => type(letter))
+			return key
+		}),
+	)
 }
 
 const hintOf = ({ hint }: ClozeExercise): Child[] =>
@@ -417,19 +562,24 @@ const PLAIN_TYPING = {
 }
 
 /** A long answer gets a field that grows. */
-function answerField(exercise: TypedExercise): Field {
-	const { type, answer } = exercise
+function answerField(
+	answer: string,
+	{
+		label,
+		describedBy,
+		inSentence,
+	}: { label: string; describedBy: string | null; inSentence: boolean },
+): Field {
 	const attributes = {
 		...PLAIN_TYPING,
 		class: "field",
 		enterkeyhint: "done",
 		maxlength: String(Math.max(40, answer.length + 20)),
-		"aria-label": text.field,
-		"aria-describedby":
-			type === "cloze" ? `${PROMPT_ID} ${SENTENCE_ID}` : PROMPT_ID,
+		"aria-label": label,
+		"aria-describedby": describedBy,
 		[FOCUS_ATTRIBUTE]: "field",
 	}
-	if (type === "cloze" || answer.length <= ANSWER_LINE)
+	if (inSentence || answer.length <= ANSWER_LINE)
 		return el("input", { type: "text", ...attributes })
 	const field = el("textarea", { rows: "1", ...attributes })
 	field.addEventListener("keydown", (event) => {
@@ -450,7 +600,7 @@ function fitField(field: Field): void {
 }
 
 function feedbackFace(
-	{ lesson, sound, touch, onReplay }: LessonScreen,
+	{ lesson, sound, touch, onReplay, explain }: LessonScreen,
 	exercise: TypedExercise,
 	{ passed, comparison, canOverrule }: Feedback,
 ): Face {
@@ -462,7 +612,7 @@ function feedbackFace(
 		given: promptOf(exercise),
 		onSubmit: lesson.next,
 	}
-	const keeper = touch ? [keyboardKeeper()] : []
+	const keeper = touch ? [keyboardKeeper(text.next, "next")] : []
 
 	if (!canOverrule) {
 		const shown = el(passed ? "span" : "b", {}, answer)
@@ -492,6 +642,7 @@ function feedbackFace(
 	}
 
 	const correction = correctionOf(typed, comparison)
+	const explanation = explain(typed, exercise)
 	return {
 		...shared,
 		reply: el(
@@ -514,21 +665,20 @@ function feedbackFace(
 		),
 		more: el(
 			"div",
-			{ class: "more" },
+			{ class: "more is-told" },
 			el(
-				"p",
-				{ class: `answer ${size}`, lang: "fi" },
-				spoken(`${text.answer} `, "en"),
-				...inSentence(
-					exercise,
-					el(
-						"b",
-						{},
-						...correction.answer.map(({ text, corrected }) =>
-							corrected ? el("u", {}, text) : text,
-						),
+				"div",
+				{ class: "told" },
+				el(
+					"p",
+					{ class: `answer ${size}`, lang: "fi" },
+					spoken(`${text.answer} `, "en"),
+					...inSentence(
+						exercise,
+						el("b", {}, ...underlined(correction.answer)),
 					),
 				),
+				explanation && whyOf(explanation),
 			),
 			replay,
 		),
@@ -545,6 +695,7 @@ function feedbackFace(
 		announce: [
 			el("p", {}, `${text.wrote} `, el("span", { lang: "fi" }, `${typed}.`)),
 			el("p", {}, `${text.answer} `, el("span", { lang: "fi" }, answer)),
+			...(explanation ? [whyOf(explanation)] : []),
 		],
 	}
 }
@@ -596,14 +747,18 @@ function markedWords(marks: readonly Mark[]): Node[] {
  * Phones only open their keyboard on a tap. Something must hold the focus
  * while a correction is read, or it would close and reopen at every card.
  */
-function keyboardKeeper(): HTMLInputElement {
+function keyboardKeeper(
+	label: string,
+	enterKeyHint: "next" | null,
+): HTMLInputElement {
 	const keeper = el("input", {
 		// As in the answer's own field, or the keyboard would change its rows.
 		...PLAIN_TYPING,
 		class: "keeper",
-		"aria-label": text.next,
-		enterkeyhint: "next",
-		[FOCUS_ATTRIBUTE]: "field",
+		"aria-label": label,
+		enterkeyhint: enterKeyHint,
+		// Not a field to type in: its keys stay the card's shortcuts.
+		[FOCUS_ATTRIBUTE]: KEEPER_FOCUS,
 	})
 	keeper.addEventListener("beforeinput", (event) => {
 		if (event.inputType !== "insertLineBreak") event.preventDefault()

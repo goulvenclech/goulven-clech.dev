@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process"
+import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import attestationJson from "../data/fi/attestation.generated.json"
 import reviewJson from "../data/fi/review.generated.json"
@@ -435,4 +437,23 @@ describe("the checks on sentences", () => {
 	])("accept %s", (fi) => {
 		expect(grammarProblems({ where: "test", fi }, attestation)).toEqual([])
 	})
+})
+
+// The tests reach these files through the bundler, which knows the `$src`
+// alias. `deck:attest` and `deck:review` run them under Node, which does not.
+describe("the deck's scripts, under Node", () => {
+	it.each(["checks", "english", "grammar", "reviewItems"])(
+		"load %s with all it imports",
+		(script) => {
+			const file = fileURLToPath(
+				new URL(`../scripts/deck/${script}.ts`, import.meta.url),
+			)
+			const run = spawnSync(
+				process.execPath,
+				["--input-type=module", "-e", `await import(${JSON.stringify(file)})`],
+				{ encoding: "utf8" },
+			)
+			expect(run.status, run.stderr).toBe(0)
+		},
+	)
 })

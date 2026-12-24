@@ -110,7 +110,7 @@ describe("a compiled deck", () => {
 		expect(deck.title).toBe("Finnish")
 	})
 
-	it("plays the entry and shows a sentence to listen", () => {
+	it("plays the entry alone first, then its sentences that have a clip", () => {
 		expect(deck.exercises("kahvi", "listen")).toEqual([
 			{
 				type: "listen",
@@ -125,6 +125,16 @@ describe("a compiled deck", () => {
 					en: "I drink coffee.",
 					audio: "/audio/fi/0000000000000003.m4a",
 				},
+			},
+			{
+				type: "listen",
+				noteId: "kahvi",
+				variant: "s1",
+				tier: 3,
+				audio: "/audio/fi/0000000000000003.m4a",
+				fi: "Juon kahvia.",
+				en: "I drink coffee.",
+				word: { fi: "kahvi", en: "coffee" },
 			},
 		])
 	})
@@ -328,6 +338,14 @@ describe("parseDeckSources", () => {
 			"two notes with one id",
 			{ ...sources, notes: [...sources.notes, { ...kahvi, fi: "tee" }] },
 			"two notes are called kahvi",
+		],
+		[
+			"another answer that no note teaches",
+			{
+				...sources,
+				notes: [{ ...kahvi, also: ["tee"] }, ...sources.notes.slice(1)],
+			},
+			'kahvi also takes "tee", which no other note teaches',
 		],
 		[
 			"a note ranked twice",

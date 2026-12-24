@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest"
-import { chooseExercise } from "$src/engine/variants"
+import {
+	chooseExercise,
+	chooseRetry,
+	WORDS_BETWEEN_SENTENCES,
+} from "$src/engine/variants"
 import { exercisesOf } from "./helpers/deck"
 
 const pick = (
@@ -91,5 +95,63 @@ describe("chooseExercise", () => {
 	it("copes with a variant that left the deck, and with no easy tier", () => {
 		expect(pick([1], { variants: ["gone"] }).variant).toBe("v1")
 		expect(pick([2, 3]).variant).toBe("v1")
+	})
+})
+
+describe("a listen card", () => {
+	const KEY = "fi/kauppa:listen"
+	/** The word alone, then one sentence per extra tier. */
+	const card = (sentences: number) =>
+		exercisesOf("kauppa", "listen", [1, ...Array(sentences).fill(3)])
+	const WORD = "v1"
+	/** The variants of a card that is passed at every review. */
+	function heardInARow(sentences: number, count: number): string[] {
+		const variants: string[] = []
+		for (let passes = 0; passes < count; passes++)
+			variants.push(
+				chooseExercise(card(sentences), { key: KEY, passes, variants }).variant,
+			)
+		return variants
+	}
+
+	it("plays the word alone until it was recognised twice", () => {
+		expect(heardInARow(2, 2)).toEqual([WORD, WORD])
+		expect(
+			chooseExercise(card(2), {
+				key: KEY,
+				passes: 1,
+				variants: [WORD, WORD, WORD],
+			}).variant,
+		).toBe(WORD)
+	})
+
+	it("then takes turns between a sentence and the word", () => {
+		const heard = heardInARow(2, 10).slice(2)
+		const turn = WORDS_BETWEEN_SENTENCES + 1
+		for (const [at, variant] of heard.entries())
+			expect(variant === WORD, `review ${at + 3}`).toBe(at % turn !== 0)
+	})
+
+	it("goes through all its sentences before it repeats one", () => {
+		const sentences = heardInARow(3, 20).filter((variant) => variant !== WORD)
+		expect(new Set(sentences.slice(0, 3)).size).toBe(3)
+		expect(new Set(sentences.slice(3, 6)).size).toBe(3)
+	})
+
+	it("stays on the word when it has no sentence", () => {
+		expect(new Set(heardInARow(0, 6))).toEqual(new Set([WORD]))
+	})
+
+	it("comes back as the word alone in the lesson where a sentence was missed", () => {
+		const history = { key: KEY, passes: 2, variants: [WORD, WORD, "v2"] }
+		expect(chooseRetry(card(2), history).variant).toBe(WORD)
+	})
+})
+
+describe("chooseRetry", () => {
+	it("asks a written card another way", () => {
+		const exercises = exercisesOf("kauppa", "cloze", [1, 1])
+		const history = { key: "fi/kauppa:cloze", passes: 0, variants: ["v1"] }
+		expect(chooseRetry(exercises, history).variant).toBe("v2")
 	})
 })

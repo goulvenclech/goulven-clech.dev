@@ -6,6 +6,8 @@ import { splitAsides } from "./typesetting"
 
 /** Lets the page find what to focus once it is on screen. */
 export const FOCUS_ATTRIBUTE = "data-focus"
+/** The hidden field that holds a phone's keyboard open between two cards. */
+export const KEEPER_FOCUS = "keeper"
 
 export interface ButtonOptions {
 	label: string
