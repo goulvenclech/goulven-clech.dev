@@ -4,8 +4,7 @@ import { foldReviews } from "$src/log/reviews"
 import type { Grade, LogEntry, ReviewEntry } from "$src/log/schema"
 import { schedule, type Memory } from "./scheduler"
 
-/** What the log says about one card. Recomputed, never stored. */
-export interface Track {
+export interface TrackState {
 	memory: Memory
 	dueDay: string
 	firstDay: string
@@ -17,6 +16,23 @@ export interface Track {
 	/** Every variant reviewed, oldest first. */
 	variants: readonly string[]
 }
+
+/** What the log says about one card. Recomputed, never stored. */
+export interface Track extends TrackState {
+	/**
+	 * The card before its last day of reviews, `null` when it had none: what a
+	 * day's lesson is planned from, whatever was answered since.
+	 */
+	earlier: TrackState | null
+}
+
+/** The card as `today` found it, `null` when it was still new. */
+export const atDayStart = (
+	track: Track | null,
+	today: string,
+): TrackState | null =>
+	// A review dated ahead, by a clock that runs fast, waits for its own day.
+	track?.lastDay === today ? track.earlier : track
 
 export interface Progress {
 	reviews: readonly ReviewEntry[]
@@ -49,25 +65,33 @@ export function replayLog(log: readonly LogEntry[]): Progress {
  */
 function trackOf(history: readonly ReviewEntry[]): Track {
 	const first = history[0]
-	const last = history[history.length - 1]
+	const lastDay = history[history.length - 1].day
+	const lastDayStart = history.findIndex(({ day }) => day === lastDay)
+	let earlier: TrackState | null = null
 	let scheduledDay = first.day
 	let { memory, interval } = schedule(null, first.grade, 0)
-	for (const { day, grade } of history) {
+	const state = (reviews: readonly ReviewEntry[]): TrackState => {
+		const last = reviews[reviews.length - 1]
+		const passed = reviews.filter(({ grade }) => grade === "good")
+		return {
+			memory,
+			dueDay: addDays(scheduledDay, interval),
+			firstDay: first.day,
+			lastDay: last.day,
+			lastGrade: last.grade,
+			passes: passed.length,
+			firstPassDay: passed.length > 0 ? passed[0].day : null,
+			variants: reviews.map(({ variant }) => variant),
+		}
+	}
+	history.forEach(({ day, grade }, index) => {
+		if (index === lastDayStart && index > 0)
+			earlier = state(history.slice(0, index))
 		const elapsed = daysBetween(scheduledDay, day)
 		// Negative when flying west puts a later review on an earlier day.
-		if (elapsed <= 0) continue
+		if (elapsed <= 0) return
 		;({ memory, interval } = schedule(memory, grade, elapsed))
 		scheduledDay = day
-	}
-	const passed = history.filter(({ grade }) => grade === "good")
-	return {
-		memory,
-		dueDay: addDays(scheduledDay, interval),
-		firstDay: first.day,
-		lastDay: last.day,
-		lastGrade: last.grade,
-		passes: passed.length,
-		firstPassDay: passed.length > 0 ? passed[0].day : null,
-		variants: history.map(({ variant }) => variant),
-	}
+	})
+	return { ...state(history), earlier }
 }

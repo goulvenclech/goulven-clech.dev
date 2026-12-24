@@ -36,8 +36,6 @@ it("keeps its promises over a hundred days of lessons", () => {
 		let session = startSession({ deck, progress: replayLog(log), today })
 		const typeOf = new Map<string, CardType>()
 		let started = 0
-		expect(session.total).toBeLessThanOrEqual(30)
-
 		while (session.phase.kind !== "done") {
 			const { phase } = session
 			const { noteId, type, variant } = phase.exercise
@@ -77,7 +75,7 @@ it("keeps its promises over a hundred days of lessons", () => {
 		}
 		expect(typeOf.size).toBe(session.total)
 		expect(session.passed).toBe(session.total)
-		expect(started).toBeLessThanOrEqual(10)
+		expect(started).toBeLessThanOrEqual(20)
 
 		const { flame, lessons } = homeSummary({
 			decks: [deck],

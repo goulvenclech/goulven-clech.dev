@@ -180,6 +180,19 @@ kbd {
 	gap: 3px;
 	flex: 1;
 }
+/* A long lesson would be all gaps. */
+.line:has(:nth-child(41)) {
+	gap: 1px;
+}
+/* Past 90 cards the marks would be too thin to tell apart: one bar. */
+.line:has(:nth-child(91)) {
+	gap: 0;
+	overflow: hidden;
+	border-radius: 2px;
+}
+.line:has(:nth-child(91)) i {
+	border-radius: 0;
+}
 .line i {
 	flex: 1;
 	height: 3px;

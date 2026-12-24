@@ -92,11 +92,13 @@ function whenChanged<T, Rest extends unknown[]>(
 	}
 }
 
-const CARDS_PER_EDGE = 3
+const CARDS_PER_EDGE = 10
+/** What `--edges` leaves room for: a longer lesson would cover the notice. */
+const MOST_EDGES = 10
 
 /** The pack is as thick as what is left of it. */
 function edges(cardsLeft: number): HTMLElement {
-	const count = Math.ceil(cardsLeft / CARDS_PER_EDGE)
+	const count = Math.min(Math.ceil(cardsLeft / CARDS_PER_EDGE), MOST_EDGES)
 	const shadows = Array.from(
 		{ length: count },
 		(_, i) =>

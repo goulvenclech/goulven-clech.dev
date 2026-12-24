@@ -20,7 +20,7 @@ const heardToday = (count: number, deck = "fi"): LogEntry[] =>
 
 describe("homeSummary", () => {
 	it("describes a first visit", () => {
-		const lesson = { cardsLeft: 10, done: false, daysSinceLesson: null }
+		const lesson = { cardsLeft: 12, done: false, daysSinceLesson: null }
 		expect(summarise([])).toEqual({
 			flame: { state: "out", streak: 0 },
 			lessons: [
@@ -32,26 +32,26 @@ describe("homeSummary", () => {
 
 	it("keeps packs apart, under one flame", () => {
 		const log = [
-			...heardToday(10, "sv"),
+			...heardToday(12, "sv"),
 			review("2026-03-09", { note: "note-1", type: "listen" }),
 		]
 		expect(summarise(log)).toEqual({
 			flame: { state: "full", streak: 2 },
 			lessons: [
-				{ deck: "fi", cardsLeft: 10, done: false, daysSinceLesson: 1 },
+				{ deck: "fi", cardsLeft: 12, done: false, daysSinceLesson: 1 },
 				{ deck: "sv", cardsLeft: 0, done: true, daysSinceLesson: 0 },
 			],
 		})
 	})
 
 	it("counts down during the lesson", () => {
-		expect(summarise(heardToday(4)).lessons[0].cardsLeft).toBe(6)
+		expect(summarise(heardToday(4)).lessons[0].cardsLeft).toBe(8)
 	})
 
 	it("is not done while a failed card waits for its pass", () => {
 		const log = [
-			...heardToday(9),
-			review(TODAY, { note: "note-10", type: "listen", grade: "again" }),
+			...heardToday(11),
+			review(TODAY, { note: "note-12", type: "listen", grade: "again" }),
 		]
 		expect(summarise(log).lessons[0]).toMatchObject({
 			cardsLeft: 1,

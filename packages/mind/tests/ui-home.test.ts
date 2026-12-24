@@ -55,6 +55,20 @@ describe("the packs", () => {
 		expect(actions.onOpen).toHaveBeenCalledExactlyOnceWith("es")
 	})
 
+	it("are as thick as what is left, up to a full lesson", () => {
+		const edgesAt = (cardsLeft: number): number => {
+			homeOf([pack({ cardsLeft })])
+			const drawn = $(".edges")!.style.boxShadow.match(/--edge\)/g) ?? []
+			document.body.innerHTML = ""
+			return drawn.length
+		}
+		const [last, ordinary, full, long] = [1, 70, 100, 144].map(edgesAt)
+		expect(last).toBe(1)
+		expect(ordinary).toBeGreaterThan(last)
+		expect(full).toBeGreaterThan(ordinary)
+		expect(long).toBe(full)
+	})
+
 	it("say nothing of a lesson that never was", () => {
 		homeOf([pack({ cardsLeft: 1, daysSinceLesson: null })])
 		expect($("button")!.getAttribute("aria-label")).toBe(

@@ -212,9 +212,9 @@ describe("a failed card", () => {
 		})
 	})
 
-	it("comes back in a lesson reopened the same day, without new cards", () => {
+	it("comes back in a lesson reopened the same day, among what was left", () => {
 		const log = dueCards(30)
-		const deck = deckOf(60)
+		const deck = deckOf(30)
 		const { entry } = submitAnswer(start(log, deck), {
 			typed: "väärin",
 			stamp: stamp(),

@@ -2,13 +2,13 @@ import { expect, it } from "vitest"
 import { addDays } from "$src/dates"
 import { homeSummary, replayLog } from "$src/engine"
 import { CARD_TYPES } from "$src/deck/exercise"
-import { DAILY_CARDS } from "$src/engine/queue"
 import type { LogEntry } from "$src/log/schema"
 import { deckOf } from "./helpers/deck"
 import { correctionOf, review, uuid } from "./helpers/log"
 
 const REVIEWS = 50_000
 const NOTES = 900
+const DAILY_CARDS = 30
 
 /** Over four years of full lessons, in the random order IndexedDB gives. */
 function bigLog(): LogEntry[] {

@@ -47,8 +47,8 @@ const mastered = (from: number, to: number): LogEntry[] => [
 ]
 
 describe("a lesson's new cards", () => {
-	it("are the ten most useful notes, heard, on the first day", () => {
-		expect(queued([])).toEqual(names("listen", 1, 10))
+	it("are the twenty most useful notes, heard, on the first day", () => {
+		expect(queued([])).toEqual(names("listen", 1, 20))
 	})
 
 	it("follow the rank, whatever the order of the deck", () => {
@@ -106,7 +106,7 @@ describe("a lesson's new cards", () => {
 			...passed("write", 1, 5, 1),
 			...passed("listen", 6, 10, 1),
 		]
-		expect(queued(log)).toEqual([
+		expect(queued(log).slice(0, 10)).toEqual([
 			"cloze 1",
 			"write 6",
 			"listen 11",
@@ -120,13 +120,13 @@ describe("a lesson's new cards", () => {
 		])
 	})
 
-	it("use the whole budget when a type runs out", () => {
+	it("are twenty at most, the other types filling in when one runs out", () => {
 		const log = passed("listen", 1, 2, 1)
 		expect(queued(log)).toEqual([
 			"write 1",
 			"listen 3",
 			"write 2",
-			...names("listen", 4, 10),
+			...names("listen", 4, 20),
 		])
 	})
 })
@@ -174,38 +174,40 @@ describe("due cards", () => {
 	})
 })
 
-describe("the daily limits", () => {
-	it("let new cards only into the room that reviews leave", () => {
-		const queue = queued(passed("listen", 1, 25, 5))
-		expect(queue).toEqual([
-			...names("listen", 1, 25),
-			...names("listen", 26, 30),
-		])
-	})
+describe("the day's cards", () => {
+	// Heard before, a word alone is expected to take 14 s and a bit: 85 of
+	// them fill exactly the 20 minutes a lesson is sized for.
+	const FULL_LESSON = 85
 
-	it("cut a backlog at thirty cards, all types together", () => {
-		const log = [
-			...passed("listen", 1, 20, 5),
-			...passed("write", 21, 40, 5),
-			...passed("listen", 21, 40, 1),
-		]
-		const queue = queued(log)
-		expect(queue).toHaveLength(30)
-		expect(countOf(queue, "listen")).toBe(20)
-		expect(countOf(queue, "write")).toBe(10)
+	it("stop where the lesson is expected to be long enough", () => {
+		const queue = queued(passed("listen", 1, 100, 5), { deck: deckOf(100) })
+		expect(queue).toEqual(names("listen", 1, FULL_LESSON))
 	})
 
 	it("keep the most overdue of a backlog, whatever their rank", () => {
-		const log = [...passed("listen", 1, 10, 3), ...passed("listen", 11, 40, 5)]
-		const kept = queued(log)
-		expect(kept).toHaveLength(30)
-		expect(new Set(kept)).toEqual(new Set(names("listen", 11, 40)))
+		const log = [...passed("listen", 1, 10, 3), ...passed("listen", 11, 100, 5)]
+		const kept = queued(log, { deck: deckOf(100) })
+		expect(new Set(kept)).toEqual(new Set(names("listen", 11, 95)))
 	})
 
-	it("count what was already done today", () => {
+	it("let new cards only into the time that reviews leave", () => {
+		const queue = queued(passed("listen", 1, 83, 5), { deck: deckOf(100) })
+		expect(queue).toEqual([...names("listen", 1, 83), "listen 84"])
+	})
+
+	it("count a sentence to listen to for the time it takes", () => {
+		// Heard right twice as the word alone: the next review plays a sentence.
+		const log = [...passed("listen", 1, 50, 60), ...passed("listen", 1, 50, 40)]
+		const words = queued(log, { deck: deckOf(50) })
+		const sentences = queued(log, { deck: deckOf(50, { listen: [1, 3] }) })
+		expect(countOf(words, "listen")).toBe(50)
+		expect(countOf(sentences, "listen")).toBe(44)
+	})
+
+	it("are not chosen again once the day has begun", () => {
 		const log = [...passed("listen", 1, 40, 5), ...passed("listen", 1, 12, 0)]
-		expect(queued(log)).toEqual(names("listen", 13, 30))
-		expect(queued(passed("listen", 1, 10, 0))).toEqual([])
+		expect(queued(log)).toEqual(names("listen", 13, 60))
+		expect(queued(passed("listen", 1, 12, 0))).toEqual(names("listen", 13, 20))
 	})
 
 	it("count cards, not attempts", () => {
@@ -217,33 +219,63 @@ describe("the daily limits", () => {
 				at: `${TODAY}T12:0${index}:00.000Z`,
 			}),
 		)
-		expect(queued(attempts)).toEqual(names("listen", 2, 10))
+		expect(queued(attempts)).toEqual(names("listen", 2, 20))
 	})
 
 	it("start afresh the next day", () => {
-		const log = mastered(1, 10).map((entry): LogEntry => ({
-			...entry,
-			day: TODAY,
-			at: `${TODAY}T12:00:00Z`,
-		}))
+		const log = passed("listen", 1, 20, 0)
 		expect(queued(log)).toEqual([])
-		expect(queued(log, { today: addDays(TODAY, 1) })).toEqual(
-			names("listen", 11, 20),
+		const tomorrow = queued(log, { today: addDays(TODAY, 1) })
+		expect(tomorrow).toHaveLength(20)
+		expect(new Set(tomorrow)).toEqual(
+			new Set([...names("write", 1, 10), ...names("listen", 21, 30)]),
 		)
 	})
 })
 
-describe("an interrupted lesson", () => {
+describe("an answer", () => {
+	const deck = deckOf(100)
 	const log = [
-		...passed("listen", 1, 12, 5),
-		...passed("listen", 13, 20, 1),
-		...passed("write", 13, 16, 1),
+		...passed("listen", 1, 30, 5),
+		...passed("listen", 31, 40, 1),
+		...passed("write", 31, 36, 1),
 	]
+	const whole = queued(log, { deck })
+	let minute = 0
+	/** Today, each a little after the one before, with the time it took. */
+	const answered = (name: string, grade: Grade = "good"): LogEntry => {
+		const [type, note] = name.split(" ")
+		return review(TODAY, {
+			note: `note-${note}`,
+			type: type as CardType,
+			grade,
+			ms: 9000,
+			at: `${TODAY}T12:${String(minute++).padStart(2, "0")}:00.000Z`,
+		})
+	}
 
-	it("resumes with exactly the cards it had left, whatever was played", () => {
-		const whole = queued(log)
-		expect(whole).toHaveLength(22)
-		const isNew = (name: string) => whole.indexOf(name) >= 12
+	it("never changes the cards of the day, only how many are left", () => {
+		expect(whole).toHaveLength(50)
+		const today: LogEntry[] = []
+		const passedToday: string[] = []
+		for (const [index, name] of whole.entries()) {
+			if (index % 4 === 0) {
+				today.push(answered(name, "again"))
+				expect(queued([...log, ...today], { deck }).toSorted()).toEqual(
+					whole.filter((card) => !passedToday.includes(card)).toSorted(),
+				)
+			}
+			today.push(answered(name))
+			passedToday.push(name)
+			expect(queued([...log, ...today], { deck }).toSorted()).toEqual(
+				whole.filter((card) => !passedToday.includes(card)).toSorted(),
+			)
+		}
+		expect(queued([...log, ...today], { deck })).toEqual([])
+	})
+
+	it("leaves the lesson as it was, whatever part of it was played", () => {
+		const isNew = (name: string) => whole.indexOf(name) >= 30
 		const selections: ((name: string) => boolean)[] = [
 			(name) => whole.indexOf(name) % 3 === 0,
 			(name) => isNew(name) && name.startsWith("listen"),
@@ -252,30 +284,54 @@ describe("an interrupted lesson", () => {
 		]
 		for (const isPlayed of selections) {
 			const played = whole.filter(isPlayed)
-			const entries = played.map((name) => {
-				const [type, note] = name.split(" ")
-				return card(type as CardType, Number(note), 0)
-			})
-			expect(queued([...log, ...entries]).toSorted()).toEqual(
+			const entries = played.map((name) => answered(name))
+			expect(queued([...log, ...entries], { deck }).toSorted()).toEqual(
 				whole.filter((name) => !played.includes(name)).toSorted(),
 			)
 		}
 	})
 
-	it("brings back a card failed today, without using the limit again", () => {
-		const failed = review(TODAY, {
-			id: uuid(1),
+	it("that was wrong brings its card back until it is passed", () => {
+		const missed = [...log, answered("listen 1", "again")]
+		expect(queued(missed, { deck })).toContain("listen 1")
+		expect(queued(missed, { deck })).toHaveLength(whole.length)
+		const passedSince = [...missed, answered("listen 1")]
+		expect(queued(passedSince, { deck })).not.toContain("listen 1")
+		expect(queued(passedSince, { deck })).toHaveLength(whole.length - 1)
+	})
+
+	it("given elsewhere to a card the day left out adds nothing", () => {
+		const backlog = passed("listen", 1, 100, 5)
+		const kept = queued(backlog, { deck })
+		expect(kept).not.toContain("listen 90")
+		// An older client keeps its own count of thirty cards.
+		const elsewhere = [...backlog, answered("listen 90")]
+		expect(queued(elsewhere, { deck })).toEqual(kept)
+		const missed = [...backlog, answered("listen 90", "again")]
+		expect(queued(missed, { deck }).toSorted()).toEqual(
+			[...kept, "listen 90"].toSorted(),
+		)
+	})
+
+	it("of an earlier day that arrives late is planned around", () => {
+		const today = whole.slice(0, 3).map((name) => answered(name))
+		const late = passed("listen", 4, 6, 1)
+		const queue = queued([...log, ...today, ...late], { deck })
+		// Nothing answered today is asked again, nor what was done yesterday.
+		for (const name of names("listen", 1, 6)) expect(queue).not.toContain(name)
+		expect(queue).toEqual(expect.arrayContaining(names("listen", 7, 30)))
+	})
+
+	it("dated ahead by a clock that runs fast waits for its day", () => {
+		const ahead = addDays(TODAY, 30)
+		const missed = review(ahead, {
 			note: "note-1",
 			type: "listen",
 			grade: "again",
 		})
-		const full = [
-			...passed("listen", 1, 40, 5),
-			...passed("listen", 2, 30, 0),
-			failed,
-		]
-		expect(queued(full)).toEqual(["listen 1"])
-		expect(queued([...full, card("listen", 1, 0)])).toEqual([])
+		// Asked today, it would come back at every visit until that day.
+		expect(queued([missed])).toEqual(names("listen", 2, 21))
+		expect(queued([missed], { today: ahead })).toContain("listen 1")
 	})
 })
 
@@ -292,11 +348,11 @@ describe("several packs", () => {
 			...inSwedish(passed("listen", 1, 40, 5)),
 			...inSwedish(passed("listen", 1, 30, 0)),
 		]
-		expect(queued(log, { deck: swedish })).toEqual([])
-		expect(queued(log, { deck: finnish })).toEqual(names("listen", 1, 10))
+		expect(queued(log, { deck: swedish })).toEqual(names("listen", 31, 60))
+		expect(queued(log, { deck: finnish })).toEqual(names("listen", 1, 20))
 	})
 
 	it("ignore a note that left the deck", () => {
-		expect(queued([card("listen", 99, 5)])).toEqual(names("listen", 1, 10))
+		expect(queued([card("listen", 99, 5)])).toEqual(names("listen", 1, 20))
 	})
 })
