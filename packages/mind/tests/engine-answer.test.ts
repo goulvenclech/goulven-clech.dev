@@ -50,6 +50,18 @@ describe("diff", () => {
 		])
 	})
 
+	it("keeps a word typed alone whole against its sentence", () => {
+		expect(diff("koira", "Onko sinulla koira?")).toEqual([
+			{ kind: "missing", text: "Onko sinulla " },
+			{ kind: "same", text: "koira?" },
+		])
+		expect(diff("minä kotona", "Minä olen kotona.")).toEqual([
+			{ kind: "same", text: "Minä " },
+			{ kind: "missing", text: "olen " },
+			{ kind: "same", text: "kotona." },
+		])
+	})
+
 	it("shows a wrong letter, with both spellings", () => {
 		expect(diff("a", "ä")).toEqual([{ kind: "wrong", text: "ä", typed: "a" }])
 		expect(diff("paiva", "päivä")).toEqual([

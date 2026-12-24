@@ -30,7 +30,11 @@ describe("correctionOf", () => {
 
 	it("strikes a letter too many, which the answer leaves out", () => {
 		const { wrote, answer } = correct("tuuulli", "tuuli")
-		expect(wrote.filter(({ kind }) => kind === "strike")).toHaveLength(2)
+		expect(wrote).toEqual([
+			{ kind: "same", text: "tuu" },
+			{ kind: "strike", text: "ul", above: "" },
+			{ kind: "same", text: "li" },
+		])
 		expect(answer.map(({ text }) => text).join("")).toBe("tuuli")
 	})
 
@@ -41,6 +45,107 @@ describe("correctionOf", () => {
 				expect.objectContaining({ corrected: true }),
 			]),
 		})
+	})
+
+	it("strikes another word whole, whatever letters it shares", () => {
+		const struck = (typed: string) => [
+			{ kind: "strike", text: typed, above: "" },
+		]
+		expect(correct("kissa", "Onko sinulla nälkä?").wrote).toEqual(
+			struck("kissa"),
+		)
+		expect(correct("voi", "milloin").wrote).toEqual(struck("voi"))
+		expect(correct("koira", "Kissa on pöydällä.").wrote).toEqual(
+			struck("koira"),
+		)
+		expect(correct("kaksi", "Yksi kahvi, kiitos.").wrote).toEqual(
+			struck("kaksi"),
+		)
+	})
+
+	it("keeps the marks of two letters swapped", () => {
+		expect(correct("tuil", "tuli").wrote).toEqual([
+			{ kind: "same", text: "tu" },
+			{ kind: "strike", text: "il", above: "li" },
+		])
+	})
+
+	it("keeps the marks of a short word with two slips", () => {
+		expect(correct("hva", "hyvä").wrote).toEqual([
+			{ kind: "same", text: "h" },
+			{ kind: "insert", above: "y" },
+			{ kind: "same", text: "v" },
+			{ kind: "strike", text: "a", above: "ä" },
+		])
+		expect(correct("auta", "auttaa").wrote).toEqual([
+			{ kind: "same", text: "aut" },
+			{ kind: "insert", above: "ta" },
+			{ kind: "same", text: "a" },
+		])
+	})
+
+	it("keeps a word caught of a sentence with its first letter lost", () => {
+		expect(correct("yvä", "Minusta se on hyvä.").wrote).toEqual([
+			{ kind: "insert", above: "" },
+			{ kind: "same", text: "yvä." },
+		])
+		expect(correct("ielä", "Anna ei ole vielä kotona.").wrote).toEqual([
+			{ kind: "insert", above: "" },
+			{ kind: "same", text: "ielä" },
+			{ kind: "insert", above: "" },
+			{ kind: "same", text: "." },
+		])
+	})
+
+	it("strikes the last letters of a word, typed alone for a sentence", () => {
+		expect(correct("lä", "Kissa nukkuu television päällä.").wrote).toEqual([
+			{ kind: "strike", text: "lä", above: "" },
+		])
+	})
+
+	it("keeps the marks of a sentence with a few letters off", () => {
+		expect(correct("onko sinula nalka", "Onko sinulla nälkä?").wrote).toEqual([
+			{ kind: "same", text: "Onko sinul" },
+			{ kind: "insert", above: "l" },
+			{ kind: "same", text: "a n" },
+			{ kind: "strike", text: "a", above: "ä" },
+			{ kind: "same", text: "lk" },
+			{ kind: "strike", text: "a", above: "ä" },
+			{ kind: "same", text: "?" },
+		])
+	})
+
+	it("keeps the words that were caught of a sentence", () => {
+		expect(correct("sinulla", "Onko sinulla nälkä?").wrote).toEqual([
+			{ kind: "insert", above: "" },
+			{ kind: "same", text: "sinulla" },
+			{ kind: "insert", above: "" },
+			{ kind: "same", text: "?" },
+		])
+		expect(correct("on", "Se on hyvä.").wrote).toEqual([
+			{ kind: "insert", above: "Se " },
+			{ kind: "same", text: "on" },
+			{ kind: "insert", above: "" },
+			{ kind: "same", text: "." },
+		])
+		expect(correct("minä kotona", "Minä olen kotona.").wrote).toEqual([
+			{ kind: "same", text: "Minä " },
+			{ kind: "insert", above: "" },
+			{ kind: "same", text: "kotona." },
+		])
+	})
+
+	it("keeps an unfinished sentence, its last mark included", () => {
+		expect(correct("Kii", "Kiitos!").wrote).toEqual([
+			{ kind: "same", text: "Kii" },
+			{ kind: "insert", above: "tos" },
+			{ kind: "same", text: "!" },
+		])
+		expect(correct("Hyvää ilt", "Hyvää iltaa!").wrote).toEqual([
+			{ kind: "same", text: "Hyvää ilt" },
+			{ kind: "insert", above: "aa" },
+			{ kind: "same", text: "!" },
+		])
 	})
 
 	it("keeps an unfinished answer: what is there is right", () => {

@@ -33,22 +33,74 @@ function markOf(part: DiffPart): Mark {
 	}
 }
 
+const isLetter = (letter: string | undefined): boolean =>
+	letter !== undefined && /[\p{L}\p{N}]/u.test(letter)
+
+const isTyped = (part: DiffPart): boolean =>
+	part.kind === "same" ? isLetter(part.text) : part.kind !== "missing"
+
+/**
+ * The letters a missing part takes from the words it cuts. The whole words it
+ * also covers were not caught, which is no slip of spelling.
+ */
+function lettersCut(answer: string, at: number, text: string): number {
+	const words = text.split(/[^\p{L}\p{N}]+/u)
+	const isCutBefore = isLetter(answer[at - 1])
+	const isCutAfter = isLetter(answer[at + text.length])
+	return words
+		.filter(
+			(_, index) =>
+				(index === 0 && isCutBefore) ||
+				(index === words.length - 1 && isCutAfter),
+		)
+		.join("").length
+}
+
+const plain = (letter: string): string =>
+	letter.normalize("NFD")[0].toLowerCase()
+
+const sorted = (text: string): string => Array.from(text, plain).sort().join("")
+
+/**
+ * A letter that only lacks its dots is nearly right, and letters in the wrong
+ * order are one slip.
+ */
+function lettersOff(typed: string, expected: string): number {
+	const right = Array.from(expected)
+	const off = Array.from(typed).filter(
+		(letter, index) => plain(letter) !== plain(right[index]),
+	).length
+	return sorted(typed) === sorted(expected) ? Math.min(off, 1) : off
+}
+
 /**
  * Past about half of wrong letters the marks would crowd and teach nothing.
- * Missing letters never count: an unfinished answer is right so far.
+ * Letters left out of a word count too, as many as a caret can show. Whole
+ * words that were not caught do not, nor what follows the last letter typed:
+ * an unfinished answer is right so far.
  */
 function isFar(typed: string, diff: readonly DiffPart[]): boolean {
-	const wrong = diff
-		.map((part) =>
-			part.kind === "wrong"
-				? part.typed.length
-				: part.kind === "extra"
-					? part.text.length
-					: 0,
-		)
-		.reduce((sum, length) => sum + length, 0)
+	const typedUntil = diff.findLastIndex(isTyped)
+	const answer = diff
+		.map((part) => (part.kind === "extra" ? "" : part.text))
+		.join("")
+	let wrong = 0
+	let leftOut = 0
+	let at = 0
+	diff.forEach((part, index) => {
+		if (part.kind === "extra") {
+			wrong += part.text.length
+			return
+		}
+		if (part.kind === "wrong") wrong += lettersOff(part.typed, part.text)
+		else if (part.kind === "missing" && index < typedUntil)
+			leftOut += Math.min(lettersCut(answer, at, part.text), MAX_ABOVE)
+		at += part.text.length
+	})
 	const marks = diff.filter(({ kind }) => kind !== "same").length
-	return wrong > typed.length * FAR_SHARE || marks > MAX_MARKS
+	return (
+		wrong + leftOut > (typed.length + leftOut) * FAR_SHARE || marks > MAX_MARKS
+	)
 }
 
 export function correctionOf(typed: string, { diff }: Comparison): Correction {

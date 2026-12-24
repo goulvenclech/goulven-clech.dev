@@ -441,6 +441,10 @@ textarea.field {
 .wrote.is-full {
 	font-size: 18px;
 }
+/* A caret hangs under its line: the next one keeps clear of it. */
+.wrote:has(.ins) {
+	padding-bottom: 6px;
+}
 .why [lang="fi"] {
 	color: var(--ink);
 }
