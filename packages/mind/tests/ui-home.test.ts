@@ -58,9 +58,9 @@ describe("the packs", () => {
 	it("are as thick as what is left, up to a full lesson", () => {
 		const edgesAt = (cardsLeft: number): number => {
 			homeOf([pack({ cardsLeft })])
-			const drawn = $(".edges")!.style.boxShadow.match(/--edge\)/g) ?? []
+			const drawn = document.querySelectorAll(".edge").length
 			document.body.innerHTML = ""
-			return drawn.length
+			return drawn
 		}
 		const [last, ordinary, full, long] = [1, 70, 100, 144].map(edgesAt)
 		expect(last).toBe(1)
@@ -181,6 +181,6 @@ describe("the notice", () => {
 		const home = homeOf([pack()], { notice: { kind: "locked" } })
 		$(".status button")!.focus()
 		home.update([pack()], null)
-		expect(document.activeElement).toBe($(".pack"))
+		expect(document.activeElement).toBe($("[data-pack=fi]"))
 	})
 })

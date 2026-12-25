@@ -38,14 +38,71 @@
 	width: var(--p);
 	height: calc(var(--h) + var(--edges));
 }
-.edges {
+/* The button stays still and its cards move, or the pointer would lose it.
+   Everything they do is a share of --air, so they settle from anywhere. */
+@property --air {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+@property --drift {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 0deg;
+}
+@keyframes drift {
+	to {
+		--drift: 360deg;
+	}
+}
+.deck {
+	width: 100%;
+	display: grid;
+	/* Slower than a usual hover, to stay calm, and quicker down than up. A click
+	   never waits for it. */
+	animation: drift 6s linear infinite paused;
+	transition: --air 350ms ease;
+}
+.deck > * {
+	/* Halved at each card down: with equal gaps, the pack would open like an
+	   accordion. */
+	--loose: pow(2, var(--rank) - var(--edges-left));
+	/* The power makes each card trail the one above, without a delay that could
+	   let them cross. The last term keeps the lowest one in place. */
+	--height: calc(
+		pow(var(--air), 3 - 2 * var(--loose)) *
+			(var(--loose) - pow(2, -1 * var(--edges-left)))
+	);
+	grid-area: 1 / 1;
+	align-self: start;
+	position: relative;
+	pointer-events: none;
+	translate: 0
+		calc(
+			var(--height) *
+				(1px * sin(var(--drift) + var(--rank) * 40deg) - var(--p) * 0.036)
+		);
+}
+.deck > * + *::before {
+	content: "";
 	position: absolute;
-	inset: 14px 0 var(--edges);
+	inset: 0;
+	border-radius: inherit;
+	/* Narrower than the card, or it would darken its sides. */
+	box-shadow: 0 5px 4px -4px light-dark(rgb(34 30 26 / 0.26), rgb(0 0 0 / 0.55));
+	opacity: calc(var(--air) * var(--loose));
+}
+.edge {
+	height: calc(var(--h) - 13px);
+	margin-top: calc(13px + (var(--edges-left) - var(--rank)) * 3px);
 	border-radius: calc(var(--p) * 0.096);
 	background: var(--edge);
+	box-shadow: inset 0 -1px var(--edge-line);
+}
+.deck > .pack {
+	--rank: var(--edges-left);
 }
 .pack {
-	position: relative;
 	width: 100%;
 	height: var(--h);
 	padding: calc(var(--p) * 0.08) calc(var(--p) * 0.09);
@@ -108,16 +165,36 @@
 	background: none;
 	box-shadow: inset 0 0 0 1.5px var(--rule);
 }
-button.pack:active {
-	transform: translateY(5px) scale(0.975);
-}
 @media (hover: hover) and (pointer: fine) {
-	button.pack:hover {
-		transform: translateY(-4px);
+	.deck:hover {
+		--air: 1;
+		transition-duration: 450ms;
+		animation-play-state: running;
 	}
-	button.pack:active {
-		transform: translateY(5px) scale(0.98);
+	/* Or Chrome moves the text by whole pixels while its card glides. */
+	.deck > * {
+		will-change: translate;
 	}
+}
+/* Not on the focus the app gives before Tab is in use. :where() leaves the last
+   word to :active. */
+.deck:focus-visible {
+	outline: 0;
+	&:where(.tabbing *, :not([data-focus="main"])) {
+		--air: 1;
+		transition-duration: 450ms;
+		> .pack {
+			outline: 2px solid var(--pencil);
+			outline-offset: 3px;
+		}
+	}
+}
+.deck:active {
+	--air: 0;
+	transition: --air 140ms var(--ease-out);
+}
+.deck:active > .pack {
+	transform: translateY(5px) scale(0.975);
 }
 
 .status {
@@ -159,7 +236,10 @@ button.pack:active {
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	button.pack {
+	.deck {
+		--air: 0 !important;
+	}
+	.deck > .pack {
 		transform: none !important;
 	}
 }

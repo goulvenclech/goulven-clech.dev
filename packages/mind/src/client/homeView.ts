@@ -58,7 +58,7 @@ export function createHome(actions: HomeActions): Home {
 		const focused = document.activeElement?.closest("li")
 		const index = focused ? [...packs.children].indexOf(focused) : -1
 		packs.replaceChildren(
-			...models.map((model) => el("li", {}, ...packView(model, actions))),
+			...models.map((model) => el("li", {}, packView(model, actions))),
 		)
 		if (models[index]) focusPack(models[index].id)
 	})
@@ -97,41 +97,43 @@ const CARDS_PER_EDGE = 10
 const MOST_EDGES = 10
 
 /** The pack is as thick as what is left of it. */
-function edges(cardsLeft: number): HTMLElement {
-	const count = Math.min(Math.ceil(cardsLeft / CARDS_PER_EDGE), MOST_EDGES)
-	const shadows = Array.from(
-		{ length: count },
-		(_, i) =>
-			`0 ${i * 3 + 2}px 0 var(--edge), 0 ${i * 3 + 3}px 0 var(--edge-line)`,
-	)
-	return el("div", { class: "edges", style: `box-shadow: ${shadows.join()}` })
-}
+const edgesLeft = (cardsLeft: number) =>
+	Math.min(Math.ceil(cardsLeft / CARDS_PER_EDGE), MOST_EDGES)
 
 function packView(
 	pack: PackModel,
 	{ onOpen, onReload }: HomeActions,
-): HTMLElement[] {
+): HTMLElement {
 	const { id, state, cardsLeft, daysSinceLesson } = pack
 	const text = strings.pack
 	const title = el("strong", {}, pack.title)
 	if (state === "ready") {
+		const edges = edgesLeft(cardsLeft)
 		const element = el(
 			"button",
 			{
 				type: "button",
-				class: "pack",
+				class: "deck",
+				style: `--edges-left: ${edges}`,
 				"data-pack": id,
 				// The page presses the first one that has it.
 				"data-key": "enter",
 				"aria-label": text.name(pack.title, cardsLeft, daysSinceLesson),
 			},
-			title,
-			daysSinceLesson !== null &&
-				el("small", {}, text.daysAgo(daysSinceLesson)),
-			el("b", {}, String(cardsLeft)),
+			...Array.from({ length: edges }, (_, rank) =>
+				el("span", { class: "edge", style: `--rank: ${rank}` }),
+			),
+			el(
+				"span",
+				{ class: "pack" },
+				title,
+				daysSinceLesson !== null &&
+					el("small", {}, text.daysAgo(daysSinceLesson)),
+				el("b", {}, String(cardsLeft)),
+			),
 		)
 		element.addEventListener("click", () => onOpen(id))
-		return [edges(cardsLeft), element]
+		return element
 	}
 
 	const card = (...children: Parameters<typeof el>[2][]) =>
@@ -141,31 +143,27 @@ function packView(
 			title,
 			...children,
 		)
-	if (state === "loading") return [card(spoken(text.loading))]
+	if (state === "loading") return card(spoken(text.loading))
 	if (state === "failed")
-		return [
-			card(
-				el("small", { role: "alert" }, text.failed),
-				button("quiet", {
-					label: strings.retry,
-					key: "enter",
-					onPress: () => onReload(id),
-				}),
+		return card(
+			el("small", { role: "alert" }, text.failed),
+			button("quiet", {
+				label: strings.retry,
+				key: "enter",
+				onPress: () => onReload(id),
+			}),
+		)
+	return card(
+		daysSinceLesson !== null &&
+			el(
+				"small",
+				{},
+				spoken(`${text.lastLesson} `),
+				text.daysAgo(daysSinceLesson),
 			),
-		]
-	return [
-		card(
-			daysSinceLesson !== null &&
-				el(
-					"small",
-					{},
-					spoken(`${text.lastLesson} `),
-					text.daysAgo(daysSinceLesson),
-				),
-			spoken(state === "done" ? text.done : text.nothingDue),
-			state === "done" && icons.tick(),
-		),
-	]
+		spoken(state === "done" ? text.done : text.nothingDue),
+		state === "done" && icons.tick(),
+	)
 }
 
 export const noticeText = (notice: NonNullable<HomeNotice>): string =>

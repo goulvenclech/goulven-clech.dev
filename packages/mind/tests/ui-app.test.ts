@@ -926,7 +926,7 @@ describe("home after a lesson", () => {
 			),
 		)
 		expect($(".pack b")!.textContent).toBe("1")
-		expect(document.activeElement).toBe($(".pack"))
+		expect(document.activeElement).toBe($("[data-pack]"))
 		expect($(".brazier svg")!.dataset.state).toBe("full")
 		expect($(".brazier svg")).toBe(fire)
 	})
@@ -946,7 +946,7 @@ describe("home after a lesson", () => {
 		await open({ load })
 		expect(page()).toContain("The cards didn’t load.")
 		button("Try again").click()
-		await vi.waitFor(() => expect($("button.pack")).not.toBeNull())
+		await vi.waitFor(() => expect($("button[data-pack]")).not.toBeNull())
 	})
 })
 
