@@ -1,4 +1,5 @@
 import type { GiftIdea } from "$src/giftUtils"
+import italkiTutors from "$assets/images/gifts/italki.png"
 import hayucoCounter from "$src/content/blog/2023/discovering-coffee-toulouse/coffee_hayuco.webp"
 
 export const GIFT_IDEAS: GiftIdea[] = [
@@ -275,11 +276,7 @@ export const GIFT_IDEAS: GiftIdea[] = [
 		price: 45,
 		shop: "italki",
 		link: "https://www.italki.com/en/giftcards",
-		image: {
-			src: "https://scdn.italki.com/ng/static/image/share.png",
-			width: 750,
-			height: 375,
-		},
+		image: italkiTutors,
 		details: [
 			"$50 of credits for Finnish lessons with a tutor",
 			"Charged in US dollars, valid for a year",

@@ -2,7 +2,9 @@ import { defineConfig, envField, fontProviders } from "astro/config"
 import mdx from "@astrojs/mdx"
 import astroExpressiveCode, { ExpressiveCodeTheme } from "astro-expressive-code"
 import fs from "node:fs"
+import { fileURLToPath } from "node:url"
 import tailwindcss from "@tailwindcss/vite"
+import split from "./src/assets/fonts/split.json" with { type: "json" }
 
 import netlify from "@astrojs/netlify"
 import { cacheNetlify } from "@astrojs/netlify/cache"
@@ -37,6 +39,37 @@ const astroExpressiveCodeOptions = {
 	},
 }
 
+/**
+ * Serves the fonts scripts/split-fonts.py splits in two files. The built-in local
+ * provider can't name a file's subset, which `<Font preload>` filters on and the
+ * fallback's metrics are read from.
+ */
+const splitFonts = {
+	name: "split",
+	resolveFont: ({ familyName, options }) => ({
+		fonts: options.faces.flatMap(({ file, ...face }) =>
+			// `latin` last: the other way round, WebKit takes the face for one still
+			// loading until `rest` is fetched, and underlines cross the descenders.
+			["rest", "latin"].map((subset) => ({
+				...face,
+				src: [
+					{
+						url: fileURLToPath(
+							new URL(
+								`src/assets/fonts/${file}.${subset}.woff2`,
+								import.meta.url,
+							),
+						),
+						format: "woff2",
+					},
+				],
+				unicodeRange: split.unicodeRanges[familyName][subset],
+				meta: { subset },
+			})),
+		),
+	}),
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: "https://goulven-clech.dev",
@@ -68,11 +101,6 @@ export default defineConfig({
 				protocol: "https",
 				hostname: "wiki.dominionstrategy.com",
 				pathname: "/images/a/a4/Sauna~English~2022.jpg",
-			},
-			{
-				protocol: "https",
-				hostname: "scdn.italki.com",
-				pathname: "/ng/static/image/**",
 			},
 		],
 	},
@@ -130,51 +158,45 @@ export default defineConfig({
 
 	fonts: [
 		{
-			provider: fontProviders.local(),
+			provider: splitFonts,
 			name: "EB Garamond",
 			cssVariable: "--font-eb-garamond",
 			fallbacks: ["serif"],
 			weights: ["400 800"],
 			styles: ["normal", "italic"],
 			options: {
-				variants: [
+				faces: [
 					{
+						file: "EB_Garamond/EBGaramond-VariableFont_wght",
 						weight: "400 800",
 						style: "normal",
-						src: [
-							"./src/assets/fonts/EB_Garamond/EBGaramond-VariableFont_wght.woff2",
-						],
 					},
 					{
+						file: "EB_Garamond/EBGaramond-Italic-VariableFont_wght",
 						weight: "400 800",
 						style: "italic",
-						src: [
-							"./src/assets/fonts/EB_Garamond/EBGaramond-Italic-VariableFont_wght.woff2",
-						],
 					},
 				],
 			},
 		},
 		{
-			provider: fontProviders.local(),
+			provider: splitFonts,
 			name: "Monaspace Neon",
 			cssVariable: "--font-monaspace",
 			fallbacks: ["monospace"],
 			weights: ["200 800"],
 			styles: ["normal", "italic"],
 			options: {
-				variants: [
+				faces: [
 					{
+						file: "Monaspace Neon/Monaspace Neon Var",
 						weight: "200 800",
 						style: "normal",
-						src: ["./src/assets/fonts/Monaspace Neon/Monaspace Neon Var.woff2"],
 					},
 					{
+						file: "Monaspace Radon/Monaspace Radon Var",
 						weight: "200 800",
 						style: "italic",
-						src: [
-							"./src/assets/fonts/Monaspace Radon/Monaspace Radon Var.woff2",
-						],
 					},
 				],
 			},

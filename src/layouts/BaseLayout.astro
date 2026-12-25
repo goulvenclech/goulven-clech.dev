@@ -35,7 +35,10 @@ const {
 		<link rel="icon" href="/favicon.svg" />
 		<!-- Font declarations from Astro Fonts API -->
 		<!-- Preload only the body face: preloading every variant delays it on slow links -->
-		<Font cssVariable="--font-eb-garamond" preload={[{ style: "normal" }]} />
+		<Font
+			cssVariable="--font-eb-garamond"
+			preload={[{ style: "normal", subset: "latin" }]}
+		/>
 		<Font cssVariable="--font-monaspace" />
 		<Font cssVariable="--font-abby" />
 		<!-- Page-specific head additions -->
