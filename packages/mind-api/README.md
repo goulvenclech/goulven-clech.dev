@@ -45,24 +45,6 @@ A deploy keeps the Worker's four secrets. It fails and leaves the site as it is 
 
 To go back, open the Worker at Cloudflare, then **Deployments**, and choose **Rollback** on an earlier version. The next push to `main` deploys again, so revert the faulty commit before it. A version also carries the secrets of its time, so Cloudflare asks for a confirmation when one has changed since.
 
-A pull request from this repository gets its own address, `pr-<number>-mind-preview.goulvenclech.workers.dev`, shown on the pull request. Previews belong to a second Worker, `mind-preview`, which has no secret. Its site works, its sign-in and its sync do not.
-
-### Setting up the pipeline
-
-The repository variable `CLOUDFLARE_ACCOUNT_ID` turns both jobs on, and they are skipped without it. It comes last:
-
-1. Create `mind-preview`, since a token cannot be limited to a Worker that does not exist yet. From `packages/mind-api`:
-
-   ```sh
-   pnpm cf auth login
-   pnpm --filter @goulven-clech/mind build
-   pnpm cf previews deploy --preview-name first
-   ```
-
-2. On GitHub, limit the `production` environment to the branch `main`.
-3. Create two [account API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/), each with the `Editor` role on one Worker. Store the one for `mind` in the `production` environment and the one for `mind-preview` in the `preview` environment, both as the secret `CLOUDFLARE_API_TOKEN`.
-4. Create the variable `CLOUDFLARE_ACCOUNT_ID`.
-
 ### Setting up the Worker
 
 From `packages/mind-api`, with the [Turso CLI](https://docs.turso.tech/cli/installation) installed:
@@ -86,8 +68,31 @@ From `packages/mind-api`, with the [Turso CLI](https://docs.turso.tech/cli/insta
 
 `pnpm release` also deploys by hand if GitHub is down. A new `CATALOGUE_PASSWORD` on the main site has to be set here too, with `pnpm cf workers secrets update CATALOGUE_PASSWORD --worker mind`.
 
+### Setting up the pipeline
+
+The `deploy` job is skipped until the repository variable `CLOUDFLARE_ACCOUNT_ID` exists, so create it last. From `packages/mind-api`, once the Worker is deployed:
+
+1. Limit the `production` environment to the branch `main`:
+
+   ```sh
+   gh api -X PUT 'repos/{owner}/{repo}/environments/production' -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'
+   gh api 'repos/{owner}/{repo}/environments/production/deployment-branch-policies' -f name=main
+   ```
+
+2. Create an [account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) with the [`Editor` role](https://developers.cloudflare.com/workers/authorization/workers/) on all the Workers of the account. It cannot create a Worker or change its domains: `pnpm release` from a terminal does both. Paste the token when asked:
+
+   ```sh
+   gh secret set CLOUDFLARE_API_TOKEN --env production
+   ```
+
+3. Turn the job on with the account id, which `pnpm cf auth whoami` shows:
+
+   ```sh
+   gh variable set CLOUDFLARE_ACCOUNT_ID
+   ```
+
 ## Addresses
 
-Mind lives at `mind.goulven-clech.dev`, a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in [cloudflare.config.ts](./cloudflare.config.ts). A deploy creates its DNS record and its certificate, as long as the `goulven-clech.dev` zone is on the same Cloudflare account. To remove it, delete it in the dashboard: a deploy without the line leaves it in place.
+Mind lives at `mind.goulven-clech.dev`, a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in [cloudflare.config.ts](./cloudflare.config.ts). `pnpm release` from a terminal creates its DNS record and its certificate, as long as the `goulven-clech.dev` zone is on the same Cloudflare account. To remove it, delete it in the dashboard: a deploy without the line leaves it in place.
 
 `mind.goulvenclech.workers.dev`, the first address, still serves the same app and the same log. It does not redirect, because a browser keeps its log and its token per address: answers it has not synced can only leave through the old one. To move a device, open the old address online and enter the password there if it says that sync is off. Once the page has had a few seconds and no message says that answers haven't synced, enter the password at the new address. The whole log comes back.

@@ -130,24 +130,21 @@ describe("the sentences of the pack to write whole", () => {
 
 	it("never corrects another sentence of the pack that has the same English", () => {
 		const prompt = (en: string) => en.replace(/\s*\([^)]*\)/g, "").toLowerCase()
-		const sentences = compiled.notes.flatMap((note) =>
-			note.sentences.map(({ before, answer, after, en }) => ({
-				fi: `${before}${answer}${after}`,
-				en,
-			})),
-		)
+		const sameEnglish = new Map<string, Set<string>>()
+		for (const { sentences } of compiled.notes)
+			for (const { before, answer, after, en } of sentences) {
+				const finnish = sameEnglish.get(prompt(en)) ?? new Set()
+				sameEnglish.set(prompt(en), finnish.add(`${before}${answer}${after}`))
+			}
 		const corrected = deck.notes
 			.flatMap(({ id }) => deck.exercises(id, "cloze").filter(isWholeSentence))
 			.flatMap((exercise) =>
-				sentences
-					.filter(
-						({ fi, en }) =>
-							fi !== exercise.answer && prompt(en) === prompt(exercise.en),
-					)
-					.filter(({ fi }) =>
+				[...(sameEnglish.get(prompt(exercise.en)) ?? [])]
+					.filter((fi) => fi !== exercise.answer)
+					.filter((fi) =>
 						["missed", "word"].includes(deck.judge(fi, exercise).verdict),
 					)
-					.map(({ fi }) => `${exercise.en} / ${fi}`),
+					.map((fi) => `${exercise.en} / ${fi}`),
 			)
 		// The one pair that a « (singular) » tells apart.
 		expect([...new Set(corrected)]).toEqual([
