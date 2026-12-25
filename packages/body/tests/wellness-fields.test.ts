@@ -11,6 +11,7 @@ import {
 	type WellnessEntry,
 } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /** Monday: the weekly plan schedules strength-a. */
 const MONDAY = "2026-08-17"
@@ -58,8 +59,6 @@ const seedWellness = (metrics: { sleepHours?: number; steps?: number }) =>
 			...metrics,
 		},
 	])
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 const submitButton = (dialog: HTMLDialogElement) =>
 	dialog.querySelector<HTMLButtonElement>("button[type=submit]")!

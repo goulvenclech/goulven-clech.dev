@@ -5,11 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { renderToday } from "$src/client/today"
 import { syncToken } from "$src/client/sync"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /** Monday: the weekly plan schedules strength-a. */
 const MONDAY = "2026-08-17T10:00:00Z"
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 const dialogWith = (root: HTMLElement, selector: string) =>
 	[...root.querySelectorAll("dialog")].find((dialog) =>

@@ -46,6 +46,12 @@ let worker: ReturnType<typeof fakeWorker>
 let listeners: AbortController
 
 beforeEach(() => {
+	// Noon, so that no run crosses midnight. Only the clocks the app reads are
+	// faked: the storage and `vi.waitFor` keep their real timers.
+	vi.useFakeTimers({
+		toFake: ["Date", "performance"],
+		now: new Date(2026, 5, 15, 12),
+	})
 	worker = fakeWorker()
 	vi.stubGlobal("indexedDB", new IDBFactory())
 	vi.stubGlobal("localStorage", memoryStorage())
@@ -65,6 +71,7 @@ beforeEach(() => {
 })
 afterEach(() => {
 	listeners.abort()
+	vi.useRealTimers()
 	vi.restoreAllMocks()
 	vi.unstubAllGlobals()
 })
@@ -108,8 +115,12 @@ function blockStorage() {
 const answersToday = async () =>
 	(await readLog()).filter(({ day }) => day === today())
 /** The page ignores a tap that comes too soon after a change. */
-const settle = () =>
-	new Promise((resolve) => setTimeout(resolve, SETTLE_MS + 10))
+const settle = () => vi.advanceTimersByTime(SETTLE_MS)
+/**
+ * Real time for the app to act on what its storage or the server answered,
+ * before asserting what it must not do.
+ */
+const reaction = () => new Promise((resolve) => setTimeout(resolve, 50))
 const answer = (text: string) => {
 	const field = $<HTMLInputElement>(".field")!
 	field.value = text
@@ -234,21 +245,21 @@ describe("a lesson", () => {
 		expect(document.activeElement).toBe($(".field"))
 		expect(button("I don’t know").textContent).toContain("Enter")
 
-		await settle()
+		settle()
 		answer("tuli")
 		expect(live()).toBe("You wrote tuli.Answer tuuli")
-		await settle()
+		settle()
 		press("r")
 		expect(page()).toContain("<b>talo</b>")
-		await settle()
+		settle()
 		answer("<i>talo")
 		expect($(".cut")!.textContent).toBe("<i>")
-		await settle()
+		settle()
 		document.activeElement!.closest("form")!.requestSubmit()
-		await settle()
+		settle()
 		answer("Talo")
 		expect(live()).toBe("Right.talo")
-		await settle()
+		settle()
 		document.activeElement!.closest("form")!.requestSubmit()
 
 		await vi.waitFor(() => expect($(".home")).not.toBeNull())
@@ -277,13 +288,13 @@ describe("a lesson", () => {
 			await open({ load: async () => cued })
 			button("Finnish").click()
 			for (let card = 0; card < 4 && !page().includes(cue); card++) {
-				await settle()
+				settle()
 				answer("x")
-				await settle()
+				settle()
 				press("r")
 			}
 			expect(fieldDescription()).toMatch(/<\/b> starting with minulla/)
-			await settle()
+			settle()
 			answer("x")
 			expect(live()).toContain("You wrote x.")
 			expect($(".given")!.textContent).toContain(cue)
@@ -319,7 +330,7 @@ describe("a lesson", () => {
 		// At home, Space opens the pack like any button.
 		expect(press(" ")).toBe(true)
 		button("Finnish").click()
-		await settle()
+		settle()
 		answer("x")
 		expect(document.activeElement).toBe(button("Next"))
 		expect(press(" ")).toBe(false)
@@ -340,7 +351,7 @@ describe("a lesson", () => {
 		button("ä").click()
 		expect(field.value).toBe("täli")
 		expect(document.activeElement).toBe(field)
-		await settle()
+		settle()
 		field.form!.requestSubmit()
 		expect(live()).toContain("You wrote täli.")
 		expect(document.activeElement!.matches("input")).toBe(true)
@@ -353,17 +364,17 @@ describe("a lesson", () => {
 		audio.become("failed")
 		expect($(".says")!.textContent).toBe("The sound didn’t play.")
 		audio.become("idle")
-		await settle()
+		settle()
 		button("Next").click()
-		await settle()
+		settle()
 		button("Next").click()
 		audio.become("failed")
 		expect(page()).toContain("Try again, or read it instead.")
-		await settle()
+		settle()
 		button("Read it instead").click()
 		expect(press(" ")).toBe(false)
 		expect($(".stage")!.textContent).toBe("tuuli")
-		await settle()
+		settle()
 		button("Show the answer").click()
 		press("Enter")
 		expect($("[role=group]")!.getAttribute("aria-label")).toBe(
@@ -377,14 +388,15 @@ describe("a lesson", () => {
 		await open()
 		button("Finnish").click()
 		const unblock = blockStorage()
-		await settle()
+		settle()
 		answer("tuuli")
 		await vi.waitFor(() =>
 			expect(page()).toContain("This answer wasn’t saved."),
 		)
 		expect(press(" ")).toBe(false)
 		button("Try again").click()
-		await settle()
+		settle()
+		await reaction()
 		expect(page()).toContain("This answer wasn’t saved.")
 		// The connection has its own line, but not on this screen.
 		const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false)
@@ -406,12 +418,12 @@ describe("a lesson", () => {
 		await open()
 		button("Finnish").click()
 		const unblock = blockStorage()
-		await settle()
+		settle()
 		answer("x")
 		await vi.waitFor(() =>
 			expect(page()).toContain("This answer wasn’t saved."),
 		)
-		await settle()
+		settle()
 		unblock()
 		button("Try again").click()
 		await vi.waitFor(() => expect(live()).toContain("You wrote x."))
@@ -425,7 +437,7 @@ describe("a lesson", () => {
 		await open()
 		button("Finnish").click()
 		const unblock = blockStorage()
-		await settle()
+		settle()
 		answer("tuuli")
 		await vi.waitFor(() =>
 			expect(page()).toContain("This answer wasn’t saved."),
@@ -448,7 +460,7 @@ describe("a lesson", () => {
 		worker.insert(review(yesterday(), { note: "talo", type: "write" }))
 		show("visible")
 		await vi.waitFor(async () => expect(await readLog()).toHaveLength(3))
-		await settle()
+		await reaction()
 		expect($<HTMLInputElement>(".field")!.value).toBe("tuu")
 	})
 
@@ -459,7 +471,7 @@ describe("a lesson", () => {
 		expect(press("Enter", { repeat: true })).toBe(false)
 		expect(press("Enter")).toBe(true)
 		player.stop.mockClear()
-		await settle()
+		settle()
 		button("Next").click()
 		expect(player.stop).toHaveBeenCalledOnce()
 	})
@@ -470,7 +482,7 @@ describe("a lesson", () => {
 		button("Finnish").click()
 		expect($(".given [lang=fi]")!.textContent).toBe("tuuli")
 		for (let card = 0; card < 2; card++) {
-			await settle()
+			settle()
 			player.play.mockClear()
 			button("Next").click()
 		}
@@ -486,19 +498,19 @@ describe("a lesson", () => {
 		await open()
 		button("Finnish").click()
 		for (let card = 0; card < 2; card++) {
-			await settle()
+			settle()
 			button("Next").click()
 		}
 		const field = $<HTMLInputElement>(".field")!
 		expect(document.activeElement).toBe(field)
 		expect(field.getAttribute("aria-label")).toBe("What you heard in Finnish")
 		expect(page()).not.toContain("tuuli")
-		await settle()
+		settle()
 		answer("tuli")
 		expect($(".given [lang=fi]")!.textContent).toBe("tuuli")
 		expect($(".given u")!.textContent).toBe("u")
 		expect(live()).toContain("You wrote tuli.")
-		await settle()
+		settle()
 		press("2")
 		await vi.waitFor(async () =>
 			expect(await answersToday()).toMatchObject([
@@ -512,13 +524,13 @@ describe("a lesson", () => {
 		await open()
 		button("Finnish").click()
 		for (const label of ["Next", "Next", "Show the answer"]) {
-			await settle()
+			settle()
 			button(label).click()
 		}
 		expect($(".given [lang=fi]")!.textContent).toBe("tuuli")
 		expect(live()).not.toContain("You wrote")
 		expect($(".tick")).toBeNull()
-		await settle()
+		settle()
 		press("1")
 		await vi.waitFor(async () => {
 			const answers = await answersToday()
@@ -532,10 +544,10 @@ describe("a lesson", () => {
 		await open()
 		button("Finnish").click()
 		for (let card = 0; card < 2; card++) {
-			await settle()
+			settle()
 			button("Next").click()
 		}
-		await settle()
+		settle()
 		answer("Tuuli.")
 		expect($(".given .tick")).not.toBeNull()
 		expect(live()).toMatch(/^Right\. tuuli/)
@@ -547,7 +559,7 @@ describe("a lesson", () => {
 		const { player } = await open()
 		button("Finnish").click()
 		for (let card = 0; card < 2; card++) {
-			await settle()
+			settle()
 			button("Next").click()
 		}
 		player.play.mockClear()
@@ -594,18 +606,18 @@ describe("a lesson", () => {
 			expect.arrayContaining(["/tuuli-s1.m4a", "/tuuli.m4a"]),
 		)
 		// The other note is new, and shown first.
-		await settle()
+		settle()
 		player.play.mockClear()
 		button("Next").click()
 		expect(player.play).toHaveBeenCalledExactlyOnceWith("/tuuli-s1.m4a")
-		await settle()
+		settle()
 		answer("on tuuli")
 		expect($(".given [lang=fi]")!.textContent).toBe("On tuuli.")
 		expect(page()).toContain("the word")
 		expect($("[role=group]")!.getAttribute("aria-label")).toBe(
 			"Did you understand it?",
 		)
-		await settle()
+		settle()
 		press("1")
 		await vi.waitFor(async () =>
 			expect(await answersToday()).toMatchObject([
@@ -626,16 +638,16 @@ describe("a lesson", () => {
 		await open({ load: async () => explained })
 		button("Finnish").click()
 		for (let card = 0; card < 2; card++) {
-			await settle()
+			settle()
 			button("Next").click()
 		}
-		await settle()
+		settle()
 		answer("talo")
 		expect($(".why")!.textContent).toBe("talo means <b>house</b>.")
 		expect(live()).toContain("talo means <b>house</b>.")
-		await settle()
+		settle()
 		press("2")
-		await settle()
+		settle()
 		answer("talu")
 		expect(live()).toContain("You wrote talu.")
 		expect($(".why")).toBeNull()
@@ -655,7 +667,7 @@ describe("a lesson", () => {
 					}
 		await open({ load: async () => ({ ...deck, explain }) })
 		button("Finnish").click()
-		await settle()
+		settle()
 		answer("talo")
 		const line = "talo is the basic form. The answer is the partitive."
 		expect($(".why")!.textContent).toBe(line)
@@ -668,10 +680,10 @@ describe("a lesson", () => {
 		const { player } = await open()
 		button("Finnish").click()
 		for (let card = 0; card < 2; card++) {
-			await settle()
+			settle()
 			button("Next").click()
 		}
-		await settle()
+		settle()
 		answer("tuli")
 		const keeper = document.activeElement as HTMLInputElement
 		expect(keeper.matches("input")).toBe(true)
@@ -680,7 +692,7 @@ describe("a lesson", () => {
 		player.play.mockClear()
 		expect(press(" ")).toBe(false)
 		expect(player.play).toHaveBeenCalledOnce()
-		await settle()
+		settle()
 		press("2")
 		await vi.waitFor(async () =>
 			expect(await answersToday()).toMatchObject([{ grade: "good" }]),
@@ -693,16 +705,16 @@ describe("a lesson", () => {
 		await passYesterday("listen")
 		await open()
 		button("Finnish").click()
-		await settle()
+		settle()
 		answer("x")
 		expect(document.activeElement!.getAttribute("enterkeyhint")).toBe("next")
-		await settle()
+		settle()
 		expect(press("r")).toBe(false)
 		await vi.waitFor(async () => expect(await readLog()).toHaveLength(4))
 		expect(page()).toContain("<b>talo</b>")
-		await settle()
+		settle()
 		answer("x")
-		await settle()
+		settle()
 		expect(press("Enter")).toBe(false)
 		await vi.waitFor(() => expect(live()).not.toContain("You wrote"))
 	})
@@ -717,10 +729,10 @@ describe("a lesson", () => {
 			await open()
 			button("Finnish").click()
 			for (const label of ["Next", "Next", "Show the answer"]) {
-				await settle()
+				settle()
 				button(label).click()
 			}
-			await settle()
+			settle()
 			press(key, { code })
 			await vi.waitFor(async () =>
 				expect(await answersToday()).toMatchObject([{ grade }]),
@@ -746,11 +758,11 @@ describe("a lesson", () => {
 		signIn()
 		await open()
 		button("Finnish").click()
-		await settle()
+		settle()
 		$(".ear")!.focus()
 		press("Enter")
 		expect(page()).toContain("talo")
-		await settle()
+		settle()
 		;(document.activeElement as HTMLElement).blur()
 		press("Enter")
 		expect(page()).toContain("Show the answer")
@@ -780,21 +792,16 @@ describe("a lesson", () => {
 
 	it("starts over with the new day's cards after a night in the background", async () => {
 		signIn()
-		vi.useFakeTimers({ toFake: ["Date"] })
-		try {
-			await open()
-			button("Finnish").click()
-			vi.setSystemTime(Date.now() + 24 * 3_600_000)
-			// One failed read must not take the lesson down.
-			const unblock = blockStorage()
-			document.dispatchEvent(new Event("visibilitychange"))
-			await vi.waitFor(() =>
-				expect($(".says")!.textContent).toBe("New day, new lesson"),
-			)
-			unblock()
-		} finally {
-			vi.useRealTimers()
-		}
+		await open()
+		button("Finnish").click()
+		vi.setSystemTime(Date.now() + 24 * 3_600_000)
+		// One failed read must not take the lesson down.
+		const unblock = blockStorage()
+		document.dispatchEvent(new Event("visibilitychange"))
+		await vi.waitFor(() =>
+			expect($(".says")!.textContent).toBe("New day, new lesson"),
+		)
+		unblock()
 	})
 
 	it("closes with Escape, and with the browser's back", async () => {
@@ -838,14 +845,14 @@ describe("home after a lesson", () => {
 		expect(earlierFire()).toBeUndefined()
 
 		button("Finnish").click()
-		await settle()
+		settle()
 		answer("tuuli")
 		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
 		await leave()
 		expect(earlierFire()).toBe("full")
 
 		button("Finnish").click()
-		await settle()
+		settle()
 		answer("talo")
 		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(2))
 		await leave()
@@ -861,7 +868,6 @@ describe("home after a lesson", () => {
 		worker.insert(review(today(), { note: "talo", type: "listen" }))
 		show("visible")
 		await vi.waitFor(async () => expect(await readLog()).toHaveLength(1))
-		await settle()
 		await leave()
 		expect($(".brazier svg")!.dataset.state).toBe("full")
 		expect(earlierFire()).toBeUndefined()
@@ -869,24 +875,19 @@ describe("home after a lesson", () => {
 
 	it("does not light a new day's fire with the answer of the day before", async () => {
 		signIn()
-		vi.useFakeTimers({ toFake: ["Date"] })
-		try {
-			await passYesterday("listen")
-			await open()
-			button("Finnish").click()
-			await settle()
-			answer("tuuli")
-			await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
-			vi.setSystemTime(Date.now() + 24 * 3_600_000)
-			worker.insert(review(today(), { note: "talo", type: "listen" }))
-			show("visible")
-			await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
-			await leave()
-			expect($(".brazier svg")!.dataset.state).toBe("full")
-			expect(earlierFire()).toBeUndefined()
-		} finally {
-			vi.useRealTimers()
-		}
+		await passYesterday("listen")
+		await open()
+		button("Finnish").click()
+		settle()
+		answer("tuuli")
+		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
+		vi.setSystemTime(Date.now() + 24 * 3_600_000)
+		worker.insert(review(today(), { note: "talo", type: "listen" }))
+		show("visible")
+		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(1))
+		await leave()
+		expect($(".brazier svg")!.dataset.state).toBe("full")
+		expect(earlierFire()).toBeUndefined()
 	})
 
 	it("reads out what is wrong as home opens", async () => {
@@ -895,7 +896,7 @@ describe("home after a lesson", () => {
 		await open()
 		button("Finnish").click()
 		blockStorage()
-		await settle()
+		settle()
 		answer("tuuli")
 		await vi.waitFor(() =>
 			expect(page()).toContain("This answer wasn’t saved."),
@@ -960,7 +961,7 @@ describe("sync", () => {
 		await vi.waitFor(() =>
 			expect(worker.requests.length).toBeGreaterThan(before),
 		)
-		await settle()
+		await reaction()
 		expect(localStorage.getItem("mind-sync-abandoned")).toBe("2")
 		show("visible")
 		await vi.waitFor(() =>

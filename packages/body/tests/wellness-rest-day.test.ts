@@ -6,12 +6,11 @@ import { renderToday } from "$src/client/today"
 import { appendEntries, readLog } from "$src/logStore"
 import { LOG_SCHEMA_VERSION } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /** Sunday: a rest day in the weekly plan. */
 const SUNDAY = "2026-08-23"
 const SATURDAY = "2026-08-22"
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 const sleepInput = (scope: ParentNode) =>
 	scope.querySelector<HTMLInputElement>(".wellness-sleep")
@@ -116,6 +115,8 @@ describe("the rest day", () => {
 			},
 		])
 		const root = await renderSunday()
+		// The sync it started must end under the stubbed server.
+		await settle()
 
 		expect(root.querySelector("form")).toBeNull()
 		expect(root.textContent).toContain("Nothing to log today")

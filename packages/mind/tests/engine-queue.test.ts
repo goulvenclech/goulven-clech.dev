@@ -241,8 +241,8 @@ describe("an answer", () => {
 		...passed("write", 31, 36, 1),
 	]
 	const whole = queued(log, { deck })
-	let minute = 0
-	/** Today, each a little after the one before, with the time it took. */
+	const noon = Date.parse(`${TODAY}T12:00:00.000Z`)
+	let answers = 0
 	const answered = (name: string, grade: Grade = "good"): LogEntry => {
 		const [type, note] = name.split(" ")
 		return review(TODAY, {
@@ -250,7 +250,7 @@ describe("an answer", () => {
 			type: type as CardType,
 			grade,
 			ms: 9000,
-			at: `${TODAY}T12:${String(minute++).padStart(2, "0")}:00.000Z`,
+			at: new Date(noon + answers++ * 1000).toISOString(),
 		})
 	}
 

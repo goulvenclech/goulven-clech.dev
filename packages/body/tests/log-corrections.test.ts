@@ -20,6 +20,7 @@ import {
 	type WellnessEntry,
 } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /** Tuesday: the weekly plan schedules Cardio, after Monday's strength-a. */
 const TUESDAY = "2026-08-18"
@@ -28,8 +29,6 @@ const MONDAY = "2026-08-17"
 const WEDNESDAY = "2026-08-19"
 const THURSDAY = "2026-08-20"
 const LAST_MONDAY = "2026-08-10"
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 const strengthSet = (
 	date: string,

@@ -7,12 +7,11 @@ import { requestSyncToken } from "$src/client/sync"
 import { appendEntries, readLog } from "$src/logStore"
 import { LOG_SCHEMA_VERSION } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /** Tuesday: the weekly plan schedules Cardio. */
 const TUESDAY = "2026-08-18"
 const MONDAY = "2026-08-17"
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 async function render(): Promise<HTMLElement> {
 	const root = document.createElement("div")

@@ -6,6 +6,7 @@ import { renderLog } from "$src/client/log"
 import { appendEntries } from "$src/logStore"
 import type { LogEntry } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 const queuedEntry: LogEntry = {
 	kind: "conditioning",
@@ -31,8 +32,6 @@ const pulledEntry: LogEntry = {
 
 const ok = (payload: unknown, status = 200) =>
 	new Response(JSON.stringify(payload), { status })
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 beforeEach(() => {
 	globalThis.indexedDB = new IDBFactory()
@@ -89,10 +88,13 @@ it("still shows what the pull merged during that same sync", async () => {
 it("stays quiet when a device that never had a token cannot push", async () => {
 	await appendEntries([queuedEntry])
 
-	vi.stubGlobal("fetch", async () => ok({ entries: [], cursor: 0, max: 0 }))
+	const fetched = vi.fn(async () => ok({ entries: [], cursor: 0, max: 0 }))
+	vi.stubGlobal("fetch", fetched)
 
 	const root = document.createElement("div")
 	await renderLog(root, true)
+	// `settle` alone could end before the request.
+	await vi.waitFor(() => expect(fetched).toHaveBeenCalled())
 	await settle()
 
 	expect(root.querySelector("[role=alert]")?.textContent).toBe("")

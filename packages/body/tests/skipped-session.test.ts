@@ -6,6 +6,7 @@ import { renderToday } from "$src/client/today"
 import { appendEntries, readLog } from "$src/logStore"
 import { LOG_SCHEMA_VERSION, type LogEntry } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /** Saturday: the weekly plan schedules Cardio. */
 const SATURDAY = "2026-08-22"
@@ -15,7 +16,11 @@ const THURSDAY = "2026-08-20"
 /** Monday: the weekly plan schedules strength-a. */
 const MONDAY = "2026-08-17"
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
+/** Once the server was asked: `settle` alone could end before the request. */
+const synced = async () => {
+	await vi.waitFor(() => expect(fetch).toHaveBeenCalled())
+	await settle()
+}
 
 async function render(): Promise<HTMLElement> {
 	const root = document.createElement("div")
@@ -72,7 +77,10 @@ beforeEach(() => {
 	globalThis.indexedDB = new IDBFactory()
 	vi.stubGlobal("localStorage", memoryStorage())
 	localStorage.setItem("body-sync-token", "tok")
-	vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")))
+	vi.stubGlobal(
+		"fetch",
+		vi.fn(() => Promise.reject(new Error("offline"))),
+	)
 	// Fake only Date so IndexedDB's real timers still run.
 	vi.useFakeTimers({ toFake: ["Date"] })
 	vi.setSystemTime(new Date(`${SATURDAY}T10:00:00Z`))
@@ -264,12 +272,16 @@ describe("catching up on missed days", () => {
 		await appendEntries([strengthSet(MONDAY)])
 	})
 
-	it("marks the days that came and went, once the log is known complete", async () => {
-		vi.stubGlobal("fetch", async () =>
-			Response.json({ entries: [], cursor: 0, max: 0 }),
+	const emptyServer = () =>
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(async () => Response.json({ entries: [], cursor: 0, max: 0 })),
 		)
+
+	it("marks the days that came and went, once the log is known complete", async () => {
+		emptyServer()
 		await render()
-		await settle()
+		await synced()
 
 		expect(
 			skippedIn(await readLog()).map((entry) => [entry.date, entry.planned]),
@@ -278,18 +290,16 @@ describe("catching up on missed days", () => {
 
 	it("leaves the marking to the owner's device", async () => {
 		localStorage.removeItem("body-sync-token")
-		vi.stubGlobal("fetch", async () =>
-			Response.json({ entries: [], cursor: 0, max: 0 }),
-		)
+		emptyServer()
 		await render()
-		await settle()
+		await synced()
 
 		expect(skippedIn(await readLog())).toEqual([])
 	})
 
 	it("invents no miss from a log it could not finish pulling", async () => {
 		await render()
-		await settle()
+		await synced()
 
 		expect(skippedIn(await readLog())).toEqual([])
 	})

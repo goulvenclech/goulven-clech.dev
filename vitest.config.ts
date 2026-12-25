@@ -1,8 +1,14 @@
 /// <reference types="vitest/config" />
 import { getViteConfig } from "astro/config"
 
+// Content dates are midnight UTC: west of UTC, one read in local time lands on
+// the day before, which a run in UTC would never show.
+process.env.TZ = "America/Los_Angeles"
+
 export default getViteConfig({
 	test: {
+		// A happy-dom per file costs less in a VM context than in a fork.
+		pool: "vmThreads",
 		include: ["tests/**/*.{test,spec}.ts"],
 		exclude: ["node_modules", "dist", ".astro"],
 		setupFiles: ["./tests/setup.ts"],

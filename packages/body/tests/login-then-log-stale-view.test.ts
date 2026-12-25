@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { renderToday } from "$src/client/today"
 import { LOG_SCHEMA_VERSION, type StrengthEntry } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /**
  * The mandatory sync gate makes login-then-log the onboarding path: the
@@ -14,8 +15,6 @@ import { memoryStorage } from "./memoryStorage"
 
 /** Monday: the weekly plan schedules strength-a. */
 const MONDAY = "2026-08-17T10:00:00Z"
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 const buttonLabelled = (root: ParentNode, label: string) =>
 	[...root.querySelectorAll("button")].find(

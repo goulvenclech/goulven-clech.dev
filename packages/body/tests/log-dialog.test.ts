@@ -7,6 +7,7 @@ import { requestSyncToken } from "$src/client/sync"
 import { appendEntries, readLog } from "$src/logStore"
 import { LOG_SCHEMA_VERSION, type StrengthEntry } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { settle } from "./settle"
 
 /** Monday: the weekly plan schedules strength-a. */
 const MONDAY = "2026-08-17"
@@ -49,8 +50,6 @@ async function seed(exercises: SeededExercise[]): Promise<void> {
 			})
 	await appendEntries(entries)
 }
-
-const settle = () => new Promise((resolve) => setTimeout(resolve, 100))
 
 /** The dialog's own submit button, not the one that opens it. */
 const submitButton = (dialog: HTMLDialogElement) =>
