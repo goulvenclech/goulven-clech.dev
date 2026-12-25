@@ -42,7 +42,7 @@ pnpm audio:check                 # compares the clips with the pack and the mani
 
 ## Deployment
 
-The [Mind API](../mind-api/README.md#deployment) Worker serves the build of this package next to its API, on one origin. `pnpm release` from `packages/mind-api` builds the site and deploys both.
+The [Mind API](../mind-api/README.md#deployment) Worker serves the build of this package next to its API, on one origin. A push to `main` deploys both, once the checks have passed.
 
 ## Licence of the clips
 

@@ -16,7 +16,7 @@ const IMAGE = packageJson.scripts.db.split(" ").at(-1)!
 const VARS_FILE = ".dev.vars.example"
 const { CATALOGUE_PASSWORD } = parseEnv(readFileSync(VARS_FILE, "utf8"))
 
-/** `wrangler dev` keeps its rate limit counters on disk between runs. */
+/** `cf dev` keeps its rate limit counters on disk between runs. */
 const state = mkdtempSync(join(tmpdir(), "mind-api-e2e-"))
 /** Stands for the build of Mind, which this test does not need. */
 const site = mkdtempSync(join(tmpdir(), "mind-site-e2e-"))
@@ -35,9 +35,9 @@ beforeAll(async () => {
 	)
 
 	worker = spawn(
-		"wrangler",
+		"cf",
 		[
-			...["dev", "--local", "--port", new URL(SITE).port],
+			...["dev", "--", "--local", "--port", new URL(SITE).port],
 			...["--env-file", VARS_FILE, "--var", `TURSO_URL:${DATABASE}`],
 			...["--assets", site, "--persist-to", state],
 		],

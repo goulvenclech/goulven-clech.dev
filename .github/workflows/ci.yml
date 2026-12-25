@@ -6,35 +6,33 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # On main, a run in progress may be deploying: the next one waits for it.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CF_SEND_TELEMETRY: "false"
 
 jobs:
   check:
     name: Checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           token: ${{ secrets.CONTENT_REPO_TOKEN }}
+          persist-credentials: false
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Setup
+        uses: ./.github/actions/setup
 
       - name: Check formatting (Prettier)
         run: pnpm check:format
@@ -49,27 +47,18 @@ jobs:
   test:
     name: Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           token: ${{ secrets.CONTENT_REPO_TOKEN }}
+          persist-credentials: false
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Setup
+        uses: ./.github/actions/setup
 
       - name: Run tests
         run: pnpm test:run
@@ -83,5 +72,73 @@ jobs:
         run: pnpm --filter @goulven-clech/mind audio:check
 
       # Without a 404.html, Cloudflare runs the Worker on every unknown address.
-      - name: Build Mind
-        run: pnpm --filter @goulven-clech/mind build && test -f packages/mind/dist/404.html
+      - name: Build Mind and its Worker
+        run: pnpm --filter @goulven-clech/mind-api build && test -f packages/mind/dist/404.html
+
+  # Each environment holds its own CLOUDFLARE_API_TOKEN.
+  deploy:
+    name: Deploy Mind
+    needs: [check, test]
+    if: github.event_name == 'push' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://mind.goulven-clech.dev
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm --filter @goulven-clech/mind-api build
+
+      - name: Deploy
+        working-directory: packages/mind-api
+        run: node_modules/.bin/cf deploy --prebuilt --tag "${GITHUB_SHA::7}" --message "$(git log -1 --format=%s)"
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  preview:
+    name: Preview Mind
+    # A fork gets no secret, so its preview could only fail.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: preview
+      url: ${{ steps.preview.outputs.url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm --filter @goulven-clech/mind build
+
+      - name: Deploy the preview
+        id: preview
+        working-directory: packages/mind-api
+        run: |
+          result=$(node_modules/.bin/cf previews deploy --preview-name "pr-$PULL_REQUEST")
+          echo "$result"
+          url=$(jq -er '.preview_urls[0]' <<< "$result")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

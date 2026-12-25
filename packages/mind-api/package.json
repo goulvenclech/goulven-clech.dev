@@ -5,8 +5,9 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
-		"dev": "pnpm --filter @goulven-clech/mind build && wrangler dev",
-		"release": "pnpm --filter @goulven-clech/mind build && wrangler deploy",
+		"dev": "pnpm --filter @goulven-clech/mind build && cf dev",
+		"build": "pnpm --filter @goulven-clech/mind build && cf build",
+		"release": "pnpm run build && cf deploy --prebuilt",
 		"db": "docker run --rm --detach --name mind-libsql --publish 127.0.0.1:8089:8080 --volume mind-libsql:/var/lib/sqld ghcr.io/tursodatabase/libsql-server:v0.24.33",
 		"db:stop": "docker stop mind-libsql",
 		"typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
@@ -19,6 +20,7 @@
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261217.1",
 		"@types/node": "^26.6.12",
+		"cf": "^1.4.0",
 		"typescript": "^7.1.2",
 		"vitest": "^5.1.2",
 		"wrangler": "^4.176.2"

@@ -4,7 +4,7 @@ The Cloudflare Worker behind [Mind](../mind), the flashcard app at `mind.goulven
 
 ## How it works
 
-- [wrangler.jsonc](./wrangler.jsonc) serves `packages/mind/dist` as [static assets](https://developers.cloudflare.com/workers/static-assets/). Only an address under `/api/` runs the Worker. Cloudflare answers every other one itself, with a file or with the site's 404 page.
+- [cloudflare.config.ts](./cloudflare.config.ts) serves `packages/mind/dist` as [static assets](https://developers.cloudflare.com/workers/static-assets/). Only an address under `/api/` runs the Worker. Cloudflare answers every other one itself, with a file or with the site's 404 page.
 - `POST /api/auth` trades the shared catalogue password for a token ([src/auth.ts](./src/auth.ts)). The token is an HMAC of the password, so nothing is stored, and rotating `MIND_SYNC_SECRET` or `CATALOGUE_PASSWORD` revokes every token.
 - `GET /api/log?since=<cursor>` returns up to 500 entries after the cursor, and `POST /api/log` appends up to 500. Both need the token, unlike Body, whose log is public.
 - Entries are opaque JSON in an append-only `mind_log` table, which the first request creates ([src/log.ts](./src/log.ts)). The Worker checks ids and sizes, and the client's Zod schemas do the rest. A replayed push inserts nothing.
@@ -30,12 +30,40 @@ pnpm db                           # pnpm db:stop to stop it
 pnpm dev                          # builds Mind, then http://localhost:8787
 pnpm typecheck
 pnpm test                         # vitest, in-memory database
-pnpm test:e2e                     # wrangler dev + Docker, on ports 8788 and 8090
+pnpm test:e2e                     # cf dev + Docker, on ports 8788 and 8090
 ```
 
 `pnpm dev` serves the site as production does, from the build it has just made. To work on Mind itself, run its own `pnpm dev` too, which passes `/api` on to this one.
 
+`cf` sends usage data unless the machine opts out once, with `pnpm cf cli telemetry disable`.
+
 ## Deployment
+
+A push to `main` deploys Mind. The `deploy` job of [ci.yml](../../.github/workflows/ci.yml) runs once the checks and the tests have passed, with the [`cf` CLI](https://developers.cloudflare.com/cf/). Each deployment shows on [the repository's deployments page](https://github.com/goulvenclech/goulven-clech.dev/deployments), and the version at Cloudflare carries the title and the hash of its commit.
+
+A deploy keeps the Worker's four secrets. It fails and leaves the site as it is if one of them is missing, or if settings changed in the dashboard differ from [cloudflare.config.ts](./cloudflare.config.ts). In the second case, `pnpm release` from a terminal shows the difference and asks before it overwrites it.
+
+To go back, open the Worker at Cloudflare, then **Deployments**, and choose **Rollback** on an earlier version. The next push to `main` deploys again, so revert the faulty commit before it. A version also carries the secrets of its time, so Cloudflare asks for a confirmation when one has changed since.
+
+A pull request from this repository gets its own address, `pr-<number>-mind-preview.goulvenclech.workers.dev`, shown on the pull request. Previews belong to a second Worker, `mind-preview`, which has no secret. Its site works, its sign-in and its sync do not.
+
+### Setting up the pipeline
+
+The repository variable `CLOUDFLARE_ACCOUNT_ID` turns both jobs on, and they are skipped without it. It comes last:
+
+1. Create `mind-preview`, since a token cannot be limited to a Worker that does not exist yet. From `packages/mind-api`:
+
+   ```sh
+   pnpm cf auth login
+   pnpm --filter @goulven-clech/mind build
+   pnpm cf previews deploy --preview-name first
+   ```
+
+2. On GitHub, limit the `production` environment to the branch `main`.
+3. Create two [account API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/), each with the `Editor` role on one Worker. Store the one for `mind` in the `production` environment and the one for `mind-preview` in the `preview` environment, both as the secret `CLOUDFLARE_API_TOKEN`.
+4. Create the variable `CLOUDFLARE_ACCOUNT_ID`.
+
+### Setting up the Worker
 
 From `packages/mind-api`, with the [Turso CLI](https://docs.turso.tech/cli/installation) installed:
 
@@ -47,26 +75,19 @@ From `packages/mind-api`, with the [Turso CLI](https://docs.turso.tech/cli/insta
    turso db tokens create mind
    ```
 
-2. Log in to Cloudflare, then set the four secrets. The first command offers to create the Worker. `CATALOGUE_PASSWORD` is the value the main site already uses, and `MIND_SYNC_SECRET` is random (`openssl rand -hex 32`).
+2. Write `CATALOGUE_PASSWORD`, `MIND_SYNC_SECRET`, `TURSO_URL`, and `TURSO_TOKEN` in a JSON file outside the repository (in a `.env` file, `cf` would expand a `$` in the password). `CATALOGUE_PASSWORD` is the value the main site already uses, and `MIND_SYNC_SECRET` is random (`openssl rand -hex 32`).
+
+3. Build Mind and deploy it with its secrets, then delete the file:
 
    ```sh
-   pnpm wrangler login
-   pnpm wrangler secret put CATALOGUE_PASSWORD
-   pnpm wrangler secret put MIND_SYNC_SECRET
-   pnpm wrangler secret put TURSO_URL
-   pnpm wrangler secret put TURSO_TOKEN
+   pnpm cf auth login
+   pnpm release --secrets-file <file>.json
    ```
 
-3. Build Mind and deploy it with the Worker. Check that the output lists `AUTH_RATE_LIMIT` and both [addresses](#addresses).
-
-   ```sh
-   pnpm release
-   ```
-
-A later `pnpm release` uploads only the files that changed. A new `CATALOGUE_PASSWORD` on the main site has to be set here too.
+`pnpm release` also deploys by hand if GitHub is down. A new `CATALOGUE_PASSWORD` on the main site has to be set here too, with `pnpm cf workers secrets update CATALOGUE_PASSWORD --worker mind`.
 
 ## Addresses
 
-Mind lives at `mind.goulven-clech.dev`, a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in [wrangler.jsonc](./wrangler.jsonc). A release creates its DNS record and its certificate, as long as the `goulven-clech.dev` zone is on the same Cloudflare account. To remove it, delete it in the dashboard: a release without the line leaves it in place.
+Mind lives at `mind.goulven-clech.dev`, a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in [cloudflare.config.ts](./cloudflare.config.ts). A deploy creates its DNS record and its certificate, as long as the `goulven-clech.dev` zone is on the same Cloudflare account. To remove it, delete it in the dashboard: a deploy without the line leaves it in place.
 
 `mind.goulvenclech.workers.dev`, the first address, still serves the same app and the same log. It does not redirect, because a browser keeps its log and its token per address: answers it has not synced can only leave through the old one. To move a device, open the old address online and enter the password there if it says that sync is off. Once the page has had a few seconds and no message says that answers haven't synced, enter the password at the new address. The whole log comes back.
