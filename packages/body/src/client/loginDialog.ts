@@ -1,7 +1,6 @@
-import { el, type Modal } from "./dom"
+import { el, MUTED, type Modal } from "./dom"
 import { requestSyncToken, sync } from "./sync"
 
-const MUTED = "text-muted-light dark:text-muted-dark"
 const TITLE_ID = "login-dialog-title"
 const PASSWORD_ID = "sync-password"
 
@@ -41,7 +40,7 @@ export function loginDialog(
 	])
 	const dialog = el("dialog", { "aria-labelledby": TITLE_ID }, [form])
 
-	// Never leave the password sitting in the DOM once the dialog is done.
+	// Esc closes the dialog without passing here, so opening it resets too.
 	const reset = () => {
 		password.value = ""
 		errorNote.textContent = ""

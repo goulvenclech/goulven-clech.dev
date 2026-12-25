@@ -8,11 +8,10 @@ import {
 	type StrengthEntry,
 } from "../schemas"
 import { exerciseByRef } from "../program"
-import { el, inputValue, type Modal } from "./dom"
+import { el, inputValue, MUTED, type Modal } from "./dom"
 import { submitDialog } from "./submitDialog"
 import { wellnessFields, type WellnessFields } from "./wellnessFields"
 
-const MUTED = "text-muted-light dark:text-muted-dark"
 const CAPTION = `${MUTED} text-xs font-extrabold tracking-widest uppercase`
 
 const SET_GRID = "grid grid-cols-[1rem_1fr_1fr_1fr_2.25rem] items-center gap-2"

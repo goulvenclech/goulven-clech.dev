@@ -16,7 +16,8 @@ import { LOG_WIRE_VERSION } from "../schemas"
 const TOKEN_KEY = "body-sync-token"
 const CURSOR_KEY = `body-sync-cursor-v${LOG_WIRE_VERSION}`
 const ABANDONED_KEY = "body-sync-abandoned"
-// Only a refusal of the data itself is given up on; an outage answers 5xx
+// A refusal is given up on after this many tries. Not 401, which asks for the
+// password again, nor a status that asks to try again; an outage answers 5xx
 // and keeps its place in the queue.
 const PUSH_ATTEMPTS = 3
 const RETRYABLE = new Set([408, 429])

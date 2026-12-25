@@ -12,6 +12,8 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 	return element
 }
 
+export const MUTED = "text-muted-light dark:text-muted-dark"
+
 export const inputValue = (value?: number) =>
 	value === undefined ? "" : String(value)
 

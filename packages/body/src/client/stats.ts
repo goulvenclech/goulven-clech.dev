@@ -21,11 +21,9 @@ import {
 	type WeeklyTrend,
 } from "../stats"
 import { columnChart } from "./columnChart"
-import { el, storageErrorNote, type Child } from "./dom"
+import { el, MUTED, storageErrorNote, type Child } from "./dom"
 import { sync } from "./sync"
 import { trendChart } from "./trendChart"
-
-const MUTED = "text-muted-light dark:text-muted-dark"
 
 // Default scale, so an ordinary week reads calm rather than jagged.
 const SLEEP_BOUNDS: SparklineBounds = { min: 5, max: 9 }

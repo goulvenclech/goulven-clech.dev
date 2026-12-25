@@ -8,6 +8,7 @@ import {
 	type Band,
 } from "./scatterGeometry"
 import "./chartFigure.css"
+import "./ratingRamp.css"
 
 /**
  * Every emotion tag placed by how often I reach for it (x) against the average
@@ -178,9 +179,9 @@ const ranked = [...layout.bubbles].sort((a, b) => b.avgRating - a.avgRating)
 	 * lighter green with a darker red for the lightness separation CVD needs.
 	 */
 	.emotion-chart {
-		--band-summit: #1f6f43;
+		--band-summit: var(--chart-rating-6);
 		--band-ambivalent: #8b90a0;
-		--band-chasm: #e06b52;
+		--band-chasm: var(--chart-rating-2);
 		--chart-grid: #e4e4e7;
 		--chart-axis: #9ca3af;
 
@@ -188,7 +189,7 @@ const ranked = [...layout.bubbles].sort((a, b) => b.avgRating - a.avgRating)
 	}
 
 	:global(html.dark) .emotion-chart {
-		--band-summit: #42a870;
+		--band-summit: var(--chart-rating-5);
 		--band-ambivalent: #6a7082;
 		--band-chasm: #c93b30;
 		--chart-grid: #2e303e;

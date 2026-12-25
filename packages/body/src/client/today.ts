@@ -23,6 +23,7 @@ import {
 	DAY_ROLLED_OVER,
 	STORAGE_BLOCKED,
 	el,
+	MUTED,
 	type Modal,
 	setPageHeader,
 	storageErrorNote,
@@ -33,8 +34,6 @@ import { loginDialog } from "./loginDialog"
 import { skipDialog } from "./skipDialog"
 import { sync, syncToken } from "./sync"
 import { wellnessFields, type WellnessFields } from "./wellnessFields"
-
-const MUTED = "text-muted-light dark:text-muted-dark"
 
 function headerFor(day: PlanDay): { title: string; place: string } {
 	const place =

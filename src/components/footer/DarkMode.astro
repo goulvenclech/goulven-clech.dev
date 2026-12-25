@@ -14,14 +14,10 @@
 ></button>
 
 <script>
-	// Get the button element above (can be multiple)
 	const buttons = document.getElementsByName("darkMode")
-	// And add an event listener to it (if it/they exist)
 	buttons?.forEach((button) => {
 		button.addEventListener("click", () => {
-			// Get the current theme from localStorage
 			const theme = localStorage.getItem("color-theme") as Theme
-			// And change it to the next one
 			changeTheme(theme)
 		})
 	})

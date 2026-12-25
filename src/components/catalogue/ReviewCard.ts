@@ -26,9 +26,6 @@ export class ReviewCard extends HTMLElement {
 		return this
 	}
 
-	/**
-	 * Render the review card
-	 */
 	private render() {
 		if (!this.review) return
 

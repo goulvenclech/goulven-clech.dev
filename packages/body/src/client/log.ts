@@ -12,12 +12,10 @@ import { readLog } from "../logStore"
 import { EXERCISES, SESSIONS, planFor } from "../program"
 import type { ConditioningEntry, LogEntry, SessionTemplate } from "../schemas"
 import { conditioningEditDialog } from "./conditioningDialog"
-import { el, storageErrorNote, type Modal } from "./dom"
+import { el, MUTED, storageErrorNote, type Modal } from "./dom"
 import { sessionEditDialog } from "./logDialog"
 import { sync, syncToken, takeAbandoned } from "./sync"
 import { wellnessEditDialog } from "./wellnessDialog"
-
-const MUTED = "text-muted-light dark:text-muted-dark"
 
 const CORRECTABLE_DAYS = 3
 const LABEL =
