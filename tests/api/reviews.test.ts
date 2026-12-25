@@ -226,13 +226,18 @@ describe("POST /api/catalogue/reviews", () => {
 	})
 
 	it.each([
+		{ name: "a source that is no name", body: { source: ["IGDB"] } },
 		{ name: "missing source_id", body: { source_id: "" } },
+		{ name: "a source_id that is no text", body: { source_id: ["1"] } },
 		{ name: "whitespace-only source_id", body: { source_id: "  " } },
 		{ name: "rating below 1", body: { rating: 0 } },
 		{ name: "rating above 6", body: { rating: 7 } },
 		{ name: "non-integer rating", body: { rating: 3.5 } },
 		{ name: "no emotions", body: { emotions: [] } },
 		{ name: "too many emotions", body: { emotions: [1, 2, 3, 4] } },
+		{ name: "an emotion that is no id", body: { emotions: ["joy"] } },
+		{ name: "a comment that is no text", body: { comment: { length: 3 } } },
+		{ name: "a date that is none", body: { date: "the day after" } },
 	])("rejects invalid input ($name) with 400", async ({ body }) => {
 		const client = createMockDbClient()
 		const res = await POST(postCtx({ ...validBody, ...body }), client)
@@ -240,12 +245,22 @@ describe("POST /api/catalogue/reviews", () => {
 		expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
 	})
 
-	it("rejects an unsupported source with 400 and writes nothing", async () => {
+	it("rejects a body of null with 400", async () => {
 		const client = createMockDbClient()
-		const res = await POST(postCtx({ ...validBody, source: "FOOBAR" }), client)
+		const res = await POST(postCtx(null), client)
 		expect(res.status).toBe(400)
 		expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
 	})
+
+	it.each(["FOOBAR", "constructor"])(
+		"rejects the unsupported source %s with 400 and writes nothing",
+		async (source) => {
+			const client = createMockDbClient()
+			const res = await POST(postCtx({ ...validBody, source }), client)
+			expect(res.status).toBe(400)
+			expect(vi.mocked(client.execute)).not.toHaveBeenCalled()
+		},
+	)
 
 	it("returns 404 when the resolver finds no item", async () => {
 		vi.mocked(sourceResolvers.IGDB).mockResolvedValue(null)

@@ -104,7 +104,7 @@ export async function POST(
 		if (!isSignedIn(context.cookies))
 			return json({ error: "Unauthorized" }, 401)
 
-		// Validation
+		// `null` is valid JSON and has no field to read, hence the fallback.
 		const {
 			date,
 			source,
@@ -119,25 +119,30 @@ export async function POST(
 			rating: number
 			emotions: number[]
 			comment?: string
-		} = body
+		} = body ?? {}
 
 		// Trim so a stray space can't reach the DB; the to-do page matches on this id.
-		const source_id =
-			typeof rawSourceId === "string" ? rawSourceId.trim() : rawSourceId
+		const source_id = typeof rawSourceId === "string" ? rawSourceId.trim() : ""
 
 		const isValid =
-			source &&
+			typeof source === "string" &&
 			source_id &&
 			Number.isInteger(rating) &&
 			rating >= 1 &&
 			rating <= 6 &&
 			Array.isArray(emotions) &&
 			emotions.length > 0 &&
-			emotions.length <= 3
+			emotions.length <= 3 &&
+			emotions.every(Number.isInteger) &&
+			typeof comment === "string" &&
+			(!date || !Number.isNaN(Date.parse(date)))
 
 		if (!isValid) return json({ error: "Bad Request" }, 400)
 
-		const resolver = sourceResolvers[source]
+		// Own keys only: `constructor` is a function on every object.
+		const resolver = Object.hasOwn(sourceResolvers, source)
+			? sourceResolvers[source]
+			: undefined
 		if (!resolver) return json({ error: "Unsupported source" }, 400)
 
 		const resolved = await resolver(source_id)
