@@ -22,7 +22,7 @@ async function getToken(): Promise<string> {
 	)
 
 	if (!res.ok) {
-		throw new Error(`IGDB token error ${res.status}: ${await res.text()}`)
+		throw new Error(`IGDB token error ${res.status}: ${await res.text()}`)
 	}
 
 	const { access_token, expires_in } = (await res.json()) as {
@@ -31,7 +31,7 @@ async function getToken(): Promise<string> {
 	}
 
 	accessToken = access_token
-	// refresh token 1 minute before it expires
+	// refresh token 1 minute before it expires
 	tokenExpires = Date.now() + expires_in * 1000 - 60_000
 	return accessToken!
 }

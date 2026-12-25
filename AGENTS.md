@@ -5,7 +5,7 @@ Personal website built with Astro, TypeScript (strict mode) & Tailwind CSS v4. L
 ## Useful Commands
 
 ```sh
-pnpm check          # format (prettier) + type-check (astro sync + tsc, .astro files included)
+pnpm check          # format (prettier) + lint (oxlint) + type-check (astro sync + tsc, .astro files included)
 pnpm test:run       # run all tests (vitest)
 pnpm dev            # dev server with type-checking
 ```

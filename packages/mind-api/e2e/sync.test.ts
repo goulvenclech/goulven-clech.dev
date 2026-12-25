@@ -26,8 +26,14 @@ let worker: ChildProcess | undefined
 
 beforeAll(async () => {
 	execFileSync("docker", [
-		...["run", "--rm", "--detach", "--name", CONTAINER],
-		...["--publish", `${new URL(DATABASE).host}:8080`, IMAGE],
+		"run",
+		"--rm",
+		"--detach",
+		"--name",
+		CONTAINER,
+		"--publish",
+		`${new URL(DATABASE).host}:8080`,
+		IMAGE,
 	])
 	await vi.waitFor(
 		async () => expect((await fetch(`${DATABASE}/health`)).ok).toBe(true),
@@ -37,9 +43,19 @@ beforeAll(async () => {
 	worker = spawn(
 		"cf",
 		[
-			...["dev", "--", "--local", "--port", new URL(SITE).port],
-			...["--env-file", VARS_FILE, "--var", `TURSO_URL:${DATABASE}`],
-			...["--assets", site, "--persist-to", state],
+			"dev",
+			"--",
+			"--local",
+			"--port",
+			new URL(SITE).port,
+			"--env-file",
+			VARS_FILE,
+			"--var",
+			`TURSO_URL:${DATABASE}`,
+			"--assets",
+			site,
+			"--persist-to",
+			state,
 		],
 		{ stdio: ["ignore", "pipe", "inherit"] },
 	)
