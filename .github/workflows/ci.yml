@@ -75,6 +75,58 @@ jobs:
       - name: Build Mind and its Worker
         run: pnpm --filter @goulven-clech/mind-api build && test -f packages/mind/dist/404.html
 
+  # The two builds call outside services, so `deploy` does not wait for them.
+  build-body:
+    name: Build Body
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build
+        run: pnpm --filter @goulven-clech/body build
+
+  build-site:
+    name: Build the site
+    if: vars.TURSO_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          token: ${{ secrets.CONTENT_REPO_TOKEN }}
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      # What the build falls back on when an outside service fails.
+      - name: Restore the build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            node_modules/.astro/assets
+            node_modules/.cache/build-fetch
+          key: site-build-${{ github.run_id }}
+          restore-keys: site-build-
+
+      - name: Build
+        run: pnpm build
+        env:
+          TURSO_URL: ${{ vars.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          MAPS_TOKEN: ${{ secrets.MAPS_TOKEN }}
+
   # Each environment holds its own CLOUDFLARE_API_TOKEN.
   deploy:
     name: Deploy Mind
