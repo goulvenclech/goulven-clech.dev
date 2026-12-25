@@ -4,7 +4,12 @@ import {
 	type Deck,
 	type DeckNote,
 } from "$src/deck/exercise"
-import { expectedSeconds, LESSON_SECONDS, paceOf } from "./pace"
+import {
+	expectedSeconds,
+	LESSON_SECONDS,
+	paceOf,
+	type PricedCard,
+} from "./pace"
 import {
 	atDayStart,
 	cardKey,
@@ -12,7 +17,7 @@ import {
 	type Track,
 	type TrackState,
 } from "./progress"
-import { chooseExercise } from "./variants"
+import { chooseExercise, isSentenceVariant } from "./variants"
 
 /** Per pack and day. Fewer when the day's reviews leave no time for them. */
 export const DAILY_NEW_CARDS = 20
@@ -123,17 +128,21 @@ const isDue =
 const byDueDay = (a: DueCard, b: DueCard): number =>
 	a.found.dueDay < b.found.dueDay ? -1 : a.found.dueDay > b.found.dueDay ? 1 : 0
 
-/** A listen card is priced as what it will play: its word, or a sentence. */
-function pricedOf({ note, type, found }: PlannedCard, deck: Deck) {
+/** A card is priced as what it will ask: its word, or a sentence. */
+function pricedOf({ note, type, found }: PlannedCard, deck: Deck): PricedCard {
 	if (!found) return { type, isNew: true, isSentence: false }
-	if (type !== "listen") return { type, isNew: false, isSentence: false }
+	if (type === "write") return { type, isNew: false, isSentence: false }
 	const exercises = deck.exercises(note.id, type)
-	const chosen = chooseExercise(exercises, {
+	const { variant } = chooseExercise(exercises, {
 		key: cardKey(deck.id, note.id, type),
 		passes: found.passes,
 		variants: found.variants,
 	})
-	return { type, isNew: false, isSentence: chosen !== exercises[0] }
+	return {
+		type,
+		isNew: false,
+		isSentence: isSentenceVariant(exercises, variant),
+	}
 }
 
 type Piles = Record<CardType, PlannedCard[]>

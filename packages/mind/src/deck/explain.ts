@@ -10,12 +10,10 @@ import { BASIC_FORM, formName } from "./formName.ts"
  * A listen card never names a form: nothing on it asked for one.
  */
 export function explainer(
-	deck: CompiledDeck,
+	indexOf: () => Index,
 ): (typed: string, exercise: Exercise) => Explanation | null {
-	// Built for the first mistake: most lessons open without one.
-	let index: Index | undefined
 	return (typed, exercise) => {
-		index ??= indexOf(deck)
+		const index = indexOf()
 		const note = index.notes.get(exercise.noteId)
 		const wrote = fold(typed)
 		if (!note || wrote === "") return null
@@ -37,17 +35,27 @@ export function explainer(
 				const sentence = note.sentences.find(
 					({ id }) => id === exercise.variant,
 				)
-				const answer = fold(exercise.answer)
-				// A gap hints at the dictionary form whenever its answer is not it.
-				const lemma = fold(exercise.hint ?? exercise.answer)
-				const asked = { en: note.en, also: note.also, inSentence: true, lemma }
-				return written(wrote, answer, sentence?.form, asked, index)
+				const gap = { ...exercise, form: sentence?.form }
+				return inGap(wrote, note, gap, index)
 			}
 		}
 	}
 }
 
-interface Index {
+/** What was written in a gap, or for the gap's word in its sentence. */
+export function inGap(
+	wrote: string,
+	note: CompiledNote,
+	gap: { answer: string; hint?: string; form?: string },
+	index: Index,
+): Explanation | null {
+	// A gap hints at the dictionary form whenever its answer is not it.
+	const lemma = fold(gap.hint ?? gap.answer)
+	const asked = { en: note.en, also: note.also, inSentence: true, lemma }
+	return written(wrote, fold(gap.answer), gap.form, asked, index)
+}
+
+export interface Index {
 	notes: ReadonlyMap<string, CompiledNote>
 	/** By spelling: the notes with that entry. */
 	entries: ReadonlyMap<string, readonly CompiledNote[]>
@@ -60,9 +68,24 @@ interface Index {
 	 */
 	filedUnder: ReadonlyMap<string, readonly string[]>
 	forms: CompiledDeck["forms"]
+	persons: CompiledDeck["persons"]
+	/** Every spelling a card of the deck asks for. */
+	asked: ReadonlySet<string>
 }
 
-function indexOf({ notes, forms }: CompiledDeck): Index {
+export function indexer(deck: CompiledDeck): () => Index {
+	// Built when a card first needs it, not when the deck opens.
+	let index: Index | undefined
+	return () => (index ??= indexOf(deck))
+}
+
+function indexOf({
+	notes,
+	nouns,
+	patterns,
+	forms,
+	persons,
+}: CompiledDeck): Index {
 	const entries = new Map<string, CompiledNote[]>()
 	for (const note of notes) {
 		const key = fold(note.fi)
@@ -79,12 +102,22 @@ function indexOf({ notes, forms }: CompiledDeck): Index {
 	for (const [lemma, spellings] of Object.entries(forms))
 		for (const spelling of Object.keys(spellings))
 			lemmas.set(spelling, [...(lemmas.get(spelling) ?? []), lemma])
+	const asked = [
+		...notes.flatMap(({ fi, sentences }) => [
+			fi,
+			...sentences.map(({ answer }) => answer),
+		]),
+		...Object.values(nouns).flatMap(({ fi }) => Object.values(fi)),
+		...patterns.flatMap(({ expression }) => expression?.blank ?? []),
+	].flatMap((text) => wordsOf(fold(text)))
 	return {
 		notes: new Map(notes.map((note) => [note.id, note])),
 		entries,
 		lemmas,
 		filedUnder,
 		forms,
+		persons,
+		asked: new Set(asked),
 	}
 }
 
@@ -93,7 +126,11 @@ const sharedLemmas = (a: string, b: string, { lemmas }: Index): string[] =>
 	(lemmas.get(a) ?? []).filter((lemma) => lemmas.get(b)?.includes(lemma))
 
 /** Nobody hears a comma. */
-const wordsOf = (text: string): string[] => text.replace(/[,:]/g, "").split(" ")
+export const wordsOf = (text: string): string[] =>
+	text
+		.replace(/[,:]/g, "")
+		.split(" ")
+		.filter((word) => word !== "")
 
 /** Every word typed is a word of the answer, in whatever form. */
 function isPartOfAnswer(wrote: string, answer: string, index: Index): boolean {
@@ -108,7 +145,7 @@ function isPartOfAnswer(wrote: string, answer: string, index: Index): boolean {
 	)
 }
 
-function written(
+export function written(
 	wrote: string,
 	answer: string,
 	/** The answer's form as the deck declares it, for a sentence of its own. */

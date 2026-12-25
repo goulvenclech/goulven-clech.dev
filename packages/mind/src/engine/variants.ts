@@ -1,4 +1,4 @@
-import type { Exercise } from "$src/deck/exercise"
+import { isWholeSentence, type Exercise } from "$src/deck/exercise"
 import { hash } from "./hash"
 
 export interface VariantHistory {
@@ -23,6 +23,9 @@ export const WORDS_BETWEEN_SENTENCES = 2
  *
  * A listen card is first the word alone, then also its sentences. It opens no
  * tier early, and comes back to the word between two sentences.
+ *
+ * A gap card asks for a whole sentence one review in two, once a tier of them
+ * is open: writing one takes twice the time of a gap.
  */
 export function chooseExercise(
 	exercises: readonly Exercise[],
@@ -30,7 +33,7 @@ export function chooseExercise(
 ): Exercise {
 	if (exercises.length === 0) throw new Error(`no exercise for ${history.key}`)
 	const [word, ...sentences] = exercises
-	if (word.type !== "listen") return leastReviewed(exercises, history)
+	if (word.type !== "listen") return chooseTyped(exercises, history)
 	const open = sentences.filter(({ tier }) => tier <= 1 + history.passes)
 	const { variants } = history
 	let wordsSince = 0
@@ -39,16 +42,54 @@ export function chooseExercise(
 	return open.length > 0 && isSentenceTurn ? leastReviewed(open, history) : word
 }
 
+function chooseTyped(
+	exercises: readonly Exercise[],
+	history: VariantHistory,
+): Exercise {
+	const sentences = exercises.filter(isWholeSentence)
+	const open = sentences.filter(({ tier }) => tier <= 1 + history.passes)
+	const isNew = ({ variant }: Exercise) => !history.variants.includes(variant)
+	const ready = open.filter(
+		({ whole }) =>
+			whole.given ||
+			!open.some(
+				(other) =>
+					other.whole.gap === whole.gap && other.whole.given && isNew(other),
+			),
+	)
+	const last = history.variants.at(-1)
+	const isSentenceTurn = !sentences.some(({ variant }) => variant === last)
+	return ready.length > 0 && isSentenceTurn
+		? leastReviewed(ready, history)
+		: leastReviewed(withoutSentences(exercises), history)
+}
+
+export function isSentenceVariant(
+	exercises: readonly Exercise[],
+	variant: string,
+): boolean {
+	const [first] = exercises
+	if (first?.type === "listen") return variant !== first.variant
+	return exercises.some(
+		(exercise) => exercise.variant === variant && isWholeSentence(exercise),
+	)
+}
+
+const withoutSentences = (exercises: readonly Exercise[]): Exercise[] =>
+	exercises.filter((exercise) => !isWholeSentence(exercise))
+
 /**
- * What a failed card comes back as, in the same lesson: another variant, and
- * for a listen card the word alone.
+ * What a failed card comes back as, in the same lesson: another variant,
+ * never a whole sentence, and for a listen card the word alone.
  */
 export function chooseRetry(
 	exercises: readonly Exercise[],
 	history: VariantHistory,
 ): Exercise {
 	const [first] = exercises
-	return first?.type === "listen" ? first : chooseExercise(exercises, history)
+	return first?.type === "listen"
+		? first
+		: leastReviewed(withoutSentences(exercises), history)
 }
 
 function leastReviewed(

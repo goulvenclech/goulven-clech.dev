@@ -3,12 +3,13 @@ import { addDays } from "$src/dates"
 import { expectedSeconds, paceOf } from "$src/engine/pace"
 import { atDayStart, cardKey, replayLog } from "$src/engine/progress"
 import { buildQueue } from "$src/engine/queue"
+import type { CardType } from "$src/deck/exercise"
 import type { Grade, LogEntry } from "$src/log/schema"
 import { deckOf } from "./helpers/deck"
 import { review } from "./helpers/log"
 
 const TODAY = "2026-03-10"
-const deck = deckOf(200, { listen: [1, 3] })
+const deck = deckOf(200, { listen: [1, 3], whole: [3] })
 const CARDS = 40
 /** What a word heard before is expected to take, its misses included. */
 const WORD = expectedSeconds({
@@ -35,7 +36,13 @@ const learnt = Array.from({ length: deck.notes.length }, (_, index) =>
 function lesson(
 	daysAgo: number,
 	seconds: number,
-	{ pauseAfter = -1, heldOn = -1, missed = -1, variant = "v1" } = {},
+	{
+		pauseAfter = -1,
+		heldOn = -1,
+		missed = -1,
+		variant = "v1",
+		type = "listen" as CardType,
+	} = {},
 ): LogEntry[] {
 	const day = addDays(TODAY, -daysAgo)
 	let at = Date.parse(`${day}T18:00:00.000Z`)
@@ -44,7 +51,7 @@ function lesson(
 		at += (held || index === pauseAfter + 1 ? 1800 : seconds) * 1000
 		return review(day, {
 			note: `note-${index + 1}`,
-			type: "listen",
+			type,
 			variant,
 			grade,
 			ms: (held ? 1800 : seconds) * 1000,
@@ -144,6 +151,27 @@ describe("the learner's pace", () => {
 			).flat(),
 		])
 		expect(sentences).toBeLessThan(words)
+	})
+
+	it("expects a sentence to write to take longer than its gap", () => {
+		const written = (variant: string) =>
+			Array.from({ length: 14 }, (_, index) =>
+				lesson(1 + index, WORD, { type: "cloze", variant }),
+			).flat()
+		expect(pace(written("w1"))).toBeLessThan(pace(written("v1")))
+	})
+
+	it("reads the gaps of a stored log the same once their cards have sentences", () => {
+		const gaps = Array.from({ length: 14 }, (_, index) =>
+			lesson(1 + index, WORD * 1.3, { type: "cloze" }),
+		).flat()
+		const before = paceOf(
+			replayLog(gaps),
+			deckOf(200, { listen: [1, 3] }),
+			TODAY,
+		)
+		expect(pace(gaps)).toBe(before)
+		expect(before).toBeGreaterThan(1)
 	})
 
 	it("leaves out a lesson whose answers have no time", () => {

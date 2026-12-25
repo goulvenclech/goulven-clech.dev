@@ -399,6 +399,14 @@ textarea.field {
 	box-shadow: inset 0 0 0 1.5px var(--soft);
 	margin-top: -2px;
 }
+.more.with-words {
+	display: grid;
+	align-content: start;
+	gap: 10px;
+}
+.more.with-words .note [lang="fi"] {
+	color: var(--ink);
+}
 /* An answer and the one line that may follow it; beside a sound, the line
    runs under both, on the full width. */
 .told {
@@ -846,6 +854,11 @@ dialog .field {
 	}
 	.short .answer.is-full {
 		line-height: 1.3;
+	}
+	/* A written sentence, its answer and a line: what was typed gives up the
+	   room it does not use. */
+	.short .sheet:has(.is-sentence) {
+		grid-template-rows: 40px 30px 50px minmax(64px, auto) 1fr 50px;
 	}
 }
 @media (max-width: 359px) {

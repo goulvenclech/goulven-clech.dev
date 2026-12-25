@@ -66,6 +66,7 @@ export const strings = {
 	},
 	lesson: {
 		types: { listen: "Listen", write: "Write", cloze: "Fill the gap" },
+		writeSentence: "Write the sentence",
 		fresh: "New",
 		leave: "Leave the lesson",
 		progress: (left: number) => `${cards(left)} left in this lesson`,
@@ -73,6 +74,8 @@ export const strings = {
 		newDay: "New day, new lesson",
 		field: "Your answer in Finnish",
 		heard: "What you heard in Finnish",
+		sentenceField: "The sentence in Finnish",
+		givenWords: "Words to use:",
 		/** Read out where the sentence has its blank. */
 		gap: "gap",
 		check: "Check",
@@ -94,6 +97,13 @@ export const strings = {
 		reveal: "Show the answer",
 		grade: "Did you know it?",
 		gradeSentence: "Did you understand it?",
+		wordRight: (word: string) => `The card’s word, ${word}, is right.`,
+		otherWording: "Right too. The pronoun is optional.",
+		otherSentence: {
+			order: "Another order. Is it right?",
+			sentence: "Another sentence. Is it right?",
+		},
+		gradeWording: "Is your sentence right?",
 		missed: "Missed",
 		gotIt: "Got it",
 		unsaved: "This answer wasn’t saved.",

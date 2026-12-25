@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 import { clipOf, clipsOf, createLesson, SETTLE_MS } from "$src/client/lesson"
 import { addDays } from "$src/dates"
-import type { CardType } from "$src/deck/exercise"
+import type { CardType, Deck } from "$src/deck/exercise"
 import {
 	continueSession,
 	startSession,
@@ -18,19 +18,20 @@ const TODAY = "2026-03-10"
 const YESTERDAY = "2026-03-09"
 
 /** A lesson whose first card has been there long enough to take an answer. */
-function lessonOf(progress: Progress, size?: number) {
-	const opened = justOpened(progress, size)
+function lessonOf(progress: Progress, size?: number, deck?: Deck) {
+	const opened = justOpened(progress, size, deck)
 	opened.wait()
 	return opened
 }
 
 /** On a clock that only moves when told to. */
-function justOpened(progress: Progress, size = 1) {
+function justOpened(progress: Progress, size = 1, deck = deckOf(size)) {
 	let time = 0
 	const entries: LogEntry[] = []
 	const onChange = vi.fn()
 	const lesson = createLesson({
-		session: startSession({ deck: deckOf(size), progress, today: TODAY }),
+		session: startSession({ deck, progress, today: TODAY }),
+		judge: deck.judge,
 		record: (entry) => void entries.push(entry),
 		onChange,
 		now: () => time,
@@ -208,6 +209,29 @@ describe("double taps", () => {
 	})
 })
 
+describe("a sentence to write whole", () => {
+	it("is read by the pack, not letter by letter", () => {
+		const twice = [-90, -60].map((days) =>
+			review(addDays(TODAY, days), { note: "note-1", type: "cloze" }),
+		)
+		const deck: Deck = {
+			...deckOf(1, { whole: [3] }),
+			judge: (typed) =>
+				typed === "Minä olen note-1 nyt"
+					? { verdict: "wording" }
+					: { verdict: "open", why: "sentence" },
+		}
+		const { lesson, entries, wait } = lessonOf(replayLog(twice), 1, deck)
+		lesson.check("Minä olen note-1 nyt")
+		expect(entries).toMatchObject([
+			{ variant: "w1", grade: "good", answer: "Minä olen note-1 nyt" },
+		])
+		wait()
+		lesson.next()
+		expect(lesson.session.phase.kind).toBe("done")
+	})
+})
+
 describe("clips", () => {
 	it("gives a question no sound before its answer", () => {
 		const deck = deckOf(1)
@@ -251,9 +275,14 @@ describe("clips", () => {
 		const deck = deckOf(1, { cloze: [1, 1, 1] })
 		const stamp = { id: uuid(1), at: `${TODAY}T10:00:00.000Z`, day: TODAY }
 		const miss = (session: Session) =>
-			continueSession(submitAnswer(session, { typed: "", stamp }).session)
+			continueSession(
+				submitAnswer(session, { typed: "", stamp, judge: deck.judge }).session,
+			)
 		const heardAfter = (session: Session) =>
-			clipOf(submitAnswer(session, { typed: "note-1", stamp }).session)
+			clipOf(
+				submitAnswer(session, { typed: "note-1", stamp, judge: deck.judge })
+					.session,
+			)
 		const opened = startSession({
 			deck: {
 				...deck,

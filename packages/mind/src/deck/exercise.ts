@@ -53,9 +53,30 @@ export interface ClozeExercise extends ExerciseBase {
 	cue?: string
 	/** Absent for generated sentences: only fixed ones are recorded. */
 	audio?: string
+	/**
+	 * Set when the whole sentence is to write: `answer` is the sentence, with
+	 * nothing before or after, and the note's word in it decides the grade.
+	 */
+	whole?: {
+		/** The variant that asks for the note's word alone. */
+		gap: string
+		/** The note's word as the sentence spells it. */
+		word: string
+		/** Every word as the dictionary gives it, on the card that shows them. */
+		given?: readonly string[]
+	}
+}
+
+export type SentenceExercise = ClozeExercise & {
+	whole: NonNullable<ClozeExercise["whole"]>
 }
 
 export type Exercise = ListenExercise | WriteExercise | ClozeExercise
+
+export const isWholeSentence = (
+	exercise: Exercise,
+): exercise is SentenceExercise =>
+	exercise.type === "cloze" && exercise.whole !== undefined
 
 export interface DeckNote {
 	id: string
@@ -73,9 +94,10 @@ export interface Deck {
 	title: string
 	notes: readonly DeckNote[]
 	/**
-	 * Every exercise the note can produce for a type, in a stable order:
-	 * lower tiers first, and for a listen card the word alone before its
-	 * sentences. Never empty for a note the deck lists.
+	 * Every exercise the note can produce for a type, in a stable order: the
+	 * word alone or the gaps, lower tiers first, then the sentences a listen
+	 * card plays or a gap card asks whole. Never empty for a note the deck
+	 * lists.
 	 */
 	exercises(noteId: string, type: CardType): readonly Exercise[]
 	/**
@@ -83,6 +105,7 @@ export interface Deck {
 	 * exercise's own, and only when it is certain; `null` otherwise.
 	 */
 	explain(typed: string, exercise: Exercise): Explanation | null
+	judge(typed: string, exercise: SentenceExercise): Judgement
 }
 
 export type Explanation =
@@ -90,3 +113,36 @@ export type Explanation =
 	| { kind: "word"; fi: string; en: string }
 	/** The right word in another form; both forms by name. */
 	| { kind: "form"; fi: string; typedForm: string; answerForm: string }
+
+/** A word of a written sentence that is not the card's own, and is off. */
+export interface Slip {
+	typed: string
+	answer: string
+	explanation: Explanation | null
+}
+
+export type Judgement =
+	| { verdict: "exact" }
+	/** Another right wording: a subject pronoun more or less. */
+	| { verdict: "wording" }
+	/** The card's word is right; other words are off and change no grade. */
+	| { verdict: "word"; slips: readonly Slip[]; pronouns?: readonly string[] }
+	/**
+	 * The card's word is wrong or missing. `pronouns`, here and above: the
+	 * subject pronouns only one of the two sentences has, which are no mistake.
+	 */
+	| {
+			verdict: "missed"
+			explanation: Explanation | null
+			pronouns?: readonly string[]
+	  }
+	/**
+	 * Only the learner can tell: the same words in another order, or another
+	 * sentence altogether. Finnish order is free, but not every order means
+	 * the same, so no rule passes one.
+	 */
+	| { verdict: "open"; why: "order" | "sentence" }
+
+/** Whether the answer passes before the learner says more. */
+export const counts = ({ verdict }: Judgement): boolean =>
+	verdict === "exact" || verdict === "wording" || verdict === "word"

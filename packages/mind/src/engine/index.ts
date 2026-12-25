@@ -9,7 +9,12 @@
  *
  * let session = startSession({ deck, progress, today })
  * // Render `session.phase`, then on each action:
- * const answered = submitAnswer(session, { typed, ms, stamp: createStamp() })
+ * const answered = submitAnswer(session, {
+ *   typed,
+ *   ms,
+ *   stamp: createStamp(),
+ *   judge: deck.judge,
+ * })
  * await appendEntries([answered.entry])
  * session = answered.session
  * ```

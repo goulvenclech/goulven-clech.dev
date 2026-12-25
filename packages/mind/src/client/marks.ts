@@ -1,4 +1,6 @@
 import type { Comparison, DiffPart } from "$src/engine"
+import { compareAnswer } from "$src/engine/answer"
+import { clean, FINAL_PUNCTUATION } from "$src/spelling"
 
 /** Letters written above the line. Longer ones are read in the answer below. */
 const MAX_ABOVE = 3
@@ -103,14 +105,109 @@ function isFar(typed: string, diff: readonly DiffPart[]): boolean {
 	)
 }
 
-export function correctionOf(typed: string, { diff }: Comparison): Correction {
-	const far = isFar(typed, diff)
+type Side = "typed" | "expected"
+
+const lengthIn = (part: DiffPart, side: Side): number =>
+	part.kind === (side === "typed" ? "missing" : "extra") ? 0 : part.text.length
+
+function cut(part: DiffPart, at: number): DiffPart[] {
+	const halves = [part.text.slice(0, at), part.text.slice(at)]
+	return halves.map((text, half) =>
+		part.kind === "wrong"
+			? {
+					...part,
+					text,
+					typed: half ? part.typed.slice(at) : part.typed.slice(0, at),
+				}
+			: { ...part, text },
+	)
+}
+
+/**
+ * The comparison as if a word one side may leave out were not there, with the
+ * word put back whole where it stood. Left in, its letters are matched to the
+ * ones around it: `m[inä m]aksaa`.
+ */
+export function compareSparing(
+	typed: string,
+	expected: string,
+	isOptional: (text: string) => boolean,
+): Comparison {
+	const answer = clean(expected)
+	const ending = FINAL_PUNCTUATION.exec(answer)?.[0] ?? ""
+	const words = {
+		typed: clean(typed).replace(FINAL_PUNCTUATION, "").split(" "),
+		expected: answer.slice(0, answer.length - ending.length).split(" "),
+	}
+	const lifted = (["typed", "expected"] as const).flatMap((side) => {
+		const at = words[side].findIndex(isOptional)
+		if (at < 0) return []
+		const [word] = words[side].splice(at, 1)
+		const before = words[side].slice(0, at).join(" ")
+		const isLast = at === words[side].length
+		return [
+			{
+				side,
+				text: isLast ? ` ${word}` : `${word} `,
+				offset: before.length + (at && !isLast ? 1 : 0),
+			},
+		]
+	})
+	const comparison = compareAnswer(
+		words.typed.join(" "),
+		words.expected.join(" ") + ending,
+	)
+	const diff = [...comparison.diff]
+	for (const { side, text, offset } of lifted) {
+		const whole: DiffPart = {
+			kind: side === "typed" ? "extra" : "missing",
+			text,
+		}
+		let end = 0
+		const at = diff.findIndex((part) => (end += lengthIn(part, side)) > offset)
+		if (at < 0) {
+			diff.push(whole)
+			continue
+		}
+		const inside = offset - (end - lengthIn(diff[at], side))
+		const [before, after] = cut(diff[at], inside)
+		diff.splice(at, 1, ...(inside ? [before, whole, after] : [whole, after]))
+	}
+	return { ...comparison, diff }
+}
+
+export function correctionOf(
+	typed: string,
+	{ diff }: Comparison,
+	isOptional: (text: string) => boolean = () => false,
+): Correction {
+	const isSpared = (part: DiffPart) =>
+		(part.kind === "extra" || part.kind === "missing") && isOptional(part.text)
+	const far = isFar(
+		typed,
+		diff.filter((part) => !isSpared(part)),
+	)
+	const [first, second] = diff
+	const opensAnew = first && isSpared(first) && second?.kind === "same"
+	const cased = (text: string) =>
+		(first.kind === "extra" ? text[0].toLowerCase() : text[0].toUpperCase()) +
+		text.slice(1)
 	return {
 		wrote: far
 			? [{ kind: "strike", text: typed, above: "" }]
-			: diff.map(markOf),
+			: diff
+					.filter((part) => !(part.kind === "missing" && isSpared(part)))
+					.map((part) => {
+						if (isSpared(part)) return { kind: "same", text: part.text }
+						return part === second && opensAnew
+							? { kind: "same", text: cased(part.text) }
+							: markOf(part)
+					}),
 		answer: diff
 			.filter(({ kind }) => kind !== "extra")
-			.map(({ kind, text }) => ({ text, corrected: !far && kind !== "same" })),
+			.map((part) => ({
+				text: part.text,
+				corrected: !far && part.kind !== "same" && !isSpared(part),
+			})),
 	}
 }

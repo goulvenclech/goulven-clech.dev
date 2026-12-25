@@ -1,5 +1,11 @@
 import { localDay } from "$src/dates"
-import type { Deck, Exercise } from "$src/deck/exercise"
+import {
+	counts,
+	isWholeSentence,
+	type Deck,
+	type Exercise,
+	type Judgement,
+} from "$src/deck/exercise"
 import {
 	LOG_SCHEMA_VERSION,
 	type CorrectionEntry,
@@ -29,6 +35,8 @@ export interface Feedback {
 	/** Whether "I was right" applies: something was typed, and refused. */
 	canOverrule: boolean
 	review: ReviewEntry
+	/** How a whole sentence was read; it decided `passed`. */
+	judgement?: Judgement
 }
 
 /** What the screen shows now. */
@@ -137,13 +145,21 @@ export function gradeAnswer(
 /** Typed cards: compares, logs the outcome and shows the feedback. */
 export function submitAnswer(
 	session: Session,
-	{ typed, ms, stamp }: { typed: string; ms?: number; stamp: Stamp },
+	{
+		typed,
+		ms,
+		stamp,
+		judge,
+	}: { typed: string; ms?: number; stamp: Stamp; judge: Deck["judge"] },
 ): { session: Session; entry: ReviewEntry } {
 	const exercise = testedExercise(session)
 	if (exercise.type === "listen")
 		throw new Error("listen cards are self-graded, not typed")
 	const comparison = compareAnswer(typed, exercise.answer)
-	const passed = comparison.correct
+	const judgement = isWholeSentence(exercise)
+		? judge(typed, exercise)
+		: undefined
+	const passed = judgement ? counts(judgement) : comparison.correct
 	const entry = reviewOf(session, exercise, {
 		grade: passed ? "good" : "again",
 		answer: typed.slice(0, MAX_ANSWER_LENGTH),
@@ -155,6 +171,7 @@ export function submitAnswer(
 		comparison,
 		canOverrule: !passed && typed.trim() !== "",
 		review: entry,
+		...(judgement && { judgement }),
 	}
 	return {
 		session: { ...session, phase: { kind: "feedback", exercise, feedback } },

@@ -204,6 +204,15 @@ describe("the day's cards", () => {
 		expect(countOf(sentences, "listen")).toBe(44)
 	})
 
+	it("count a sentence to write for the time it takes", () => {
+		// The gap filled twice: the next review asks for the whole sentence.
+		const log = [...passed("cloze", 1, 60, 60), ...passed("cloze", 1, 60, 40)]
+		const gaps = queued(log, { deck: deckOf(60) })
+		const sentences = queued(log, { deck: deckOf(60, { whole: [3] }) })
+		expect(countOf(gaps, "cloze")).toBe(60)
+		expect(countOf(sentences, "cloze")).toBe(37)
+	})
+
 	it("are not chosen again once the day has begun", () => {
 		const log = [...passed("listen", 1, 40, 5), ...passed("listen", 1, 12, 0)]
 		expect(queued(log)).toEqual(names("listen", 13, 60))

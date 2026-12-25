@@ -11,7 +11,7 @@ import {
 } from "$src/engine"
 import type { CardType } from "$src/deck/exercise"
 import { logEntrySchema, type LogEntry } from "$src/log/schema"
-import { deckOf } from "./helpers/deck"
+import { asRead, deckOf } from "./helpers/deck"
 import { uuid } from "./helpers/log"
 
 const DAYS = 100
@@ -64,7 +64,11 @@ it("keeps its promises over a hundred days of lessons", () => {
 				continue
 			}
 			const typed = right ? noteId : "väärin"
-			const answered = submitAnswer(session, { typed, stamp: stamp() })
+			const answered = submitAnswer(session, {
+				typed,
+				stamp: stamp(),
+				judge: asRead,
+			})
 			log.push(answered.entry)
 			session = answered.session
 			if (!right && answers % 2 === 0) {

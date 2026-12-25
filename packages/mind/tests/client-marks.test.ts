@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { correctionOf } from "$src/client/marks"
+import { compareSparing, correctionOf } from "$src/client/marks"
 import { compareAnswer } from "$src/engine/answer"
+import { fold } from "$src/spelling"
 
 const correct = (typed: string, expected: string) =>
 	correctionOf(typed, compareAnswer(typed, expected))
@@ -160,5 +161,145 @@ describe("correctionOf", () => {
 			{ kind: "same", text: "Olen" },
 			{ kind: "insert", above: "" },
 		])
+	})
+
+	describe("with words either side may leave out", () => {
+		const isOptional = (text: string) =>
+			[",", "minä", "sinä", "me", "te"].includes(fold(text))
+		const spare = (typed: string, expected: string) =>
+			correctionOf(
+				typed,
+				compareSparing(typed, expected, isOptional),
+				isOptional,
+			)
+
+		it("asks for none that was left out", () => {
+			expect(spare("Ei kiitos", "Ei, kiitos")).toEqual({
+				wrote: [
+					{ kind: "same", text: "Ei" },
+					{ kind: "same", text: " kiitos" },
+				],
+				answer: [
+					{ text: "Ei", corrected: false },
+					{ text: ",", corrected: false },
+					{ text: " kiitos", corrected: false },
+				],
+			})
+		})
+
+		it("draws one that was written as it was", () => {
+			const { wrote, answer } = spare("Minä menee", "Menen")
+			expect(wrote).toEqual([
+				{ kind: "same", text: "Minä " },
+				{ kind: "same", text: "mene" },
+				{ kind: "strike", text: "e", above: "n" },
+			])
+			expect(answer.map(({ text }) => text).join("")).toBe("Menen")
+		})
+
+		it("gives the capital to the word that opens what was written", () => {
+			const { wrote, answer } = spare("menen kaupaan", "Minä menen kauppaan.")
+			expect(wrote).toEqual([
+				{ kind: "same", text: "Menen kaup" },
+				{ kind: "insert", above: "p" },
+				{ kind: "same", text: "aan." },
+			])
+			expect(answer.map(({ text }) => text).join("")).toBe(
+				"Minä menen kauppaan.",
+			)
+			expect(answer.filter(({ corrected }) => corrected)).toEqual([
+				{ text: "p", corrected: true },
+			])
+		})
+
+		it.each([
+			[
+				"Voinko minä maksaa täälla kortilla",
+				"Voinko maksaa täällä kortilla?",
+				"minä ",
+			],
+			["Tänään me maksamme käteisella", "Tänään maksamme käteisellä.", "me "],
+			[
+				"Voitteko te tilata meille taksia",
+				"Voitteko tilata meille taksin?",
+				"te ",
+			],
+			["En pida minä talvesta", "En pidä talvesta.", "minä "],
+		])(
+			"keeps a written one whole beside a slip: %s",
+			(typed, expected, word) => {
+				const { wrote } = spare(typed, expected)
+				expect(wrote).toContainEqual({ kind: "same", text: word })
+				expect(wrote.filter(({ kind }) => kind !== "same")).toMatchObject([
+					{ kind: "strike", text: "a" },
+				])
+			},
+		)
+
+		it("asks for none that was left out beside a slip", () => {
+			const { wrote, answer } = spare(
+				"Milloin synnyia",
+				"Milloin sinä synnyit?",
+			)
+			expect(wrote).toEqual([
+				{ kind: "same", text: "Milloin " },
+				{ kind: "same", text: "synnyi" },
+				{ kind: "strike", text: "a", above: "t" },
+				{ kind: "same", text: "?" },
+			])
+			expect(answer.filter(({ corrected }) => corrected)).toEqual([
+				{ text: "t", corrected: true },
+			])
+		})
+
+		it("keeps one whole where the words around it are run together", () => {
+			expect(compareSparing("ab minä cd", "abxyd", isOptional).diff).toEqual([
+				{ kind: "same", text: "ab" },
+				{ kind: "wrong", text: "x", typed: " " },
+				{ kind: "extra", text: "minä " },
+				{ kind: "wrong", text: "y", typed: "c" },
+				{ kind: "same", text: "d" },
+			])
+		})
+
+		it("keeps one that ends the sentence whole before its end", () => {
+			expect(spare("Maksan huomena minä", "Maksan huomenna.").wrote).toEqual([
+				{ kind: "same", text: "Maksan huomen" },
+				{ kind: "insert", above: "n" },
+				{ kind: "same", text: "a" },
+				{ kind: "same", text: " minä" },
+				{ kind: "same", text: "." },
+			])
+			expect(spare("Maksan huomena minä", "Maksan huomenna").wrote).toEqual([
+				{ kind: "same", text: "Maksan huomen" },
+				{ kind: "insert", above: "n" },
+				{ kind: "same", text: "a" },
+				{ kind: "same", text: " minä" },
+			])
+			const { wrote, answer } = spare("Mita teet", "Mitä teet sinä?")
+			expect(wrote.filter(({ kind }) => kind !== "same")).toEqual([
+				{ kind: "strike", text: "a", above: "ä" },
+			])
+			expect(answer).toEqual([
+				{ text: "Mit", corrected: false },
+				{ text: "ä", corrected: true },
+				{ text: " teet", corrected: false },
+				{ text: " sinä", corrected: false },
+				{ text: "?", corrected: false },
+			])
+			// As a French hand types it, a space before the mark.
+			expect(spare("Olen minä ?", "Olen.").wrote).toEqual([
+				{ kind: "same", text: "Olen" },
+				{ kind: "same", text: " minä" },
+				{ kind: "same", text: "." },
+			])
+		})
+
+		it("does not count them when it weighs how far the answer is", () => {
+			const typed = "Joo kyllä minä olen tenäen oikeim ilainem ja varkea"
+			const expected = "Joo, kyllä, minä olen tänään oikein iloinen ja virkeä."
+			expect(correct(typed, expected).wrote).toHaveLength(1)
+			expect(spare(typed, expected).wrote.length).toBeGreaterThan(1)
+		})
 	})
 })

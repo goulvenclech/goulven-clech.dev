@@ -405,7 +405,7 @@
 			{
 				"id": "s1",
 				"fi": "Mitä teet tänä {iltana}?",
-				"en": "What are you doing this evening?",
+				"en": "What are you doing tonight?",
 				"lemma": "ilta",
 				"form": "sg ess"
 			},

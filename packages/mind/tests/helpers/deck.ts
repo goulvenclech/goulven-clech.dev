@@ -1,4 +1,9 @@
-import type { CardType, Deck, Exercise } from "$src/deck/exercise"
+import type {
+	CardType,
+	Deck,
+	Exercise,
+	SentenceExercise,
+} from "$src/deck/exercise"
 
 /** One exercise per tier listed, named `v1`, `v2`… in that order. */
 export function exercisesOf(
@@ -22,10 +27,27 @@ export function exercisesOf(
 	})
 }
 
+export function sentencesOf(
+	noteId: string,
+	tiers: readonly number[],
+): SentenceExercise[] {
+	return tiers.map((tier, index) => ({
+		noteId,
+		type: "cloze",
+		variant: `w${index + 1}`,
+		tier,
+		before: "",
+		answer: `Olen ${noteId} nyt.`,
+		after: "",
+		en: "sentence",
+		whole: { gap: "v1", word: noteId },
+	}))
+}
+
 /** Notes `note-1`… ranked in that order; `noteId` is also the typed answer. */
 export function deckOf(
 	size: number,
-	tiers: Partial<Record<CardType, readonly number[]>> = {},
+	tiers: Partial<Record<CardType | "whole", readonly number[]>> = {},
 	id = "fi",
 ): Deck {
 	const notes = Array.from({ length: size }, (_, index) => ({
@@ -39,7 +61,13 @@ export function deckOf(
 		id,
 		title: "Pack",
 		notes,
-		exercises: (noteId, type) => exercisesOf(noteId, type, tiers[type]),
+		exercises: (noteId, type) => [
+			...exercisesOf(noteId, type, tiers[type]),
+			...(type === "cloze" ? sentencesOf(noteId, tiers.whole ?? []) : []),
+		],
 		explain: () => null,
+		judge: asRead,
 	}
 }
+
+export const asRead: Deck["judge"] = () => ({ verdict: "exact" })

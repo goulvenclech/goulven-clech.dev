@@ -5,8 +5,9 @@ import type {
 	DeckNote,
 	Exercise,
 } from "./exercise.ts"
-import { explainer } from "./explain.ts"
+import { explainer, indexer, type Index } from "./explain.ts"
 import type { EnglishSlot, Role } from "./schema.ts"
+import { judge, sentenceCards } from "./sentence.ts"
 
 /**
  * The deck as the browser receives it. `compile.ts` checks everything while
@@ -25,6 +26,11 @@ export interface CompiledDeck {
 	/** By note id. */
 	nouns: Record<string, CompiledNoun>
 	forms: CompiledForms
+	/**
+	 * By spelling: the persons it may be as a verb (`sg1`), for the subject
+	 * pronoun it makes optional.
+	 */
+	persons: Record<string, string[]>
 }
 
 /**
@@ -53,6 +59,8 @@ export interface CompiledSentence {
 	audio?: string
 	/** The answer's form in the deck's notation: `sg ine`, `prs sg1`. */
 	form: string
+	/** Every word as the dictionary gives it, when each is one word only. */
+	given?: string[]
 }
 
 export interface CompiledPattern {
@@ -81,6 +89,7 @@ const LISTEN_SENTENCE_TIER = 3
 
 export function openDeck(compiled: CompiledDeck): Deck {
 	const notes = new Map(compiled.notes.map((note) => [note.id, note]))
+	const index = indexer(compiled)
 	return {
 		id: compiled.id,
 		title: compiled.title,
@@ -93,9 +102,10 @@ export function openDeck(compiled: CompiledDeck): Deck {
 		})),
 		exercises(noteId, type) {
 			const note = notes.get(noteId)
-			return note ? exercisesOf(compiled, note, type) : []
+			return note ? exercisesOf(compiled, note, type, index) : []
 		},
-		explain: explainer(compiled),
+		explain: explainer(index),
+		judge: (typed, exercise) => judge(typed, exercise, index()),
 	}
 }
 
@@ -103,6 +113,7 @@ function exercisesOf(
 	deck: CompiledDeck,
 	note: CompiledNote,
 	type: CardType,
+	index: () => Index,
 ): Exercise[] {
 	const entry = { noteId: note.id, variant: "entry", tier: FIXED_TIER }
 	switch (type) {
@@ -160,6 +171,7 @@ function exercisesOf(
 					tier: FIXED_TIER,
 				})),
 				...generatedClozes(deck, note.id),
+				...sentenceCards(note, index()),
 			]
 	}
 }

@@ -10,9 +10,9 @@ import {
 	submitAnswer,
 	type Session,
 } from "$src/engine/session"
-import type { CardType, Deck } from "$src/deck/exercise"
+import type { CardType, Deck, Judgement } from "$src/deck/exercise"
 import { logEntrySchema, type Grade, type LogEntry } from "$src/log/schema"
-import { deckOf } from "./helpers/deck"
+import { asRead, deckOf } from "./helpers/deck"
 import { review, uuid } from "./helpers/log"
 
 const TODAY = "2026-03-10"
@@ -54,7 +54,7 @@ function answer(session: Session, right = true): Session {
 	}
 	const typed = right ? phase.exercise.noteId : "väärin"
 	return continueSession(
-		submitAnswer(session, { typed, stamp: stamp() }).session,
+		submitAnswer(session, { typed, stamp: stamp(), judge: asRead }).session,
 	)
 }
 
@@ -218,6 +218,7 @@ describe("a failed card", () => {
 		const { entry } = submitAnswer(start(log, deck), {
 			typed: "väärin",
 			stamp: stamp(),
+			judge: asRead,
 		})
 		const reopened = playThrough(start([...log, entry], deck))
 		expect(reopened).toHaveLength(30)
@@ -263,6 +264,7 @@ describe("typed answers", () => {
 			typed: "Note-1 ",
 			ms: 5400.6,
 			stamp: { id: uuid(1), at: `${TODAY}T08:00:00.000Z`, day: TODAY },
+			judge: asRead,
 		})
 		expect(first.entry).toEqual({
 			kind: "review",
@@ -285,6 +287,7 @@ describe("typed answers", () => {
 		const { session, entry } = submitAnswer(start(dueCards(1), deckOf(1)), {
 			typed: "not-1",
 			stamp: stamp(),
+			judge: asRead,
 		})
 		expect(entry.grade).toBe("again")
 		expect(feedbackOf(session)).toMatchObject({
@@ -310,6 +313,7 @@ describe("typed answers", () => {
 			typed,
 			ms,
 			stamp: stamp(),
+			judge: asRead,
 		})
 		expect(logEntrySchema.safeParse(entry).success).toBe(true)
 	})
@@ -318,6 +322,7 @@ describe("typed answers", () => {
 		const { entry } = submitAnswer(start(dueCards(1), deckOf(1)), {
 			typed: "note-1",
 			stamp: stamp(addDays(TODAY, 1)),
+			judge: asRead,
 		})
 		expect(entry.day).toBe(addDays(TODAY, 1))
 	})
@@ -328,6 +333,7 @@ describe("I was right", () => {
 		submitAnswer(start(dueCards(2), deckOf(2)), {
 			typed: "synonyymi",
 			stamp: stamp(),
+			judge: asRead,
 		})
 
 	it("logs a correction of that review and stops the card from returning", () => {
@@ -358,8 +364,11 @@ describe("I was right", () => {
 
 	it("is not offered for a right answer, an empty one, or twice", () => {
 		const typing = (typed: string) =>
-			submitAnswer(start(dueCards(1), deckOf(1)), { typed, stamp: stamp() })
-				.session
+			submitAnswer(start(dueCards(1), deckOf(1)), {
+				typed,
+				stamp: stamp(),
+				judge: asRead,
+			}).session
 		expect(feedbackOf(typing("note-1")).canOverrule).toBe(false)
 		expect(feedbackOf(typing("  ")).canOverrule).toBe(false)
 		const { session } = overruleAnswer(typing("x"), stamp())
@@ -425,7 +434,7 @@ describe("a session", () => {
 		const grade = (session: Session) => () =>
 			gradeAnswer(session, { grade: "good", stamp: stamp() })
 		const type = (session: Session) => () =>
-			submitAnswer(session, { typed: "x", stamp: stamp() })
+			submitAnswer(session, { typed: "x", stamp: stamp(), judge: asRead })
 
 		const learning = start([], deckOf(1))
 		expect(grade(learning)).toThrow()
@@ -446,5 +455,70 @@ describe("createStamp", () => {
 			day: "2026-03-11",
 		})
 		expect(createStamp().id).not.toBe(createStamp().id)
+	})
+})
+
+describe("a sentence written whole", () => {
+	/** The gap was filled twice, so the review that is due asks for a sentence. */
+	const twice = [-90, -60].map((days) =>
+		review(addDays(TODAY, days), { note: "note-1", type: "cloze" }),
+	)
+	const deck = deckOf(1, { whole: [3] })
+	const submit = (typed: string, verdict: Judgement) =>
+		submitAnswer(start(twice, deck), {
+			typed,
+			stamp: stamp(),
+			judge: () => verdict,
+		})
+
+	it("is what a gap card asks once its sentences are open", () => {
+		const { phase } = start(twice, deck)
+		expect(phase).toMatchObject({ kind: "test", exercise: { variant: "w1" } })
+	})
+
+	it.each<Judgement>([
+		{ verdict: "exact" },
+		{ verdict: "wording" },
+		{ verdict: "word", slips: [] },
+	])("passes on the pack's reading of it: $verdict", (verdict) => {
+		const { session, entry } = submit("Minä olen note-1 nyt", verdict)
+		expect(entry).toMatchObject({
+			type: "cloze",
+			variant: "w1",
+			grade: "good",
+			answer: "Minä olen note-1 nyt",
+		})
+		expect(logEntrySchema.safeParse(entry).success).toBe(true)
+		expect(feedbackOf(session)).toMatchObject({
+			passed: true,
+			canOverrule: false,
+			judgement: verdict,
+		})
+		expect(continueSession(session).phase.kind).toBe("done")
+	})
+
+	it.each<Judgement>([
+		{ verdict: "missed", explanation: null },
+		{ verdict: "open", why: "order" },
+		{ verdict: "open", why: "sentence" },
+	])("is refused until the learner says more: $verdict", (verdict) => {
+		const { session, entry } = submit("Nyt olen note-1", verdict)
+		expect(entry.grade).toBe("again")
+		expect(feedbackOf(session)).toMatchObject({
+			passed: false,
+			canOverrule: true,
+			judgement: verdict,
+		})
+		const overruled = overruleAnswer(session, stamp())
+		expect(overruled.entry).toMatchObject({ corrects: entry.id, grade: "good" })
+		expect(continueSession(overruled.session).phase.kind).toBe("done")
+	})
+
+	it("comes back as a gap when it was missed", () => {
+		const { session } = submit("", { verdict: "missed", explanation: null })
+		expect(continueSession(session).phase).toMatchObject({
+			kind: "test",
+			exercise: { variant: "v1" },
+		})
 	})
 })

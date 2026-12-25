@@ -7,7 +7,14 @@ import type {
 	CompiledNoun,
 	CompiledPattern,
 } from "./compiled.ts"
-import { compileForms, type Tokens } from "./forms.ts"
+import {
+	compileForms,
+	compilePersons,
+	givenWords,
+	type AskedWords,
+	type Tokens,
+} from "./forms.ts"
+import { fold } from "../spelling.ts"
 import {
 	deckSourcesSchema,
 	type DeckSources,
@@ -43,14 +50,18 @@ export function compileDeck(
 		text in manifest.clips ? audioUrl(id, manifest.clips[text]) : undefined
 
 	const byId = new Map(deck.notes.map((note) => [note.id, note]))
+	const asked = askedWords(deck)
+	const given = (plain: string, own: { answer: string; lemma: string }) =>
+		givenWords(plain, own, asked, tokens)
 	return {
 		id,
 		title: deck.title,
 		notes: deck.order.map((noteId, index) =>
-			compileNote(byId.get(noteId)!, index + 1, clip),
+			compileNote(byId.get(noteId)!, index + 1, clip, given),
 		),
 		...compileGenerator(deck),
 		forms: compileForms(deck, tokens),
+		persons: compilePersons(deck.notes, asked, tokens),
 	}
 }
 
@@ -77,6 +88,38 @@ export function parseDeckSources(sources: unknown): DeckSources {
 		throw new Error(`Invalid deck:\n${problems.join("\n")}`)
 	}
 	return deck
+}
+
+function askedWords({ notes, patterns }: DeckSources): AskedWords {
+	const lemmasOf = (note: NoteSource) =>
+		note.sentences.map((sentence) => lemmaOf(note, sentence))
+	const filed = new Map<string, Set<string>>()
+	for (const note of notes)
+		for (const sentence of note.sentences) {
+			const spelling = fold(clozeOf(sentence).answer)
+			const lemmas = filed.get(spelling) ?? new Set()
+			filed.set(spelling, lemmas.add(lemmaOf(note, sentence)))
+		}
+	return {
+		lemmas: new Map(
+			[
+				...patterns.flatMap(({ expression }) => expression?.lemma ?? []),
+				...notes.flatMap(lemmasOf),
+				// An entry last: its spelling wins over a sentence's own lemma.
+				...notes.map(({ fi }) => fi),
+			].map((lemma) => [fold(lemma), lemma]),
+		),
+		entries: new Map(
+			notes
+				.filter(({ kind }) => kind === "word")
+				.map(({ fi }) => [fold(fi), fi]),
+		),
+		filed: new Map(
+			[...filed].flatMap(([spelling, lemmas]) =>
+				lemmas.size === 1 ? [[spelling, [...lemmas][0]]] : [],
+			),
+		),
+	}
 }
 
 /** Lemma of a sentence's blank. */
@@ -115,6 +158,10 @@ function compileNote(
 	note: NoteSource,
 	rank: number,
 	clip: (text: string) => string | undefined,
+	given: (
+		plain: string,
+		own: { answer: string; lemma: string },
+	) => string[] | undefined,
 ): CompiledNote {
 	const { id, kind, fi } = note
 	return {
@@ -128,16 +175,18 @@ function compileNote(
 		audio: clip(fi)!,
 		sentences: note.sentences.map((sentence) => {
 			const { before, answer, after, plain } = clozeOf(sentence)
+			const lemma = lemmaOf(note, sentence)
 			return {
 				id: sentence.id,
 				before,
 				answer,
 				after,
-				hint: hintFor(answer, lemmaOf(note, sentence)),
+				hint: hintFor(answer, lemma),
 				en: curlyApostrophes(sentence.en),
 				cue: sentence.cue,
 				audio: clip(plain),
 				form: sentence.form,
+				given: given(plain, { answer, lemma }),
 			}
 		}),
 	}

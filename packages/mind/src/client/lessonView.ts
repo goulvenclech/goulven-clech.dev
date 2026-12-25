@@ -1,17 +1,26 @@
-import type {
-	ClozeExercise,
-	Exercise,
-	Explanation,
-	ListenExercise,
-	WriteExercise,
+import {
+	isWholeSentence,
+	type ClozeExercise,
+	type Exercise,
+	type Explanation,
+	type Judgement,
+	type ListenExercise,
+	type SentenceExercise,
+	type WriteExercise,
 } from "$src/deck/exercise"
 import type { Feedback } from "$src/engine"
 import { compareAnswer, type Comparison } from "$src/engine/answer"
+import { fold } from "$src/spelling"
 import type { Sound } from "./audio"
 import { el, spoken } from "./dom"
 import { caretMark, icons, strikeMark } from "./icons"
 import type { Lesson } from "./lesson"
-import { correctionOf, type Mark } from "./marks"
+import {
+	compareSparing,
+	correctionOf,
+	type Correction,
+	type Mark,
+} from "./marks"
 import {
 	button,
 	closeButton,
@@ -118,7 +127,9 @@ export function lessonView(screen: LessonScreen): {
 }
 
 /** Set the way the card works: heard, written by hand, left blank. */
-function typeName({ type }: Exercise): HTMLElement {
+function typeName(exercise: Exercise): HTMLElement {
+	if (isWholeSentence(exercise)) return el("em", {}, text.writeSentence)
+	const { type } = exercise
 	const name = text.types[type]
 	if (type === "write") return el("em", {}, name)
 	if (type === "listen") return el("span", {}, name)
@@ -153,9 +164,14 @@ function faceOf(screen: LessonScreen, exercise: Exercise): Face {
 			return meaningFace(screen, exercise)
 		return soundFace(screen, exercise)
 	}
-	return phase.kind === "feedback"
-		? feedbackFace(screen, exercise, phase.feedback)
-		: questionFace(screen, exercise)
+	if (phase.kind !== "feedback")
+		return isWholeSentence(exercise)
+			? sentenceFace(screen, exercise)
+			: questionFace(screen, exercise)
+	const { judgement } = phase.feedback
+	return judgement && isWholeSentence(exercise)
+		? sentenceFeedbackFace(screen, exercise, phase.feedback, judgement)
+		: feedbackFace(screen, exercise, phase.feedback)
 }
 
 const nextButton = (options: { submit: true } | { onPress: () => void }) =>
@@ -363,34 +379,10 @@ function meaningFace(screen: LessonScreen, exercise: ListenExercise): Face {
 				: null,
 		actions: isNew
 			? [nextButton({ onPress: lesson.next })]
-			: [
-					// Every card is typed, so the keyboard stays up here too.
-					...(touch ? [keyboardKeeper(gradeQuestion, null)] : []),
-					el(
-						"div",
-						{
-							class: "acts",
-							role: "group",
-							"aria-label": gradeQuestion,
-							tabindex: "-1",
-							[FOCUS_ATTRIBUTE]: "group",
-						},
-						button("quiet", {
-							label: text.missed,
-							icon: icons.cross(),
-							key: "1",
-							hint: "1",
-							onPress: () => lesson.grade("again"),
-						}),
-						button("quiet", {
-							label: text.gotIt,
-							icon: icons.tick(),
-							key: "2",
-							hint: "2",
-							onPress: () => lesson.grade("good"),
-						}),
-					),
-				],
+			: selfGrade(gradeQuestion, touch, {
+					missed: () => lesson.grade("again"),
+					gotIt: () => lesson.grade("good"),
+				}),
 		announce: [
 			el(
 				"p",
@@ -476,20 +468,7 @@ function questionFace({ lesson }: LessonScreen, exercise: TypedExercise): Face {
 		describedBy: cloze ? `${PROMPT_ID} ${SENTENCE_ID}` : PROMPT_ID,
 		inSentence: cloze,
 	})
-	const label = el("span")
-	// An empty answer is allowed, and says so: it logs a miss.
-	const update = () => {
-		label.textContent = field.value.trim() ? text.check : text.unknown
-		fitField(field)
-	}
-	field.addEventListener("input", update)
-	const submit = el(
-		"button",
-		{ type: "submit", class: "btn is-main", "data-key": "enter" },
-		label,
-		el("kbd", { "aria-hidden": "true" }, "Enter"),
-	)
-	update()
+	const { submit, update } = checkButton(field)
 
 	return {
 		given: promptOf(exercise),
@@ -508,6 +487,29 @@ function questionFace({ lesson }: LessonScreen, exercise: TypedExercise): Face {
 		more: letterKeys(field, update),
 		actions: [submit],
 		onSubmit: () => lesson.check(field.value),
+	}
+}
+
+function checkButton(field: Field): {
+	submit: HTMLElement
+	update: () => void
+} {
+	const label = el("span")
+	// An empty answer is allowed, and says so: it logs a miss.
+	const update = () => {
+		label.textContent = field.value.trim() ? text.check : text.unknown
+		fitField(field)
+	}
+	field.addEventListener("input", update)
+	update()
+	return {
+		submit: el(
+			"button",
+			{ type: "submit", class: "btn is-main", "data-key": "enter" },
+			label,
+			el("kbd", { "aria-hidden": "true" }, "Enter"),
+		),
+		update,
 	}
 }
 
@@ -599,10 +601,162 @@ function fitField(field: Field): void {
 	} else field.style.setProperty("--typed", `${field.value.length + 1}ch`)
 }
 
+function sentenceFace(
+	{ lesson }: LessonScreen,
+	exercise: SentenceExercise,
+): Face {
+	const field = answerField(exercise.answer, {
+		label: text.sentenceField,
+		describedBy: PROMPT_ID,
+		inSentence: false,
+	})
+	const { submit, update } = checkButton(field)
+	const keys = letterKeys(field, update)
+	const { given } = exercise.whole
+	return {
+		given: promptOf(exercise),
+		reply: el(
+			"div",
+			{ class: `reply ${sizeClass(exercise.answer, ANSWER_LINE)} is-field` },
+			field,
+		),
+		more: given
+			? el(
+					"div",
+					{ class: "more with-words" },
+					el(
+						"p",
+						{ class: "note" },
+						spoken(`${text.givenWords} `),
+						...given.flatMap((word, at) => [
+							at > 0 ? " · " : "",
+							el("span", { lang: "fi" }, word),
+						]),
+					),
+					keys,
+				)
+			: keys,
+		actions: [submit],
+		onSubmit: () => lesson.check(field.value),
+	}
+}
+
+/**
+ * A sentence that is not the card's own, word for word, yet is no miss of
+ * the card's word. Exact or missed, it gets the correction of any typed card.
+ */
+function sentenceFeedbackFace(
+	screen: LessonScreen,
+	exercise: SentenceExercise,
+	feedback: Feedback,
+	judgement: Judgement,
+): Face {
+	if (judgement.verdict === "exact")
+		return feedbackFace(screen, exercise, feedback)
+
+	const { lesson, sound, touch, onReplay } = screen
+	const { typed } = lesson
+	const { answer } = exercise
+	const pronouns = ("pronouns" in judgement && judgement.pronouns) || []
+	const isOptional = (part: string) => {
+		const word = part.replace(INNER_MARKS, "").trim()
+		return word === "" ? part.trim() !== "" : pronouns.includes(fold(word))
+	}
+	const marked = () =>
+		correctionOf(typed, compareSparing(typed, answer, isOptional), isOptional)
+	if (judgement.verdict === "missed")
+		return feedbackFace(screen, exercise, feedback, {
+			explanation: judgement.explanation,
+			correction: marked(),
+		})
+
+	const size = sizeClass(
+		typed.length > answer.length ? typed : answer,
+		ANSWER_LINE,
+	)
+	const isOpen = judgement.verdict === "open"
+	const correction = judgement.verdict === "word" ? marked() : null
+	const explained =
+		judgement.verdict === "word"
+			? judgement.slips.find(({ explanation }) => explanation)?.explanation
+			: null
+	const line = (): HTMLElement =>
+		explained
+			? whyOf(explained)
+			: el(
+					"p",
+					{ class: "note why" },
+					judgement.verdict === "word"
+						? text.wordRight(exercise.whole.word)
+						: judgement.verdict === "open"
+							? text.otherSentence[judgement.why]
+							: text.otherWording,
+				)
+	return {
+		given: promptOf(exercise),
+		reply: el(
+			"div",
+			{ class: `reply ${size}` },
+			el(
+				"p",
+				{ lang: "fi" },
+				spoken(`${text.wrote} `, "en"),
+				...(correction
+					? [
+							spoken(typed),
+							el(
+								"span",
+								{ class: "marked", "aria-hidden": "true" },
+								...markedWords(correction.wrote),
+							),
+						]
+					: [el("span", { class: "marked" }, typed)]),
+				// The tick says the sentence is right, which only this verdict knows.
+				judgement.verdict === "wording" &&
+					el("span", { class: "tick" }, icons.tick()),
+			),
+		),
+		more: el(
+			"div",
+			{ class: "more is-told is-sentence" },
+			el(
+				"div",
+				{ class: "told" },
+				el(
+					"p",
+					{ class: `answer ${size}`, lang: "fi" },
+					spoken(`${text.answer} `, "en"),
+					...(correction ? underlined(correction.answer) : [answer]),
+				),
+				line(),
+			),
+			exercise.audio ? soundButton("ear", sound, onReplay) : null,
+		),
+		actions: isOpen
+			? selfGrade(text.gradeWording, touch, {
+					missed: lesson.next,
+					gotIt: lesson.overrule,
+				})
+			: [
+					...(touch ? [keyboardKeeper(text.next, "next")] : []),
+					nextButton({ submit: true }),
+				],
+		// Enter must not answer « Is it right? » for the learner.
+		onSubmit: isOpen ? undefined : lesson.next,
+		announce: [
+			el("p", {}, `${text.wrote} `, el("span", { lang: "fi" }, `${typed}.`)),
+			el("p", {}, `${text.answer} `, el("span", { lang: "fi" }, answer)),
+			line(),
+		],
+	}
+}
+
 function feedbackFace(
 	{ lesson, sound, touch, onReplay, explain }: LessonScreen,
 	exercise: TypedExercise,
 	{ passed, comparison, canOverrule }: Feedback,
+	/** Given for a whole sentence, which the pack has read already. */
+	read?: { explanation: Explanation | null; correction: Correction },
 ): Face {
 	const { typed } = lesson
 	const { answer } = exercise
@@ -641,8 +795,8 @@ function feedbackFace(
 		}
 	}
 
-	const correction = correctionOf(typed, comparison)
-	const explanation = explain(typed, exercise)
+	const correction = read?.correction ?? correctionOf(typed, comparison)
+	const explanation = read ? read.explanation : explain(typed, exercise)
 	return {
 		...shared,
 		reply: el(
@@ -665,7 +819,11 @@ function feedbackFace(
 		),
 		more: el(
 			"div",
-			{ class: "more is-told" },
+			{
+				class: isWholeSentence(exercise)
+					? "more is-told is-sentence"
+					: "more is-told",
+			},
 			el(
 				"div",
 				{ class: "told" },
@@ -741,6 +899,41 @@ function markedWords(marks: readonly Mark[]): Node[] {
 			)
 	}
 	return nodes
+}
+
+function selfGrade(
+	question: string,
+	touch: boolean,
+	on: { missed: () => void; gotIt: () => void },
+): HTMLElement[] {
+	return [
+		// Every card is typed, so the keyboard stays up here too.
+		...(touch ? [keyboardKeeper(question, null)] : []),
+		el(
+			"div",
+			{
+				class: "acts",
+				role: "group",
+				"aria-label": question,
+				tabindex: "-1",
+				[FOCUS_ATTRIBUTE]: "group",
+			},
+			button("quiet", {
+				label: text.missed,
+				icon: icons.cross(),
+				key: "1",
+				hint: "1",
+				onPress: on.missed,
+			}),
+			button("quiet", {
+				label: text.gotIt,
+				icon: icons.tick(),
+				key: "2",
+				hint: "2",
+				onPress: on.gotIt,
+			}),
+		),
+	]
 }
 
 /**

@@ -35,6 +35,7 @@ const deck: Deck = {
 		return [{ ...base, type, before: "On ", answer: noteId, after: "." }]
 	},
 	explain: () => null,
+	judge: () => ({ verdict: "exact" }),
 }
 const pack = (load: Pack["load"] = async () => deck): Pack => ({
 	id: "fi",
@@ -822,6 +823,206 @@ describe("a lesson", () => {
 			expect(back).toHaveBeenCalledOnce()
 			await vi.waitFor(() => expect($(".home")).not.toBeNull())
 		}
+	})
+})
+
+describe("a sentence to write whole", () => {
+	const SENTENCE = "Tuuli on kylmä."
+	/** The gap card of each note asks for its sentence from the first review. */
+	const sentenced = (judge: Deck["judge"], sentence: string): Deck => ({
+		...deck,
+		exercises: (noteId, type) => [
+			...deck.exercises(noteId, type),
+			...(type === "cloze"
+				? [
+						{
+							noteId,
+							type,
+							variant: "words.s1",
+							tier: 1,
+							before: "",
+							answer: sentence,
+							after: "",
+							en: `The ${noteId} is cold.`,
+							whole: { gap: "entry", word: "Tuuli", given: ["tuuli", "olla"] },
+						},
+					]
+				: []),
+		],
+		judge,
+	})
+	async function write(
+		typed: string,
+		verdict: ReturnType<Deck["judge"]>,
+		sentence = SENTENCE,
+	) {
+		signIn()
+		await passYesterday("listen", "write")
+		const judge = vi.fn<Deck["judge"]>(() => verdict)
+		await open({ load: async () => sentenced(judge, sentence) })
+		button("Finnish").click()
+		settle()
+		const asked = page()
+		const words = $(".with-words .note")!.textContent
+		const label = $(".field")!.getAttribute("aria-label")
+		answer(typed)
+		expect(judge).toHaveBeenCalledExactlyOnceWith(
+			typed,
+			expect.objectContaining({ answer: sentence }),
+		)
+		settle()
+		return { asked, words, label }
+	}
+	const submit = () => $<HTMLFormElement>("form")!.requestSubmit()
+
+	it("is asked from its English, with its words as the dictionary gives them", async () => {
+		const { asked, words, label } = await write("tuuli on kylmä", {
+			verdict: "exact",
+		})
+		expect(asked).toContain("Write the sentence")
+		expect(asked).toContain("The tuuli is cold.")
+		expect(asked).not.toContain(SENTENCE)
+		expect(words).toBe("Words to use: tuuli · olla")
+		expect(label).toBe("The sentence in Finnish")
+		expect(await answersToday()).toMatchObject([
+			{ note: "tuuli", type: "cloze", variant: "words.s1", grade: "good" },
+		])
+	})
+
+	it("shows a right sentence with its tick, whatever its punctuation", async () => {
+		await write("tuuli, on kylmä", { verdict: "exact" })
+		expect($(".tick")).not.toBeNull()
+		expect($(".why")).toBeNull()
+		expect(page()).toContain(SENTENCE)
+		expect(page()).not.toContain("You wrote")
+		expect(() => button("I was right")).toThrow()
+	})
+
+	it("passes with another right wording, and says why", async () => {
+		await write("Se tuuli on kylmä", { verdict: "wording" })
+		expect($(".why")!.textContent).toBe("Right too. The pronoun is optional.")
+		expect($(".tick")).not.toBeNull()
+		expect(live()).toContain("Right too. The pronoun is optional.")
+		expect(await answersToday()).toMatchObject([
+			{ grade: "good", answer: "Se tuuli on kylmä" },
+		])
+		submit()
+		expect(page()).toContain("The talo is cold.")
+	})
+
+	it("passes when another word than the card's is off, and shows which", async () => {
+		await write("Tuuli on kylma", {
+			verdict: "word",
+			slips: [{ typed: "kylma", answer: "kylmä", explanation: null }],
+		})
+		expect($(".why")!.textContent).toBe("The card’s word, Tuuli, is right.")
+		expect($(".tick")).toBeNull()
+		expect(page()).toContain(SENTENCE)
+		expect(await answersToday()).toMatchObject([{ grade: "good" }])
+		expect(() => button("I was right")).toThrow()
+	})
+
+	const marked = () =>
+		Array.from($(".marked")!.querySelectorAll(".cut, .struck"), (mark) =>
+			mark.textContent!.trim(),
+		)
+
+	it("marks neither a comma nor a pronoun the pack leaves to the writer", async () => {
+		const sentence = "Joo, tuuli on kylmä."
+		const verdict = {
+			verdict: "word",
+			slips: [{ typed: "kylma", answer: "kylmä", explanation: null }],
+			pronouns: ["te"],
+		} as const
+		// Letter by letter, `te t` would be read as the surplus of `t|e t|uuli`.
+		await write("Joo te tuuli on kylma", verdict, sentence)
+		expect(marked()).toEqual(["aä"])
+		expect($(".marked .ins")).toBeNull()
+		expect($(".marked")!.textContent).toContain("Joo te tuuli on")
+		expect($(".answer")!.textContent).toBe(`Answer ${sentence}`)
+	})
+
+	it("marks no comma either when the card's word was missed", async () => {
+		const sentence = "Joo, tuuli on kylmä."
+		const verdict = { verdict: "missed", explanation: null } as const
+		await write("Joo tuulta on kylmä", verdict, sentence)
+		expect(marked()).toEqual(["ti", "a"])
+		expect($(".marked .ins")).toBeNull()
+		expect($(".answer")!.textContent).toBe(`Answer ${sentence}`)
+	})
+
+	it("says what the other word was, when the pack is certain of it", async () => {
+		await write("Tuuli ei kylmä", {
+			verdict: "word",
+			slips: [
+				{
+					typed: "ei",
+					answer: "on",
+					explanation: { kind: "word", fi: "ei", en: "no" },
+				},
+			],
+		})
+		expect($(".why")!.textContent).toBe("ei means no.")
+	})
+
+	it.each([
+		["order", "Another order. Is it right?"],
+		["sentence", "Another sentence. Is it right?"],
+	] as const)("leaves another %s to the learner", async (why, line) => {
+		await write("Kylmä on tuuli", { verdict: "open", why })
+		expect($(".why")!.textContent).toBe(line)
+		expect($("[role=group]")!.getAttribute("aria-label")).toBe(
+			"Is your sentence right?",
+		)
+		// Enter must not answer for the learner: not as a key, not as a form.
+		press("Enter")
+		expect(page()).toContain(line)
+		expect($("form")).toBeNull()
+		settle()
+		press("2")
+		await vi.waitFor(async () =>
+			// The store lists by id, which is random.
+			expect(await answersToday()).toEqual(
+				expect.arrayContaining([
+					expect.objectContaining({ grade: "again", answer: "Kylmä on tuuli" }),
+					expect.objectContaining({ kind: "correction", grade: "good" }),
+				]),
+			),
+		)
+		expect(page()).toContain("The talo is cold.")
+	})
+
+	it("comes back as a gap when the learner says it was missed", async () => {
+		await write("Kylmä on tuuli", { verdict: "open", why: "order" })
+		press("1")
+		expect(page()).toContain("The talo is cold.")
+		expect(await answersToday()).toMatchObject([{ grade: "again" }])
+		settle()
+		answer("Kylmä on talo")
+		settle()
+		press("2")
+		await vi.waitFor(() => expect(page()).toContain("<b>tuuli</b>"))
+		expect(page()).not.toContain("Write the sentence")
+		expect($(".with-words")).toBeNull()
+		// Nothing is left to land in the next test's storage.
+		await vi.waitFor(async () => expect(await answersToday()).toHaveLength(3))
+	})
+
+	it("corrects a miss of the card's word like a gap, with the pack's line", async () => {
+		await write("Tuulta on kylmä", {
+			verdict: "missed",
+			explanation: {
+				kind: "form",
+				fi: "tuulta",
+				typedForm: "the partitive",
+				answerForm: "the basic form",
+			},
+		})
+		expect($(".why")!.textContent).toBe(
+			"tuulta is the partitive. The answer is the basic form.",
+		)
+		expect(await answersToday()).toMatchObject([{ grade: "again" }])
+		expect(button("I was right")).not.toBeNull()
 	})
 })
 

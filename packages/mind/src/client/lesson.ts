@@ -6,7 +6,7 @@ import {
 	submitAnswer,
 	type Session,
 } from "$src/engine"
-import type { Exercise } from "$src/deck/exercise"
+import type { Deck, Exercise } from "$src/deck/exercise"
 import type { Grade, LogEntry } from "$src/log/schema"
 
 /** Within a double tap, the second was meant for what the first replaced. */
@@ -39,12 +39,14 @@ export interface Lesson {
  */
 export function createLesson({
 	session,
+	judge,
 	record,
 	onChange,
 	now = () => performance.now(),
 	stamp = createStamp,
 }: {
 	session: Session
+	judge: Deck["judge"]
 	record: (entry: LogEntry) => void
 	onChange: () => void
 	now?: () => number
@@ -102,6 +104,7 @@ export function createLesson({
 				typed,
 				ms: answerTime(),
 				stamp: stamp(),
+				judge,
 			})
 			record(answered.entry)
 			show(answered.session)

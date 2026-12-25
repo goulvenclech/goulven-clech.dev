@@ -111,7 +111,11 @@ describe("the Finnish deck", () => {
 				const { session: next, entry } =
 					exercise.type === "listen"
 						? gradeAnswer(session, { grade: "good", stamp })
-						: submitAnswer(session, { typed: exercise.answer, stamp })
+						: submitAnswer(session, {
+								typed: exercise.answer,
+								stamp,
+								judge: deck.judge,
+							})
 				log.push(entry)
 				session = next
 			}

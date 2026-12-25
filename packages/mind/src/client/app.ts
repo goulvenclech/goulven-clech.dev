@@ -211,6 +211,7 @@ export async function startApp(
 		if (!open) history.pushState({ lesson: true }, "")
 		const lesson = createLesson({
 			session,
+			judge: deck.judge,
 			record(entry) {
 				// Read now: another device may have lit it since the lesson opened.
 				if (progress && !isLitOn(entry.day, progress))
