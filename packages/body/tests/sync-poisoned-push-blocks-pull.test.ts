@@ -3,11 +3,11 @@ import "fake-indexeddb/auto"
 import { IDBFactory } from "fake-indexeddb"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { renderLog } from "$src/client/log"
-import { sync } from "$src/client/sync"
+import { requestSyncToken, sync, syncToken } from "$src/client/sync"
 import { appendEntries, pendingCount, readLog } from "$src/logStore"
 import { logEntrySchema, type LogEntry } from "$src/schemas"
-import { parseIncomingEntries } from "../../../src/bodyLog"
 import { memoryStorage } from "./memoryStorage"
+import { memoryWorker } from "./memoryWorker"
 
 const oversizeEntry = {
 	kind: "conditioning",
@@ -54,9 +54,18 @@ beforeEach(() => {
 })
 
 describe("server-rejected pushes", () => {
-	it("cannot be provoked by a client-valid entry: the schema is tighter than the gate", () => {
+	it("cannot be provoked by a client-valid entry: the schema is tighter than the gate", async () => {
 		expect(logEntrySchema.safeParse(oversizeEntry).success).toBe(false)
-		expect(parseIncomingEntries({ entries: [oversizeEntry] })).toBeNull()
+
+		const worker = memoryWorker()
+		vi.stubGlobal("fetch", worker.fetch)
+		await requestSyncToken(worker.backend.password)
+		const push = await worker.fetch("/api/log", {
+			method: "POST",
+			headers: { authorization: `Bearer ${syncToken()}` },
+			body: JSON.stringify({ entries: [oversizeEntry] }),
+		})
+		expect(push.status).toBe(400)
 	})
 
 	it("report rejected — not offline — and never block the pull", async () => {

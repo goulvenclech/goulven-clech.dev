@@ -78,10 +78,13 @@ jobs:
       - name: Build Mind and its Worker
         run: pnpm --filter @goulven-clech/mind-api build && test -f packages/mind/dist/404.html
 
+      - name: Build Body
+        run: pnpm --filter @goulven-clech/body build
+
   # The real Worker on a database in Docker. `deploy` does not wait for it: the
   # runner pulls the image from an outside registry.
   e2e-mind:
-    name: End-to-end tests of the Mind API
+    name: Mind E2E
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -98,14 +101,25 @@ jobs:
         run: pnpm --filter @goulven-clech/mind-api test:e2e
 
   deploy:
-    name: Deploy Mind
+    name: Deploy ${{ matrix.name }}
     needs: [check, test]
     if: github.event_name == 'push' && vars.CLOUDFLARE_ACCOUNT_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      # One app that fails to deploy does not stop the other.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Mind
+            package: mind-api
+            url: https://mind.goulven-clech.dev
+          - name: Body
+            package: body
+            url: https://body.goulven-clech.dev
     environment:
       name: production
-      url: https://mind.goulven-clech.dev
+      url: ${{ matrix.url }}
 
     steps:
       - name: Checkout repository
@@ -117,10 +131,10 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Build
-        run: pnpm --filter @goulven-clech/mind-api build
+        run: pnpm --filter "@goulven-clech/${{ matrix.package }}" build
 
       - name: Deploy
-        working-directory: packages/mind-api
+        working-directory: packages/${{ matrix.package }}
         run: node_modules/.bin/cf deploy --prebuilt --tag "${GITHUB_SHA::7}" --message "$(git log -1 --format=%s)"
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

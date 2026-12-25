@@ -4,9 +4,10 @@ import { IDBFactory } from "fake-indexeddb"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { sync } from "$src/client/sync"
 import { readLog } from "$src/logStore"
-import { fetchLog } from "$src/remoteLog"
 import { LOG_SCHEMA_VERSION } from "$src/schemas"
+import { readServerLog } from "$src/server/log"
 import { memoryStorage } from "./memoryStorage"
+import { memoryWorker, storeEntries } from "./memoryWorker"
 
 /** Weigh-ins logged before body weight was retired, as Turso still holds them. */
 const weighIn = {
@@ -74,9 +75,9 @@ describe("retired body weight", () => {
 	})
 
 	it("serves the markdown twins without counting them unreadable", async () => {
-		const { entries, unreadable } = await fetchLog(async () =>
-			page([weighIn, weighInWithNight]),
-		)
+		const worker = memoryWorker()
+		await storeEntries(worker, [weighIn, weighInWithNight])
+		const { entries, unreadable } = await readServerLog(worker.backend)
 
 		expect(entries).toEqual([night])
 		expect(unreadable).toBe(0)

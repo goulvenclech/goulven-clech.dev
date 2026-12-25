@@ -12,16 +12,18 @@ function hmacKey(secret: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
 
 /**
  * A leaked token reveals nothing about the password, and rotating the secret or
- * the password revokes every token.
+ * the password revokes every token. `purpose` keeps a token issued for one use
+ * from opening another.
  */
 export async function deriveSyncToken(
+	purpose: string,
 	secret: string,
 	password: string,
 ): Promise<string> {
 	const mac = await crypto.subtle.sign(
 		"HMAC",
 		await hmacKey(encoder.encode(secret)),
-		encoder.encode(`mind-sync-v1:${password}`),
+		encoder.encode(`${purpose}:${password}`),
 	)
 	return Array.from(new Uint8Array(mac), (byte) =>
 		byte.toString(16).padStart(2, "0"),

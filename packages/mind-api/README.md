@@ -5,9 +5,10 @@ The Cloudflare Worker behind [Mind](../mind), the flashcard app at `mind.goulven
 ## How it works
 
 - [cloudflare.config.ts](./cloudflare.config.ts) serves `packages/mind/dist` as [static assets](https://developers.cloudflare.com/workers/static-assets/). Only an address under `/api/` runs the Worker. Cloudflare answers every other one itself, with a file or with the site's 404 page.
-- `POST /api/auth` trades the shared catalogue password for a token ([src/auth.ts](./src/auth.ts)). The token is an HMAC of the password, so nothing is stored, and rotating `MIND_SYNC_SECRET` or `CATALOGUE_PASSWORD` revokes every token.
+- The routes come from [sync-api](../sync-api), which [Body](../body) serves too. [src/backend.ts](./src/backend.ts) sets what is Mind's own.
+- `POST /api/auth` trades the shared catalogue password for a token ([auth.ts](../sync-api/src/auth.ts)). The token is an HMAC of the password, so nothing is stored, and rotating `MIND_SYNC_SECRET` or `CATALOGUE_PASSWORD` revokes every token.
 - `GET /api/log?since=<cursor>` returns up to 500 entries after the cursor, and `POST /api/log` appends up to 500. Both need the token, unlike Body, whose log is public.
-- Entries are opaque JSON in an append-only `mind_log` table, which the first request creates ([src/log.ts](./src/log.ts)). The Worker checks ids and sizes, and the client's Zod schemas do the rest. A replayed push inserts nothing.
+- Entries are opaque JSON in an append-only `mind_log` table, which the first request creates ([log.ts](../sync-api/src/log.ts)). The Worker checks ids and sizes, and the client's Zod schemas do the rest. A replayed push inserts nothing.
 - The site and its API share one origin. The Worker sends no CORS header, so a page of another site cannot read its answers.
 - Password attempts are limited to 10 per minute and per IP (per /64 in IPv6) by the [rate limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). The count is approximate, and each Cloudflare location keeps its own.
 

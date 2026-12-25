@@ -2,7 +2,7 @@ import type { APIContext } from "astro"
 import { localDateOf } from "../dates"
 import { formatHours } from "../duration"
 import { EXERCISES, WEEKLY_PLAN } from "../program"
-import { fetchLog } from "../remoteLog"
+import { readServerLog } from "../server/log"
 import {
 	adherence,
 	dailyWellnessTrend,
@@ -123,7 +123,7 @@ export async function GET(context: APIContext): Promise<Response> {
 	try {
 		const site = context.site!.origin
 		const today = localDateOf(new Date())
-		const { entries } = await fetchLog()
+		const { entries } = await readServerLog()
 
 		const document = renderStatsMd({
 			site,

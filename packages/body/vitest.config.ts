@@ -6,6 +6,10 @@ export default defineConfig({
 		include: ["tests/**/*.test.ts"],
 		alias: {
 			"$src/": new URL("./src/", import.meta.url).pathname,
+			"cloudflare:workers": new URL(
+				"./tests/cloudflareWorkers.ts",
+				import.meta.url,
+			).pathname,
 		},
 	},
 })

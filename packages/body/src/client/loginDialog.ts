@@ -1,14 +1,18 @@
 import { el, MUTED, type Modal } from "./dom"
 import { requestSyncToken, sync } from "./sync"
 
-const TITLE_ID = "login-dialog-title"
-const PASSWORD_ID = "sync-password"
+// Today can hold two: the notice of a refused sign-in, and the one that logging
+// asks for.
+let dialogCount = 0
 
 export function loginDialog(
 	onFinished: (authenticated: boolean) => void,
 ): Modal {
+	const count = ++dialogCount
+	const titleId = `login-dialog-title-${count}`
+	const passwordId = `sync-password-${count}`
 	const password = el("input", {
-		id: PASSWORD_ID,
+		id: passwordId,
 		type: "password",
 		autocomplete: "current-password",
 	})
@@ -25,20 +29,20 @@ export function loginDialog(
 	])
 
 	const form = el("form", {}, [
-		el("h2", { id: TITLE_ID, class: "mt-0 mb-2 text-lg font-black" }, [
+		el("h2", { id: titleId, class: "mt-0 mb-2 text-lg font-black" }, [
 			"Enable sync",
 		]),
 		el("p", { class: `${MUTED} mb-5 text-sm font-bold` }, [
 			"Required to log from this browser — reading works without it.",
 		]),
 		el("div", {}, [
-			el("label", { for: PASSWORD_ID }, ["Sync password"]),
+			el("label", { for: passwordId }, ["Sync password"]),
 			password,
 		]),
 		errorNote,
 		el("div", { class: "mt-6 grid grid-cols-2 gap-3" }, [cancel, submit]),
 	])
-	const dialog = el("dialog", { "aria-labelledby": TITLE_ID }, [form])
+	const dialog = el("dialog", { "aria-labelledby": titleId }, [form])
 
 	// Esc closes the dialog without passing here, so opening it resets too.
 	const reset = () => {

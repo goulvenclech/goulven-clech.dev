@@ -92,22 +92,31 @@ importers:
 
   packages/body:
     dependencies:
+      "@goulven-clech/sync-api":
+        specifier: workspace:*
+        version: link:../sync-api
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      "@astrojs/netlify":
-        specifier: ^8.2.15
-        version: 8.2.15(@types/node@26.6.12)(astro@7.5.2(@netlify/blobs@11.1.13(supports-color@10.2.2))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(rollup@4.62.2)(supports-color@10.2.2)(unstorage@1.17.6(@netlify/blobs@11.1.13(supports-color@10.2.2)))(yaml@2.9.1)
+      "@astrojs/cloudflare":
+        specifier: ^15.0.0
+        version: 15.0.0(@types/node@26.6.12)(astro@7.5.2(@netlify/blobs@11.1.13(supports-color@10.2.2))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(workerd@1.20261217.1)(yaml@2.9.1)
       "@astrojs/ts-content-mapper":
         specifier: ^0.2.1
         version: 0.2.1
+      "@libsql/client":
+        specifier: ^0.18.0
+        version: 0.18.0
       "@tailwindcss/vite":
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       astro:
         specifier: ^7.5.2
         version: 7.5.2(@netlify/blobs@11.1.13(supports-color@10.2.2))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      cf:
+        specifier: ^1.4.0
+        version: 1.4.0(@types/node@26.6.12)
       fake-indexeddb:
         specifier: ^6.2.9
         version: 6.2.9
@@ -182,13 +191,16 @@ importers:
 
   packages/mind-api:
     dependencies:
-      "@libsql/client":
-        specifier: ^0.18.0
-        version: 0.18.0
+      "@goulven-clech/sync-api":
+        specifier: workspace:*
+        version: link:../sync-api
     devDependencies:
       "@cloudflare/workers-types":
         specifier: ^5.20261217.1
         version: 5.20261217.1
+      "@libsql/client":
+        specifier: ^0.18.0
+        version: 0.18.0
       "@types/node":
         specifier: ^26.6.12
         version: 26.6.12
@@ -205,6 +217,25 @@ importers:
         specifier: ^4.176.2
         version: 4.176.2(@types/node@26.6.12)(vitest@5.1.2)
 
+  packages/sync-api:
+    dependencies:
+      "@libsql/client":
+        specifier: ^0.18.0
+        version: 0.18.0
+    devDependencies:
+      "@cloudflare/workers-types":
+        specifier: ^5.20261217.1
+        version: 5.20261217.1
+      "@types/node":
+        specifier: ^26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
 packages:
   "@astro-community/astro-embed-youtube@0.5.10":
     resolution:
@@ -218,6 +249,14 @@ packages:
         integrity: sha512-dbGUIf6YyX7Rba7pdspLMfixXGz0+0jlcs490FJjeupJHKjACC4kFBpPPSBAUbpCNVuZomr9u1/4F0vNCrHmZQ==,
       }
     engines: { node: ^20.19.0 || >=22.12.0 }
+
+  "@astrojs/cloudflare@15.0.0":
+    resolution:
+      {
+        integrity: sha512-wD6J3UlCgRHuik/v5fXTm2W57CW+4ZvFNoLDuND7T4LuFn4cNXIcgVVgSRSTQBLLf9ttapmvIYmHigP1KzflQg==,
+      }
+    peerDependencies:
+      astro: ^7.5.0
 
   "@astrojs/compiler-binding-android-arm64@0.5.3":
     resolution:
@@ -705,6 +744,14 @@ packages:
     peerDependenciesMeta:
       workerd:
         optional: true
+
+  "@cloudflare/vite-plugin@2.2.3":
+    resolution:
+      {
+        integrity: sha512-Xys51p6qK30VVwFZXKW5mr0VTYUvWfpsFJ4sOn5VuzULRAWP1MubExcJAUj1s5UDi5duPaFOpvSOTBokqUvKeQ==,
+      }
+    peerDependencies:
+      vite: ^7.0.0 || ^8.0.0
 
   "@cloudflare/workerd-darwin-64@1.20261217.1":
     resolution:
@@ -8575,13 +8622,6 @@ packages:
         integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==,
       }
 
-  undici@8.12.3:
-    resolution:
-      {
-        integrity: sha512-+fdndUTwBP86cVjihTp21hZHo7d6oj1c/47XPA3lL8mM0XHs+C4EkcjmgRsFnFk2f/UONGDy9ItBItmXsLOQHw==,
-      }
-    engines: { node: ">=22.19.0" }
-
   undici@8.13.1:
     resolution:
       {
@@ -9177,6 +9217,33 @@ snapshots:
       "@emnapi/runtime": 2.0.0-beta.3
       "@napi-rs/wasm-runtime": 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
 
+  "@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.2(@netlify/blobs@11.1.13(supports-color@10.2.2))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(workerd@1.20261217.1)(yaml@2.9.1)":
+    dependencies:
+      "@astrojs/internal-helpers": 0.14.0
+      "@astrojs/underscore-redirects": 1.0.5
+      "@cloudflare/vite-plugin": 2.2.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261217.1)
+      astro: 7.5.2(@netlify/blobs@11.1.13(supports-color@10.2.2))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      piccolore: 0.1.3
+      prismjs: 1.30.0
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - "@types/node"
+      - "@vitejs/devtools"
+      - bufferutil
+      - esbuild
+      - jiti
+      - kerberos
+      - less
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - terser
+      - tsx
+      - utf-8-validate
+      - workerd
+      - yaml
+
   "@astrojs/compiler-binding-android-arm64@0.5.3":
     optional: true
 
@@ -9485,6 +9552,23 @@ snapshots:
       unenv: 2.0.0-rc.24
     optionalDependencies:
       workerd: 1.20261217.1
+
+  "@cloudflare/vite-plugin@2.2.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(workerd@1.20261217.1)":
+    dependencies:
+      "@cloudflare/build-output-utils": 1.0.5
+      "@cloudflare/config": 1.3.1
+      "@cloudflare/runtime-types": 1.0.8(@types/node@26.6.12)
+      "@cloudflare/unenv-preset": 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261217.1)
+      miniflare: 5.20261217.1(@types/node@26.6.12)
+      unenv: 2.0.0-rc.24
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      ws: 8.23.1
+    transitivePeerDependencies:
+      - "@types/node"
+      - bufferutil
+      - kerberos
+      - utf-8-validate
+      - workerd
 
   "@cloudflare/workerd-darwin-64@1.20261217.1":
     optional: true
@@ -11194,7 +11278,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
   "@vitest/istanbul-lib-coverage@2.1.2": {}
 
@@ -14181,8 +14265,6 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@8.12.3: {}
-
   undici@8.13.1: {}
 
   unenv@2.0.0-rc.24:
@@ -14207,7 +14289,7 @@ snapshots:
     dependencies:
       css-tree: 3.2.1
       fnv1a-64: 0.1.2
-      undici: 8.12.3
+      undici: 8.13.1
 
   unist-util-is@6.0.1:
     dependencies:

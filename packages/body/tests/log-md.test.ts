@@ -7,8 +7,9 @@ import {
 	renderLogMd,
 	type LogView,
 } from "$src/pages/log.md"
-import { fetchLog } from "$src/remoteLog"
 import { LOG_SCHEMA_VERSION, type LogEntry } from "$src/schemas"
+import { readServerLog } from "$src/server/log"
+import { memoryWorker, storeEntries } from "./memoryWorker"
 
 const SITE = "https://example.com"
 
@@ -187,27 +188,26 @@ describe("renderLogMd past the last page", () => {
 	})
 })
 
-describe("fetchLog", () => {
-	const page = (entries: unknown[], cursor: number, max: number) =>
-		Response.json({ entries, cursor, max })
+describe("readServerLog", () => {
+	const readBack = async (entries: readonly { id: string }[]) => {
+		const worker = memoryWorker()
+		await storeEntries(worker, entries)
+		return readServerLog(worker.backend)
+	}
 
-	it("follows the cursor to the server's max and skips unknown entries", async () => {
-		const calls: string[] = []
-		const fetchFn = (async (url: string) => {
-			calls.push(String(url))
-			return calls.length === 1
-				? page([wellnessEntry], 500, 502)
-				: page([strengthEntry, { kind: "teleportation" }], 502, 502)
-		}) as unknown as typeof fetch
+	it("starts empty, on a database that holds nothing yet", async () => {
+		expect(await readServerLog(memoryWorker().backend)).toEqual({
+			entries: [],
+			unreadable: 0,
+		})
+	})
 
-		const { entries, unreadable } = await fetchLog(fetchFn)
-
-		expect(calls).toEqual([
-			"http://localhost:4321/api/body/log?since=0",
-			"http://localhost:4321/api/body/log?since=500",
-		])
-		expect(entries).toHaveLength(2)
-		expect(unreadable).toBe(1)
+	it("counts the entries it cannot read, and keeps the others", async () => {
+		const unknown = { id: entryId(9), kind: "teleportation" }
+		expect(await readBack([wellnessEntry, unknown, strengthEntry])).toEqual({
+			entries: [wellnessEntry, strengthEntry],
+			unreadable: 1,
+		})
 	})
 
 	it("keeps a withdrawn entry out of the twins", async () => {
@@ -218,62 +218,9 @@ describe("fetchLog", () => {
 			date: strengthEntry.date,
 			retracts: strengthEntry.id,
 		}
-		const fetchFn = (async () =>
-			page(
-				[strengthEntry, retraction, wellnessEntry],
-				3,
-				3,
-			)) as unknown as typeof fetch
-
-		const { entries, unreadable } = await fetchLog(fetchFn)
-
-		expect(entries).toEqual([wellnessEntry])
-		expect(unreadable).toBe(0)
-	})
-
-	// The server's page size is not the client's LOG_PAGE: two packages, no
-	// shared constant.
-	it("fetches the whole log from a server that pages smaller than it expects", async () => {
-		const all = Array.from({ length: 250 }, (_, index) => ({
-			...wellnessEntry,
-			id: entryId(index + 1),
-		}))
-		const fetchFn = (async (url: string) => {
-			const since = Number(new URL(url).searchParams.get("since"))
-			const rows = all.slice(since, since + 100)
-			return Response.json({
-				entries: rows,
-				cursor: since + rows.length,
-				max: all.length,
-			})
-		}) as unknown as typeof fetch
-
-		expect(await fetchLog(fetchFn)).toMatchObject({
-			entries: { length: all.length },
+		expect(await readBack([strengthEntry, retraction, wellnessEntry])).toEqual({
+			entries: [wellnessEntry],
 			unreadable: 0,
 		})
-	})
-
-	// The two sites deploy separately: an answer can lack `max`, and
-	// `cursor >= NaN` is never true.
-	it.each([
-		["has no max", (since: number) => ({ entries: [], cursor: since + 5 })],
-		["stops advancing below max", () => ({ entries: [], cursor: 5, max: 9 })],
-	])("stops fetching when the answer %s", async (_, answer) => {
-		let calls = 0
-		const fetchFn = (async (url: string) => {
-			if (++calls > 4) throw new Error("the fetch did not end")
-			return Response.json(
-				answer(Number(new URL(url).searchParams.get("since"))),
-			)
-		}) as unknown as typeof fetch
-
-		expect(await fetchLog(fetchFn)).toEqual({ entries: [], unreadable: 0 })
-	})
-
-	it("throws on a failing backend", async () => {
-		const fetchFn = (async () =>
-			new Response("nope", { status: 500 })) as unknown as typeof fetch
-		await expect(fetchLog(fetchFn)).rejects.toThrow("log fetch failed (500)")
 	})
 })

@@ -27,7 +27,7 @@ const strengthEntry: LogEntry = {
 	unit: "reps",
 }
 
-/** The sync gate's per-entry cap, in src/bodyLog.ts on the main site. */
+/** The sync gate's per-entry cap, in packages/sync-api. */
 const MAX_ENTRY_BYTES = 2048
 const MAX_CATEGORY = 64
 const MAX_WORKOUT = 200

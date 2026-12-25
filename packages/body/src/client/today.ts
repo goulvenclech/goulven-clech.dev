@@ -31,6 +31,7 @@ import {
 import { conditioningDialog } from "./conditioningDialog"
 import { logDialog } from "./logDialog"
 import { loginDialog } from "./loginDialog"
+import { fillSignInNotice } from "./signInNotice"
 import { skipDialog } from "./skipDialog"
 import { sync, syncToken } from "./sync"
 import { wellnessFields, type WellnessFields } from "./wellnessFields"
@@ -129,11 +130,13 @@ export async function renderToday(
 				note,
 			]),
 		)
-	root.replaceChildren(...children)
+	const signIn = el("div")
+	root.replaceChildren(signIn, ...children)
 	// Fire and forget: pulled entries surface on the next navigation — a
 	// re-render here would wipe an open log dialog.
 	void sync()
-		.then((result) => {
+		.then(async (result) => {
+			await fillSignInNotice(signIn, rerender)
 			// A partial pull is full of holes that are not misses, and a visitor's
 			// writes would sit in an outbox that can never drain.
 			if (result.offline || !syncToken()) return
@@ -258,7 +261,6 @@ function wellnessForm(
 		button.disabled = true
 		try {
 			await appendEntries([entry])
-			void sync()
 			onSettled()
 		} catch (error) {
 			alert.textContent =

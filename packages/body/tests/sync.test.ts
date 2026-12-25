@@ -2,9 +2,7 @@
 import "fake-indexeddb/auto"
 import { IDBFactory } from "fake-indexeddb"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { parseIncomingEntries } from "../../../src/bodyLog"
-import { LOG_PAGE } from "$src/apiBase"
-import { requestSyncToken, sync, syncToken } from "$src/client/sync"
+import { LOG_PAGE, requestSyncToken, sync, syncToken } from "$src/client/sync"
 import { appendEntries, pendingCount, readLog } from "$src/logStore"
 import {
 	LOG_SCHEMA_VERSION,
@@ -12,6 +10,7 @@ import {
 	type LogEntry,
 } from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
+import { memoryWorker } from "./memoryWorker"
 
 const remoteEntry: LogEntry = {
 	kind: "strength",
@@ -37,6 +36,10 @@ const localEntry: LogEntry = {
 	level: 3,
 	sets: 5,
 }
+
+/** The client names no origin. */
+const sinceOf = (url: string) =>
+	Number(new URL(url, "https://body.example").searchParams.get("since"))
 
 const ok = (payload: unknown, status = 200) =>
 	new Response(JSON.stringify(payload), { status })
@@ -148,7 +151,7 @@ describe("sync", () => {
 				"fetch",
 				vi.fn(async (url: string) => {
 					urls.push(url)
-					const since = Number(new URL(url).searchParams.get("since"))
+					const since = sinceOf(url)
 					return since < 9
 						? ok({ entries: [remoteEntry], cursor: 9, max: 9 })
 						: ok({ entries: [], cursor: since, max: 9 })
@@ -177,8 +180,7 @@ describe("sync", () => {
 		)
 	})
 
-	// The two sites deploy separately: an answer can lack `max`, and
-	// `cursor >= NaN` is never true.
+	// An answer can lack `max`, and `cursor >= NaN` is never true.
 	it.each([
 		["has no max", (since: number) => ({ entries: [], cursor: since + 5 })],
 		["stops advancing below max", () => ({ entries: [], cursor: 5, max: 9 })],
@@ -186,7 +188,7 @@ describe("sync", () => {
 		let calls = 0
 		vi.stubGlobal("fetch", async (url: string) => {
 			if (++calls > 4) throw new Error("the pull did not end")
-			return ok(answer(Number(new URL(url).searchParams.get("since"))))
+			return ok(answer(sinceOf(url)))
 		})
 
 		expect(await sync()).toMatchObject({ offline: false })
@@ -240,32 +242,28 @@ describe("sync", () => {
 	})
 
 	it("pushes an outbox larger than the server takes in batches, and keeps what a refused batch left", async () => {
-		localStorage.setItem("body-sync-token", "tok")
+		const worker = memoryWorker()
+		vi.stubGlobal("fetch", worker.fetch)
+		await requestSyncToken(worker.backend.password)
 		const entries = Array.from({ length: LOG_PAGE + 1 }, (_, index) => ({
 			...localEntry,
 			id: `22222222-2222-4222-8222-${String(index).padStart(12, "0")}`,
 		}))
 		await appendEntries(entries)
 
-		const batches: number[] = []
-		vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
-			if (init?.method !== "POST") return ok({ entries: [], cursor: 0, max: 0 })
-			const incoming = parseIncomingEntries(JSON.parse(String(init.body)))
-			if (!incoming) return ok({ error: "Invalid entries" }, 400)
-			batches.push(incoming.length)
-			return batches.length === 2
+		let pushes = 0
+		vi.stubGlobal("fetch", async (url: string, init?: RequestInit) =>
+			init?.method === "POST" && ++pushes === 2
 				? ok({ error: "Server error" }, 500)
-				: ok({ inserted: incoming.length }, 201)
-		})
+				: worker.fetch(url, init),
+		)
 
 		expect(await sync()).toMatchObject({ pushed: LOG_PAGE, pending: 1 })
-		expect(batches).toEqual([LOG_PAGE, 1])
-
 		expect(await sync()).toMatchObject({ pushed: 1, pending: 0 })
-		expect(batches).toEqual([LOG_PAGE, 1, 1])
+		expect(pushes).toBe(3)
 	})
 
-	it("holds pushes and asks for the password again on 401", async () => {
+	it("holds pushes and drops the token on 401", async () => {
 		localStorage.setItem("body-sync-token", "stale")
 		await appendEntries([localEntry])
 		vi.stubGlobal("fetch", async (url: string, init?: RequestInit) =>
@@ -275,7 +273,6 @@ describe("sync", () => {
 		)
 
 		const result = await sync()
-		expect(result.authRequired).toBe(true)
 		expect(result.pending).toBe(1)
 		expect(syncToken()).toBeNull()
 		expect(await readLog()).toEqual([localEntry])

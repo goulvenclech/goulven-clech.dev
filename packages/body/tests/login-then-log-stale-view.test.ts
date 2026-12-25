@@ -23,7 +23,7 @@ const buttonLabelled = (root: ParentNode, label: string) =>
 
 const loginIn = (root: HTMLElement) =>
 	[...root.querySelectorAll("dialog")].find((dialog) =>
-		dialog.querySelector("#sync-password"),
+		dialog.querySelector("input[type=password]"),
 	)!
 
 /** The previous Monday's back-squat: 60 kg × 8 → today's target is 60 kg × 8. */
@@ -72,7 +72,8 @@ describe("first login from the Today gate", () => {
 				: Response.json({ entries: [PULLED], cursor: 1, max: 1 }),
 		)
 		const login = loginIn(root)
-		login.querySelector<HTMLInputElement>("#sync-password")!.value = "secret"
+		login.querySelector<HTMLInputElement>("input[type=password]")!.value =
+			"secret"
 		login.querySelector<HTMLButtonElement>("button[type=submit]")!.click()
 		await settle()
 

@@ -1,41 +1,50 @@
 import { createClient, type Client } from "@libsql/client"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { handleRequest, type Env } from "../src/handler"
-import { testEnv } from "./memoryWorker"
+import { handleRequest, readEntries, type SyncBackend } from "../src"
 
-const PASSWORD = testEnv.CATALOGUE_PASSWORD
+const PASSWORD = "correct horse"
 
 let db: Client
 beforeEach(() => {
 	db = createClient({ url: ":memory:" })
 })
 
-function send(
+const backend = (overrides?: Partial<SyncBackend>): SyncBackend => ({
+	tokenPurpose: "app-sync-v1",
+	table: "app_log",
+	publicReads: false,
+	password: PASSWORD,
+	secret: "sync-secret",
+	passwordRateLimit: { limit: async () => ({ success: true }) },
+	connect: () => db,
+	...overrides,
+})
+
+const send = (
 	path: string,
-	init: RequestInit & { env?: Partial<Env> } = {},
-	connect: () => Client = () => db,
-): Promise<Response> {
-	const { env: overrides, ...rest } = init
-	return handleRequest(
-		new Request(`https://mind.example${path}`, rest),
-		{ ...testEnv, ...overrides },
-		connect,
+	init?: RequestInit,
+	overrides?: Partial<SyncBackend>,
+): Promise<Response> =>
+	handleRequest(
+		new Request(`https://app.example${path}`, init),
+		backend(overrides),
 	)
+
+const noDatabase = {
+	connect: () => {
+		throw new Error("this request must not reach the database")
+	},
 }
 
-const noDatabase = () => {
-	throw new Error("this request must not reach the database")
-}
-
-const signIn = (password: unknown, overrides?: Partial<Env>) =>
+const signIn = (password: unknown, overrides?: Partial<SyncBackend>) =>
 	send(
 		"/api/auth",
-		{ method: "POST", body: JSON.stringify({ password }), env: overrides },
-		noDatabase,
+		{ method: "POST", body: JSON.stringify({ password }) },
+		{ ...noDatabase, ...overrides },
 	)
 
-async function tokenFor(overrides?: Partial<Env>): Promise<string> {
-	const password = overrides?.CATALOGUE_PASSWORD ?? PASSWORD
+async function tokenFor(overrides?: Partial<SyncBackend>): Promise<string> {
+	const password = overrides?.password ?? PASSWORD
 	const response = await signIn(password, overrides)
 	return ((await response.json()) as { token: string }).token
 }
@@ -73,10 +82,12 @@ describe("POST /auth", () => {
 		expect(await tokenFor()).toBe(token)
 	})
 
-	it("changes the token when either secret rotates", async () => {
-		const token = await tokenFor()
-		expect(await tokenFor({ MIND_SYNC_SECRET: "rotated" })).not.toBe(token)
-		expect(await tokenFor({ CATALOGUE_PASSWORD: "rotated" })).not.toBe(token)
+	it.each([
+		["another secret", { secret: "rotated" }],
+		["another password", { password: "rotated" }],
+		["another app", { tokenPurpose: "other-sync-v1" }],
+	])("gives another token for %s", async (_, overrides) => {
+		expect(await tokenFor(overrides)).not.toBe(await tokenFor())
 	})
 
 	it.each(["wrong", "", `${PASSWORD} `])("refuses %j", async (password) => {
@@ -121,12 +132,11 @@ describe("POST /auth", () => {
 			ip: string,
 			body = JSON.stringify({ password: PASSWORD }),
 		) =>
-			send("/api/auth", {
-				method: "POST",
-				headers: { "cf-connecting-ip": ip },
-				body,
-				env: {
-					AUTH_RATE_LIMIT: {
+			send(
+				"/api/auth",
+				{ method: "POST", headers: { "cf-connecting-ip": ip }, body },
+				{
+					passwordRateLimit: {
 						limit: async ({ key }) => {
 							const count = (attempts.get(key) ?? 0) + 1
 							attempts.set(key, count)
@@ -134,7 +144,7 @@ describe("POST /auth", () => {
 						},
 					},
 				},
-			})
+			)
 
 		it.each([
 			["an IPv4 address", "192.0.2.1", "192.0.2.1", "192.0.2.2"],
@@ -179,7 +189,7 @@ describe("the token gate", () => {
 		["GET", undefined],
 		["POST", batch],
 	])("keeps %s /log away from the database", async (method, body) => {
-		const revoked = await tokenFor({ MIND_SYNC_SECRET: "rotated" })
+		const revoked = await tokenFor({ secret: "rotated" })
 		for (const headers of [
 			{},
 			{ authorization: "Bearer " },
@@ -196,10 +206,20 @@ describe("the token gate", () => {
 			expect(response.status).toBe(401)
 		}
 	})
+
+	it("leaves the reads open, and them alone, when the log is public", async () => {
+		await push([review("a")])
+		const open = { publicReads: true }
+		const read = await send("/api/log", {}, open)
+		expect(await read.json()).toMatchObject({ entries: [review("a")] })
+
+		const write = await send("/api/log", { method: "POST", body: batch }, open)
+		expect(write.status).toBe(401)
+	})
 })
 
 describe("an unconfigured secret", () => {
-	it.each(["CATALOGUE_PASSWORD", "MIND_SYNC_SECRET"] as const)(
+	it.each(["password", "secret"] as const)(
 		"fails closed without %s",
 		async (name) => {
 			const logged = vi.spyOn(console, "error").mockImplementation(() => {})
@@ -207,13 +227,11 @@ describe("an unconfigured secret", () => {
 				const unset = { [name]: value }
 				const headers = await bearer()
 				expect((await signIn(unset[name] ?? "", unset)).status).not.toBe(200)
-				expect((await send("/api/log", { headers, env: unset })).status).toBe(
-					500,
-				)
+				expect((await send("/api/log", { headers }, unset)).status).toBe(500)
 				expect((await signIn(PASSWORD, unset)).status).toBe(500)
 				expect(logged).toHaveBeenLastCalledWith(
 					"POST /api/auth failed:",
-					`${name} is not configured`,
+					`The ${name} is not configured`,
 				)
 			}
 			logged.mockRestore()
@@ -257,7 +275,7 @@ describe("GET /log", () => {
 		await push(reviews(3))
 		expect(await (await pull(2)).json()).toMatchObject({ anchor: "id-1" })
 
-		await db.execute("DELETE FROM mind_log")
+		await db.execute("DELETE FROM app_log")
 		expect(await (await pull(2)).json()).toEqual({
 			entries: [],
 			cursor: 2,
@@ -391,13 +409,31 @@ describe("POST /log", () => {
 	})
 })
 
+describe("readEntries", () => {
+	it("reads the whole log in push order, past the size of a page", async () => {
+		expect(await readEntries(backend())).toEqual([])
+		await push(reviews(500))
+		await push([review("last")])
+		expect(await readEntries(backend())).toEqual([
+			...reviews(500),
+			review("last"),
+		])
+	})
+})
+
 describe("a failing database", () => {
 	it("answers 500 without leaking why", async () => {
 		const logged = vi.spyOn(console, "error").mockImplementation(() => {})
 		const headers = await bearer()
-		const response = await send("/api/log", { headers }, () => {
-			throw new Error("SQLITE_BUSY")
-		})
+		const response = await send(
+			"/api/log",
+			{ headers },
+			{
+				connect: () => {
+					throw new Error("SQLITE_BUSY")
+				},
+			},
+		)
 		expect(response.status).toBe(500)
 		expect(await response.text()).not.toContain("SQLITE_BUSY")
 		expect(logged).toHaveBeenCalledWith("GET /api/log failed:", "SQLITE_BUSY")

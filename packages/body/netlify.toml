@@ -1,13 +1,7 @@
+# Body moves to a Cloudflare Worker. Until the domain points at it, Netlify keeps
+# serving its last deploy, and this file keeps Netlify from replacing it.
 [build]
-command = "pnpm build"
-publish = "dist"
-
-[[redirects]]
-from = "/history"
-to = "/log"
-status = 301
-
-[[redirects]]
-from = "/history/"
-to = "/log/"
-status = 301
+# 0 skips the build.
+ignore = "exit 0"
+# A build started by hand skips `ignore`, so it has to fail.
+command = "exit 1"

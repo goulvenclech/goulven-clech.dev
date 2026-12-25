@@ -1,8 +1,9 @@
 import { createClient } from "@libsql/client"
-import { handleRequest, type Env } from "../src/handler"
+import { handleRequest } from "@goulven-clech/sync-api"
+import { mindBackend, type Env } from "../src/backend"
 
 /** A Worker's bindings that reach nothing outside the test. */
-export const testEnv: Env = {
+const testEnv: Env = {
 	CATALOGUE_PASSWORD: "correct horse",
 	MIND_SYNC_SECRET: "sync-secret",
 	TURSO_URL: "unused",
@@ -23,10 +24,9 @@ export function memoryWorker() {
 		env,
 		/** The client names no origin: the site and its API share one. */
 		fetch: (input: string, init?: RequestInit): Promise<Response> =>
-			handleRequest(
-				new Request(new URL(input, "https://mind.example"), init),
-				env,
-				() => db,
-			),
+			handleRequest(new Request(new URL(input, "https://mind.example"), init), {
+				...mindBackend(env),
+				connect: () => db,
+			}),
 	}
 }

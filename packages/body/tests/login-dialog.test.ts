@@ -15,7 +15,7 @@ const dialogWith = (root: HTMLElement, selector: string) =>
 		dialog.querySelector(selector),
 	)
 
-const loginIn = (root: HTMLElement) => dialogWith(root, "#sync-password")!
+const loginIn = (root: HTMLElement) => dialogWith(root, "input[type=password]")!
 const logFormIn = (root: HTMLElement) => dialogWith(root, "fieldset")
 
 const buttonLabelled = (root: ParentNode, label: string) =>
@@ -24,7 +24,8 @@ const buttonLabelled = (root: ParentNode, label: string) =>
 	)!
 
 function submitPassword(login: HTMLDialogElement, password: string): void {
-	login.querySelector<HTMLInputElement>("#sync-password")!.value = password
+	login.querySelector<HTMLInputElement>("input[type=password]")!.value =
+		password
 	login.querySelector<HTMLButtonElement>("button[type=submit]")!.click()
 }
 
@@ -71,13 +72,14 @@ describe("from the Today screen", () => {
 		const root = await render(renderToday)
 		buttonLabelled(root, "Log session").click()
 		const login = loginIn(root)
-		login.querySelector<HTMLInputElement>("#sync-password")!.value = "secret"
+		login.querySelector<HTMLInputElement>("input[type=password]")!.value =
+			"secret"
 
 		buttonLabelled(login, "Cancel").click()
 
-		expect(login.querySelector<HTMLInputElement>("#sync-password")!.value).toBe(
-			"",
-		)
+		expect(
+			login.querySelector<HTMLInputElement>("input[type=password]")!.value,
+		).toBe("")
 		expect(login.open).toBe(false)
 		expect(logFormIn(root)!.open).toBe(false)
 	})

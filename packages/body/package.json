@@ -1,26 +1,32 @@
 {
 	"name": "@goulven-clech/body",
 	"version": "0.1.0",
-	"description": "Workout tracking app at body.goulven-clech.dev — static Astro, log in IndexedDB.",
+	"description": "Workout tracking app at body.goulven-clech.dev: an Astro site on a Cloudflare Worker, log in IndexedDB.",
 	"type": "module",
 	"private": true,
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
+		"release": "pnpm run build && cf deploy --prebuilt",
+		"db": "docker run --rm --detach --name body-libsql --publish 127.0.0.1:8091:8080 --volume body-libsql:/var/lib/sqld ghcr.io/tursodatabase/libsql-server:v0.24.33",
+		"db:stop": "docker stop body-libsql",
 		"astro": "astro",
 		"typecheck": "astro sync && tsc --noEmit --runExternalCode",
 		"test": "vitest run",
 		"test:watch": "vitest"
 	},
 	"dependencies": {
+		"@goulven-clech/sync-api": "workspace:*",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@astrojs/netlify": "^8.2.15",
+		"@astrojs/cloudflare": "^15.0.0",
 		"@astrojs/ts-content-mapper": "^0.2.1",
+		"@libsql/client": "^0.18.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.2",
+		"cf": "^1.4.0",
 		"fake-indexeddb": "^6.2.9",
 		"happy-dom": "^21.0.4",
 		"tailwindcss": "^4.3.5",

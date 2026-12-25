@@ -1,6 +1,6 @@
 /** Rides along with every batch: there is no migration step to declare it in. */
-export const CREATE_LOG =
-	"CREATE TABLE IF NOT EXISTS mind_log (id TEXT PRIMARY KEY, entry TEXT NOT NULL)"
+export const createLog = (table: string) =>
+	`CREATE TABLE IF NOT EXISTS ${table} (id TEXT PRIMARY KEY, entry TEXT NOT NULL)`
 
 /** Also caps the batch of a POST. */
 export const LOG_PAGE = 500

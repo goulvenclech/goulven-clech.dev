@@ -14,6 +14,7 @@ import type { ConditioningEntry, LogEntry, SessionTemplate } from "../schemas"
 import { conditioningEditDialog } from "./conditioningDialog"
 import { el, MUTED, storageErrorNote, type Modal } from "./dom"
 import { sessionEditDialog } from "./logDialog"
+import { fillSignInNotice } from "./signInNotice"
 import { sync, syncToken, takeAbandoned } from "./sync"
 import { wellnessEditDialog } from "./wellnessDialog"
 
@@ -40,32 +41,31 @@ export async function renderLog(
 		root.replaceChildren(storageErrorNote())
 		return
 	}
-	const rerender = (nextNote?: string) => renderLog(root, false, nextNote)
+	const rerender = (nextNote?: string) => renderLog(root, true, nextNote)
 
 	const errorNote = el(
 		"p",
 		{ role: "alert", class: "text-primary mt-8 text-sm font-bold" },
 		note ? [note] : [],
 	)
-	// A 401 wipes the token mid-sync, so afterwards a lost password looks like
-	// a device that never had one — and only the former is worth saying.
-	const hadToken = Boolean(syncToken())
+	const signIn = el("div")
 
 	if (autoSync)
 		void sync().then((result) => {
-			const failure = syncNote(takeAbandoned(), result.rejected)
-			const nextNote =
-				result.authRequired && hadToken
-					? (failure ?? "Sync password needed again.")
-					: failure
+			const nextNote = syncNote(takeAbandoned(), result.rejected) ?? note
 			// A re-render would drop an open correction dialog, and what was typed in it.
-			const landed = result.pulled > 0 || result.pushed > 0
-			if (landed && !root.querySelector("dialog[open]")) rerender(nextNote)
-			else if (nextNote) errorNote.textContent = nextNote
+			if (result.pulled > 0 && !root.querySelector("dialog[open]"))
+				void renderLog(root, false, nextNote)
+			else {
+				if (nextNote) errorNote.textContent = nextNote
+				void fillSignInNotice(signIn, rerender)
+			}
 		})
+	else void fillSignInNotice(signIn, rerender)
 
 	if (log.length === 0) {
 		root.replaceChildren(
+			signIn,
 			errorNote,
 			el("p", { class: `${MUTED} mt-4 text-sm font-bold` }, [
 				"Nothing logged yet.",
@@ -75,11 +75,12 @@ export async function renderLog(
 	}
 
 	const today = localDateOf(new Date())
-	const correctable = hadToken
+	const correctable = syncToken()
 		? Array.from({ length: CORRECTABLE_DAYS }, (_, ago) => addDays(today, -ago))
 		: []
 
 	root.replaceChildren(
+		signIn,
 		errorNote,
 		el(
 			"ul",

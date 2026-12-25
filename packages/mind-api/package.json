@@ -15,10 +15,11 @@
 		"test:e2e": "vitest run --config vitest.e2e.config.ts"
 	},
 	"dependencies": {
-		"@libsql/client": "^0.18.0"
+		"@goulven-clech/sync-api": "workspace:*"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261217.1",
+		"@libsql/client": "^0.18.0",
 		"@types/node": "^26.6.12",
 		"cf": "^1.4.0",
 		"typescript": "^7.1.2",

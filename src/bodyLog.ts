@@ -1,5 +1,4 @@
-// Relative: packages/body imports this file, and its `$src/` is its own folder.
-import { derivePasswordToken } from "./passwordToken"
+import { derivePasswordToken } from "$src/passwordToken"
 
 /**
  * Sync backend for the workout tracker (body.goulven-clech.dev, packages/body).

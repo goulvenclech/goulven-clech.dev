@@ -2,30 +2,30 @@ import type { Client } from "@libsql/client/web"
 import { bearerToken, deriveSyncToken, safeEqual } from "./auth"
 import { clientKey } from "./clientKey"
 import {
-	CREATE_LOG,
 	LOG_PAGE,
 	MAX_PUSH_BYTES,
+	createLog,
 	parseIncomingEntries,
 	parseSince,
 } from "./log"
 
-export interface Env {
-	/** Shared with Body and the catalogue. */
-	CATALOGUE_PASSWORD: string
-	MIND_SYNC_SECRET: string
-	TURSO_URL: string
-	TURSO_TOKEN: string
-	AUTH_RATE_LIMIT: {
+/** What each app sets for itself. */
+export interface SyncBackend {
+	/** Keeps the token of one app from opening another. */
+	tokenPurpose: string
+	table: string
+	/** Pushes always need the token. */
+	publicReads: boolean
+	password: string
+	/** Rotating it signs every device out of this app alone. */
+	secret: string
+	passwordRateLimit: {
 		limit(options: { key: string }): Promise<{ success: boolean }>
 	}
+	connect: () => Client
 }
 
-type Connect = (env: Env) => Client
-type Handler = (
-	request: Request,
-	env: Env,
-	connect: Connect,
-) => Promise<Response>
+type Handler = (request: Request, backend: SyncBackend) => Promise<Response>
 
 const MAX_AUTH_BYTES = 1024
 
@@ -42,18 +42,16 @@ const ROUTES = new Map<string, Map<string, Handler>>([
 
 export async function handleRequest(
 	request: Request,
-	env: Env,
-	connect: Connect,
+	backend: SyncBackend,
 ): Promise<Response> {
-	const response = await route(request, env, connect)
+	const response = await route(request, backend)
 	response.headers.set("Cache-Control", "no-store")
 	return response
 }
 
 async function route(
 	request: Request,
-	env: Env,
-	connect: Connect,
+	backend: SyncBackend,
 ): Promise<Response> {
 	const { pathname } = new URL(request.url)
 	const methods = ROUTES.get(pathname)
@@ -67,7 +65,7 @@ async function route(
 	}
 
 	try {
-		return await handler(request, env, connect)
+		return await handler(request, backend)
 	} catch (err) {
 		// The message alone: the error object can carry the request it failed on.
 		console.error(
@@ -78,8 +76,11 @@ async function route(
 	}
 }
 
-async function issueToken(request: Request, env: Env): Promise<Response> {
-	const { success } = await env.AUTH_RATE_LIMIT.limit({
+async function issueToken(
+	request: Request,
+	backend: SyncBackend,
+): Promise<Response> {
+	const { success } = await backend.passwordRateLimit.limit({
 		key: clientKey(request),
 	})
 	if (!success) return failure(429, "Too Many Requests")
@@ -88,31 +89,32 @@ async function issueToken(request: Request, env: Env): Promise<Response> {
 	const password = (body as { password?: unknown } | null)?.password
 	if (typeof password !== "string") return failure(400, "Bad Request")
 
-	if (!(await safeEqual(password, required(env, "CATALOGUE_PASSWORD"))))
+	if (!(await safeEqual(password, required(backend, "password"))))
 		return failure(401, "Unauthorized")
-	return Response.json({ token: await expectedToken(env) })
+	return Response.json({ token: await expectedToken(backend) })
 }
 
 async function pullEntries(
 	request: Request,
-	env: Env,
-	connect: Connect,
+	backend: SyncBackend,
 ): Promise<Response> {
-	if (!(await isAuthorized(request, env))) return failure(401, "Unauthorized")
+	if (!backend.publicReads && !(await isAuthorized(request, backend)))
+		return failure(401, "Unauthorized")
 
 	const since = parseSince(new URL(request.url).searchParams.get("since"))
 	if (since === null) return failure(400, "Bad Request")
 
-	const [, page, newest, atCursor] = await connect(env).batch([
-		CREATE_LOG,
+	const { connect, table } = backend
+	const [, page, newest, atCursor] = await connect().batch([
+		createLog(table),
 		{
-			sql: "SELECT rowid, entry FROM mind_log WHERE rowid > ? ORDER BY rowid LIMIT ?",
+			sql: `SELECT rowid, entry FROM ${table} WHERE rowid > ? ORDER BY rowid LIMIT ?`,
 			args: [since, LOG_PAGE],
 		},
-		"SELECT COALESCE(MAX(rowid), 0) AS max FROM mind_log",
+		`SELECT COALESCE(MAX(rowid), 0) AS max FROM ${table}`,
 		// Another entry at the client's cursor, or none, means that this log is
 		// not the one it pulled: it was emptied or restored since.
-		{ sql: "SELECT id FROM mind_log WHERE rowid = ?", args: [since] },
+		{ sql: `SELECT id FROM ${table} WHERE rowid = ?`, args: [since] },
 	])
 	return Response.json({
 		entries: page.rows.map((row) => JSON.parse(String(row.entry)) as unknown),
@@ -122,21 +124,34 @@ async function pullEntries(
 	})
 }
 
+/** The whole log, for a page that the server renders. */
+export async function readEntries({
+	connect,
+	table,
+}: SyncBackend): Promise<unknown[]> {
+	const [, log] = await connect().batch([
+		createLog(table),
+		`SELECT entry FROM ${table} ORDER BY rowid`,
+	])
+	return log.rows.map((row) => JSON.parse(String(row.entry)) as unknown)
+}
+
 async function pushEntries(
 	request: Request,
-	env: Env,
-	connect: Connect,
+	backend: SyncBackend,
 ): Promise<Response> {
-	if (!(await isAuthorized(request, env))) return failure(401, "Unauthorized")
+	if (!(await isAuthorized(request, backend)))
+		return failure(401, "Unauthorized")
 
 	const entries = parseIncomingEntries(await readJson(request, MAX_PUSH_BYTES))
 	if (!entries) return failure(400, "Bad Request")
 
-	const [, ...inserts] = await connect(env).batch(
+	const { connect, table } = backend
+	const [, ...inserts] = await connect().batch(
 		[
-			CREATE_LOG,
+			createLog(table),
 			...entries.map(({ id, json }) => ({
-				sql: "INSERT OR IGNORE INTO mind_log (id, entry) VALUES (?, ?)",
+				sql: `INSERT OR IGNORE INTO ${table} (id, entry) VALUES (?, ?)`,
 				args: [id, json],
 			})),
 		],
@@ -146,25 +161,26 @@ async function pushEntries(
 	return Response.json({ inserted }, { status: 201 })
 }
 
-async function isAuthorized(request: Request, env: Env): Promise<boolean> {
+async function isAuthorized(
+	request: Request,
+	backend: SyncBackend,
+): Promise<boolean> {
 	const token = bearerToken(request)
-	return token !== null && safeEqual(token, await expectedToken(env))
+	return token !== null && safeEqual(token, await expectedToken(backend))
 }
 
-function expectedToken(env: Env): Promise<string> {
+function expectedToken(backend: SyncBackend): Promise<string> {
 	return deriveSyncToken(
-		required(env, "MIND_SYNC_SECRET"),
-		required(env, "CATALOGUE_PASSWORD"),
+		backend.tokenPurpose,
+		required(backend, "secret"),
+		required(backend, "password"),
 	)
 }
 
 /** An unset secret must not match an empty password. */
-function required(
-	env: Env,
-	name: "CATALOGUE_PASSWORD" | "MIND_SYNC_SECRET",
-): string {
-	if (!env[name]) throw new Error(`${name} is not configured`)
-	return env[name]
+function required(backend: SyncBackend, name: "password" | "secret"): string {
+	if (!backend[name]) throw new Error(`The ${name} is not configured`)
+	return backend[name]
 }
 
 /** The parse error is dropped: V8 quotes the body, password included, in it. */

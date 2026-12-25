@@ -1,11 +1,14 @@
 import { defineConfig, fontProviders } from "astro/config"
-import netlify from "@astrojs/netlify"
+import cloudflare from "@astrojs/cloudflare"
 import tailwindcss from "@tailwindcss/vite"
 
 export default defineConfig({
 	site: "https://body.goulven-clech.dev",
-	// Only /log.md opts out of prerendering; every page stays static.
-	adapter: netlify(),
+	// By default the adapter binds an image service and a session store, and Body
+	// uses neither.
+	adapter: cloudflare({ imageService: "compile" }),
+	session: false,
+	redirects: { "/history": "/log/" },
 
 	vite: {
 		plugins: [tailwindcss()],

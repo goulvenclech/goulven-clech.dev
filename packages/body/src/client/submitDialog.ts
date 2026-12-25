@@ -3,7 +3,6 @@ import { appendEntries, readLog } from "../logStore"
 import type { LogEntry, WellnessEntry } from "../schemas"
 import { ZodError } from "zod"
 import { DAY_ROLLED_OVER, STORAGE_BLOCKED, el, type Modal } from "./dom"
-import { sync } from "./sync"
 import type { WellnessFields } from "./wellnessFields"
 
 // Logging and skipping can share a day, so each dialog labels itself.
@@ -25,6 +24,7 @@ export function submitDialog(options: {
 		wellnessEntry: WellnessEntry | null,
 		log: readonly LogEntry[],
 	) => BuildResult
+	/** Renders the screen again, which syncs what was written. */
 	onSettled: (note?: string) => void
 }): Modal {
 	const { wellness, onSettled } = options
@@ -90,7 +90,6 @@ export function submitDialog(options: {
 				return
 			}
 			await appendEntries(built.entries)
-			void sync()
 			dialog.close()
 			onSettled()
 		} catch (error) {

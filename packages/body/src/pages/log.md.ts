@@ -9,7 +9,7 @@ import {
 	type DayLog,
 } from "../dayLog"
 import { exerciseByRef } from "../program"
-import { fetchLog } from "../remoteLog"
+import { readServerLog } from "../server/log"
 
 export const prerender = false
 
@@ -182,7 +182,7 @@ export async function GET(context: APIContext): Promise<Response> {
 		const { limit, offset } = parseLogQuery(context.url)
 		const showHelp = context.url.searchParams.get("help") !== "0"
 
-		const { entries, unreadable } = await fetchLog()
+		const { entries, unreadable } = await readServerLog()
 		const days = groupByDay(entries)
 
 		const document = renderLogMd({

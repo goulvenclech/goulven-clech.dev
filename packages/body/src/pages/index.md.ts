@@ -12,7 +12,7 @@ import {
 } from "../dayLog"
 import { todaysSession, type DaySession } from "../engine"
 import { EXERCISES, SESSIONS, planFor } from "../program"
-import { fetchLog } from "../remoteLog"
+import { readServerLog } from "../server/log"
 import type {
 	ConditioningEntry,
 	LogEntry,
@@ -111,7 +111,7 @@ export async function GET(context: APIContext): Promise<Response> {
 	try {
 		const site = context.site!.origin
 		const date = localDateOf(new Date())
-		const { entries } = await fetchLog()
+		const { entries } = await readServerLog()
 		const document = renderBodyIndex(
 			buildIndexView(site, date, planFor(date), entries),
 		)

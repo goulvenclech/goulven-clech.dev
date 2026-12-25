@@ -1,4 +1,3 @@
-import { API_BASE, LOG_PAGE } from "../apiBase"
 import {
 	clearOutbox,
 	mergeEntries,
@@ -12,6 +11,9 @@ import { LOG_WIRE_VERSION } from "../schemas"
  * IndexedDB stays the source of truth; offline is a normal state, so every
  * network failure is swallowed.
  */
+
+/** The server refuses a bigger batch. */
+export const LOG_PAGE = 500
 
 const TOKEN_KEY = "body-sync-token"
 const CURSOR_KEY = `body-sync-cursor-v${LOG_WIRE_VERSION}`
@@ -54,7 +56,7 @@ export function takeAbandoned(): number {
 export type AuthResult = "ok" | "unauthorized" | "offline"
 
 export async function requestSyncToken(password: string): Promise<AuthResult> {
-	const response = await fetch(`${API_BASE}/api/body/auth`, {
+	const response = await fetch("/api/auth", {
 		method: "POST",
 		headers: { "content-type": "application/json" },
 		body: JSON.stringify({ password }),
@@ -73,8 +75,6 @@ export interface SyncResult {
 	pulled: number
 	pushed: number
 	pending: number
-	/** True when pushes are held because no valid token is stored. */
-	authRequired: boolean
 	/** True when the server refused a batch; the entries stay local. */
 	rejected: boolean
 	/** Entries given up on after too many refusals; they stay local for good. */
@@ -86,12 +86,11 @@ export interface SyncResult {
 /** Push and pull are independent: a failing push must never block a pull. */
 export async function sync(): Promise<SyncResult> {
 	let pushed = 0
-	let authRequired = false
 	let rejected = false
 	let abandoned = 0
 	let offline = false
 	try {
-		;({ pushed, authRequired, rejected, abandoned } = await push())
+		;({ pushed, rejected, abandoned } = await push())
 	} catch {
 		offline = true
 	}
@@ -102,26 +101,23 @@ export async function sync(): Promise<SyncResult> {
 		offline = true
 	}
 	const pending = await pendingCount().catch(() => 0)
-	return { pulled, pushed, pending, authRequired, rejected, abandoned, offline }
+	return { pulled, pushed, pending, rejected, abandoned, offline }
 }
 
 async function push(): Promise<{
 	pushed: number
-	authRequired: boolean
 	rejected: boolean
 	abandoned: number
 }> {
 	const entries = await outboxEntries()
-	if (entries.length === 0)
-		return { pushed: 0, authRequired: false, rejected: false, abandoned: 0 }
 	const token = syncToken()
-	if (!token)
-		return { pushed: 0, authRequired: true, rejected: false, abandoned: 0 }
+	if (entries.length === 0 || !token)
+		return { pushed: 0, rejected: false, abandoned: 0 }
 
 	let pushed = 0
 	for (let start = 0; start < entries.length; start += LOG_PAGE) {
 		const batch = entries.slice(start, start + LOG_PAGE)
-		const response = await fetch(`${API_BASE}/api/body/log`, {
+		const response = await fetch("/api/log", {
 			method: "POST",
 			headers: {
 				"content-type": "application/json",
@@ -130,9 +126,9 @@ async function push(): Promise<{
 			body: JSON.stringify({ entries: batch }),
 		})
 		if (response.status === 401) {
-			// A rotated password invalidates the token: ask for it again.
+			// The password or the secret changed: the screens ask for it again.
 			storageRemove(TOKEN_KEY)
-			return { pushed, authRequired: true, rejected: false, abandoned: 0 }
+			return { pushed, rejected: false, abandoned: 0 }
 		}
 		if (!response.ok) {
 			const abandoned =
@@ -147,12 +143,12 @@ async function push(): Promise<{
 					ABANDONED_KEY,
 					String(Number(storageGet(ABANDONED_KEY) ?? 0) + abandoned),
 				)
-			return { pushed, authRequired: false, rejected: true, abandoned }
+			return { pushed, rejected: true, abandoned }
 		}
 		await clearOutbox(batch.map((entry) => entry.id))
 		pushed += batch.length
 	}
-	return { pushed, authRequired: false, rejected: false, abandoned: 0 }
+	return { pushed, rejected: false, abandoned: 0 }
 }
 
 async function pull(): Promise<number> {
@@ -160,7 +156,7 @@ async function pull(): Promise<number> {
 	if (!Number.isInteger(cursor) || cursor < 0) cursor = 0
 	let added = 0
 	for (;;) {
-		const response = await fetch(`${API_BASE}/api/body/log?since=${cursor}`)
+		const response = await fetch(`/api/log?since=${cursor}`)
 		if (!response.ok) throw new Error(`pull failed (${response.status})`)
 		const body = (await response.json()) as {
 			entries: unknown[]
