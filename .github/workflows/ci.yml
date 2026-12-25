@@ -78,7 +78,26 @@ jobs:
       - name: Build Mind and its Worker
         run: pnpm --filter @goulven-clech/mind-api build && test -f packages/mind/dist/404.html
 
-  # The two builds call outside services, so `deploy` does not wait for them.
+  # The jobs below call outside services, so `deploy` does not wait for them.
+
+  # The real Worker on a database in Docker, whose image the runner pulls.
+  e2e-mind:
+    name: End-to-end tests of the Mind API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Run the tests
+        run: pnpm --filter @goulven-clech/mind-api test:e2e
+
   build-body:
     name: Build Body
     runs-on: ubuntu-latest
