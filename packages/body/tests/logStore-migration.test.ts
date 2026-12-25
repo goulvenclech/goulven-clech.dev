@@ -1,7 +1,12 @@
 import "fake-indexeddb/auto"
 import { IDBFactory } from "fake-indexeddb"
 import { beforeEach, describe, expect, it } from "vitest"
-import { appendEntries, pendingCount, readLog } from "$src/logStore"
+import {
+	appendEntries,
+	clearOutbox,
+	pendingCount,
+	readLog,
+} from "$src/logStore"
 import type { LogEntry } from "$src/schemas"
 
 const strengthEntry: LogEntry = {
@@ -44,6 +49,25 @@ describe("upgrade from the v1 database shape", () => {
 		await seedOldShapeV1()
 		await appendEntries([strengthEntry])
 		expect(await readLog()).toEqual([strengthEntry])
+		expect(await pendingCount()).toBe(1)
+	})
+})
+
+describe("upgrade to a later version", () => {
+	it("keeps the log and what was not sent yet", async () => {
+		const unsent = {
+			...strengthEntry,
+			id: "55555555-5555-4555-8555-555555555555",
+			set: 2,
+		}
+		await appendEntries([strengthEntry, unsent])
+		await clearOutbox([strengthEntry.id])
+
+		// The store opens its own version: ask for the next one in its place.
+		const open = indexedDB.open.bind(indexedDB)
+		indexedDB.open = (name: string) => open(name, 3)
+
+		expect(await readLog()).toEqual([strengthEntry, unsent])
 		expect(await pendingCount()).toBe(1)
 	})
 })

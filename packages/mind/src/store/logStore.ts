@@ -54,7 +54,7 @@ async function withDatabase<T>(
 		}
 		// Version 2 kept a rowid without its entry: pull again, do not trust it.
 		if (oldVersion === 2) request.result.deleteObjectStore(CURSOR)
-		request.result.createObjectStore(CURSOR)
+		if (oldVersion < 3) request.result.createObjectStore(CURSOR)
 	}
 	const db = await result(request)
 	try {

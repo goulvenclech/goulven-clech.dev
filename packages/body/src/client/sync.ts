@@ -16,11 +16,9 @@ import { LOG_WIRE_VERSION } from "../schemas"
 const TOKEN_KEY = "body-sync-token"
 const CURSOR_KEY = `body-sync-cursor-v${LOG_WIRE_VERSION}`
 const ABANDONED_KEY = "body-sync-abandoned"
-// A refusal is given up on after this many tries. Not 401, which asks for the
-// password again, nor a status that asks to try again; an outage answers 5xx
-// and keeps its place in the queue.
+// Only a 400 refuses the data itself: a moved route or an outage must not cost
+// an entry.
 const PUSH_ATTEMPTS = 3
-const RETRYABLE = new Set([408, 429])
 
 // localStorage can be absent or throw (private modes); sync then stays off.
 const storageGet = (key: string): string | null => {
@@ -137,13 +135,13 @@ async function push(): Promise<{
 			return { pushed, authRequired: true, rejected: false, abandoned: 0 }
 		}
 		if (!response.ok) {
-			const permanent = response.status < 500 && !RETRYABLE.has(response.status)
-			const abandoned = permanent
-				? await recordPushFailure(
-						batch.map((entry) => entry.id),
-						PUSH_ATTEMPTS,
-					)
-				: 0
+			const abandoned =
+				response.status === 400
+					? await recordPushFailure(
+							batch.map((entry) => entry.id),
+							PUSH_ATTEMPTS,
+						)
+					: 0
 			if (abandoned > 0)
 				storageSet(
 					ABANDONED_KEY,

@@ -99,7 +99,8 @@ describe("server-rejected pushes", () => {
 
 	it.each([
 		[500, "an outage"],
-		[408, "a server that timed out"],
+		[403, "a forbidden request"],
+		[404, "a route that moved"],
 		[429, "a server that asks to slow down"],
 	])("never gives up on %i, %s, however long it lasts", async (status) => {
 		localStorage.setItem("body-sync-token", "tok")

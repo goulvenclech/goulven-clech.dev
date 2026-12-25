@@ -15,12 +15,13 @@ const OUTBOX = "outbox"
 function openDatabase(): Promise<IDBDatabase> {
 	return new Promise((resolve, reject) => {
 		const request = indexedDB.open(DB_NAME, DB_VERSION)
-		request.onupgradeneeded = () => {
+		request.onupgradeneeded = ({ oldVersion }) => {
 			const db = request.result
 			// Version 1 predates entry ids and the outbox; it never shipped
 			// beyond dev profiles, so recreate rather than migrate.
-			if (db.objectStoreNames.contains(STORE)) db.deleteObjectStore(STORE)
-			db.createObjectStore(STORE, { keyPath: "id" })
+			if (oldVersion === 1) db.deleteObjectStore(STORE)
+			if (!db.objectStoreNames.contains(STORE))
+				db.createObjectStore(STORE, { keyPath: "id" })
 			if (!db.objectStoreNames.contains(OUTBOX)) db.createObjectStore(OUTBOX)
 		}
 		request.onsuccess = () => resolve(request.result)

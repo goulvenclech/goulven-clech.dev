@@ -106,6 +106,20 @@ it.each([1, 2])(
 	},
 )
 
+it("opens under a later version with all it held", async () => {
+	const cursor = { rowid: 7, id: second.id }
+	await appendEntries([first])
+	await mergeEntries([second], cursor)
+
+	// The store opens its own version: ask for the next one in its place.
+	const open = indexedDB.open.bind(indexedDB)
+	indexedDB.open = (name: string) => open(name, 4)
+
+	expect(await readLog()).toEqual([first, second])
+	expect(await outboxEntries()).toEqual([first])
+	expect(await readCursor()).toEqual(cursor)
+})
+
 describe("outbox", () => {
 	it("gives up after the last refusal, keeping the entry in the log", async () => {
 		await appendEntries([first])
