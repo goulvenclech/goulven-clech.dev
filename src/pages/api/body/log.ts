@@ -25,9 +25,11 @@ export async function GET(
 ): Promise<Response> {
 	const cors = corsHeaders(request)
 	try {
-		const since = Number(url.searchParams.get("since") ?? 0)
-		if (!Number.isInteger(since) || since < 0)
+		// Digits only: `Number` reads an empty cursor as 0, the whole log.
+		const requested = url.searchParams.get("since") ?? "0"
+		if (!/^\d+$/.test(requested))
 			return json({ error: "Bad Request" }, 400, 0, cors)
+		const since = Number(requested)
 
 		// The CREATE rides along so the table self-provisions: this repo has
 		// no migration infrastructure to declare it in.

@@ -67,13 +67,16 @@ describe("GET /api/body/log", () => {
 		expect(body.max).toBe(2)
 	})
 
-	it("rejects a malformed cursor", async () => {
-		const response = await GET(
-			createEndpointContext("/api/body/log?since=abc"),
-			createMockDbClient(),
-		)
-		expect(response.status).toBe(400)
-	})
+	it.each(["abc", "", "-1", "1.5"])(
+		"rejects the malformed cursor « %s »",
+		async (since) => {
+			const response = await GET(
+				createEndpointContext(`/api/body/log?since=${since}`),
+				createMockDbClient(),
+			)
+			expect(response.status).toBe(400)
+		},
+	)
 })
 
 describe("POST /api/body/log", () => {
