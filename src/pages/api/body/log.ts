@@ -5,13 +5,9 @@ import { json } from "$src/apiResponse"
 import {
 	BODY_LOG_PAGE,
 	CREATE_BODY_LOG,
-	bearerToken,
 	corsHeaders,
-	deriveSyncToken,
-	parseIncomingEntries,
 	preflight,
 } from "$src/bodyLog"
-import { safeEqual } from "$src/safeEqual"
 
 export const prerender = false // API routes should not be pre-rendered
 
@@ -56,52 +52,11 @@ export async function GET(
 }
 
 /**
- * Appends pushed entries. INSERT OR IGNORE on the id primary key makes a
- * retried or replayed push idempotent, so the client's outbox can be naive.
+ * Body writes to its own Worker, and this log stays as it was copied there. A
+ * page of Body from before the move keeps an entry that gets a 503.
  */
-export async function POST(
-	{ request }: APIContext,
-	client: Client = getClient(),
-): Promise<Response> {
-	const cors = corsHeaders(request)
-
-	let body
-	try {
-		body = await request.json()
-	} catch (err) {
-		// Warn, not error: any anonymous caller can trigger this before auth.
-		console.warn("POST /api/body/log could not read the body:", err)
-		return json({ error: "Bad Request" }, 400, 0, cors)
-	}
-
-	try {
-		const token = bearerToken(request)
-		const expected = deriveSyncToken(
-			import.meta.env.BODY_SYNC_SECRET,
-			import.meta.env.CATALOGUE_PASSWORD,
-		)
-		if (!token || !safeEqual(token, expected))
-			return json({ error: "Unauthorized" }, 401, 0, cors)
-
-		const entries = parseIncomingEntries(body)
-		if (!entries) return json({ error: "Bad Request" }, 400, 0, cors)
-
-		const results = await client.batch([
-			CREATE_BODY_LOG,
-			...entries.map((entry) => ({
-				sql: "INSERT OR IGNORE INTO body_log (id, entry) VALUES (?, ?)",
-				args: [entry.id, entry.json],
-			})),
-		])
-
-		const inserted = results
-			.slice(1)
-			.reduce((total, result) => total + (result.rowsAffected ?? 0), 0)
-		return json({ inserted }, 201, 0, cors)
-	} catch (err) {
-		console.error("POST /api/body/log failed:", err)
-		return json({ error: "Server error" }, 500, 0, cors)
-	}
+export function POST({ request }: APIContext): Response {
+	return json({ error: "Body has moved" }, 503, 0, corsHeaders(request))
 }
 
 export function OPTIONS({ request }: APIContext): Response {

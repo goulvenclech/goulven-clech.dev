@@ -1,17 +1,11 @@
 // @vitest-environment node
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it } from "vitest"
 import { GET, POST } from "../../src/pages/api/body/log"
-import { deriveSyncToken } from "../../src/bodyLog"
 import {
 	createEndpointContext,
 	createMockDbClient,
 	parseJsonResponse,
 } from "../helpers"
-
-vi.stubEnv("CATALOGUE_PASSWORD", "secret")
-vi.stubEnv("BODY_SYNC_SECRET", "stub-sync-secret")
-
-const TOKEN = deriveSyncToken("stub-sync-secret", "secret")
 
 const strengthEntry = {
 	id: "11111111-1111-4111-8111-111111111111",
@@ -80,39 +74,17 @@ describe("GET /api/body/log", () => {
 })
 
 describe("POST /api/body/log", () => {
-	const post = (body: BodyInit, token?: string) =>
-		POST(
+	it("refuses entries with a 503 that Body's page can read", () => {
+		const response = POST(
 			createEndpointContext("/api/body/log", {
 				method: "POST",
-				body,
-				headers: token ? { authorization: `Bearer ${token}` } : {},
-			}),
-			createMockDbClient({
-				// One mocked row signals rowsAffected 1 for each insert.
-				"INSERT OR IGNORE": (args) => [args],
+				headers: { origin: "https://body.goulven-clech.dev" },
+				body: JSON.stringify({ entries: [strengthEntry] }),
 			}),
 		)
-
-	it("inserts a pushed batch with the sync token", async () => {
-		const response = await post(
-			JSON.stringify({ entries: [strengthEntry] }),
-			TOKEN,
+		expect(response.status).toBe(503)
+		expect(response.headers.get("Access-Control-Allow-Origin")).toBe(
+			"https://body.goulven-clech.dev",
 		)
-		expect(response.status).toBe(201)
-		const body = await parseJsonResponse<{ inserted: number }>(response)
-		expect(body.inserted).toBe(1)
-	})
-
-	it("rejects a missing or wrong token", async () => {
-		const payload = JSON.stringify({ entries: [strengthEntry] })
-		expect((await post(payload)).status).toBe(401)
-		expect((await post(payload, "wrong")).status).toBe(401)
-	})
-
-	it("rejects a malformed batch", async () => {
-		expect(
-			(await post(JSON.stringify({ entries: [{ nope: true }] }), TOKEN)).status,
-		).toBe(400)
-		expect((await post("not json", TOKEN)).status).toBe(400)
 	})
 })
