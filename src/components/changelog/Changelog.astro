@@ -43,10 +43,10 @@ const changelogEntries = await Promise.all(
 const changelogEntriesSorted = changelogEntries.reduce(
 	(acc, entry) => {
 		// if the year doesn't exist, create an array for it
-		const year = entry.date.getFullYear()
+		const year = entry.date.getUTCFullYear()
 		if (!acc[year]) acc[year] = []
 		// if the month doesn't exist, create an array for it
-		const month = entry.date.getMonth()
+		const month = entry.date.getUTCMonth()
 		if (!acc[year][month]) acc[year][month] = []
 		// push the entry into the correct array
 		acc[year][month].push(entry)

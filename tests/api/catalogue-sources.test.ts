@@ -246,4 +246,33 @@ describe("sourceResolvers", () => {
 			expect(await sourceResolvers.OPENLIBRARY("bad")).toBeNull()
 		})
 	})
+
+	it("keeps a 1 January release in its own year, west of UTC too", async () => {
+		vi.mocked(fetchGame).mockResolvedValue({
+			id: 1,
+			name: "Game",
+			slug: "game",
+			first_release_date: 1483228800, // 2017-01-01 UTC
+		})
+		vi.mocked(fetchMovie).mockResolvedValue({
+			id: 2,
+			title: "Movie",
+			release_date: "2010-01-01",
+			poster_path: null,
+		})
+		vi.mocked(fetchShow).mockResolvedValue({
+			id: 3,
+			name: "Show",
+			first_air_date: "2008-01-01",
+			poster_path: null,
+		})
+
+		expect((await sourceResolvers.IGDB("1"))?.source_name).toBe("Game (2017)")
+		expect((await sourceResolvers.TMDB_MOVIE("2"))?.source_name).toBe(
+			"Movie (2010)",
+		)
+		expect((await sourceResolvers.TMDB_TV("3"))?.source_name).toBe(
+			"Show (2008)",
+		)
+	})
 })

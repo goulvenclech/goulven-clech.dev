@@ -34,7 +34,7 @@ const allYears = new Set<number>()
 
 blogEntries.forEach(({ data }) => {
 	data.tags.forEach((tag) => allTags.add(tag))
-	allYears.add(data.date.getFullYear())
+	allYears.add(data.date.getUTCFullYear())
 })
 
 const sortedYears = [...allYears].sort((a, b) => b - a)
@@ -46,7 +46,7 @@ const blogEntriesFormatted: ClientBlogEntries = blogEntries.map(
 		id,
 		title: data.title,
 		date: formatDate(data.date),
-		year: data.date.getFullYear(),
+		year: data.date.getUTCFullYear(),
 		tags: data.tags,
 		abstract: data.abstract,
 		isPublished: isEntryPublished(data.published, true),

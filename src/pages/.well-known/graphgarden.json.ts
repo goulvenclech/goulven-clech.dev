@@ -141,7 +141,9 @@ export async function GET(context: APIContext) {
 	})
 
 	const years = [
-		...new Set(publishedEntries.map((entry) => entry.data.date.getFullYear())),
+		...new Set(
+			publishedEntries.map((entry) => entry.data.date.getUTCFullYear()),
+		),
 	]
 
 	const nodeMap = new Map<string, GraphGardenNode>()
@@ -234,7 +236,7 @@ export async function GET(context: APIContext) {
 	// Blog entries → year nodes + links extracted from MDX content
 	for (const entry of publishedEntries) {
 		const entryUrl = `/${entry.id}`
-		const year = entry.data.date.getFullYear()
+		const year = entry.data.date.getUTCFullYear()
 		addEdge(entryUrl, `/?year=${year}`, "internal")
 
 		const content = entry.body

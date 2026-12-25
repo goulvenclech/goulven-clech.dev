@@ -77,10 +77,10 @@ describe("formatDateRange", () => {
 
 	it("omits duplicate year when start and end are in the same year", () => {
 		const result = formatDateRange(
-			new Date("2023-03-01"),
+			new Date("2023-01-01"),
 			new Date("2023-09-01"),
 		)
-		expect(result).toBe("March - September 2023")
+		expect(result).toBe("January - September 2023")
 	})
 
 	it("shows full dates when years differ", () => {

@@ -1,6 +1,7 @@
 ---
 import Block from "../Block.astro"
 import { fetchJsonWithBuildCache } from "$src/buildFetch"
+import { parsePublishYear } from "$src/catalogue/sources/openlibrary"
 import { fetchImageWithBuildCache } from "$src/imageUtils"
 
 /**
@@ -29,6 +30,7 @@ const result = await fetchJsonWithBuildCache<Record<string, any>>({
 })
 
 const book = result[bibkey]
+const publishYear = parsePublishYear(book.details.publish_date)
 
 const cover = await fetchImageWithBuildCache({
 	// Without `default=false`, a missing cover is a blank pixel, not a 404.
@@ -58,7 +60,7 @@ const cover = await fetchImageWithBuildCache({
 		</li>
 		<li>
 			{book.details.publishers.join(" & ")}
-			({new Date(book.details.publish_date).getFullYear()})
+			{publishYear !== undefined && `(${publishYear})`}
 		</li>
 		<li>
 			<abbr title="International Standard Book Number">ISBN</abbr>:

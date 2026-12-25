@@ -36,6 +36,16 @@ const OL_HEADERS: HeadersInit = {
 }
 
 /**
+ * Open Library dates are free-form ("2020", "January 1, 2020"…). The year is
+ * read from the text: parsed as a date, "2020" is midnight UTC, the year before
+ * to a build west of UTC.
+ */
+export function parsePublishYear(publishDate?: string): number | undefined {
+	const year = publishDate?.match(/\b(\d{4})\b/)?.[1]
+	return year ? Number(year) : undefined
+}
+
+/**
  * Fetch a book edition by its OLID, then resolve authors from the work.
  */
 export async function fetchBook(olid: string): Promise<OpenLibraryBook | null> {
@@ -80,16 +90,12 @@ export async function fetchBook(olid: string): Promise<OpenLibraryBook | null> {
 		}),
 	)
 
-	// Parse publish year from various date formats ("2020", "January 1, 2020", etc.)
-	const yearMatch = edition.publish_date?.match(/\b(\d{4})\b/)
-	const publishYear = yearMatch ? Number(yearMatch[1]) : undefined
-
 	return {
 		olid,
 		title: edition.title ?? olid,
 		authors: authors.filter((a): a is string => a !== null),
 		publishers: edition.publishers ?? [],
-		publishYear,
+		publishYear: parsePublishYear(edition.publish_date),
 		subjects: work?.subjects?.slice(0, 5) ?? [],
 		coverOlid: edition.covers?.length ? olid : undefined,
 	}

@@ -188,6 +188,16 @@ describe("ReviewCard", () => {
 		card.remove()
 	})
 
+	it("dates a review on the day it was entered for, west of UTC too", () => {
+		const card = new ReviewCard()
+		card.setReviewData(
+			mockReview({ inserted_at: "2025-01-15T00:00:00.000Z" }),
+			testEmotionsMap,
+		)
+
+		expect(card.textContent).toContain("15 January 2025")
+	})
+
 	it("setReviewData returns the instance", () => {
 		const card = new ReviewCard()
 		const result = card.setReviewData(mockReview(), testEmotionsMap)

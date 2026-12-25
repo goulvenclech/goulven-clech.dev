@@ -21,7 +21,7 @@ const { getCollection } = vi.hoisted(() => {
 		data: {
 			title: "Pour-over notes",
 			abstract: "Grind, bloom, pour.",
-			date: new Date("2025-03-01"),
+			date: new Date("2025-01-01"),
 			tags: ["coffee"],
 			published: "1.8.0",
 		},
@@ -478,6 +478,14 @@ describe("GET /index.md", () => {
 		expect(res.headers.get("Link")).toBe(
 			'<http://localhost:4321/>; rel="canonical"',
 		)
+	})
+
+	it("files an entry of 1 January under its own year, west of UTC too", async () => {
+		const { res } = await serve("/index.md?year=2025")
+		const body = await res.text()
+
+		expect(body).toContain("Pour-over notes")
+		expect(body).toContain("published 1 January 2025")
 	})
 
 	it("returns 500 without arming the CDN when the collection fails to load", async () => {

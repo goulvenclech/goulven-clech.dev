@@ -27,7 +27,7 @@ export const sourceResolvers: Record<string, SourceResolver> = {
 		if (!game) return null
 
 		const year = game.first_release_date
-			? new Date(game.first_release_date * 1000).getFullYear()
+			? new Date(game.first_release_date * 1000).getUTCFullYear()
 			: "TBD"
 		return {
 			source_name: `${game.name} (${year})`,
@@ -55,7 +55,7 @@ export const sourceResolvers: Record<string, SourceResolver> = {
 		if (!movie) return null
 
 		const year = movie.release_date
-			? new Date(movie.release_date).getFullYear()
+			? new Date(movie.release_date).getUTCFullYear()
 			: "??"
 		return {
 			source_name: `${movie.title} (${year})`,
@@ -70,7 +70,7 @@ export const sourceResolvers: Record<string, SourceResolver> = {
 		if (!show) return null
 
 		const year = show.first_air_date
-			? new Date(show.first_air_date).getFullYear()
+			? new Date(show.first_air_date).getUTCFullYear()
 			: "??"
 		return {
 			source_name: `${show.name} (${year})`,

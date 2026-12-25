@@ -1,4 +1,10 @@
 /**
+ * Content dates are calendar days, parsed as midnight UTC. Read anywhere west
+ * of UTC in local time, they land on the day before.
+ */
+const CALENDAR_DAY_ZONE = "UTC"
+
+/**
  * Return date in the format DD Month YYYY.
  */
 export function formatDate(date: Date): string {
@@ -6,6 +12,7 @@ export function formatDate(date: Date): string {
 		day: "numeric",
 		month: "long",
 		year: "numeric",
+		timeZone: CALENDAR_DAY_ZONE,
 	})
 }
 
@@ -43,18 +50,22 @@ export function getRemoteWorkYears(): number {
  * Format a date range as a human-readable string (e.g. "January 2020 - March 2021").
  */
 export function formatDateRange(startDate: Date, endDate?: Date): string {
-	const formattedStart = startDate.toLocaleString("en-GB", {
-		month: "long",
-		year: "numeric",
-	})
-	const formattedEnd = endDate?.toLocaleString("en-GB", {
-		month: "long",
-		year: "numeric",
-	})
+	const monthAndYear = (date: Date) =>
+		date.toLocaleString("en-GB", {
+			month: "long",
+			year: "numeric",
+			timeZone: CALENDAR_DAY_ZONE,
+		})
+	const formattedStart = monthAndYear(startDate)
 	if (!endDate) return `${formattedStart} - Present`
+	const formattedEnd = monthAndYear(endDate)
 	if (formattedStart === formattedEnd) return formattedStart
-	if (startDate.getFullYear() === endDate.getFullYear()) {
-		return `${startDate.toLocaleString("en-GB", { month: "long" })} - ${formattedEnd}`
+	if (startDate.getUTCFullYear() === endDate.getUTCFullYear()) {
+		const startMonth = startDate.toLocaleString("en-GB", {
+			month: "long",
+			timeZone: CALENDAR_DAY_ZONE,
+		})
+		return `${startMonth} - ${formattedEnd}`
 	}
 	return `${formattedStart} - ${formattedEnd}`
 }

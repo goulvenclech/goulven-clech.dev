@@ -348,7 +348,7 @@ export async function GET(context: APIContext): Promise<Response> {
 			id: e.id,
 			title: e.data.title,
 			date: e.data.date.toISOString(),
-			year: e.data.date.getFullYear(),
+			year: e.data.date.getUTCFullYear(),
 			tags: e.data.tags,
 			abstract: e.data.abstract_clean ?? e.data.abstract,
 			isPublished: true,

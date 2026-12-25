@@ -19,12 +19,14 @@ vi.mock("$src/buildFetch", () => ({
 }))
 vi.mock("$src/imageUtils", () => ({ fetchImageWithBuildCache: vi.fn() }))
 
+const cover = {
+	src: "https://m.media-amazon.com/images/I/cover.jpg",
+	width: 300,
+	height: 500,
+}
+
 it("asks Open Library to fail on a missing cover", async () => {
-	vi.mocked(fetchImageWithBuildCache).mockResolvedValue({
-		src: "https://m.media-amazon.com/images/I/cover.jpg",
-		width: 300,
-		height: 500,
-	})
+	vi.mocked(fetchImageWithBuildCache).mockResolvedValue(cover)
 	const container = await AstroContainer.create()
 	const html = await container.renderToString(BookBlock, {
 		props: { isbn: "123" },
@@ -33,4 +35,14 @@ it("asks Open Library to fail on a missing cover", async () => {
 	const { url } = vi.mocked(fetchImageWithBuildCache).mock.calls[0]![0]
 	expect(new URL(url).searchParams.get("default")).toBe("false")
 	expect(html).toContain("--card-image-ratio: 0.6")
+})
+
+it("prints the year a book came out, west of UTC too", async () => {
+	vi.mocked(fetchImageWithBuildCache).mockResolvedValue(cover)
+	const container = await AstroContainer.create()
+	const html = await container.renderToString(BookBlock, {
+		props: { isbn: "123" },
+	})
+
+	expect(html).toContain("A press (2020)")
 })

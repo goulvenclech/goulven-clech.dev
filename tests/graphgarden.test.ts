@@ -48,7 +48,8 @@ function mockBlogEntry(overrides: Record<string, unknown> = {}) {
 		body: "Check out [the about page](/about) and visit [Erika](https://erika.florist/blog)",
 		data: {
 			title: "Test Entry",
-			date: new Date("2025-06-15"),
+			// The year's first day: read in local time west of UTC, it is 2024.
+			date: new Date("2025-01-01"),
 			published: "1.8.0",
 			tags: [],
 			abstract: "A test entry",
