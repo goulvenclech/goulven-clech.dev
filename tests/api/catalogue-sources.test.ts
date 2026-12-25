@@ -166,6 +166,71 @@ describe("sourceResolvers", () => {
 			vi.mocked(fetchShow).mockResolvedValue(null)
 			expect(await sourceResolvers.TMDB_TV("0")).toBeNull()
 		})
+
+		describe("a season", () => {
+			beforeEach(() => {
+				vi.mocked(fetchShow).mockResolvedValue({
+					id: 97546,
+					name: "Ted Lasso",
+					first_air_date: "2020-08-14",
+					poster_path: "/show.jpg",
+					seasons: [
+						{
+							season_number: 3,
+							air_date: "2023-03-14",
+							poster_path: "/s3.jpg",
+						},
+						{
+							season_number: 4,
+							air_date: "2026-08-05",
+							poster_path: "/s4.jpg",
+						},
+						{ season_number: 5, air_date: null, poster_path: null },
+					],
+				})
+			})
+
+			it("maps to its own year, poster, and page", async () => {
+				expect(await sourceResolvers.TMDB_TV("97546/season/4")).toEqual({
+					source_name: "Ted Lasso, season 4 (2026)",
+					source_link: "https://www.themoviedb.org/tv/97546/season/4",
+					source_img: "tmdb-poster:/s4.jpg",
+					meta: "show-meta",
+				})
+				expect(fetchShow).toHaveBeenCalledWith(97546)
+			})
+
+			it("falls back to the show's poster and a ?? year when missing", async () => {
+				const r = await sourceResolvers.TMDB_TV("97546/season/5")
+				expect(r?.source_name).toBe("Ted Lasso, season 5 (??)")
+				expect(r?.source_img).toBe("tmdb-poster:/show.jpg")
+			})
+
+			it("leaves a plain id on the whole show", async () => {
+				expect(await sourceResolvers.TMDB_TV("97546")).toEqual({
+					source_name: "Ted Lasso (2020)",
+					source_link: "https://www.themoviedb.org/tv/97546",
+					source_img: "tmdb-poster:/show.jpg",
+					meta: "show-meta",
+				})
+			})
+
+			it("returns null when the show has no such season", async () => {
+				expect(await sourceResolvers.TMDB_TV("97546/season/9")).toBeNull()
+			})
+
+			it.each([
+				"97546/season/",
+				"97546/season/four",
+				"97546/season/4/episode/1",
+				"97546/4",
+				"97546-ted-lasso/season/4",
+				"tv/97546/season/4",
+			])("refuses the malformed id %s", async (id) => {
+				expect(await sourceResolvers.TMDB_TV(id)).toBeNull()
+				expect(fetchShow).not.toHaveBeenCalled()
+			})
+		})
 	})
 
 	describe("SPOTIFY", () => {

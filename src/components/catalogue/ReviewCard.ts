@@ -38,16 +38,18 @@ export class ReviewCard extends HTMLElement {
 		link.target = "_blank"
 		link.rel = "noopener"
 
-		const img = document.createElement("img")
-		img.loading = "lazy"
-		img.decoding = "async"
-		img.alt = `Cover for ${title}`
-		img.src =
-			review.source_img || `https://picsum.photos/seed/${review.source_id}/800`
+		if (review.source_img) {
+			const img = document.createElement("img")
+			img.loading = "lazy"
+			img.decoding = "async"
+			img.alt = `Cover for ${title}`
+			img.src = review.source_img
 
-		const cover = document.createElement("div")
-		cover.className = "card-image"
-		cover.append(img)
+			const cover = document.createElement("div")
+			cover.className = "card-image"
+			cover.append(img)
+			link.append(cover)
+		}
 
 		const heading = document.createElement("h3")
 		heading.textContent = title
@@ -69,7 +71,7 @@ export class ReviewCard extends HTMLElement {
 		const article = document.createElement("article")
 		article.append(heading, feeling, comment)
 
-		link.append(cover, article)
+		link.append(article)
 		this.replaceChildren(link)
 	}
 

@@ -48,11 +48,18 @@ export interface TmdbMovie {
 	}
 }
 
+interface TmdbSeason {
+	season_number: number
+	air_date: string | null
+	poster_path: string | null
+}
+
 export interface TmdbShow {
 	id: number
 	name: string
 	first_air_date: string
 	poster_path: string | null
+	seasons?: TmdbSeason[]
 
 	/* extra fields used by buildShowMeta */
 	genres?: TmdbGenre[]

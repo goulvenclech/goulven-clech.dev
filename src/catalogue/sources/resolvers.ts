@@ -20,6 +20,9 @@ export interface ResolvedSource {
 /** Returns null when the upstream item does not exist (caller maps to 404). */
 type SourceResolver = (sourceId: string) => Promise<ResolvedSource | null>
 
+/** A whole show (`97546`) or one of its seasons (`97546/season/4`). */
+const TMDB_TV_ID = /^(\d+)(?:\/season\/(\d+))?$/
+
 /** The keys are the source allowlist; a source without an entry is rejected. */
 export const sourceResolvers: Record<string, SourceResolver> = {
 	IGDB: async (sourceId) => {
@@ -66,16 +69,24 @@ export const sourceResolvers: Record<string, SourceResolver> = {
 	},
 
 	TMDB_TV: async (sourceId) => {
-		const show = await fetchShow(Number(sourceId))
+		const [, showId, seasonNumber] = TMDB_TV_ID.exec(sourceId) ?? []
+		if (!showId) return null
+
+		const show = await fetchShow(Number(showId))
 		if (!show) return null
 
-		const year = show.first_air_date
-			? new Date(show.first_air_date).getUTCFullYear()
-			: "??"
+		const season = show.seasons?.find(
+			({ season_number }) => String(season_number) === seasonNumber,
+		)
+		if (seasonNumber && !season) return null
+
+		const airDate = season ? season.air_date : show.first_air_date
+		const year = airDate ? new Date(airDate).getUTCFullYear() : "??"
+		const poster = season?.poster_path || show.poster_path
 		return {
-			source_name: `${show.name} (${year})`,
-			source_link: `https://www.themoviedb.org/tv/${show.id}`,
-			source_img: show.poster_path ? posterUrl(show.poster_path) : "",
+			source_name: `${show.name}${season ? `, season ${seasonNumber}` : ""} (${year})`,
+			source_link: `https://www.themoviedb.org/tv/${sourceId}`,
+			source_img: poster ? posterUrl(poster) : "",
 			meta: buildShowMeta(show),
 		}
 	},

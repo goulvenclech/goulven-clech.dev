@@ -131,14 +131,13 @@ describe("ReviewCard", () => {
 		expect(img!.getAttribute("decoding")).toBe("async")
 	})
 
-	it("falls back to picsum image when source_img is empty", () => {
+	it("shows no image when source_img is empty", () => {
 		const card = new ReviewCard()
 		card.setReviewData(mockReview({ source_img: "" }), testEmotionsMap)
 		document.body.appendChild(card)
 
-		const img = card.querySelector("img")
-		expect(img).not.toBeNull()
-		expect(img!.getAttribute("src")).toContain("picsum.photos/seed/12345")
+		expect(card.querySelector(".card-image, img")).toBeNull()
+		expect(card.querySelector("h3")!.textContent).toBe("Hollow Knight (2017)")
 
 		card.remove()
 	})
