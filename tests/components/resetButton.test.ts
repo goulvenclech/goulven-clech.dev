@@ -159,101 +159,51 @@ describe("ResetButton", () => {
 		cleanup(form)
 	})
 
-	it("handles non-empty default values correctly", () => {
-		const defaults = { sort: "date" }
-		const { form, resetButton } = createForm(
-			[
-				{
-					tag: "select",
-					id: "sort",
-					value: "date",
-					options: ["date", "rating"],
-				},
-			],
-			defaults,
-		)
+	it.each([
+		{
+			name: "a select leaves an empty default",
+			control: {
+				tag: "select",
+				id: "source",
+				value: "",
+				options: ["", "TMDB_MOVIE", "IGDB"],
+			},
+			changed: "TMDB_MOVIE",
+		},
+		{
+			name: "a select leaves a default that is not empty",
+			control: {
+				tag: "select",
+				id: "sort",
+				value: "date",
+				options: ["date", "rating"],
+			},
+			changed: "rating",
+		},
+		{
+			name: "a script fills an input, as when a URL restores the filters",
+			control: { tag: "input", id: "query", value: "" },
+			changed: "software engineering",
+		},
+	] as const)(
+		"shows on the change event that follows when $name",
+		({ control, changed }) => {
+			const { form, resetButton } = createForm(
+				[{ ...control, options: [...(control.options ?? [])] }],
+				{ [control.id]: control.value },
+			)
+			expect(resetButton.classList.contains("hidden")).toBe(true)
+			expect(resetButton.hasActiveFilters()).toBe(false)
 
-		// Value matches default — should be hidden
-		expect(resetButton.classList.contains("hidden")).toBe(true)
-		expect(resetButton.hasActiveFilters()).toBe(false)
+			form.querySelector<HTMLInputElement | HTMLSelectElement>(
+				`#${control.id}`,
+			)!.value = changed
+			form.dispatchEvent(new Event("change", { bubbles: true }))
 
-		// Change to non-default value
-		form.querySelector<HTMLSelectElement>("#sort")!.value = "rating"
-		form.dispatchEvent(new Event("change"))
+			expect(resetButton.classList.contains("hidden")).toBe(false)
+			expect(resetButton.hasActiveFilters()).toBe(true)
 
-		expect(resetButton.classList.contains("hidden")).toBe(false)
-		expect(resetButton.hasActiveFilters()).toBe(true)
-
-		cleanup(form)
-	})
-
-	it("updates visibility on change events", () => {
-		const defaults = { source: "" }
-		const { form, resetButton } = createForm(
-			[
-				{
-					tag: "select",
-					id: "source",
-					value: "",
-					options: ["", "TMDB_MOVIE", "IGDB"],
-				},
-			],
-			defaults,
-		)
-
-		expect(resetButton.classList.contains("hidden")).toBe(true)
-
-		form.querySelector<HTMLSelectElement>("#source")!.value = "TMDB_MOVIE"
-		form.dispatchEvent(new Event("change"))
-
-		expect(resetButton.classList.contains("hidden")).toBe(false)
-
-		cleanup(form)
-	})
-
-	it("stays hidden when values are set programmatically without events", () => {
-		const defaults = { query: "", tag: "" }
-		const { form, resetButton } = createForm(
-			[
-				{ tag: "input", id: "query", value: "" },
-				{ tag: "select", id: "tag", value: "", options: ["", "ts", "js"] },
-			],
-			defaults,
-		)
-
-		expect(resetButton.classList.contains("hidden")).toBe(true)
-
-		// Programmatic .value = does NOT fire events (DOM spec)
-		form.querySelector<HTMLInputElement>("#query")!.value =
-			"software engineering"
-		form.querySelector<HTMLSelectElement>("#tag")!.value = "ts"
-
-		// Without a dispatched event, the button stays hidden
-		expect(resetButton.classList.contains("hidden")).toBe(true)
-
-		cleanup(form)
-	})
-
-	it("becomes visible when a change event is dispatched after programmatic value set", () => {
-		const defaults = { query: "", tag: "" }
-		const { form, resetButton } = createForm(
-			[
-				{ tag: "input", id: "query", value: "" },
-				{ tag: "select", id: "tag", value: "", options: ["", "ts", "js"] },
-			],
-			defaults,
-		)
-
-		expect(resetButton.classList.contains("hidden")).toBe(true)
-
-		// Simulate URL param restoration: set values programmatically then dispatch event
-		form.querySelector<HTMLInputElement>("#query")!.value =
-			"software engineering"
-		form.querySelector<HTMLSelectElement>("#tag")!.value = "ts"
-		form.dispatchEvent(new Event("change", { bubbles: true }))
-
-		expect(resetButton.classList.contains("hidden")).toBe(false)
-
-		cleanup(form)
-	})
+			cleanup(form)
+		},
+	)
 })

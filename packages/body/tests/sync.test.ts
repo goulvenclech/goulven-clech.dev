@@ -2,9 +2,15 @@
 import "fake-indexeddb/auto"
 import { IDBFactory } from "fake-indexeddb"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { parseIncomingEntries } from "../../../src/bodyLog"
+import { LOG_PAGE } from "$src/apiBase"
 import { requestSyncToken, sync, syncToken } from "$src/client/sync"
 import { appendEntries, pendingCount, readLog } from "$src/logStore"
-import { LOG_WIRE_VERSION, type LogEntry } from "$src/schemas"
+import {
+	LOG_SCHEMA_VERSION,
+	LOG_WIRE_VERSION,
+	type LogEntry,
+} from "$src/schemas"
 import { memoryStorage } from "./memoryStorage"
 
 const remoteEntry: LogEntry = {
@@ -127,6 +133,65 @@ describe("sync", () => {
 		expect(result.pulled).toBe(3)
 	})
 
+	it.each([
+		[
+			"the key of an earlier wire version",
+			`body-sync-cursor-v${LOG_WIRE_VERSION - 1}`,
+		],
+		["the first, unversioned key", "body-sync-cursor"],
+	])(
+		"ignores a cursor kept under %s, and recovers what that version dropped",
+		async (_, staleKey) => {
+			localStorage.setItem(staleKey, "9")
+			const urls: string[] = []
+			vi.stubGlobal(
+				"fetch",
+				vi.fn(async (url: string) => {
+					urls.push(url)
+					const since = Number(new URL(url).searchParams.get("since"))
+					return since < 9
+						? ok({ entries: [remoteEntry], cursor: 9, max: 9 })
+						: ok({ entries: [], cursor: since, max: 9 })
+				}),
+			)
+
+			await sync()
+			expect(urls[0]).toContain("since=0")
+			expect(await readLog()).toEqual([remoteEntry])
+		},
+	)
+
+	it("moves its cursor past an entry of a later schema, under this wire version's key", async () => {
+		const laterEntry = {
+			...remoteEntry,
+			schemaVersion: LOG_SCHEMA_VERSION + 1,
+		}
+		vi.stubGlobal("fetch", async () =>
+			ok({ entries: [laterEntry], cursor: 9, max: 9 }),
+		)
+
+		await sync()
+		expect(await readLog()).toEqual([])
+		expect(localStorage.getItem(`body-sync-cursor-v${LOG_WIRE_VERSION}`)).toBe(
+			"9",
+		)
+	})
+
+	// The two sites deploy separately: an answer can lack `max`, and
+	// `cursor >= NaN` is never true.
+	it.each([
+		["has no max", (since: number) => ({ entries: [], cursor: since + 5 })],
+		["stops advancing below max", () => ({ entries: [], cursor: 5, max: 9 })],
+	])("stops pulling when the answer %s", async (_, answer) => {
+		let calls = 0
+		vi.stubGlobal("fetch", async (url: string) => {
+			if (++calls > 4) throw new Error("the pull did not end")
+			return ok(answer(Number(new URL(url).searchParams.get("since"))))
+		})
+
+		expect(await sync()).toMatchObject({ offline: false })
+	})
+
 	it("re-pulls from scratch when the server log was rebuilt", async () => {
 		localStorage.setItem(`body-sync-cursor-v${LOG_WIRE_VERSION}`, "999")
 		const urls: string[] = []
@@ -172,6 +237,32 @@ describe("sync", () => {
 		expect(JSON.parse(String(post.init?.body))).toEqual({
 			entries: [localEntry],
 		})
+	})
+
+	it("pushes an outbox larger than the server takes in batches, and keeps what a refused batch left", async () => {
+		localStorage.setItem("body-sync-token", "tok")
+		const entries = Array.from({ length: LOG_PAGE + 1 }, (_, index) => ({
+			...localEntry,
+			id: `22222222-2222-4222-8222-${String(index).padStart(12, "0")}`,
+		}))
+		await appendEntries(entries)
+
+		const batches: number[] = []
+		vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+			if (init?.method !== "POST") return ok({ entries: [], cursor: 0, max: 0 })
+			const incoming = parseIncomingEntries(JSON.parse(String(init.body)))
+			if (!incoming) return ok({ error: "Invalid entries" }, 400)
+			batches.push(incoming.length)
+			return batches.length === 2
+				? ok({ error: "Server error" }, 500)
+				: ok({ inserted: incoming.length }, 201)
+		})
+
+		expect(await sync()).toMatchObject({ pushed: LOG_PAGE, pending: 1 })
+		expect(batches).toEqual([LOG_PAGE, 1])
+
+		expect(await sync()).toMatchObject({ pushed: 1, pending: 0 })
+		expect(batches).toEqual([LOG_PAGE, 1, 1])
 	})
 
 	it("holds pushes and asks for the password again on 401", async () => {

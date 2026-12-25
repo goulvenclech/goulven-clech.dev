@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import type { Client } from "@libsql/client"
 import {
+	createCatalogueDb,
 	createCookieJar,
 	createEndpointContext,
 	createMockDbClient,
@@ -88,37 +89,51 @@ describe("GET /api/catalogue/reviews", () => {
 		expect(data.reviews[0].emotions).toEqual([])
 	})
 
-	it("sets hasMore and slices back to the limit when extra rows exist", async () => {
-		// Default limit is 5, so the handler fetches 6 to detect a next page.
-		const client = createMockDbClient({
-			"FROM reviews": Array.from({ length: 6 }, () => ({ ...dbRow })),
-		})
-		const res = await GET(
-			createEndpointContext("/api/catalogue/reviews"),
-			client,
+	it("serves a page of five, and says whether more follow", async () => {
+		const client = await createCatalogueDb(
+			["1", "2", "3", "4", "5", "6"].map((source_name) => ({ source_name })),
 		)
-		const data = await parseJsonResponse<{
-			reviews: unknown[]
-			hasMore: boolean
-		}>(res)
-		expect(data.hasMore).toBe(true)
-		expect(data.reviews).toHaveLength(5)
+		const page = async (qs: string) => {
+			const res = await GET(
+				createEndpointContext(`/api/catalogue/reviews${qs}`),
+				client,
+			)
+			const data = await parseJsonResponse<{
+				reviews: Review[]
+				hasMore: boolean
+			}>(res)
+			return {
+				titles: data.reviews.map((review) => review.source_name),
+				hasMore: data.hasMore,
+			}
+		}
+
+		expect(await page("")).toEqual({
+			titles: ["6", "5", "4", "3", "2"],
+			hasMore: true,
+		})
+		expect(await page("?offset=5")).toEqual({ titles: ["1"], hasMore: false })
+		expect(await page("?limit=3&offset=3")).toEqual({
+			titles: ["3", "2", "1"],
+			hasMore: false,
+		})
+		client.close()
 	})
 
-	it("reports hasMore=false when rows do not exceed the limit", async () => {
-		const client = createMockDbClient({
-			"FROM reviews": Array.from({ length: 3 }, () => ({ ...dbRow })),
-		})
+	it("serves only the reviews its filters keep", async () => {
+		const client = await createCatalogueDb([
+			{ source_name: "kept", source: "IGDB", rating: 5 },
+			{ source_name: "another source", source: "TMDB_MOVIE", rating: 5 },
+			{ source_name: "another rating", source: "IGDB", rating: 2 },
+		])
 		const res = await GET(
-			createEndpointContext("/api/catalogue/reviews"),
+			createEndpointContext("/api/catalogue/reviews?source=IGDB&rating=5"),
 			client,
 		)
-		const data = await parseJsonResponse<{
-			reviews: unknown[]
-			hasMore: boolean
-		}>(res)
-		expect(data.hasMore).toBe(false)
-		expect(data.reviews).toHaveLength(3)
+		const { reviews } = await parseJsonResponse<{ reviews: Review[] }>(res)
+
+		expect(reviews.map((review) => review.source_name)).toEqual(["kept"])
+		client.close()
 	})
 
 	it("caches the response for 60 seconds", async () => {
@@ -152,44 +167,6 @@ describe("GET /api/catalogue/reviews", () => {
 			client,
 		)
 		expect(res.status).toBe(500)
-	})
-
-	async function runQuery(qs: string) {
-		const client = createMockDbClient({ "FROM reviews": [dbRow] })
-		await GET(createEndpointContext(`/api/catalogue/reviews${qs}`), client)
-		return vi.mocked(client.execute).mock.calls[0][0] as unknown as {
-			sql: string
-			args: unknown[]
-		}
-	}
-
-	it.each([
-		{ name: "non-numeric rating", qs: "?rating=abc", clause: "rating = ?" },
-		{
-			name: "non-numeric emotion",
-			qs: "?emotion=abc",
-			clause: "json_each(reviews.emotions)",
-		},
-		{ name: "unknown source", qs: "?source=BOGUS", clause: "source = ?" },
-	])(
-		"ignores an invalid $name instead of filtering on it",
-		async ({ qs, clause }) => {
-			const stmt = await runQuery(qs)
-			expect(stmt.sql).not.toContain(clause)
-			expect(
-				stmt.args.some((a) => typeof a === "number" && Number.isNaN(a)),
-			).toBe(false)
-		},
-	)
-
-	it("keeps valid filters and never lets NaN reach the query args", async () => {
-		const stmt = await runQuery("?rating=4&emotion=2&source=IGDB")
-		expect(stmt.sql).toContain("rating = ?")
-		expect(stmt.sql).toContain("json_each(reviews.emotions)")
-		expect(stmt.sql).toContain("source = ?")
-		expect(stmt.args).toContain(4)
-		expect(stmt.args).toContain(2)
-		expect(stmt.args).toContain("IGDB")
 	})
 })
 

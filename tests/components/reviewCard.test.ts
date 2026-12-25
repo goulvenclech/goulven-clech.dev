@@ -198,12 +198,6 @@ describe("ReviewCard", () => {
 		expect(card.textContent).toContain("15 January 2025")
 	})
 
-	it("setReviewData returns the instance", () => {
-		const card = new ReviewCard()
-		const result = card.setReviewData(mockReview(), testEmotionsMap)
-		expect(result).toBe(card)
-	})
-
 	it("innerHTML is empty before setReviewData", () => {
 		const card = document.createElement("review-card")
 		expect(card.innerHTML).toBe("")

@@ -172,6 +172,21 @@ describe("renderLogMd", () => {
 	})
 })
 
+describe("renderLogMd past the last page", () => {
+	const outOfRange = view({ offset: 999, days: [], totalDays: 1 })
+
+	it("does not claim an empty log when days exist", () => {
+		const document = renderLogMd(outOfRange)
+		expect(document).toContain("Showing 0 of 1 days.")
+		expect(document).not.toContain("Nothing logged yet.")
+		expect(document).toContain(`First page: ${SITE}/log.md\n`)
+	})
+
+	it("steps Previous back into the log", () => {
+		expect(renderLogMd(outOfRange)).toContain(`Previous page: ${SITE}/log.md\n`)
+	})
+})
+
 describe("fetchLog", () => {
 	const page = (entries: unknown[], cursor: number, max: number) =>
 		Response.json({ entries, cursor, max })
@@ -214,6 +229,46 @@ describe("fetchLog", () => {
 
 		expect(entries).toEqual([wellnessEntry])
 		expect(unreadable).toBe(0)
+	})
+
+	// The server's page size is not the client's LOG_PAGE: two packages, no
+	// shared constant.
+	it("fetches the whole log from a server that pages smaller than it expects", async () => {
+		const all = Array.from({ length: 250 }, (_, index) => ({
+			...wellnessEntry,
+			id: entryId(index + 1),
+		}))
+		const fetchFn = (async (url: string) => {
+			const since = Number(new URL(url).searchParams.get("since"))
+			const rows = all.slice(since, since + 100)
+			return Response.json({
+				entries: rows,
+				cursor: since + rows.length,
+				max: all.length,
+			})
+		}) as unknown as typeof fetch
+
+		expect(await fetchLog(fetchFn)).toMatchObject({
+			entries: { length: all.length },
+			unreadable: 0,
+		})
+	})
+
+	// The two sites deploy separately: an answer can lack `max`, and
+	// `cursor >= NaN` is never true.
+	it.each([
+		["has no max", (since: number) => ({ entries: [], cursor: since + 5 })],
+		["stops advancing below max", () => ({ entries: [], cursor: 5, max: 9 })],
+	])("stops fetching when the answer %s", async (_, answer) => {
+		let calls = 0
+		const fetchFn = (async (url: string) => {
+			if (++calls > 4) throw new Error("the fetch did not end")
+			return Response.json(
+				answer(Number(new URL(url).searchParams.get("since"))),
+			)
+		}) as unknown as typeof fetch
+
+		expect(await fetchLog(fetchFn)).toEqual({ entries: [], unreadable: 0 })
 	})
 
 	it("throws on a failing backend", async () => {

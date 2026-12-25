@@ -26,10 +26,20 @@ const { getCollection } = vi.hoisted(() => {
 			published: "1.8.0",
 		},
 	}
+	const unpublished = (title: string, published: string) => ({
+		id: `2025/${published}`,
+		data: { ...entry.data, title, published },
+	})
+	const entries = [
+		entry,
+		unpublished("Draft notes", "draft"),
+		unpublished("Notes of a version to come", "999.0.0"),
+		unpublished("Notes never to publish", "never"),
+	]
 	return {
 		getCollection: vi.fn(
 			async (_collection: string, filter?: (e: typeof entry) => boolean) =>
-				filter ? [entry].filter(filter) : [entry],
+				filter ? entries.filter(filter) : entries,
 		),
 	}
 })
@@ -478,6 +488,15 @@ describe("GET /index.md", () => {
 		expect(res.headers.get("Link")).toBe(
 			'<http://localhost:4321/>; rel="canonical"',
 		)
+	})
+
+	it("lists no draft, no version to come and nothing never to publish", async () => {
+		const { res } = await serve("/index.md?limit=50")
+		const body = await res.text()
+
+		expect(body).toContain("Pour-over notes")
+		expect(body).not.toMatch(/draft notes|version to come|never to publish/i)
+		expect(body).toContain("Showing 1–1.")
 	})
 
 	it("files an entry of 1 January under its own year, west of UTC too", async () => {

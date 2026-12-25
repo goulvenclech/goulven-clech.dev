@@ -293,8 +293,11 @@ describe("an answer", () => {
 
 	it("that was wrong brings its card back until it is passed", () => {
 		const missed = [...log, answered("listen 1", "again")]
-		expect(queued(missed, { deck })).toContain("listen 1")
-		expect(queued(missed, { deck })).toHaveLength(whole.length)
+		expect(queued(missed, { deck })).toEqual([
+			...whole.slice(1, 30),
+			"listen 1",
+			...whole.slice(30),
+		])
 		const passedSince = [...missed, answered("listen 1")]
 		expect(queued(passedSince, { deck })).not.toContain("listen 1")
 		expect(queued(passedSince, { deck })).toHaveLength(whole.length - 1)

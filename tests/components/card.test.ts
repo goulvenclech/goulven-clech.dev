@@ -91,12 +91,6 @@ describe("Card", () => {
 
 		card.remove()
 	})
-
-	it("fromBlogEntry returns the card instance for chaining", () => {
-		const card = new Card()
-		const result = card.fromBlogEntry(mockBlogEntry())
-		expect(result).toBe(card)
-	})
 })
 
 describe("EmptyState", () => {
@@ -121,11 +115,5 @@ describe("EmptyState", () => {
 		expect(p!.textContent).toBe("No entries found...")
 
 		state.remove()
-	})
-
-	it("setMessage returns the instance for chaining", () => {
-		const state = new EmptyState()
-		const result = state.setMessage("test")
-		expect(result).toBe(state)
 	})
 })

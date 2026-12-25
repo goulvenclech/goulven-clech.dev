@@ -1,16 +1,9 @@
 import { createClient, type Client } from "@libsql/client"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { handleRequest, type Env } from "../src/handler"
+import { testEnv } from "./memoryWorker"
 
-const PASSWORD = "correct horse"
-
-const env: Env = {
-	CATALOGUE_PASSWORD: PASSWORD,
-	MIND_SYNC_SECRET: "sync-secret",
-	TURSO_URL: "unused",
-	TURSO_TOKEN: "unused",
-	AUTH_RATE_LIMIT: { limit: async () => ({ success: true }) },
-}
+const PASSWORD = testEnv.CATALOGUE_PASSWORD
 
 let db: Client
 beforeEach(() => {
@@ -25,7 +18,7 @@ function send(
 	const { env: overrides, ...rest } = init
 	return handleRequest(
 		new Request(`https://mind.example${path}`, rest),
-		{ ...env, ...overrides },
+		{ ...testEnv, ...overrides },
 		connect,
 	)
 }
@@ -124,11 +117,14 @@ describe("POST /auth", () => {
 			attempts = new Map()
 		})
 
-		const attemptFrom = (ip: string) =>
+		const attemptFrom = (
+			ip: string,
+			body = JSON.stringify({ password: PASSWORD }),
+		) =>
 			send("/api/auth", {
 				method: "POST",
 				headers: { "cf-connecting-ip": ip },
-				body: JSON.stringify({ password: PASSWORD }),
+				body,
 				env: {
 					AUTH_RATE_LIMIT: {
 						limit: async ({ key }) => {
@@ -165,6 +161,14 @@ describe("POST /auth", () => {
 				expect((await attemptFrom(otherClient)).status).toBe(200)
 			},
 		)
+
+		it("counts the attempts it cannot read", async () => {
+			for (const body of ["password=hunter2", "{}"])
+				for (let i = 0; i < 5; i++)
+					expect((await attemptFrom("192.0.2.1", body)).status).toBe(400)
+
+			expect((await attemptFrom("192.0.2.1")).status).toBe(429)
+		})
 	})
 })
 

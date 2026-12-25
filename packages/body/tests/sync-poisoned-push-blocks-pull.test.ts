@@ -97,7 +97,11 @@ describe("server-rejected pushes", () => {
 		expect(await sync()).toMatchObject({ rejected: false, abandoned: 0 })
 	})
 
-	it("never gives up on an outage, however long it lasts", async () => {
+	it.each([
+		[500, "an outage"],
+		[408, "a server that timed out"],
+		[429, "a server that asks to slow down"],
+	])("never gives up on %i, %s, however long it lasts", async (status) => {
 		localStorage.setItem("body-sync-token", "tok")
 		await appendEntries([localEntry])
 		let pushes = 0
@@ -106,7 +110,7 @@ describe("server-rejected pushes", () => {
 			pushes++
 			// Well past the limit a refusal of the data would have hit.
 			return pushes <= 5
-				? ok({ error: "Server error" }, 500)
+				? ok({ error: "Not now" }, status)
 				: ok({ inserted: 1 }, 201)
 		})
 
@@ -131,10 +135,11 @@ describe("server-rejected pushes", () => {
 
 		const root = document.createElement("div")
 		await renderLog(root)
-		await new Promise((resolve) => setTimeout(resolve, 100))
 
-		expect(root.textContent).toContain(
-			"1 entry could not be synced and will stay on this device.",
+		await vi.waitFor(() =>
+			expect(root.textContent).toContain(
+				"1 entry could not be synced and will stay on this device.",
+			),
 		)
 	})
 
@@ -149,9 +154,10 @@ describe("server-rejected pushes", () => {
 
 		const root = document.createElement("div")
 		await renderLog(root)
-		await new Promise((resolve) => setTimeout(resolve, 100))
 
-		expect(root.textContent).toContain("try again on the next visit")
+		await vi.waitFor(() =>
+			expect(root.textContent).toContain("try again on the next visit"),
+		)
 		expect(await pendingCount()).toBe(1)
 	})
 })

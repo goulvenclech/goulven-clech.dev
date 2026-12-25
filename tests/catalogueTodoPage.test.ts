@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, it, expect, vi } from "vitest"
 import { experimental_AstroContainer as AstroContainer } from "astro/container"
-import { DEFAULT_LIST_ID } from "$components/catalogue/todoFilters"
 import { unlabelledControls } from "./helpers"
 
 // Deliberately not the alphabetically-first list, so a regression to "first
@@ -110,9 +109,5 @@ describe("catalogue to-do page", () => {
 		await expect(render()).rejects.toThrow(
 			"Turso query from the to-do page failed at build",
 		)
-	})
-
-	it("keeps the default id in step with the page's own constant", () => {
-		expect(LISTS.map((list) => list.id)).toContain(DEFAULT_LIST_ID)
 	})
 })

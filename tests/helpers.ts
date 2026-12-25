@@ -1,8 +1,9 @@
 import { Window } from "happy-dom"
 import { vi } from "vitest"
 import type { APIContext, AstroCookies } from "astro"
-import type { Client } from "@libsql/client"
+import { createClient, type Client } from "@libsql/client"
 import type { Review } from "../src/catalogue/apiTypes"
+import catalogueSchema from "../src/catalogue/schema.sql?raw"
 
 export function createMockAPIContext(
 	overrides: Partial<APIContext> = {},
@@ -149,6 +150,39 @@ export const sampleReview = {
 	inserted_at: "2025-01-01T00:00:00Z",
 	meta: "{}",
 } satisfies Review
+
+/**
+ * The catalogue's tables on an in-memory SQLite, for SQL that has to run to be
+ * tested: the mock above answers any WHERE and any LIMIT alike.
+ */
+export async function createCatalogueDb(
+	reviews: readonly Partial<Review>[] = [],
+): Promise<Client> {
+	const client = createClient({ url: ":memory:" })
+	await client.executeMultiple(catalogueSchema)
+	for (const overrides of reviews) {
+		const review = { ...sampleReview, ...overrides }
+		await client.execute({
+			sql: `INSERT INTO reviews
+				(source, source_id, source_name, source_link, source_img,
+				 rating, emotions, comment, meta, inserted_at)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			args: [
+				review.source,
+				review.source_id,
+				review.source_name,
+				review.source_link,
+				review.source_img,
+				review.rating,
+				JSON.stringify(review.emotions),
+				review.comment,
+				review.meta,
+				review.inserted_at,
+			],
+		})
+	}
+	return client
+}
 
 /** URLs on `site` in a Markdown twin that point at HTML pages, not files. */
 export function htmlPageUrls(markdown: string, site: string): string[] {

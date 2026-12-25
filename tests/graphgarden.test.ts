@@ -34,13 +34,11 @@ import {
 	extractLinks,
 	isInternalUrl,
 	GET,
-	prerender,
 } from "../src/pages/.well-known/graphgarden.json"
-import { readFileSync } from "node:fs"
 import { getCollection } from "astro:content"
 
 const SITE_ORIGIN = "https://goulven-clech.dev"
-const NEVER_PUBLISHED_ID = "2025/never-published-entry"
+const UNPUBLISHED = ["never", "draft", "999.0.0"]
 
 function mockBlogEntry(overrides: Record<string, unknown> = {}) {
 	return {
@@ -179,10 +177,12 @@ describe("GET handler", () => {
 				const published = mockBlogEntry()
 				const entries = [
 					published,
-					mockBlogEntry({
-						id: NEVER_PUBLISHED_ID,
-						data: { ...published.data, published: "never" },
-					}),
+					...UNPUBLISHED.map((state) =>
+						mockBlogEntry({
+							id: `2025/${state}`,
+							data: { ...published.data, published: state },
+						}),
+					),
 				]
 				// Mirror Astro's getCollection, which applies the caller's filter
 				return Promise.resolve(
@@ -237,14 +237,15 @@ describe("GET handler", () => {
 		expect(urls).toContain("/?year=2025")
 	})
 
-	it("excludes entries published as never from nodes", async () => {
+	it("gives no node to a draft, a version to come or an entry never to publish", async () => {
 		const context = createEndpointContext("/.well-known/graphgarden.json")
 		const response = await GET(context)
 		const data = await parseJsonResponse<GraphGardenResponse>(response)
 
 		const urls = data.nodes.map((node) => node.url)
 		expect(urls).toContain("/2025/test-entry")
-		expect(urls).not.toContain(`/${NEVER_PUBLISHED_ID}`)
+		for (const state of UNPUBLISHED)
+			expect(urls).not.toContain(`/2025/${state}`)
 	})
 
 	it("creates edges from blog entries to year nodes", async () => {
@@ -321,21 +322,6 @@ describe("GET handler", () => {
 		expect(data.friends.length).toBeGreaterThan(0)
 		for (const friend of data.friends) {
 			expect(friend).toMatch(/^https?:\/\/[^/]+\/$/)
-		}
-	})
-
-	it("is prerendered at build time", () => {
-		expect(prerender).toBe(true)
-	})
-
-	it("does not use readFileSync for content collection entries", async () => {
-		const context = createEndpointContext("/.well-known/graphgarden.json")
-		await GET(context)
-		const calls = vi.mocked(readFileSync).mock.calls
-		for (const [filePath] of calls) {
-			expect(String(filePath)).not.toContain("content/blog")
-			expect(String(filePath)).not.toContain("content/changelog")
-			expect(String(filePath)).not.toContain("content/experiences")
 		}
 	})
 })

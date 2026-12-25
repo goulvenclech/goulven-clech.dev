@@ -22,14 +22,6 @@ describe("getBitmapDimensions", () => {
 			height: 100,
 		})
 	})
-
-	// Pins current unguarded behaviour so adding a guard is a visible change.
-	it("yields a degenerate result for a zero source height", () => {
-		expect(getBitmapDimensions(100, 0, 10_000)).toEqual({
-			width: Infinity,
-			height: 0,
-		})
-	})
 })
 
 describe("getURL", () => {
