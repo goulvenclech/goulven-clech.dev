@@ -13,9 +13,8 @@ export async function POST({
 	let body
 	try {
 		body = await request.json()
-	} catch (err) {
-		// Warn, not error: any anonymous caller can trigger this before auth.
-		console.warn("POST /sign-in could not read the body:", err)
+	} catch {
+		// Not logged: the parse error quotes the body, password included.
 		return json({ error: "Bad Request" }, 400)
 	}
 

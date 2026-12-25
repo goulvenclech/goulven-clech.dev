@@ -52,9 +52,11 @@ describe("POST /api/catalogue/sign-in", () => {
 		},
 	)
 
-	it("answers 400 to a body that isn't JSON", async () => {
-		vi.spyOn(console, "warn").mockImplementation(() => {})
+	it("answers 400 to a body that isn't JSON, without logging it", async () => {
+		const warn = vi.spyOn(console, "warn")
+		const error = vi.spyOn(console, "error")
 		expect((await post("not json")).status).toBe(400)
+		expect([...warn.mock.calls, ...error.mock.calls]).toEqual([])
 	})
 
 	it.each(["CATALOGUE_PASSWORD", "BODY_SYNC_SECRET"])(
@@ -73,10 +75,13 @@ describe("POST /api/catalogue/sign-in", () => {
 		expect(isSignedIn(cookies)).toBe(false)
 	})
 
-	it("fails closed without the server secret", async () => {
-		vi.stubEnv("BODY_SYNC_SECRET", "")
+	it.each([
+		["BODY_SYNC_SECRET", "secret"],
+		["CATALOGUE_PASSWORD", ""],
+	])("fails closed without %s", async (name, password) => {
+		vi.stubEnv(name, "")
 		vi.spyOn(console, "error").mockImplementation(() => {})
-		const response = await post(JSON.stringify({ password: "secret" }))
+		const response = await post(JSON.stringify({ password }))
 		expect(response.status).toBe(500)
 		expect(cookies.set).not.toHaveBeenCalled()
 	})
