@@ -24,6 +24,10 @@
 }
 
 @layer base {
+	:root {
+		color-scheme: light dark;
+	}
+
 	body {
 		@apply bg-body-light text-font-light dark:bg-body-dark dark:text-font-dark font-sans antialiased;
 	}
@@ -56,11 +60,14 @@
 	select,
 	textarea {
 		@apply bg-alt-light dark:bg-alt-dark focus:ring-primary w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold outline-none focus:ring-2;
+		/* Forced colours drop the fill and the ring: an outline draws the field,
+		   a thicker one its focus. */
+		@apply forced-colors:outline-1 forced-colors:outline-solid forced-colors:focus:outline-3;
 	}
 
 	/* Prose links: the app's primary reads as an alert, and fails contrast. */
 	.link {
-		@apply hover:text-primary underline decoration-dotted decoration-[0.1rem] underline-offset-[3px];
+		@apply hover:text-primary focus-visible:outline-primary underline decoration-dotted decoration-[0.1rem] underline-offset-[3px] focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-3;
 	}
 
 	.panel {

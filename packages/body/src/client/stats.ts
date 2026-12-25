@@ -147,7 +147,8 @@ function strengthPanel(strength: StrengthAttendance): HTMLElement {
 				},
 				strength.weeks.flat().map((slot) =>
 					el("div", {
-						class: `aspect-square rounded-[3px] ${MARK_CLASS[slot.mark]}`,
+						// The fills are the chart: forced colours would blank them.
+						class: `forced-color-adjust-none aspect-square rounded-[3px] ${MARK_CLASS[slot.mark]}`,
 						title: `${formatDayShort(slot.date)} — ${slot.mark}`,
 					}),
 				),
