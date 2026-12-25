@@ -1,0 +1,10 @@
+# No rule for /_astro/*: it would also match a 404 there. During a deploy, a new
+# page can ask an older version for its script, and the browser would keep the 404.
+
+# A clip is named after its text, so a new recording keeps the same address, and
+# a 404 is kept as well: a week at most.
+/audio/*
+	Cache-Control: public, max-age=604800
+
+/fonts/*
+	Cache-Control: public, max-age=604800

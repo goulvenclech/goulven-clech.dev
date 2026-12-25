@@ -16,9 +16,10 @@ const LOAD_TIMEOUT_MS = 8_000
 
 /** Kept in memory: a lesson goes on when the connection drops. */
 async function fetchClip(url: string): Promise<string> {
-	const response = await fetch(url, {
-		signal: AbortSignal.timeout(LOAD_TIMEOUT_MS),
-	})
+	const signal = AbortSignal.timeout(LOAD_TIMEOUT_MS)
+	let response = await fetch(url, { signal })
+	// The browser keeps a 404 met during a deploy as long as a clip.
+	if (!response.ok) response = await fetch(url, { signal, cache: "reload" })
 	if (!response.ok) throw new Error(`no clip at ${url} (${response.status})`)
 	return URL.createObjectURL(await response.blob())
 }

@@ -57,6 +57,23 @@ describe("createPlayer", () => {
 		expect(sounds).toEqual(["failed", "idle", "playing"])
 	})
 
+	it("gets past a missing clip that the browser has kept", async () => {
+		vi.stubGlobal("fetch", async (_url: string, init?: RequestInit) =>
+			init?.cache === "reload"
+				? new Response("clip")
+				: new Response(null, { status: 404 }),
+		)
+		const element = fakeElement()
+		const player = createPlayer({
+			onChange: () => {},
+			element: element as unknown as HTMLAudioElement,
+		})
+		await player.play("/a.m4a")
+		vi.unstubAllGlobals()
+		expect(player.sound).toBe("playing")
+		expect(element.src).toMatch(/^blob:/)
+	})
+
 	it("keeps the play button when the browser refuses to start by itself", async () => {
 		const { player } = playerWith({
 			play: () =>
