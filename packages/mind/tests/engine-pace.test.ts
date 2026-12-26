@@ -15,6 +15,7 @@ const CARDS = 40
 const WORD = expectedSeconds({
 	type: "listen",
 	isNew: false,
+	isPresented: false,
 	isSentence: false,
 })
 
@@ -121,6 +122,7 @@ describe("the learner's pace", () => {
 		const first = expectedSeconds({
 			type: "listen",
 			isNew: true,
+			isPresented: true,
 			isSentence: false,
 		})
 		expect(pace(lesson(1, first))).toBeCloseTo(1, 5)

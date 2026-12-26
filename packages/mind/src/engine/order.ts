@@ -1,6 +1,6 @@
 import { CARD_TYPES, type CardType } from "$src/deck/exercise"
 import { hash } from "./hash"
-import type { QueuedCard } from "./queue"
+import { isPresented, type QueuedCard } from "./queue"
 
 /** Other cards shown before a presented or failed one comes back. */
 export const CARDS_BETWEEN = 3
@@ -20,26 +20,98 @@ interface Lane {
 
 /**
  * Orders a lesson for variety: types are spread over its whole length, and one
- * type comes three times in a row only when nothing else is possible. A note's
- * first card is presented, then tested at least `CARDS_BETWEEN` cards later.
+ * type rarely comes three times in a row. A note's first card is presented, then
+ * tested at least `CARDS_BETWEEN` cards later, when there are enough cards to put
+ * between.
  */
 export function arrangeLesson(
 	cards: readonly QueuedCard[],
 	today: string,
 ): PlannedStep[] {
+	const typed = cards.filter(({ type }) => type !== "find")
+	return [
+		// Tapped on a map: first, so that a phone opens its keyboard once.
+		...inGroups(
+			cards.filter(({ type }) => type === "find"),
+			today,
+		),
+		...inGroups(typed.filter(isOfPlace), today),
+		...arrange(
+			typed.filter((card) => !isOfPlace(card)),
+			today,
+		),
+	]
+}
+
+const isOfPlace = ({ type }: QueuedCard): boolean =>
+	type === "name" || type === "capital" || type === "flag"
+
+/**
+ * A place is presented once for each of its types, so their presentations add
+ * up: they come in groups of four, of any type, each followed by its tests and
+ * a share of the known cards.
+ */
+function inGroups(cards: readonly QueuedCard[], today: string): PlannedStep[] {
+	const size = CARDS_BETWEEN + 1
+	const left = mixed(cards.filter(isPresented), today)
+	let plan: PlannedStep[] = []
+	let waiting = mixed(
+		cards.filter((card) => !isPresented(card)),
+		today,
+	).map(test)
+	while (left.length > 0) {
+		const group = left.splice(0, size)
+		// Fewer than four are too close to their own tests: others go between.
+		const between = waiting.splice(0, size - group.length)
+		const shown = [...plan, ...group.map(learn)]
+		const next = weave(
+			[...between, ...group.map(test), ...waiting],
+			today,
+			shown,
+		)
+		const groupsLeft = Math.ceil(left.length / size)
+		const share = Math.floor((waiting.length * groupsLeft) / (groupsLeft + 1))
+		const kept = groupsLeft > 0 ? Math.max(share, size - left.length) : 0
+		plan = next.slice(0, next.length - kept)
+		waiting = next.slice(plan.length)
+	}
+	return [...plan, ...waiting]
+}
+
+const learn = (card: QueuedCard): PlannedStep => ({ kind: "learn", card })
+const test = (card: QueuedCard): PlannedStep => ({ kind: "test", card })
+
+const mixed = (cards: readonly QueuedCard[], today: string): QueuedCard[] =>
+	weave(cards.map(test), today).map(({ card }) => card)
+
+function arrange(cards: readonly QueuedCard[], today: string): PlannedStep[] {
+	return weave(
+		CARD_TYPES.flatMap((type) =>
+			laneSteps(cards.filter((card) => card.type === type)),
+		),
+		today,
+	)
+}
+
+/** Adds the steps to a plan, the types mixed and each type in its own order. */
+function weave(
+	steps: readonly PlannedStep[],
+	today: string,
+	before: readonly PlannedStep[] = [],
+): PlannedStep[] {
 	// Ties go to the first lane: this order settles them, differently each day.
 	const tieRank = (type: CardType) => hash(`${today}:${type}`)
 	const lanes = CARD_TYPES.toSorted((a, b) => tieRank(b) - tieRank(a)).map(
 		(type): Lane => {
-			const steps = laneSteps(cards.filter((card) => card.type === type))
-			return { type, total: steps.length, steps }
+			const own = steps.filter(({ card }) => card.type === type)
+			return { type, total: own.length, steps: own }
 		},
 	)
-	const plan: PlannedStep[] = []
+	const plan = [...before]
 	for (;;) {
-		const open = lanes.filter(({ steps }) => steps.length > 0)
+		const open = lanes.filter((lane) => lane.steps.length > 0)
 		if (open.length === 0) return plan
-		const ready = open.filter(({ steps }) => !comesTooSoon(plan, steps[0]))
+		const ready = open.filter((lane) => !comesTooSoon(plan, lane.steps[0]))
 		const lane = pickLane(ready.length > 0 ? ready : open, open, plan)
 		plan.push(...lane.steps.splice(0, 1))
 	}
@@ -68,8 +140,6 @@ export function returnIndex(
  * borrows cards already known to fill the gap.
  */
 function laneSteps(cards: readonly QueuedCard[]): PlannedStep[] {
-	const isPresented = ({ type, track }: QueuedCard) =>
-		type === CARD_TYPES[0] && track === null
 	const presented = cards.filter(isPresented)
 	const known = cards.filter((card) => !isPresented(card))
 	const enough = CARDS_BETWEEN + 1

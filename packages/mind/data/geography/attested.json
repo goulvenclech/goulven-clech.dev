@@ -1,0 +1,3381 @@
+{
+	"countries": {
+		"af": {
+			"languages": 364,
+			"population": 43844111,
+			"un": "Afghanistan",
+			"names": ["Afghanistan", "Afghanistan"],
+			"capital": {
+				"wikidata": ["Kabul"],
+				"geoNames": "Kabul",
+				"naturalEarth": ["Kabul"],
+				"agree": 3
+			}
+		},
+		"al": {
+			"languages": 388,
+			"population": 2349580,
+			"un": "Albania",
+			"names": ["Albania", "Albania"],
+			"capital": {
+				"wikidata": ["Tirana"],
+				"geoNames": "Tirana",
+				"naturalEarth": ["Tirana"],
+				"agree": 3
+			}
+		},
+		"dz": {
+			"languages": 374,
+			"population": 47435312,
+			"un": "Algeria",
+			"names": ["Algeria", "Algeria"],
+			"capital": {
+				"wikidata": ["Algiers"],
+				"geoNames": "Algiers",
+				"naturalEarth": ["Algiers"],
+				"agree": 3
+			}
+		},
+		"ad": {
+			"languages": 333,
+			"population": 82904,
+			"un": "Andorra",
+			"names": ["Andorra", "Andorra"],
+			"capital": {
+				"wikidata": ["Andorra la Vella"],
+				"geoNames": "Andorra la Vella",
+				"naturalEarth": ["Andorra"],
+				"agree": 2
+			}
+		},
+		"ao": {
+			"languages": 326,
+			"population": 39040039,
+			"un": "Angola",
+			"names": ["Angola", "Angola"],
+			"capital": {
+				"wikidata": ["Luanda"],
+				"geoNames": "Luanda",
+				"naturalEarth": ["Luanda"],
+				"agree": 3
+			}
+		},
+		"ag": {
+			"languages": 267,
+			"population": 94209,
+			"un": "Antigua and Barbuda",
+			"names": ["Antigua and Barbuda", "Antigua and Barbuda"],
+			"capital": {
+				"wikidata": ["St. John's"],
+				"geoNames": "St. John's",
+				"naturalEarth": ["Saint John's"],
+				"agree": 3
+			}
+		},
+		"ar": {
+			"languages": 372,
+			"population": 45851378,
+			"un": "Argentina",
+			"names": ["Argentina", "Argentina"],
+			"capital": {
+				"wikidata": ["Buenos Aires"],
+				"geoNames": "Buenos Aires",
+				"naturalEarth": ["Buenos Aires"],
+				"agree": 3
+			}
+		},
+		"am": {
+			"languages": 358,
+			"population": 3086700,
+			"un": "Armenia",
+			"names": ["Armenia", "Armenia"],
+			"capital": {
+				"wikidata": ["Yerevan"],
+				"geoNames": "Yerevan",
+				"naturalEarth": ["Yerevan"],
+				"agree": 3
+			}
+		},
+		"au": {
+			"languages": 401,
+			"population": 27614411,
+			"un": "Australia",
+			"names": ["Australia", "Australia"],
+			"capital": {
+				"wikidata": ["Canberra"],
+				"geoNames": "Canberra",
+				"naturalEarth": ["Canberra"],
+				"agree": 3
+			}
+		},
+		"at": {
+			"languages": 372,
+			"population": 9208163,
+			"un": "Austria",
+			"names": ["Austria", "Austria"],
+			"capital": {
+				"wikidata": ["Vienna"],
+				"geoNames": "Vienna",
+				"naturalEarth": ["Vienna"],
+				"agree": 3
+			}
+		},
+		"az": {
+			"languages": 364,
+			"population": 10246996,
+			"un": "Azerbaijan",
+			"names": ["Azerbaijan", "Azerbaijan"],
+			"capital": {
+				"wikidata": ["Baku"],
+				"geoNames": "Baku",
+				"naturalEarth": ["Baku"],
+				"agree": 3
+			}
+		},
+		"bs": {
+			"languages": 281,
+			"population": 403033,
+			"un": "Bahamas",
+			"names": ["The Bahamas", "Bahamas"],
+			"capital": {
+				"wikidata": ["Nassau"],
+				"geoNames": "Nassau",
+				"naturalEarth": ["Nassau"],
+				"agree": 3
+			}
+		},
+		"bh": {
+			"languages": 307,
+			"population": 1600366,
+			"un": "Bahrain",
+			"names": ["Bahrain", "Bahrain"],
+			"capital": {
+				"wikidata": ["Manama"],
+				"geoNames": "Manama",
+				"naturalEarth": ["Manama"],
+				"agree": 3
+			}
+		},
+		"bd": {
+			"languages": 349,
+			"population": 175686899,
+			"un": "Bangladesh",
+			"names": ["Bangladesh", "Bangladesh"],
+			"capital": {
+				"wikidata": ["Dhaka"],
+				"geoNames": "Dhaka",
+				"naturalEarth": ["Dhaka"],
+				"agree": 3
+			}
+		},
+		"bb": {
+			"languages": 279,
+			"population": 282623,
+			"un": "Barbados",
+			"names": ["Barbados", "Barbados"],
+			"capital": {
+				"wikidata": ["Bridgetown"],
+				"geoNames": "Bridgetown",
+				"naturalEarth": ["Bridgetown"],
+				"agree": 3
+			}
+		},
+		"by": {
+			"languages": 360,
+			"population": 9085991,
+			"un": "Belarus",
+			"names": ["Belarus", "Belarus"],
+			"capital": {
+				"wikidata": ["Minsk"],
+				"geoNames": "Minsk",
+				"naturalEarth": ["Minsk"],
+				"agree": 3
+			}
+		},
+		"be": {
+			"languages": 385,
+			"population": 11941781,
+			"un": "Belgium",
+			"names": ["Belgium", "Belgium"],
+			"capital": {
+				"wikidata": ["Brussels"],
+				"geoNames": "Brussels",
+				"naturalEarth": ["Brussels"],
+				"agree": 3
+			}
+		},
+		"bz": {
+			"languages": 282,
+			"population": 422924,
+			"un": "Belize",
+			"names": ["Belize", "Belize"],
+			"capital": {
+				"wikidata": ["Belmopan"],
+				"geoNames": "Belmopan",
+				"naturalEarth": ["Belmopan"],
+				"agree": 3
+			}
+		},
+		"bj": {
+			"languages": 308,
+			"population": 14814460,
+			"un": "Benin",
+			"names": ["Benin", "Benin"],
+			"capital": {
+				"wikidata": ["Porto-Novo"],
+				"geoNames": "Porto-Novo",
+				"naturalEarth": ["Cotonou"],
+				"agree": 2
+			}
+		},
+		"bt": {
+			"languages": 306,
+			"population": 796682,
+			"un": "Bhutan",
+			"names": ["Bhutan", "Bhutan"],
+			"capital": {
+				"wikidata": ["Thimphu"],
+				"geoNames": "Thimphu",
+				"naturalEarth": ["Thimphu"],
+				"agree": 3
+			}
+		},
+		"bo": {
+			"languages": 314,
+			"population": 12581843,
+			"un": "Bolivia",
+			"names": ["Bolivia", "Bolivia"],
+			"capital": {
+				"wikidata": ["La Paz", "Sucre"],
+				"geoNames": "Sucre",
+				"naturalEarth": ["Sucre", "La Paz"],
+				"agree": 3
+			}
+		},
+		"ba": {
+			"languages": 342,
+			"population": 3140095,
+			"un": "Bosnia and Herzegovina",
+			"names": ["Bosnia and Herzegovina", "Bosnia and Herzegovina"],
+			"capital": {
+				"wikidata": ["Sarajevo"],
+				"geoNames": "Sarajevo",
+				"naturalEarth": ["Sarajevo"],
+				"agree": 3
+			}
+		},
+		"bw": {
+			"languages": 315,
+			"population": 2562122,
+			"un": "Botswana",
+			"names": ["Botswana", "Botswana"],
+			"capital": {
+				"wikidata": ["Gaborone"],
+				"geoNames": "Gaborone",
+				"naturalEarth": ["Gaborone"],
+				"agree": 3
+			}
+		},
+		"br": {
+			"languages": 387,
+			"population": 212812405,
+			"un": "Brazil",
+			"names": ["Brazil", "Brazil"],
+			"capital": {
+				"wikidata": ["Brasília"],
+				"geoNames": "Brasilia",
+				"naturalEarth": ["Brasília"],
+				"agree": 3
+			}
+		},
+		"bn": {
+			"languages": 298,
+			"population": 466330,
+			"un": "Brunei Darussalam",
+			"names": ["Brunei", "Brunei"],
+			"capital": {
+				"wikidata": ["Bandar Seri Begawan"],
+				"geoNames": "Bandar Seri Begawan",
+				"naturalEarth": ["Bandar Seri Begawan"],
+				"agree": 3
+			}
+		},
+		"bg": {
+			"languages": 361,
+			"population": 6433302,
+			"un": "Bulgaria",
+			"names": ["Bulgaria", "Bulgaria"],
+			"capital": {
+				"wikidata": ["Sofia"],
+				"geoNames": "Sofia",
+				"naturalEarth": ["Sofia"],
+				"agree": 3
+			}
+		},
+		"bf": {
+			"languages": 310,
+			"population": 24074580,
+			"un": "Burkina Faso",
+			"names": ["Burkina Faso", "Burkina Faso"],
+			"capital": {
+				"wikidata": ["Ouagadougou"],
+				"geoNames": "Ouagadougou",
+				"naturalEarth": ["Ouagadougou"],
+				"agree": 3
+			}
+		},
+		"bi": {
+			"languages": 304,
+			"population": 14390003,
+			"un": "Burundi",
+			"names": ["Burundi", "Burundi"],
+			"capital": {
+				"wikidata": ["Gitega"],
+				"geoNames": "Gitega",
+				"naturalEarth": ["Bujumbura"],
+				"agree": 2
+			}
+		},
+		"kh": {
+			"languages": 333,
+			"population": 17847982,
+			"un": "Cambodia",
+			"names": ["Cambodia", "Cambodia"],
+			"capital": {
+				"wikidata": ["Phnom Penh"],
+				"geoNames": "Phnom Penh",
+				"naturalEarth": ["Phnom Penh"],
+				"agree": 3
+			}
+		},
+		"cm": {
+			"languages": 314,
+			"population": 29879337,
+			"un": "Cameroon",
+			"names": ["Cameroon", "Cameroon"],
+			"capital": {
+				"wikidata": ["Yaoundé"],
+				"geoNames": "Yaounde",
+				"naturalEarth": ["Yaoundé"],
+				"agree": 3
+			}
+		},
+		"ca": {
+			"languages": 398,
+			"population": 41651653,
+			"un": "Canada",
+			"names": ["Canada", "Canada"],
+			"capital": {
+				"wikidata": ["Ottawa"],
+				"geoNames": "Ottawa",
+				"naturalEarth": ["Ottawa"],
+				"agree": 3
+			}
+		},
+		"cv": {
+			"languages": 294,
+			"population": 527326,
+			"un": "Cabo Verde",
+			"names": ["Cape Verde", "Cabo Verde"],
+			"capital": {
+				"wikidata": ["Praia"],
+				"geoNames": "Praia",
+				"naturalEarth": ["Praia"],
+				"agree": 3
+			}
+		},
+		"cf": {
+			"languages": 302,
+			"population": 5513282,
+			"un": "Central African Republic",
+			"names": ["Central African Republic", "Central African Republic"],
+			"capital": {
+				"wikidata": ["Bangui"],
+				"geoNames": "Bangui",
+				"naturalEarth": ["Bangui"],
+				"agree": 3
+			}
+		},
+		"td": {
+			"languages": 319,
+			"population": 21003705,
+			"un": "Chad",
+			"names": ["Chad", "Chad"],
+			"capital": {
+				"wikidata": ["N'Djamena"],
+				"geoNames": "N'Djamena",
+				"naturalEarth": ["N'Djamena"],
+				"agree": 3
+			}
+		},
+		"cl": {
+			"languages": 384,
+			"population": 19859921,
+			"un": "Chile",
+			"names": ["Chile", "Chile"],
+			"capital": {
+				"wikidata": ["Santiago"],
+				"geoNames": "Santiago",
+				"naturalEarth": ["Santiago"],
+				"agree": 3
+			}
+		},
+		"cn": {
+			"languages": 402,
+			"population": 1406585000,
+			"un": "China",
+			"names": ["People's Republic of China", "China"],
+			"capital": {
+				"wikidata": ["Beijing"],
+				"geoNames": "Beijing",
+				"naturalEarth": ["Beijing"],
+				"agree": 3
+			}
+		},
+		"co": {
+			"languages": 367,
+			"population": 53425635,
+			"un": "Colombia",
+			"names": ["Colombia", "Colombia"],
+			"capital": {
+				"wikidata": ["Bogotá"],
+				"geoNames": "Bogota",
+				"naturalEarth": ["Bogota"],
+				"agree": 3
+			}
+		},
+		"km": {
+			"languages": 284,
+			"population": 882847,
+			"un": "Comoros",
+			"names": ["Comoros", "Comoros"],
+			"capital": {
+				"wikidata": ["Moroni"],
+				"geoNames": "Moroni",
+				"naturalEarth": ["Moroni"],
+				"agree": 3
+			}
+		},
+		"cr": {
+			"languages": 303,
+			"population": 5152950,
+			"un": "Costa Rica",
+			"names": ["Costa Rica", "Costa Rica"],
+			"capital": {
+				"wikidata": ["San José"],
+				"geoNames": "San Jose",
+				"naturalEarth": ["San José"],
+				"agree": 3
+			}
+		},
+		"ci": {
+			"languages": 314,
+			"population": 32711547,
+			"un": "Côte D'Ivoire",
+			"names": ["Ivory Coast", "Ivory Coast"],
+			"capital": {
+				"wikidata": ["Yamoussoukro"],
+				"geoNames": "Yamoussoukro",
+				"naturalEarth": ["Yamoussoukro", "Abidjan"],
+				"agree": 3
+			}
+		},
+		"hr": {
+			"languages": 358,
+			"population": 3876200,
+			"un": "Croatia",
+			"names": ["Croatia", "Croatia"],
+			"capital": {
+				"wikidata": ["Zagreb"],
+				"geoNames": "Zagreb",
+				"naturalEarth": ["Zagreb"],
+				"agree": 3
+			}
+		},
+		"cu": {
+			"languages": 312,
+			"population": 10937203,
+			"un": "Cuba",
+			"names": ["Cuba", "Cuba"],
+			"capital": {
+				"wikidata": ["Havana"],
+				"geoNames": "Havana",
+				"naturalEarth": ["Havana"],
+				"agree": 3
+			}
+		},
+		"cy": {
+			"languages": 327,
+			"population": 1370754,
+			"un": "Cyprus",
+			"names": ["Cyprus", "Cyprus"],
+			"capital": {
+				"wikidata": ["Nicosia"],
+				"geoNames": "Nicosia",
+				"naturalEarth": ["Nicosia"],
+				"agree": 3
+			}
+		},
+		"cz": {
+			"languages": 355,
+			"population": 10886878,
+			"un": "Czechia",
+			"names": ["Czech Republic", "Czechia"],
+			"capital": {
+				"wikidata": ["Prague"],
+				"geoNames": "Prague",
+				"naturalEarth": ["Prague"],
+				"agree": 3
+			}
+		},
+		"dk": {
+			"languages": 369,
+			"population": 6009169,
+			"un": "Denmark",
+			"names": ["Denmark", "Denmark"],
+			"capital": {
+				"wikidata": ["Copenhagen"],
+				"geoNames": "Copenhagen",
+				"naturalEarth": ["København"],
+				"agree": 2
+			}
+		},
+		"dj": {
+			"languages": 300,
+			"population": 1184076,
+			"un": "Djibouti",
+			"names": ["Djibouti", "Djibouti"],
+			"capital": {
+				"wikidata": ["Djibouti"],
+				"geoNames": "Djibouti",
+				"naturalEarth": ["Djibouti"],
+				"agree": 3
+			}
+		},
+		"dm": {
+			"languages": 268,
+			"population": 65871,
+			"un": "Dominica",
+			"names": ["Dominica", "Dominica"],
+			"capital": {
+				"wikidata": ["Roseau"],
+				"geoNames": "Roseau",
+				"naturalEarth": ["Roseau"],
+				"agree": 3
+			}
+		},
+		"do": {
+			"languages": 282,
+			"population": 11520487,
+			"un": "Dominican Republic",
+			"names": ["Dominican Republic", "Dominican Republic"],
+			"capital": {
+				"wikidata": ["Santo Domingo"],
+				"geoNames": "Santo Domingo",
+				"naturalEarth": ["Santo Domingo"],
+				"agree": 3
+			}
+		},
+		"cd": {
+			"languages": 335,
+			"population": 112832473,
+			"un": "Democratic Republic of the Congo",
+			"names": [
+				"Democratic Republic of the Congo",
+				"Democratic Republic of the Congo"
+			],
+			"capital": {
+				"wikidata": ["Kinshasa"],
+				"geoNames": "Kinshasa",
+				"naturalEarth": ["Kinshasa"],
+				"agree": 3
+			}
+		},
+		"ec": {
+			"languages": 317,
+			"population": 18289896,
+			"un": "Ecuador",
+			"names": ["Ecuador", "Ecuador"],
+			"capital": {
+				"wikidata": ["Quito"],
+				"geoNames": "Quito",
+				"naturalEarth": ["Quito"],
+				"agree": 3
+			}
+		},
+		"eg": {
+			"languages": 393,
+			"population": 118365995,
+			"un": "Egypt",
+			"names": ["Egypt", "Egypt"],
+			"capital": {
+				"wikidata": ["Cairo"],
+				"geoNames": "Cairo",
+				"naturalEarth": ["Cairo"],
+				"agree": 3
+			}
+		},
+		"sv": {
+			"languages": 289,
+			"population": 6365503,
+			"un": "El Salvador",
+			"names": ["El Salvador", "El Salvador"],
+			"capital": {
+				"wikidata": ["San Salvador"],
+				"geoNames": "San Salvador",
+				"naturalEarth": ["San Salvador"],
+				"agree": 3
+			}
+		},
+		"gq": {
+			"languages": 286,
+			"population": 1938431,
+			"un": "Equatorial Guinea",
+			"names": ["Equatorial Guinea", "Equatorial Guinea"],
+			"capital": {
+				"wikidata": ["Ciudad de la Paz"],
+				"geoNames": "Ciudad de la Paz",
+				"naturalEarth": ["Malabo"],
+				"agree": 2
+			}
+		},
+		"er": {
+			"languages": 309,
+			"population": 3607003,
+			"un": "Eritrea",
+			"names": ["Eritrea", "Eritrea"],
+			"capital": {
+				"wikidata": ["Asmara"],
+				"geoNames": "Asmara",
+				"naturalEarth": ["Asmara"],
+				"agree": 3
+			}
+		},
+		"ee": {
+			"languages": 353,
+			"population": 1366475,
+			"un": "Estonia",
+			"names": ["Estonia", "Estonia"],
+			"capital": {
+				"wikidata": ["Tallinn"],
+				"geoNames": "Tallinn",
+				"naturalEarth": ["Tallinn"],
+				"agree": 3
+			}
+		},
+		"sz": {
+			"languages": 287,
+			"population": 1256174,
+			"un": "Eswatini",
+			"names": ["Eswatini", "Eswatini"],
+			"capital": {
+				"wikidata": ["Mbabane", "Lobamba"],
+				"geoNames": "Mbabane",
+				"naturalEarth": ["Mbabane"],
+				"agree": 3
+			}
+		},
+		"et": {
+			"languages": 349,
+			"population": 135472051,
+			"un": "Ethiopia",
+			"names": ["Ethiopia", "Ethiopia"],
+			"capital": {
+				"wikidata": ["Addis Ababa"],
+				"geoNames": "Addis Ababa",
+				"naturalEarth": ["Addis Ababa"],
+				"agree": 3
+			}
+		},
+		"fj": {
+			"languages": 282,
+			"population": 933154,
+			"un": "Fiji",
+			"names": ["Fiji", "Fiji"],
+			"capital": {
+				"wikidata": ["Suva"],
+				"geoNames": "Suva",
+				"naturalEarth": ["Suva"],
+				"agree": 3
+			}
+		},
+		"fi": {
+			"languages": 402,
+			"population": 5646436,
+			"un": "Finland",
+			"names": ["Finland", "Finland"],
+			"capital": {
+				"wikidata": ["Helsinki"],
+				"geoNames": "Helsinki",
+				"naturalEarth": ["Helsinki"],
+				"agree": 3
+			}
+		},
+		"fr": {
+			"languages": 428,
+			"population": 68720337,
+			"un": "France",
+			"names": ["France", "France"],
+			"capital": {
+				"wikidata": ["Paris"],
+				"geoNames": "Paris",
+				"naturalEarth": ["Paris"],
+				"agree": 3
+			}
+		},
+		"ga": {
+			"languages": 296,
+			"population": 2593130,
+			"un": "Gabon",
+			"names": ["Gabon", "Gabon"],
+			"capital": {
+				"wikidata": ["Libreville"],
+				"geoNames": "Libreville",
+				"naturalEarth": ["Libreville"],
+				"agree": 3
+			}
+		},
+		"gm": {
+			"languages": 301,
+			"population": 2822093,
+			"un": "Gambia",
+			"names": ["The Gambia", "Gambia"],
+			"capital": {
+				"wikidata": ["Banjul"],
+				"geoNames": "Banjul",
+				"naturalEarth": ["Banjul"],
+				"agree": 3
+			}
+		},
+		"ge": {
+			"languages": 351,
+			"population": 3935766,
+			"un": "Georgia",
+			"names": ["Georgia", "Georgia"],
+			"capital": {
+				"wikidata": ["Tbilisi"],
+				"geoNames": "Tbilisi",
+				"naturalEarth": ["Tbilisi"],
+				"agree": 3
+			}
+		},
+		"de": {
+			"languages": 404,
+			"population": 83491249,
+			"un": "Germany",
+			"names": ["Germany", "Germany"],
+			"capital": {
+				"wikidata": ["Berlin"],
+				"geoNames": "Berlin",
+				"naturalEarth": ["Berlin"],
+				"agree": 3
+			}
+		},
+		"gh": {
+			"languages": 326,
+			"population": 35064272,
+			"un": "Ghana",
+			"names": ["Ghana", "Ghana"],
+			"capital": {
+				"wikidata": ["Accra"],
+				"geoNames": "Accra",
+				"naturalEarth": ["Accra"],
+				"agree": 3
+			}
+		},
+		"gr": {
+			"languages": 377,
+			"population": 10413962,
+			"un": "Greece",
+			"names": ["Greece", "Greece"],
+			"capital": {
+				"wikidata": ["Athens"],
+				"geoNames": "Athens",
+				"naturalEarth": ["Athens"],
+				"agree": 3
+			}
+		},
+		"gd": {
+			"languages": 253,
+			"population": 117303,
+			"un": "Grenada",
+			"names": ["Grenada", "Grenada"],
+			"capital": {
+				"wikidata": ["St. George's"],
+				"geoNames": "St. George's",
+				"naturalEarth": ["Saint George's"],
+				"agree": 3
+			}
+		},
+		"gt": {
+			"languages": 283,
+			"population": 18687881,
+			"un": "Guatemala",
+			"names": ["Guatemala", "Guatemala"],
+			"capital": {
+				"wikidata": ["Guatemala City"],
+				"geoNames": "Guatemala City",
+				"naturalEarth": ["Guatemala City"],
+				"agree": 3
+			}
+		},
+		"gn": {
+			"languages": 302,
+			"population": 15099727,
+			"un": "Guinea",
+			"names": ["Guinea", "Guinea"],
+			"capital": {
+				"wikidata": ["Conakry"],
+				"geoNames": "Conakry",
+				"naturalEarth": ["Conakry"],
+				"agree": 3
+			}
+		},
+		"gw": {
+			"languages": 302,
+			"population": 2249515,
+			"un": "Guinea Bissau",
+			"names": ["Guinea-Bissau", "Guinea-Bissau"],
+			"capital": {
+				"wikidata": ["Bissau"],
+				"geoNames": "Bissau",
+				"naturalEarth": ["Bissau"],
+				"agree": 3
+			}
+		},
+		"gy": {
+			"languages": 287,
+			"population": 835986,
+			"un": "Guyana",
+			"names": ["Guyana", "Guyana"],
+			"capital": {
+				"wikidata": ["Georgetown"],
+				"geoNames": "Georgetown",
+				"naturalEarth": ["Georgetown"],
+				"agree": 3
+			}
+		},
+		"ht": {
+			"languages": 294,
+			"population": 11906095,
+			"un": "Haiti",
+			"names": ["Haiti", "Haiti"],
+			"capital": {
+				"wikidata": ["Port-au-Prince"],
+				"geoNames": "Port-au-Prince",
+				"naturalEarth": ["Port-au-Prince"],
+				"agree": 3
+			}
+		},
+		"hn": {
+			"languages": 301,
+			"population": 11005850,
+			"un": "Honduras",
+			"names": ["Honduras", "Honduras"],
+			"capital": {
+				"wikidata": ["Tegucigalpa"],
+				"geoNames": "Tegucigalpa",
+				"naturalEarth": ["Tegucigalpa"],
+				"agree": 3
+			}
+		},
+		"hu": {
+			"languages": 358,
+			"population": 9514251,
+			"un": "Hungary",
+			"names": ["Hungary", "Hungary"],
+			"capital": {
+				"wikidata": ["Budapest"],
+				"geoNames": "Budapest",
+				"naturalEarth": ["Budapest"],
+				"agree": 3
+			}
+		},
+		"is": {
+			"languages": 356,
+			"population": 392404,
+			"un": "Iceland",
+			"names": ["Iceland", "Iceland"],
+			"capital": {
+				"wikidata": ["Reykjavík"],
+				"geoNames": "Reykjavik",
+				"naturalEarth": ["Reykjavík"],
+				"agree": 3
+			}
+		},
+		"in": {
+			"languages": 404,
+			"population": 1463865525,
+			"un": "India",
+			"names": ["India", "India"],
+			"capital": {
+				"wikidata": ["New Delhi"],
+				"geoNames": "New Delhi",
+				"naturalEarth": ["New Delhi"],
+				"agree": 3
+			}
+		},
+		"id": {
+			"languages": 366,
+			"population": 285721236,
+			"un": "Indonesia",
+			"names": ["Indonesia", "Indonesia"],
+			"capital": {
+				"wikidata": ["Jakarta"],
+				"geoNames": "Jakarta",
+				"naturalEarth": ["Jakarta"],
+				"agree": 3
+			}
+		},
+		"ir": {
+			"languages": 378,
+			"population": 92417681,
+			"un": "Iran",
+			"names": ["Iran", "Iran"],
+			"capital": {
+				"wikidata": ["Tehran"],
+				"geoNames": "Tehran",
+				"naturalEarth": ["Tehran"],
+				"agree": 3
+			}
+		},
+		"iq": {
+			"languages": 351,
+			"population": 47020774,
+			"un": "Iraq",
+			"names": ["Iraq", "Iraq"],
+			"capital": {
+				"wikidata": ["Baghdad"],
+				"geoNames": "Baghdad",
+				"naturalEarth": ["Baghdad"],
+				"agree": 3
+			}
+		},
+		"ie": {
+			"languages": 344,
+			"population": 5484367,
+			"un": "Ireland",
+			"names": ["Republic of Ireland", "Ireland"],
+			"capital": {
+				"wikidata": ["Dublin"],
+				"geoNames": "Dublin",
+				"naturalEarth": ["Dublin"],
+				"agree": 3
+			}
+		},
+		"il": {
+			"languages": 380,
+			"population": 10122800,
+			"un": "Israel",
+			"names": ["Israel", "Israel"],
+			"capital": {
+				"wikidata": ["Jerusalem", "Tel Aviv"],
+				"geoNames": "Jerusalem",
+				"naturalEarth": ["Jerusalem"],
+				"agree": 3
+			}
+		},
+		"it": {
+			"languages": 408,
+			"population": 58915656,
+			"un": "Italy",
+			"names": ["Italy", "Italy"],
+			"capital": {
+				"wikidata": ["Rome"],
+				"geoNames": "Rome",
+				"naturalEarth": ["Rome"],
+				"agree": 3
+			}
+		},
+		"jm": {
+			"languages": 283,
+			"population": 2837077,
+			"un": "Jamaica",
+			"names": ["Jamaica", "Jamaica"],
+			"capital": {
+				"wikidata": ["Kingston"],
+				"geoNames": "Kingston",
+				"naturalEarth": ["Kingston"],
+				"agree": 3
+			}
+		},
+		"jp": {
+			"languages": 419,
+			"population": 123366734,
+			"un": "Japan",
+			"names": ["Japan", "Japan"],
+			"capital": {
+				"wikidata": ["Tokyo"],
+				"geoNames": "Tokyo",
+				"naturalEarth": ["Tokyo"],
+				"agree": 3
+			}
+		},
+		"jo": {
+			"languages": 316,
+			"population": 11520684,
+			"un": "Jordan",
+			"names": ["Jordan", "Jordan"],
+			"capital": {
+				"wikidata": ["Amman"],
+				"geoNames": "Amman",
+				"naturalEarth": ["Amman"],
+				"agree": 3
+			}
+		},
+		"kz": {
+			"languages": 350,
+			"population": 20843754,
+			"un": "Kazakhstan",
+			"names": ["Kazakhstan", "Kazakhstan"],
+			"capital": {
+				"wikidata": ["Astana"],
+				"geoNames": "Nur-Sultan",
+				"naturalEarth": ["Nur-Sultan"],
+				"agree": 1
+			}
+		},
+		"ke": {
+			"languages": 338,
+			"population": 57532493,
+			"un": "Kenya",
+			"names": ["Kenya", "Kenya"],
+			"capital": {
+				"wikidata": ["Nairobi"],
+				"geoNames": "Nairobi",
+				"naturalEarth": ["Nairobi"],
+				"agree": 3
+			}
+		},
+		"ki": {
+			"languages": 252,
+			"population": 136488,
+			"un": "Kiribati",
+			"names": ["Kiribati", "Kiribati"],
+			"capital": {
+				"wikidata": ["South Tarawa"],
+				"geoNames": "Tarawa",
+				"naturalEarth": ["Tarawa"],
+				"agree": 1
+			}
+		},
+		"kw": {
+			"languages": 306,
+			"population": 4865298,
+			"un": "Kuwait",
+			"names": ["Kuwait", "Kuwait"],
+			"capital": {
+				"wikidata": ["Kuwait City"],
+				"geoNames": "Kuwait City",
+				"naturalEarth": ["Kuwait City"],
+				"agree": 3
+			}
+		},
+		"kg": {
+			"languages": 322,
+			"population": 7343064,
+			"un": "Kyrgyzstan",
+			"names": ["Kyrgyzstan", "Kyrgyzstan"],
+			"capital": {
+				"wikidata": ["Bishkek"],
+				"geoNames": "Bishkek",
+				"naturalEarth": ["Bishkek"],
+				"agree": 3
+			}
+		},
+		"la": {
+			"languages": 319,
+			"population": 7873046,
+			"un": null,
+			"names": ["Laos", "Laos"],
+			"capital": {
+				"wikidata": ["Vientiane"],
+				"geoNames": "Vientiane",
+				"naturalEarth": ["Vientiane"],
+				"agree": 3
+			}
+		},
+		"lv": {
+			"languages": 335,
+			"population": 1847785,
+			"un": "Latvia",
+			"names": ["Latvia", "Latvia"],
+			"capital": {
+				"wikidata": ["Riga"],
+				"geoNames": "Riga",
+				"naturalEarth": ["Riga"],
+				"agree": 3
+			}
+		},
+		"lb": {
+			"languages": 330,
+			"population": 5849421,
+			"un": "Lebanon",
+			"names": ["Lebanon", "Lebanon"],
+			"capital": {
+				"wikidata": ["Beirut"],
+				"geoNames": "Beirut",
+				"naturalEarth": ["Beirut"],
+				"agree": 3
+			}
+		},
+		"ls": {
+			"languages": 283,
+			"population": 2363325,
+			"un": "Lesotho",
+			"names": ["Lesotho", "Lesotho"],
+			"capital": {
+				"wikidata": ["Maseru"],
+				"geoNames": "Maseru",
+				"naturalEarth": ["Maseru"],
+				"agree": 3
+			}
+		},
+		"lr": {
+			"languages": 293,
+			"population": 5731206,
+			"un": "Liberia",
+			"names": ["Liberia", "Liberia"],
+			"capital": {
+				"wikidata": ["Monrovia"],
+				"geoNames": "Monrovia",
+				"naturalEarth": ["Monrovia"],
+				"agree": 3
+			}
+		},
+		"ly": {
+			"languages": 334,
+			"population": 7458555,
+			"un": "Libya",
+			"names": ["Libya", "Libya"],
+			"capital": {
+				"wikidata": ["Tripoli"],
+				"geoNames": "Tripoli",
+				"naturalEarth": ["Tripoli"],
+				"agree": 3
+			}
+		},
+		"li": {
+			"languages": 315,
+			"population": 41024,
+			"un": "Liechtenstein",
+			"names": ["Liechtenstein", "Liechtenstein"],
+			"capital": {
+				"wikidata": ["Vaduz"],
+				"geoNames": "Vaduz",
+				"naturalEarth": ["Vaduz"],
+				"agree": 3
+			}
+		},
+		"lt": {
+			"languages": 352,
+			"population": 2888774,
+			"un": "Lithuania",
+			"names": ["Lithuania", "Lithuania"],
+			"capital": {
+				"wikidata": ["Vilnius"],
+				"geoNames": "Vilnius",
+				"naturalEarth": ["Vilnius"],
+				"agree": 3
+			}
+		},
+		"lu": {
+			"languages": 334,
+			"population": 686970,
+			"un": "Luxembourg",
+			"names": ["Luxembourg", "Luxembourg"],
+			"capital": {
+				"wikidata": ["Luxembourg"],
+				"geoNames": "Luxembourg",
+				"naturalEarth": ["Luxembourg"],
+				"agree": 3
+			}
+		},
+		"mg": {
+			"languages": 321,
+			"population": 32740678,
+			"un": "Madagascar",
+			"names": ["Madagascar", "Madagascar"],
+			"capital": {
+				"wikidata": ["Antananarivo"],
+				"geoNames": "Antananarivo",
+				"naturalEarth": ["Antananarivo"],
+				"agree": 3
+			}
+		},
+		"mw": {
+			"languages": 298,
+			"population": 22216120,
+			"un": "Malawi",
+			"names": ["Malawi", "Malawi"],
+			"capital": {
+				"wikidata": ["Lilongwe"],
+				"geoNames": "Lilongwe",
+				"naturalEarth": ["Lilongwe"],
+				"agree": 3
+			}
+		},
+		"my": {
+			"languages": 343,
+			"population": 35977838,
+			"un": "Malaysia",
+			"names": ["Malaysia", "Malaysia"],
+			"capital": {
+				"wikidata": ["Kuala Lumpur"],
+				"geoNames": "Kuala Lumpur",
+				"naturalEarth": ["Kuala Lumpur"],
+				"agree": 3
+			}
+		},
+		"mv": {
+			"languages": 290,
+			"population": 529676,
+			"un": "Maldives",
+			"names": ["Maldives", "Maldives"],
+			"capital": {
+				"wikidata": ["Malé"],
+				"geoNames": "Male",
+				"naturalEarth": ["Malé"],
+				"agree": 3
+			}
+		},
+		"ml": {
+			"languages": 312,
+			"population": 25198821,
+			"un": "Mali",
+			"names": ["Mali", "Mali"],
+			"capital": {
+				"wikidata": ["Bamako"],
+				"geoNames": "Bamako",
+				"naturalEarth": ["Bamako"],
+				"agree": 3
+			}
+		},
+		"mt": {
+			"languages": 328,
+			"population": 579704,
+			"un": "Malta",
+			"names": ["Malta", "Malta"],
+			"capital": {
+				"wikidata": ["Valletta"],
+				"geoNames": "Valletta",
+				"naturalEarth": ["Valletta"],
+				"agree": 3
+			}
+		},
+		"mh": {
+			"languages": 238,
+			"population": 36282,
+			"un": "Marshall Islands",
+			"names": ["Marshall Islands", "Marshall Islands"],
+			"capital": {
+				"wikidata": ["Majuro"],
+				"geoNames": "Majuro",
+				"naturalEarth": ["Majuro"],
+				"agree": 3
+			}
+		},
+		"mr": {
+			"languages": 307,
+			"population": 5315065,
+			"un": "Mauritania",
+			"names": ["Mauritania", "Mauritania"],
+			"capital": {
+				"wikidata": ["Nouakchott"],
+				"geoNames": "Nouakchott",
+				"naturalEarth": ["Nouakchott"],
+				"agree": 3
+			}
+		},
+		"mu": {
+			"languages": 285,
+			"population": 1243741,
+			"un": "Mauritius",
+			"names": ["Mauritius", "Mauritius"],
+			"capital": {
+				"wikidata": ["Port Louis"],
+				"geoNames": "Port Louis",
+				"naturalEarth": ["Port Louis"],
+				"agree": 3
+			}
+		},
+		"mx": {
+			"languages": 402,
+			"population": 131946900,
+			"un": "Mexico",
+			"names": ["Mexico", "Mexico"],
+			"capital": {
+				"wikidata": ["Mexico City"],
+				"geoNames": "Mexico City",
+				"naturalEarth": ["Mexico City"],
+				"agree": 3
+			}
+		},
+		"fm": {
+			"languages": 225,
+			"population": 113683,
+			"un": "Micronesia",
+			"names": ["Federated States of Micronesia", "Micronesia"],
+			"capital": {
+				"wikidata": ["Palikir"],
+				"geoNames": "Palikir",
+				"naturalEarth": ["Palikir"],
+				"agree": 3
+			}
+		},
+		"md": {
+			"languages": 331,
+			"population": 2360527,
+			"un": "Republic of Moldova",
+			"names": ["Moldova", "Moldova"],
+			"capital": {
+				"wikidata": ["Chișinău"],
+				"geoNames": "Chisinau",
+				"naturalEarth": ["Chișinău"],
+				"agree": 3
+			}
+		},
+		"mc": {
+			"languages": 321,
+			"population": 38341,
+			"un": "Monaco",
+			"names": ["Monaco", "Monaco"]
+		},
+		"mn": {
+			"languages": 323,
+			"population": 3568978,
+			"un": "Mongolia",
+			"names": ["Mongolia", "Mongolia"],
+			"capital": {
+				"wikidata": ["Ulaanbaatar"],
+				"geoNames": "Ulaanbaatar",
+				"naturalEarth": ["Ulaanbaatar"],
+				"agree": 3
+			}
+		},
+		"me": {
+			"languages": 323,
+			"population": 623129,
+			"un": "Montenegro",
+			"names": ["Montenegro", "Montenegro"],
+			"capital": {
+				"wikidata": ["Podgorica"],
+				"geoNames": "Podgorica",
+				"naturalEarth": ["Podgorica"],
+				"agree": 3
+			}
+		},
+		"ma": {
+			"languages": 336,
+			"population": 38430770,
+			"un": "Morocco",
+			"names": ["Morocco", "Morocco"],
+			"capital": {
+				"wikidata": ["Rabat"],
+				"geoNames": "Rabat",
+				"naturalEarth": ["Rabat"],
+				"agree": 3
+			}
+		},
+		"mz": {
+			"languages": 304,
+			"population": 35631653,
+			"un": "Mozambique",
+			"names": ["Mozambique", "Mozambique"],
+			"capital": {
+				"wikidata": ["Maputo"],
+				"geoNames": "Maputo",
+				"naturalEarth": ["Maputo"],
+				"agree": 3
+			}
+		},
+		"mm": {
+			"languages": 319,
+			"population": 54850648,
+			"un": "Myanmar",
+			"names": ["Myanmar", "Myanmar"],
+			"capital": {
+				"wikidata": ["Naypyidaw"],
+				"geoNames": "Nay Pyi Taw",
+				"naturalEarth": ["Naypyidaw", "Yangon"],
+				"agree": 2
+			}
+		},
+		"na": {
+			"languages": 318,
+			"population": 3092816,
+			"un": "Namibia",
+			"names": ["Namibia", "Namibia"],
+			"capital": {
+				"wikidata": ["Windhoek"],
+				"geoNames": "Windhoek",
+				"naturalEarth": ["Windhoek"],
+				"agree": 3
+			}
+		},
+		"nr": {
+			"languages": 266,
+			"population": 12025,
+			"un": "Naoero",
+			"names": ["Nauru", "Nauru"]
+		},
+		"np": {
+			"languages": 325,
+			"population": 29618118,
+			"un": "Nepal",
+			"names": ["Nepal", "Nepal"],
+			"capital": {
+				"wikidata": ["Kathmandu"],
+				"geoNames": "Kathmandu",
+				"naturalEarth": ["Kathmandu"],
+				"agree": 3
+			}
+		},
+		"nl": {
+			"languages": 375,
+			"population": 18087633,
+			"un": "Netherlands",
+			"names": ["Netherlands", "The Netherlands"],
+			"capital": {
+				"wikidata": ["Amsterdam", "The Hague"],
+				"geoNames": "Amsterdam",
+				"naturalEarth": ["Amsterdam"],
+				"agree": 3
+			}
+		},
+		"nz": {
+			"languages": 354,
+			"population": 5324700,
+			"un": "New Zealand",
+			"names": ["New Zealand", "New Zealand"],
+			"capital": {
+				"wikidata": ["Wellington"],
+				"geoNames": "Wellington",
+				"naturalEarth": ["Wellington"],
+				"agree": 3
+			}
+		},
+		"ni": {
+			"languages": 284,
+			"population": 7007502,
+			"un": "Nicaragua",
+			"names": ["Nicaragua", "Nicaragua"],
+			"capital": {
+				"wikidata": ["Managua"],
+				"geoNames": "Managua",
+				"naturalEarth": ["Managua"],
+				"agree": 3
+			}
+		},
+		"ne": {
+			"languages": 302,
+			"population": 27917831,
+			"un": "Niger",
+			"names": ["Niger", "Niger"],
+			"capital": {
+				"wikidata": ["Niamey"],
+				"geoNames": "Niamey",
+				"naturalEarth": ["Niamey"],
+				"agree": 3
+			}
+		},
+		"ng": {
+			"languages": 350,
+			"population": 237527782,
+			"un": "Nigeria",
+			"names": ["Nigeria", "Nigeria"],
+			"capital": {
+				"wikidata": ["Abuja"],
+				"geoNames": "Abuja",
+				"naturalEarth": ["Abuja"],
+				"agree": 3
+			}
+		},
+		"kp": {
+			"languages": 314,
+			"population": 26571036,
+			"un": "Democratic People's Republic of Korea",
+			"names": ["North Korea", "North Korea"],
+			"capital": {
+				"wikidata": ["Pyongyang"],
+				"geoNames": "Pyongyang",
+				"naturalEarth": ["Pyongyang"],
+				"agree": 3
+			}
+		},
+		"mk": {
+			"languages": 327,
+			"population": 1820909,
+			"un": "North Macedonia",
+			"names": ["North Macedonia", "North Macedonia"],
+			"capital": {
+				"wikidata": ["Skopje"],
+				"geoNames": "Skopje",
+				"naturalEarth": ["Skopje"],
+				"agree": 3
+			}
+		},
+		"no": {
+			"languages": 394,
+			"population": 5610870,
+			"un": "Norway",
+			"names": ["Norway", "Norway"],
+			"capital": {
+				"wikidata": ["Oslo"],
+				"geoNames": "Oslo",
+				"naturalEarth": ["Oslo"],
+				"agree": 3
+			}
+		},
+		"om": {
+			"languages": 298,
+			"population": 5494691,
+			"un": "Oman",
+			"names": ["Oman", "Oman"],
+			"capital": {
+				"wikidata": ["Muscat"],
+				"geoNames": "Muscat",
+				"naturalEarth": ["Muscat"],
+				"agree": 3
+			}
+		},
+		"pk": {
+			"languages": 358,
+			"population": 255219554,
+			"un": "Pakistan",
+			"names": ["Pakistan", "Pakistan"],
+			"capital": {
+				"wikidata": ["Islamabad"],
+				"geoNames": "Islamabad",
+				"naturalEarth": ["Islamabad"],
+				"agree": 3
+			}
+		},
+		"pw": {
+			"languages": 259,
+			"population": 17663,
+			"un": "Palau",
+			"names": ["Palau", "Palau"],
+			"capital": {
+				"wikidata": ["Ngerulmud"],
+				"geoNames": "Melekeok",
+				"naturalEarth": ["Melekeok"],
+				"agree": 1
+			}
+		},
+		"ps": {
+			"languages": 151,
+			"population": 5413596,
+			"un": "State of Palestine",
+			"names": ["Palestine", "Palestinian Territory"],
+			"capital": {
+				"wikidata": [],
+				"geoNames": "East Jerusalem",
+				"naturalEarth": [],
+				"agree": 1
+			}
+		},
+		"pa": {
+			"languages": 305,
+			"population": 4571189,
+			"un": "Panama",
+			"names": ["Panama", "Panama"],
+			"capital": {
+				"wikidata": ["Panama City"],
+				"geoNames": "Panama City",
+				"naturalEarth": ["Panama City"],
+				"agree": 3
+			}
+		},
+		"pg": {
+			"languages": 290,
+			"population": 10762817,
+			"un": "Papua New Guinea",
+			"names": ["Papua New Guinea", "Papua New Guinea"],
+			"capital": {
+				"wikidata": ["Port Moresby"],
+				"geoNames": "Port Moresby",
+				"naturalEarth": ["Port Moresby"],
+				"agree": 3
+			}
+		},
+		"py": {
+			"languages": 313,
+			"population": 7013078,
+			"un": "Paraguay",
+			"names": ["Paraguay", "Paraguay"],
+			"capital": {
+				"wikidata": ["Asunción"],
+				"geoNames": "Asuncion",
+				"naturalEarth": ["Asunción"],
+				"agree": 3
+			}
+		},
+		"pe": {
+			"languages": 333,
+			"population": 34576665,
+			"un": "Peru",
+			"names": ["Peru", "Peru"],
+			"capital": {
+				"wikidata": ["Lima"],
+				"geoNames": "Lima",
+				"naturalEarth": ["Lima"],
+				"agree": 3
+			}
+		},
+		"ph": {
+			"languages": 335,
+			"population": 116786962,
+			"un": "Philippines",
+			"names": ["Philippines", "Philippines"],
+			"capital": {
+				"wikidata": ["Manila"],
+				"geoNames": "Manila",
+				"naturalEarth": ["Manila"],
+				"agree": 3
+			}
+		},
+		"pl": {
+			"languages": 391,
+			"population": 36435861,
+			"un": "Poland",
+			"names": ["Poland", "Poland"],
+			"capital": {
+				"wikidata": ["Warsaw"],
+				"geoNames": "Warsaw",
+				"naturalEarth": ["Warsaw"],
+				"agree": 3
+			}
+		},
+		"pt": {
+			"languages": 372,
+			"population": 10804871,
+			"un": "Portugal",
+			"names": ["Portugal", "Portugal"],
+			"capital": {
+				"wikidata": ["Lisbon"],
+				"geoNames": "Lisbon",
+				"naturalEarth": ["Lisbon"],
+				"agree": 3
+			}
+		},
+		"qa": {
+			"languages": 291,
+			"population": 2972215,
+			"un": "Qatar",
+			"names": ["Qatar", "Qatar"],
+			"capital": {
+				"wikidata": ["Doha"],
+				"geoNames": "Doha",
+				"naturalEarth": ["Doha"],
+				"agree": 3
+			}
+		},
+		"cg": {
+			"languages": 300,
+			"population": 6484437,
+			"un": "Congo",
+			"names": ["Republic of the Congo", "Republic of the Congo"],
+			"capital": {
+				"wikidata": ["Brazzaville"],
+				"geoNames": "Brazzaville",
+				"naturalEarth": ["Brazzaville"],
+				"agree": 3
+			}
+		},
+		"ro": {
+			"languages": 348,
+			"population": 19020271,
+			"un": "Romania",
+			"names": ["Romania", "Romania"],
+			"capital": {
+				"wikidata": ["Bucharest"],
+				"geoNames": "Bucharest",
+				"naturalEarth": ["Bucharest"],
+				"agree": 3
+			}
+		},
+		"ru": {
+			"languages": 421,
+			"population": 143513328,
+			"un": "Russian Federation",
+			"names": ["Russia", "Russia"],
+			"capital": {
+				"wikidata": ["Moscow"],
+				"geoNames": "Moscow",
+				"naturalEarth": ["Moscow"],
+				"agree": 3
+			}
+		},
+		"rw": {
+			"languages": 304,
+			"population": 14569341,
+			"un": "Rwanda",
+			"names": ["Rwanda", "Rwanda"],
+			"capital": {
+				"wikidata": ["Kigali"],
+				"geoNames": "Kigali",
+				"naturalEarth": ["Kigali"],
+				"agree": 3
+			}
+		},
+		"kn": {
+			"languages": 240,
+			"population": 46922,
+			"un": "Saint Kitts and Nevis",
+			"names": ["Saint Kitts and Nevis", "Saint Kitts and Nevis"],
+			"capital": {
+				"wikidata": ["Basseterre"],
+				"geoNames": "Basseterre",
+				"naturalEarth": ["Basseterre"],
+				"agree": 3
+			}
+		},
+		"lc": {
+			"languages": 238,
+			"population": 180149,
+			"un": "Saint Lucia",
+			"names": ["Saint Lucia", "Saint Lucia"],
+			"capital": {
+				"wikidata": ["Castries"],
+				"geoNames": "Castries",
+				"naturalEarth": ["Castries"],
+				"agree": 3
+			}
+		},
+		"vc": {
+			"languages": 238,
+			"population": 99924,
+			"un": "Saint Vincent and the Grenadines",
+			"names": [
+				"Saint Vincent and the Grenadines",
+				"Saint Vincent and the Grenadines"
+			],
+			"capital": {
+				"wikidata": ["Kingstown"],
+				"geoNames": "Kingstown",
+				"naturalEarth": ["Kingstown"],
+				"agree": 3
+			}
+		},
+		"ws": {
+			"languages": 264,
+			"population": 219306,
+			"un": "Samoa",
+			"names": ["Samoa", "Samoa"],
+			"capital": {
+				"wikidata": ["Apia"],
+				"geoNames": "Apia",
+				"naturalEarth": ["Apia"],
+				"agree": 3
+			}
+		},
+		"sm": {
+			"languages": 313,
+			"population": 34109,
+			"un": "San Marino",
+			"names": ["San Marino", "San Marino"],
+			"capital": {
+				"wikidata": ["San Marino"],
+				"geoNames": "San Marino",
+				"naturalEarth": ["San Marino"],
+				"agree": 3
+			}
+		},
+		"st": {
+			"languages": 275,
+			"population": 240254,
+			"un": "Sao Tome and Principe",
+			"names": ["São Tomé and Príncipe", "Sao Tome and Principe"],
+			"capital": {
+				"wikidata": ["São Tomé"],
+				"geoNames": "Sao Tome",
+				"naturalEarth": ["São Tomé"],
+				"agree": 3
+			}
+		},
+		"sa": {
+			"languages": 352,
+			"population": 36973555,
+			"un": "Saudi Arabia",
+			"names": ["Saudi Arabia", "Saudi Arabia"],
+			"capital": {
+				"wikidata": ["Riyadh"],
+				"geoNames": "Riyadh",
+				"naturalEarth": ["Riyadh"],
+				"agree": 3
+			}
+		},
+		"sn": {
+			"languages": 310,
+			"population": 18931966,
+			"un": "Senegal",
+			"names": ["Senegal", "Senegal"],
+			"capital": {
+				"wikidata": ["Dakar"],
+				"geoNames": "Dakar",
+				"naturalEarth": ["Dakar"],
+				"agree": 3
+			}
+		},
+		"rs": {
+			"languages": 351,
+			"population": 6549143,
+			"un": "Serbia",
+			"names": ["Serbia", "Serbia"],
+			"capital": {
+				"wikidata": ["Belgrade"],
+				"geoNames": "Belgrade",
+				"naturalEarth": ["Belgrade"],
+				"agree": 3
+			}
+		},
+		"sc": {
+			"languages": 278,
+			"population": 122730,
+			"un": "Seychelles",
+			"names": ["Seychelles", "Seychelles"],
+			"capital": {
+				"wikidata": ["Victoria"],
+				"geoNames": "Victoria",
+				"naturalEarth": ["Victoria"],
+				"agree": 3
+			}
+		},
+		"sl": {
+			"languages": 294,
+			"population": 8819794,
+			"un": "Sierra Leone",
+			"names": ["Sierra Leone", "Sierra Leone"],
+			"capital": {
+				"wikidata": ["Freetown"],
+				"geoNames": "Freetown",
+				"naturalEarth": ["Freetown"],
+				"agree": 3
+			}
+		},
+		"sg": {
+			"languages": 334,
+			"population": 6111175,
+			"un": "Singapore",
+			"names": ["Singapore", "Singapore"]
+		},
+		"sk": {
+			"languages": 340,
+			"population": 5413813,
+			"un": "Slovakia",
+			"names": ["Slovakia", "Slovakia"],
+			"capital": {
+				"wikidata": ["Bratislava"],
+				"geoNames": "Bratislava",
+				"naturalEarth": ["Bratislava"],
+				"agree": 3
+			}
+		},
+		"si": {
+			"languages": 331,
+			"population": 2130986,
+			"un": "Slovenia",
+			"names": ["Slovenia", "Slovenia"],
+			"capital": {
+				"wikidata": ["Ljubljana"],
+				"geoNames": "Ljubljana",
+				"naturalEarth": ["Ljubljana"],
+				"agree": 3
+			}
+		},
+		"sb": {
+			"languages": 245,
+			"population": 838645,
+			"un": "Solomon Islands",
+			"names": ["Solomon Islands", "Solomon Islands"],
+			"capital": {
+				"wikidata": ["Honiara"],
+				"geoNames": "Honiara",
+				"naturalEarth": ["Honiara"],
+				"agree": 3
+			}
+		},
+		"so": {
+			"languages": 327,
+			"population": 19654739,
+			"un": "Somalia",
+			"names": ["Somalia", "Somalia"],
+			"capital": {
+				"wikidata": ["Mogadishu"],
+				"geoNames": "Mogadishu",
+				"naturalEarth": ["Mogadishu"],
+				"agree": 3
+			}
+		},
+		"za": {
+			"languages": 369,
+			"population": 64747319,
+			"un": "South Africa",
+			"names": ["South Africa", "South Africa"],
+			"capital": {
+				"wikidata": ["Pretoria", "Cape Town", "Bloemfontein"],
+				"geoNames": "Pretoria",
+				"naturalEarth": [
+					"Bloemfontein",
+					"Pretoria",
+					"Johannesburg",
+					"Cape Town"
+				],
+				"agree": 3
+			}
+		},
+		"kr": {
+			"languages": 356,
+			"population": 51684564,
+			"un": "Republic of Korea",
+			"names": ["South Korea", "South Korea"],
+			"capital": {
+				"wikidata": ["Seoul"],
+				"geoNames": "Seoul",
+				"naturalEarth": ["Seoul"],
+				"agree": 3
+			}
+		},
+		"ss": {
+			"languages": 284,
+			"population": 12188788,
+			"un": "South Sudan",
+			"names": ["South Sudan", "South Sudan"],
+			"capital": {
+				"wikidata": ["Juba"],
+				"geoNames": "Juba",
+				"naturalEarth": ["Juba"],
+				"agree": 3
+			}
+		},
+		"es": {
+			"languages": 396,
+			"population": 49355143,
+			"un": "Spain",
+			"names": ["Spain", "Spain"],
+			"capital": {
+				"wikidata": ["Madrid"],
+				"geoNames": "Madrid",
+				"naturalEarth": ["Madrid"],
+				"agree": 3
+			}
+		},
+		"lk": {
+			"languages": 311,
+			"population": 21756000,
+			"un": "Sri Lanka",
+			"names": ["Sri Lanka", "Sri Lanka"],
+			"capital": {
+				"wikidata": ["Colombo", "Sri Jayawardenepura Kotte"],
+				"geoNames": "Colombo",
+				"naturalEarth": ["Colombo"],
+				"agree": 1
+			}
+		},
+		"sd": {
+			"languages": 335,
+			"population": 51662147,
+			"un": "Sudan",
+			"names": ["Sudan", "Sudan"],
+			"capital": {
+				"wikidata": ["Khartoum"],
+				"geoNames": "Khartoum",
+				"naturalEarth": ["Khartoum"],
+				"agree": 3
+			}
+		},
+		"sr": {
+			"languages": 289,
+			"population": 639850,
+			"un": "Suriname",
+			"names": ["Suriname", "Suriname"],
+			"capital": {
+				"wikidata": ["Paramaribo"],
+				"geoNames": "Paramaribo",
+				"naturalEarth": ["Paramaribo"],
+				"agree": 3
+			}
+		},
+		"se": {
+			"languages": 369,
+			"population": 10596620,
+			"un": "Sweden",
+			"names": ["Sweden", "Sweden"],
+			"capital": {
+				"wikidata": ["Stockholm"],
+				"geoNames": "Stockholm",
+				"naturalEarth": ["Stockholm"],
+				"agree": 3
+			}
+		},
+		"ch": {
+			"languages": 386,
+			"population": 9092436,
+			"un": "Switzerland",
+			"names": ["Switzerland", "Switzerland"],
+			"capital": {
+				"wikidata": ["Bern"],
+				"geoNames": "Bern",
+				"naturalEarth": ["Bern"],
+				"agree": 3
+			}
+		},
+		"sy": {
+			"languages": 338,
+			"population": 25620427,
+			"un": null,
+			"names": ["Syria", "Syria"],
+			"capital": {
+				"wikidata": ["Damascus"],
+				"geoNames": "Damascus",
+				"naturalEarth": ["Damascus"],
+				"agree": 3
+			}
+		},
+		"tj": {
+			"languages": 308,
+			"population": 10786734,
+			"un": "Tajikistan",
+			"names": ["Tajikistan", "Tajikistan"],
+			"capital": {
+				"wikidata": ["Dushanbe"],
+				"geoNames": "Dushanbe",
+				"naturalEarth": ["Dushanbe"],
+				"agree": 3
+			}
+		},
+		"tz": {
+			"languages": 321,
+			"population": 70545865,
+			"un": null,
+			"names": ["Tanzania", "Tanzania"],
+			"capital": {
+				"wikidata": ["Dodoma"],
+				"geoNames": "Dodoma",
+				"naturalEarth": ["Dar es Salaam"],
+				"agree": 2
+			}
+		},
+		"th": {
+			"languages": 356,
+			"population": 71619863,
+			"un": "Thailand",
+			"names": ["Thailand", "Thailand"],
+			"capital": {
+				"wikidata": ["Bangkok"],
+				"geoNames": "Bangkok",
+				"naturalEarth": ["Bangkok"],
+				"agree": 3
+			}
+		},
+		"tl": {
+			"languages": 293,
+			"population": 1418517,
+			"un": "Timor-Leste",
+			"names": ["Timor-Leste", "Timor Leste"],
+			"capital": {
+				"wikidata": ["Dili"],
+				"geoNames": "Dili",
+				"naturalEarth": ["Dili"],
+				"agree": 3
+			}
+		},
+		"tg": {
+			"languages": 302,
+			"population": 8591626,
+			"un": "Togo",
+			"names": ["Togo", "Togo"],
+			"capital": {
+				"wikidata": ["Lomé"],
+				"geoNames": "Lome",
+				"naturalEarth": ["Lomé"],
+				"agree": 3
+			}
+		},
+		"to": {
+			"languages": 264,
+			"population": 103742,
+			"un": "Tonga",
+			"names": ["Tonga", "Tonga"],
+			"capital": {
+				"wikidata": ["Nukuʻalofa"],
+				"geoNames": "Nuku'alofa",
+				"naturalEarth": ["Nuku'alofa"],
+				"agree": 3
+			}
+		},
+		"tt": {
+			"languages": 252,
+			"population": 1367764,
+			"un": "Trinidad and Tobago",
+			"names": ["Trinidad and Tobago", "Trinidad and Tobago"],
+			"capital": {
+				"wikidata": ["Port of Spain"],
+				"geoNames": "Port of Spain",
+				"naturalEarth": ["Port-of-Spain"],
+				"agree": 3
+			}
+		},
+		"tn": {
+			"languages": 330,
+			"population": 12348573,
+			"un": "Tunisia",
+			"names": ["Tunisia", "Tunisia"],
+			"capital": {
+				"wikidata": ["Tunis"],
+				"geoNames": "Tunis",
+				"naturalEarth": ["Tunis"],
+				"agree": 3
+			}
+		},
+		"tr": {
+			"languages": 434,
+			"population": 85878556,
+			"un": "Türkiye",
+			"names": ["Turkey", "Turkey"],
+			"capital": {
+				"wikidata": ["Ankara"],
+				"geoNames": "Ankara",
+				"naturalEarth": ["Ankara"],
+				"agree": 3
+			}
+		},
+		"tm": {
+			"languages": 299,
+			"population": 7618847,
+			"un": "Turkmenistan",
+			"names": ["Turkmenistan", "Turkmenistan"],
+			"capital": {
+				"wikidata": ["Ashgabat"],
+				"geoNames": "Ashgabat",
+				"naturalEarth": ["Ashgabat"],
+				"agree": 3
+			}
+		},
+		"tv": {
+			"languages": 255,
+			"population": 9492,
+			"un": "Tuvalu",
+			"names": ["Tuvalu", "Tuvalu"],
+			"capital": {
+				"wikidata": ["Funafuti"],
+				"geoNames": "Funafuti",
+				"naturalEarth": ["Funafuti"],
+				"agree": 3
+			}
+		},
+		"ug": {
+			"languages": 313,
+			"population": 51384894,
+			"un": "Uganda",
+			"names": ["Uganda", "Uganda"],
+			"capital": {
+				"wikidata": ["Kampala"],
+				"geoNames": "Kampala",
+				"naturalEarth": ["Kampala"],
+				"agree": 3
+			}
+		},
+		"ua": {
+			"languages": 389,
+			"population": 38980376,
+			"un": "Ukraine",
+			"names": ["Ukraine", "Ukraine"],
+			"capital": {
+				"wikidata": ["Kyiv"],
+				"geoNames": "Kyiv",
+				"naturalEarth": ["Kyiv"],
+				"agree": 3
+			}
+		},
+		"ae": {
+			"languages": 319,
+			"population": 11513149,
+			"un": "United Arab Emirates",
+			"names": ["United Arab Emirates", "United Arab Emirates"],
+			"capital": {
+				"wikidata": ["Abu Dhabi"],
+				"geoNames": "Abu Dhabi",
+				"naturalEarth": ["Abu Dhabi"],
+				"agree": 3
+			}
+		},
+		"gb": {
+			"languages": 397,
+			"population": 69487000,
+			"un": null,
+			"names": ["United Kingdom", "United Kingdom"],
+			"capital": {
+				"wikidata": ["London"],
+				"geoNames": "London",
+				"naturalEarth": ["London"],
+				"agree": 3
+			}
+		},
+		"us": {
+			"languages": 427,
+			"population": 341784857,
+			"un": "United States of America",
+			"names": ["United States", "United States"],
+			"capital": {
+				"wikidata": ["Washington, D.C."],
+				"geoNames": "Washington",
+				"naturalEarth": ["Washington,  D.C."],
+				"agree": 2
+			}
+		},
+		"uy": {
+			"languages": 325,
+			"population": 3384688,
+			"un": "Uruguay",
+			"names": ["Uruguay", "Uruguay"],
+			"capital": {
+				"wikidata": ["Montevideo"],
+				"geoNames": "Montevideo",
+				"naturalEarth": ["Montevideo"],
+				"agree": 3
+			}
+		},
+		"uz": {
+			"languages": 310,
+			"population": 37053428,
+			"un": "Uzbekistan",
+			"names": ["Uzbekistan", "Uzbekistan"],
+			"capital": {
+				"wikidata": ["Tashkent"],
+				"geoNames": "Tashkent",
+				"naturalEarth": ["Tashkent"],
+				"agree": 3
+			}
+		},
+		"vu": {
+			"languages": 267,
+			"population": 335169,
+			"un": "Vanuatu",
+			"names": ["Vanuatu", "Vanuatu"],
+			"capital": {
+				"wikidata": ["Port Vila"],
+				"geoNames": "Port Vila",
+				"naturalEarth": ["Port Vila"],
+				"agree": 3
+			}
+		},
+		"va": {
+			"languages": 345,
+			"population": 921,
+			"un": "Holy See",
+			"names": ["Vatican City", "Vatican"]
+		},
+		"ve": {
+			"languages": 348,
+			"population": 28516896,
+			"un": null,
+			"names": ["Venezuela", "Venezuela"],
+			"capital": {
+				"wikidata": ["Caracas"],
+				"geoNames": "Caracas",
+				"naturalEarth": ["Caracas"],
+				"agree": 3
+			}
+		},
+		"vn": {
+			"languages": 371,
+			"population": 101598527,
+			"un": "Viet Nam",
+			"names": ["Vietnam", "Vietnam"],
+			"capital": {
+				"wikidata": ["Hanoi"],
+				"geoNames": "Hanoi",
+				"naturalEarth": ["Hanoi"],
+				"agree": 3
+			}
+		},
+		"ye": {
+			"languages": 319,
+			"population": 41773878,
+			"un": "Yemen",
+			"names": ["Yemen", "Yemen"],
+			"capital": {
+				"wikidata": ["Sanaa", "Aden"],
+				"geoNames": "Sanaa",
+				"naturalEarth": ["Sanaa"],
+				"agree": 3
+			}
+		},
+		"zm": {
+			"languages": 310,
+			"population": 21913874,
+			"un": "Zambia",
+			"names": ["Zambia", "Zambia"],
+			"capital": {
+				"wikidata": ["Lusaka"],
+				"geoNames": "Lusaka",
+				"naturalEarth": ["Lusaka"],
+				"agree": 3
+			}
+		},
+		"zw": {
+			"languages": 322,
+			"population": 16950795,
+			"un": "Zimbabwe",
+			"names": ["Zimbabwe", "Zimbabwe"],
+			"capital": {
+				"wikidata": ["Harare"],
+				"geoNames": "Harare",
+				"naturalEarth": ["Harare"],
+				"agree": 3
+			}
+		}
+	},
+	"places": {
+		"lagos": {
+			"at": [3.39, 6.46],
+			"apart": 1
+		},
+		"cape-town": {
+			"at": [18.42, -33.93],
+			"apart": 1
+		},
+		"alexandria": {
+			"at": [29.89, 31.2],
+			"apart": 5
+		},
+		"johannesburg": {
+			"at": [28.04, -26.2],
+			"apart": 4
+		},
+		"abidjan": {
+			"at": [-4.03, 5.34],
+			"apart": 2
+		},
+		"casablanca": {
+			"at": [-7.62, 33.6],
+			"apart": 0
+		},
+		"dar-es-salaam": {
+			"at": [39.28, -6.82],
+			"apart": 3
+		},
+		"durban": {
+			"at": [31.02, -29.86],
+			"apart": 5
+		},
+		"kano": {
+			"at": [8.52, 12],
+			"apart": 0
+		},
+		"douala": {
+			"at": [9.7, 4.05],
+			"apart": 2
+		},
+		"kumasi": {
+			"at": [-1.63, 6.7],
+			"apart": 1
+		},
+		"ibadan": {
+			"at": [3.91, 7.38],
+			"apart": 2
+		},
+		"benghazi": {
+			"at": [20.07, 32.12],
+			"apart": 0
+		},
+		"lubumbashi": {
+			"at": [27.48, -11.66],
+			"apart": 2
+		},
+		"fez": {
+			"at": [-5, 34.04],
+			"apart": 2
+		},
+		"shanghai": {
+			"at": [121.47, 31.23],
+			"apart": 4
+		},
+		"istanbul": {
+			"at": [28.96, 41.01],
+			"apart": 12
+		},
+		"mumbai": {
+			"at": [72.88, 19.08],
+			"apart": 7
+		},
+		"hong-kong": {
+			"at": [114.16, 22.28],
+			"apart": 4
+		},
+		"kolkata": {
+			"at": [88.37, 22.57],
+			"apart": 9
+		},
+		"karachi": {
+			"at": [67.01, 24.86],
+			"apart": 3
+		},
+		"osaka": {
+			"at": [135.5, 34.69],
+			"apart": 8
+		},
+		"guangzhou": {
+			"at": [113.26, 23.13],
+			"apart": 7
+		},
+		"ho-chi-minh-city": {
+			"at": [106.7, 10.78],
+			"apart": 1
+		},
+		"wuhan": {
+			"at": [114.3, 30.59],
+			"apart": 3
+		},
+		"bengaluru": {
+			"at": [77.59, 12.98],
+			"apart": 4
+		},
+		"chennai": {
+			"at": [80.28, 13.08],
+			"apart": 1
+		},
+		"kyoto": {
+			"at": [135.77, 35.01],
+			"apart": 3
+		},
+		"lahore": {
+			"at": [74.34, 31.55],
+			"apart": 1
+		},
+		"tel-aviv": {
+			"at": [34.78, 32.08],
+			"apart": 1
+		},
+		"saint-petersburg": {
+			"at": [30.32, 59.95],
+			"apart": 1
+		},
+		"barcelona": {
+			"at": [2.18, 41.38],
+			"apart": 0
+		},
+		"milan": {
+			"at": [9.19, 45.47],
+			"apart": 1
+		},
+		"frankfurt": {
+			"at": [8.68, 50.11],
+			"apart": 1
+		},
+		"hamburg": {
+			"at": [10, 53.55],
+			"apart": 0
+		},
+		"naples": {
+			"at": [14.25, 40.84],
+			"apart": 1
+		},
+		"stuttgart": {
+			"at": [9.18, 48.78],
+			"apart": 1
+		},
+		"florence": {
+			"at": [11.25, 43.77],
+			"apart": 1
+		},
+		"manchester": {
+			"at": [-2.25, 53.48],
+			"apart": 3
+		},
+		"lyon": {
+			"at": [4.83, 45.77],
+			"apart": 1
+		},
+		"munich": {
+			"at": [11.57, 48.14],
+			"apart": 1
+		},
+		"turin": {
+			"at": [7.68, 45.08],
+			"apart": 1
+		},
+		"marseille": {
+			"at": [5.38, 43.3],
+			"apart": 1
+		},
+		"birmingham": {
+			"at": [-1.9, 52.48],
+			"apart": 1
+		},
+		"zurich": {
+			"at": [8.54, 47.37],
+			"apart": 1
+		},
+		"new-york": {
+			"at": [-74.01, 40.71],
+			"apart": 5
+		},
+		"los-angeles": {
+			"at": [-118.24, 34.05],
+			"apart": 9
+		},
+		"chicago": {
+			"at": [-87.63, 41.88],
+			"apart": 12
+		},
+		"toronto": {
+			"at": [-79.39, 43.67],
+			"apart": 5
+		},
+		"philadelphia": {
+			"at": [-75.16, 39.95],
+			"apart": 6
+		},
+		"miami": {
+			"at": [-80.19, 25.77],
+			"apart": 4
+		},
+		"boston": {
+			"at": [-71.06, 42.36],
+			"apart": 3
+		},
+		"atlanta": {
+			"at": [-84.39, 33.75],
+			"apart": 9
+		},
+		"san-francisco": {
+			"at": [-122.42, 37.77],
+			"apart": 1
+		},
+		"montreal": {
+			"at": [-73.59, 45.5],
+			"apart": 0
+		},
+		"guadalajara": {
+			"at": [-103.34, 20.68],
+			"apart": 1
+		},
+		"vancouver": {
+			"at": [-123.11, 49.26],
+			"apart": 2
+		},
+		"monterrey": {
+			"at": [-100.32, 25.68],
+			"apart": 2
+		},
+		"houston": {
+			"at": [-95.38, 29.76],
+			"apart": 8
+		},
+		"tijuana": {
+			"at": [-117.04, 32.54],
+			"apart": 6
+		},
+		"rio-de-janeiro": {
+			"at": [-43.21, -22.91],
+			"apart": 3
+		},
+		"sao-paulo": {
+			"at": [-46.63, -23.55],
+			"apart": 1
+		},
+		"belo-horizonte": {
+			"at": [-43.94, -19.93],
+			"apart": 3
+		},
+		"curitiba": {
+			"at": [-49.27, -25.43],
+			"apart": 5
+		},
+		"medellin": {
+			"at": [-75.57, 6.25],
+			"apart": 3
+		},
+		"salvador": {
+			"at": [-38.49, -12.98],
+			"apart": 2
+		},
+		"recife": {
+			"at": [-34.88, -8.05],
+			"apart": 5
+		},
+		"porto-alegre": {
+			"at": [-51.23, -30.03],
+			"apart": 3
+		},
+		"guayaquil": {
+			"at": [-79.89, -2.19],
+			"apart": 5
+		},
+		"cali": {
+			"at": [-76.52, 3.44],
+			"apart": 5
+		},
+		"la-paz": {
+			"at": [-68.13, -16.5],
+			"apart": 2
+		},
+		"barranquilla": {
+			"at": [-74.8, 10.98],
+			"apart": 2
+		},
+		"maracaibo": {
+			"at": [-71.63, 10.63],
+			"apart": 11
+		},
+		"santa-cruz-de-la-sierra": {
+			"at": [-63.2, -17.79],
+			"apart": 5
+		},
+		"rosario": {
+			"at": [-60.64, -32.96],
+			"apart": 3
+		},
+		"sydney": {
+			"at": [151.21, -33.87],
+			"apart": 6
+		},
+		"melbourne": {
+			"at": [144.96, -37.81],
+			"apart": 1
+		},
+		"perth": {
+			"at": [115.86, -31.96],
+			"apart": 2
+		},
+		"brisbane": {
+			"at": [153.03, -27.47],
+			"apart": 2
+		},
+		"auckland": {
+			"at": [174.77, -36.85],
+			"apart": 0
+		},
+		"adelaide": {
+			"at": [138.6, -34.93],
+			"apart": 1
+		},
+		"newcastle": {
+			"at": [151.75, -32.92],
+			"apart": 10
+		},
+		"christchurch": {
+			"at": [172.64, -43.53],
+			"apart": 1
+		},
+		"gold-coast": {
+			"at": [153.4, -28.02],
+			"apart": 9
+		},
+		"nile": {
+			"at": [32.51, 15.64],
+			"apart": 2,
+			"span": 2764
+		},
+		"congo": {
+			"at": [12.45, -6.08],
+			"apart": 85,
+			"span": 3175
+		},
+		"niger": {
+			"at": [-10.68, 9.1],
+			"apart": 3,
+			"span": 4630
+		},
+		"zambezi": {
+			"at": [24.31, -11.37],
+			"apart": 2,
+			"span": 2764
+		},
+		"blue-nile": {
+			"at": [32.5, 15.62],
+			"apart": 1,
+			"span": 1574
+		},
+		"limpopo": {
+			"at": [26.87, -24.19],
+			"apart": 51,
+			"span": 1080
+		},
+		"orange": {
+			"at": [16.45, -28.63],
+			"apart": 7,
+			"span": 1960
+		},
+		"white-nile": {
+			"at": [33.2, 0.42],
+			"apart": 379,
+			"span": 1780
+		},
+		"senegal": {
+			"at": [-16.51, 15.97],
+			"apart": 5,
+			"span": 947
+		},
+		"gambia": {
+			"at": [-12.25, 11.4],
+			"apart": 2,
+			"span": 888
+		},
+		"ganges": {
+			"at": [78.6, 30.14],
+			"apart": 0,
+			"span": 3642
+		},
+		"yangtze": {
+			"at": [91.18, 33.43],
+			"apart": 96,
+			"span": 5288
+		},
+		"indus": {
+			"at": [67.43, 23.99],
+			"apart": 13,
+			"span": 2811
+		},
+		"yellow-river": {
+			"at": [116.1, 36.12],
+			"apart": 2,
+			"span": 4807
+		},
+		"euphrates": {
+			"at": [47.44, 31],
+			"apart": 2,
+			"span": 1940
+		},
+		"tigris": {
+			"at": [47.44, 31],
+			"apart": 2,
+			"span": 1581
+		},
+		"jordan": {
+			"at": [35.56, 31.76],
+			"apart": 0,
+			"span": 302
+		},
+		"mekong": {
+			"at": [97.18, 31.13],
+			"apart": 1,
+			"span": 4239
+		},
+		"amur": {
+			"at": [121.48, 53.33],
+			"apart": 2,
+			"span": 2605
+		},
+		"brahmaputra": {
+			"at": [91.75, 26.2],
+			"apart": 6,
+			"span": 1957
+		},
+		"ob-river": {
+			"at": [84.99, 52.43],
+			"apart": 1,
+			"span": 3388
+		},
+		"lena": {
+			"at": [108.09, 53.94],
+			"apart": 10,
+			"span": 3946
+		},
+		"ural": {
+			"at": [51.62, 46.88],
+			"apart": 11,
+			"span": 1744
+		},
+		"yenisei": {
+			"at": [94.45, 51.73],
+			"apart": 1,
+			"span": 3014
+		},
+		"amu-darya": {
+			"at": [68.31, 37.11],
+			"apart": 13,
+			"span": 1556
+		},
+		"danube": {
+			"at": [8.15, 48.1],
+			"apart": 2,
+			"span": 2567
+		},
+		"rhine": {
+			"at": [8.67, 46.63],
+			"apart": 3,
+			"span": 1092
+		},
+		"volga": {
+			"at": [47.9, 45.7],
+			"apart": 26,
+			"span": 3422
+		},
+		"thames": {
+			"at": [-2.03, 51.69],
+			"apart": 6,
+			"span": 267
+		},
+		"seine": {
+			"at": [0.12, 49.43],
+			"apart": 28,
+			"span": 635
+		},
+		"dnieper": {
+			"at": [32.29, 46.5],
+			"apart": 32,
+			"span": 1647
+		},
+		"elbe": {
+			"at": [14.23, 50.89],
+			"apart": 0,
+			"span": 921
+		},
+		"vistula": {
+			"at": [19, 49.61],
+			"apart": 10,
+			"span": 949
+		},
+		"po-river": {
+			"at": [7.09, 44.7],
+			"apart": 1,
+			"span": 580
+		},
+		"don-river": {
+			"at": [39.24, 47.09],
+			"apart": 11,
+			"span": 1617
+		},
+		"rhone": {
+			"at": [4.84, 43.33],
+			"apart": 30,
+			"span": 731
+		},
+		"loire": {
+			"at": [-2.18, 47.27],
+			"apart": 35,
+			"span": 815
+		},
+		"oder": {
+			"at": [17.52, 49.61],
+			"apart": 16,
+			"span": 743
+		},
+		"dniester": {
+			"at": [22.89, 49.18],
+			"apart": 5,
+			"span": 1160
+		},
+		"tiber": {
+			"at": [12.23, 41.74],
+			"apart": 0,
+			"span": 328
+		},
+		"mississippi": {
+			"at": [-89.25, 29.15],
+			"apart": 1,
+			"span": 3350
+		},
+		"missouri": {
+			"at": [-111.51, 45.93],
+			"apart": 48,
+			"span": 3228
+		},
+		"saint-lawrence": {
+			"at": [-76.01, 44.35],
+			"apart": 24,
+			"span": 1067
+		},
+		"colorado": {
+			"at": [-114.8, 31.82],
+			"apart": 28,
+			"span": 1884
+		},
+		"yukon": {
+			"at": [-164.8, 62.6],
+			"apart": 23,
+			"span": 2763
+		},
+		"hudson": {
+			"at": [-74.04, 40.6],
+			"apart": 79,
+			"span": 374
+		},
+		"rio-grande": {
+			"at": [-97.15, 25.96],
+			"apart": 1,
+			"span": 2426
+		},
+		"columbia": {
+			"at": [-124.05, 46.25],
+			"apart": 66,
+			"span": 1724
+		},
+		"ohio": {
+			"at": [-89.13, 36.99],
+			"apart": 1,
+			"span": 1490
+		},
+		"mackenzie": {
+			"at": [-117.35, 61.19],
+			"apart": 3,
+			"span": 1929
+		},
+		"amazon": {
+			"at": [-73.46, -4.45],
+			"apart": 2,
+			"span": 3145
+		},
+		"orinoco": {
+			"at": [-63.36, 2.32],
+			"apart": 10,
+			"span": 2089
+		},
+		"parana": {
+			"at": [-59.25, -33.72],
+			"apart": 1,
+			"span": 2850
+		},
+		"uruguay": {
+			"at": [-58.41, -33.95],
+			"apart": 168,
+			"span": 1641
+		},
+		"paraguay": {
+			"at": [-58.61, -27.29],
+			"apart": 3,
+			"span": 2181
+		},
+		"rio-negro": {
+			"at": [-59.9, -3.12],
+			"apart": 1,
+			"span": 1763
+		},
+		"madeira": {
+			"at": [-65.39, -10.38],
+			"apart": 0,
+			"span": 1374
+		},
+		"magdalena": {
+			"at": [-76.43, 2.18],
+			"apart": 25,
+			"span": 1371
+		},
+		"sao-francisco": {
+			"at": [-46.45, -20.06],
+			"apart": 182,
+			"span": 2178
+		},
+		"tocantins": {
+			"at": [-49.18, -1.73],
+			"apart": 119,
+			"span": 2051
+		},
+		"murray": {
+			"at": [138.88, -35.56],
+			"apart": 48,
+			"span": 1485
+		},
+		"darling": {
+			"at": [141.91, -34.11],
+			"apart": 2,
+			"span": 925
+		},
+		"sepik": {
+			"at": [144.54, -3.84],
+			"apart": 1,
+			"span": 913
+		},
+		"fly": {
+			"at": [141.52, -5.3],
+			"apart": 27,
+			"span": 573
+		},
+		"waikato": {
+			"at": [174.71, -37.37],
+			"apart": 14,
+			"span": 316
+		},
+		"sahara": {
+			"at": [12.61, 23.08],
+			"apart": 0,
+			"span": 6379
+		},
+		"kalahari": {
+			"at": [22, -23],
+			"apart": 0,
+			"span": 2120
+		},
+		"namib": {
+			"at": [15, -23],
+			"apart": 0,
+			"span": 1706
+		},
+		"danakil-desert": {
+			"at": [40.3, 14.24],
+			"apart": 0,
+			"span": 664
+		},
+		"gobi": {
+			"at": [103, 42.5],
+			"apart": 0,
+			"span": 2196
+		},
+		"karakum-desert": {
+			"at": [60, 39],
+			"apart": 0,
+			"span": 1405
+		},
+		"thar-desert": {
+			"at": [71, 26.98],
+			"apart": 0,
+			"span": 990
+		},
+		"syrian-desert": {
+			"at": [40, 32],
+			"apart": 0,
+			"span": 748
+		},
+		"taklamakan": {
+			"at": [82.2, 38.9],
+			"apart": 0,
+			"span": 892
+		},
+		"kyzylkum": {
+			"at": [63.46, 42.44],
+			"apart": 0,
+			"span": 1238
+		},
+		"rub-al-khali": {
+			"at": [50, 20],
+			"apart": 0,
+			"span": 1468
+		},
+		"negev": {
+			"at": [34.92, 30.5],
+			"apart": 0,
+			"span": 231
+		},
+		"dasht-e-lut": {
+			"at": [59.24, 30.26],
+			"apart": 0,
+			"span": 552
+		},
+		"sonoran-desert": {
+			"at": [-112.93, 32.26],
+			"apart": 0,
+			"span": 1049
+		},
+		"mojave-desert": {
+			"at": [-115.47, 35.01],
+			"apart": 0,
+			"span": 667
+		},
+		"chihuahuan-desert": {
+			"at": [-103.84, 30.54],
+			"apart": 0,
+			"span": 1515
+		},
+		"atacama-desert": {
+			"at": [-69.25, -24.5],
+			"apart": 0,
+			"span": 1167
+		},
+		"great-victoria-desert": {
+			"at": [127.75, -28.5],
+			"apart": 0,
+			"span": 914
+		},
+		"great-sandy-desert": {
+			"at": [124.68, -20.92],
+			"apart": 0,
+			"span": 866
+		},
+		"gibson-desert": {
+			"at": [128, -23.73],
+			"apart": 103,
+			"span": 526
+		},
+		"simpson-desert": {
+			"at": [137.42, -24.57],
+			"apart": 0,
+			"span": 479
+		},
+		"atlas-mountains": {
+			"at": [-7.92, 31.06],
+			"apart": 0,
+			"span": 2241
+		},
+		"ethiopian-highlands": {
+			"at": [38.17, 10],
+			"apart": 0,
+			"span": 1860
+		},
+		"drakensberg": {
+			"at": [29.53, -29.37],
+			"apart": 0,
+			"span": 1510
+		},
+		"air-mountains": {
+			"at": [8, 18.28],
+			"apart": 31,
+			"span": 436
+		},
+		"tibesti-mountains": {
+			"at": [18.05, 20.78],
+			"apart": 0,
+			"span": 669
+		},
+		"rwenzori-mountains": {
+			"at": [29.87, 0.39],
+			"apart": 0,
+			"span": 164
+		},
+		"rif": {
+			"at": [-4, 35],
+			"apart": 0,
+			"span": 366
+		},
+		"himalayas": {
+			"at": [84, 29],
+			"apart": 0,
+			"span": 2085
+		},
+		"tian-shan": {
+			"at": [80.13, 42.04],
+			"apart": 0,
+			"span": 1908
+		},
+		"hindu-kush": {
+			"at": [71, 35],
+			"apart": 0,
+			"span": 901
+		},
+		"karakoram": {
+			"at": [76.51, 35.88],
+			"apart": 0,
+			"span": 677
+		},
+		"altai-mountains": {
+			"at": [89, 49],
+			"apart": 0,
+			"span": 1732
+		},
+		"pamir-mountains": {
+			"at": [72, 39],
+			"apart": 0,
+			"span": 578
+		},
+		"zagros-mountains": {
+			"at": [47, 33.67],
+			"apart": 0,
+			"span": 1420
+		},
+		"kunlun-mountains": {
+			"at": [84, 36],
+			"apart": 0,
+			"span": 1948
+		},
+		"western-ghats": {
+			"at": [77.06, 10.17],
+			"apart": 52,
+			"span": 1240
+		},
+		"alborz": {
+			"at": [51.8, 36.08],
+			"apart": 0,
+			"span": 680
+		},
+		"alps": {
+			"at": [8.62, 46.58],
+			"apart": 0,
+			"span": 988
+		},
+		"ural-mountains": {
+			"at": [59, 60],
+			"apart": 0,
+			"span": 1960
+		},
+		"caucasus-mountains": {
+			"at": [45, 42.5],
+			"apart": 0,
+			"span": 1131
+		},
+		"pyrenees": {
+			"at": [0.6, 42.7],
+			"apart": 0,
+			"span": 478
+		},
+		"carpathian-mountains": {
+			"at": [25.5, 47],
+			"apart": 0,
+			"span": 952
+		},
+		"apennine-mountains": {
+			"at": [13.57, 42.47],
+			"apart": 0,
+			"span": 827
+		},
+		"scandinavian-mountains": {
+			"at": [14, 65],
+			"apart": 0,
+			"span": 1573
+		},
+		"balkan-mountains": {
+			"at": [24.98, 42.78],
+			"apart": 0,
+			"span": 439
+		},
+		"ardennes": {
+			"at": [5.67, 50.25],
+			"apart": 0,
+			"span": 178
+		},
+		"jura-mountains": {
+			"at": [6.02, 47.24],
+			"apart": 13,
+			"span": 253
+		},
+		"rocky-mountains": {
+			"at": [-113.8, 44.15],
+			"apart": 0,
+			"span": 3224
+		},
+		"appalachian-mountains": {
+			"at": [-79, 38],
+			"apart": 0,
+			"span": 2758
+		},
+		"cascade-range": {
+			"at": [-121.76, 46.85],
+			"apart": 0,
+			"span": 1251
+		},
+		"sierra-nevada": {
+			"at": [-119.57, 37.73],
+			"apart": 0,
+			"span": 722
+		},
+		"alaska-range": {
+			"at": [-151.01, 63.07],
+			"apart": 0,
+			"span": 726
+		},
+		"adirondack-mountains": {
+			"at": [-73.92, 44.11],
+			"apart": 0,
+			"span": 331
+		},
+		"sierra-madre-occidental": {
+			"at": [-108.06, 26.75],
+			"apart": 0,
+			"span": 1436
+		},
+		"andes": {
+			"at": [-70.3, -16.88],
+			"apart": 0,
+			"span": 7635
+		},
+		"serra-do-mar": {
+			"at": [-49.28, -26.69],
+			"apart": 0,
+			"span": 646
+		},
+		"guiana-highlands": {
+			"at": [-60.76, 5.14],
+			"apart": 0,
+			"span": 1188
+		},
+		"southern-alps": {
+			"at": [170.62, -43.37],
+			"apart": 0,
+			"span": 735
+		},
+		"great-dividing-range": {
+			"at": [147, -25],
+			"apart": 11,
+			"span": 3016
+		}
+	},
+	"former": {
+		"soviet-union": {
+			"languages": 284,
+			"from": [1922],
+			"to": [1991],
+			"capitals": ["Moscow"]
+		},
+		"ottoman-empire": {
+			"languages": 213,
+			"from": [1299],
+			"to": [1922],
+			"capitals": [
+				"Istanbul",
+				"Constantinople",
+				"Edirne",
+				"Bursa",
+				"Didymoteicho",
+				"Söğüt"
+			]
+		},
+		"yugoslavia": {
+			"languages": 184,
+			"from": [1918],
+			"to": [1992],
+			"capitals": ["Belgrade"]
+		},
+		"czechoslovakia": {
+			"languages": 169,
+			"from": [1918],
+			"to": [1992],
+			"capitals": ["Prague"]
+		},
+		"east-germany": {
+			"languages": 159,
+			"from": [1949],
+			"to": [1990, 1989],
+			"capitals": ["East Berlin"]
+		},
+		"austria-hungary": {
+			"languages": 150,
+			"from": [1867],
+			"to": [1918],
+			"capitals": ["Vienna", "Budapest"]
+		},
+		"prussia": {
+			"languages": 135,
+			"from": [1525],
+			"to": [1947, 1933],
+			"capitals": ["Berlin", "Königsberg"]
+		},
+		"serbia-and-montenegro": {
+			"languages": 121,
+			"from": [2003],
+			"to": [2006],
+			"capitals": ["Belgrade"]
+		},
+		"south-vietnam": {
+			"languages": 99,
+			"from": [1955],
+			"to": [1975],
+			"capitals": ["Saigon"]
+		},
+		"papal-states": {
+			"languages": 91,
+			"from": [754],
+			"to": [1870],
+			"capitals": ["Rome"]
+		},
+		"united-arab-republic": {
+			"languages": 81,
+			"from": [1958],
+			"to": [1971],
+			"capitals": ["Cairo"]
+		},
+		"two-sicilies": {
+			"languages": 76,
+			"from": [1738],
+			"to": [1861],
+			"capitals": ["Naples", "Palermo"]
+		},
+		"gran-colombia": {
+			"languages": 75,
+			"from": [1819],
+			"to": [1831],
+			"capitals": ["Bogotá"]
+		}
+	}
+}

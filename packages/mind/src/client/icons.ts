@@ -1,6 +1,6 @@
 import { drawing } from "./dom"
 
-const stroke =
+export const stroke =
 	(size: number, path: string, width = 1.8) =>
 	() =>
 		drawing(

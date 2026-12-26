@@ -4,9 +4,12 @@ import { IDBFactory } from "fake-indexeddb"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { startApp } from "$src/client/app"
 import type { Player, Sound } from "$src/client/audio"
+import type { CardSet } from "$src/client/card"
 import { SETTLE_MS } from "$src/client/lesson"
 import type { Pack } from "$src/client/packs"
-import type { Deck, Exercise } from "$src/deck/exercise"
+import { finnishCards } from "$src/client/finnishCards"
+import type { FinnishDeck } from "$src/deck/compiled"
+import type { FinnishExercise } from "$src/deck/exercise"
 import { addDays, localDay } from "$src/dates"
 import { appendEntries, readLog } from "$src/store"
 import { review } from "./helpers/log"
@@ -17,22 +20,23 @@ const today = () => localDay(new Date())
 const yesterday = () => addDays(today(), -1)
 
 /** Two notes, with answers that would be markup if anything let them. */
-const deck: Deck = {
+const deck: FinnishDeck = {
 	id: "fi",
 	title: "Finnish",
 	notes: ["tuuli", "talo"].map((id, index) => ({
 		id,
-		kind: "word",
-		fi: id,
-		en: `<b>${id}</b>`,
 		rank: index + 1,
+		types: ["listen", "write", "cloze"],
+		introduced: ["listen"],
 	})),
-	exercises(noteId, type): Exercise[] {
+	exercises(noteId, type): FinnishExercise[] {
 		const base = { noteId, variant: "entry", tier: 1, en: `<b>${noteId}</b>` }
 		if (type === "listen")
 			return [{ ...base, type, fi: noteId, audio: `/${noteId}.m4a` }]
 		if (type === "write") return [{ ...base, type, answer: noteId }]
-		return [{ ...base, type, before: "On ", answer: noteId, after: "." }]
+		return [
+			{ ...base, type: "cloze", before: "On ", answer: noteId, after: "." },
+		]
 	},
 	explain: () => null,
 	judge: () => ({ verdict: "exact" }),
@@ -41,6 +45,7 @@ const pack = (load: Pack["load"] = async () => deck): Pack => ({
 	id: "fi",
 	title: "Finnish",
 	load,
+	cards: finnishCards,
 })
 
 let worker: ReturnType<typeof fakeWorker>
@@ -166,10 +171,13 @@ function silentPlayer(sound: Sound = "idle") {
 	}
 }
 
-async function open({ load }: { load?: Pack["load"] } = {}) {
+async function open({
+	load,
+	others = [],
+}: { load?: Pack["load"]; others?: Pack[] } = {}) {
 	const audio = silentPlayer()
 	await startApp($("#app")!, $("#live")!, {
-		packs: [pack(load)],
+		packs: [pack(load), ...others],
 		player: audio.factory,
 	})
 	return audio
@@ -277,7 +285,7 @@ describe("a lesson", () => {
 				...(type === "cloze" ? ["write" as const] : []),
 			)
 			const cue = "starting with minulla"
-			const cued: Deck = {
+			const cued: FinnishDeck = {
 				...deck,
 				exercises: (noteId, asked) =>
 					deck
@@ -305,7 +313,7 @@ describe("a lesson", () => {
 	it("reads out the sentence around a gap, whatever is typed in it", async () => {
 		signIn()
 		await passYesterday("listen", "write")
-		const hinted: Deck = {
+		const hinted: FinnishDeck = {
 			...deck,
 			exercises: (noteId, asked) =>
 				deck
@@ -584,7 +592,7 @@ describe("a lesson", () => {
 				}),
 			),
 		)
-		const spoken: Deck = {
+		const spoken: FinnishDeck = {
 			...deck,
 			exercises(noteId, type) {
 				const [word, ...others] = deck.exercises(noteId, type)
@@ -629,7 +637,7 @@ describe("a lesson", () => {
 
 	it("adds to a correction the one line the pack is certain of", async () => {
 		signIn()
-		const explained: Deck = {
+		const explained: FinnishDeck = {
 			...deck,
 			explain: (typed) =>
 				typed === "talo"
@@ -657,7 +665,7 @@ describe("a lesson", () => {
 	it("names the form that was written, and the one that was asked", async () => {
 		signIn()
 		await passYesterday("listen")
-		const explain: Deck["explain"] = (typed) =>
+		const explain: FinnishDeck["explain"] = (typed) =>
 			typed !== "talo"
 				? null
 				: {
@@ -826,10 +834,54 @@ describe("a lesson", () => {
 	})
 })
 
+describe("a pack whose cards are fetched when it opens", () => {
+	const lazy = (cards: Pack["cards"]): Pack => ({
+		id: "geography",
+		title: "Geography",
+		load: async () => ({ ...deck, id: "geography", title: "Geography" }),
+		cards,
+	})
+
+	it("opens once they are here, and can be asked again", async () => {
+		signIn()
+		const ready = finnishCards(deck)
+		const cards = vi
+			.fn<Pack["cards"]>()
+			.mockImplementationOnce(() => Promise.reject(new Error("offline")))
+			.mockReturnValueOnce(Promise.resolve(ready))
+			.mockReturnValue(ready)
+		await open({ others: [lazy(cards)] })
+		button("Geography").click()
+		await vi.waitFor(() => expect($("[role=alert]")).toBeTruthy())
+		expect($(".lesson")).toBeNull()
+
+		button("Try again").click()
+		const again = await vi.waitFor(() => button("Geography"))
+		again.click()
+		await vi.waitFor(() => expect($(".lesson")).toBeTruthy())
+	})
+
+	it("leaves alone the lesson that was opened meanwhile", async () => {
+		signIn()
+		const { promise: late, resolve: arrive } = Promise.withResolvers<CardSet>()
+		await open({ others: [lazy(() => late)] })
+		button("Geography").click()
+		button("Finnish").click()
+		const lesson = $(".lesson")
+		expect(lesson).toBeTruthy()
+		arrive(finnishCards(deck))
+		await reaction()
+		expect($(".lesson")).toBe(lesson)
+	})
+})
+
 describe("a sentence to write whole", () => {
 	const SENTENCE = "Tuuli on kylmä."
 	/** The gap card of each note asks for its sentence from the first review. */
-	const sentenced = (judge: Deck["judge"], sentence: string): Deck => ({
+	const sentenced = (
+		judge: FinnishDeck["judge"],
+		sentence: string,
+	): FinnishDeck => ({
 		...deck,
 		exercises: (noteId, type) => [
 			...deck.exercises(noteId, type),
@@ -853,12 +905,12 @@ describe("a sentence to write whole", () => {
 	})
 	async function write(
 		typed: string,
-		verdict: ReturnType<Deck["judge"]>,
+		verdict: ReturnType<FinnishDeck["judge"]>,
 		sentence = SENTENCE,
 	) {
 		signIn()
 		await passYesterday("listen", "write")
-		const judge = vi.fn<Deck["judge"]>(() => verdict)
+		const judge = vi.fn<FinnishDeck["judge"]>(() => verdict)
 		await open({ load: async () => sentenced(judge, sentence) })
 		button("Finnish").click()
 		settle()

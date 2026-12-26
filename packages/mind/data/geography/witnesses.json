@@ -1,0 +1,206 @@
+{
+	"_note": "A second source for the years and the capital of each former country, next to Wikidata: pages of the United States government (the Office of the Historian, the Library of Congress, the CIA World Factbook, here as Project Gutenberg keeps it) and the 1911 Encyclopædia Britannica on Wikisource, all in the public domain. `geography:attest` lists what a page no longer says.",
+	"former": {
+		"soviet-union": [
+			{
+				"facts": ["from"],
+				"page": "https://blogs.loc.gov/law/2013/01/treaty-on-the-creation-of-the-soviet-union-signed-sealed-and-delivered/",
+				"says": "the Treaty on the Creation of the Soviet Union, which was adopted 90 years ago on December 30, 1922"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/soviet-union",
+				"says": "With the dissolution of the USSR in 1991"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://www.gutenberg.org/cache/epub/14/pg14.txt",
+				"says": "abbreviated USSR Type: Communist state Capital: Moscow"
+			}
+		],
+		"ottoman-empire": [
+			{
+				"facts": ["from", "to"],
+				"page": "https://blogs.loc.gov/international-collections/2021/07/the-sultans-tughra/",
+				"says": "From the inception of the Ottoman Empire in 1299, until its dissolution in 1922"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Constantinople",
+				"says": "CONSTANTINOPLE, the capital of the Turkish empire"
+			}
+		],
+		"yugoslavia": [
+			{
+				"facts": ["from"],
+				"page": "https://www.gutenberg.org/cache/epub/14/pg14.txt",
+				"says": "Independence: 1 December 1918; independent monarchy established from the Kingdoms of Serbia and Montenegro"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://www.gutenberg.org/cache/epub/14/pg14.txt",
+				"says": "abbreviated SFRY Type: Communist state, federal republic in form Capital: Belgrade"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/kingdom-of-yugoslavia",
+				"says": "through 1992 when Slovenia, Croatia, Bosnia and Herzegovina, and Macedonia all seceded"
+			}
+		],
+		"czechoslovakia": [
+			{
+				"facts": ["from"],
+				"page": "https://www.gutenberg.org/cache/epub/14/pg14.txt",
+				"says": "Independence: 18 October 1918 (from Austro-Hungarian Empire)"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://www.gutenberg.org/cache/epub/14/pg14.txt",
+				"says": "Capital: Prague"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/czechoslovakia",
+				"says": "On December 31, 1992, the Czech and Slovak Federal Republic ceased to exist"
+			}
+		],
+		"east-germany": [
+			{
+				"facts": ["from"],
+				"page": "https://www.gutenberg.org/cache/epub/14/pg14.txt",
+				"says": "self-government proclaimed 7 October 1949"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://www.gutenberg.org/cache/epub/14/pg14.txt",
+				"says": "abbreviated GDR Type: Communist state Capital: East Berlin"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/german-democratic-republic",
+				"says": "The GDR was absorbed by the FRG in 1990"
+			}
+		],
+		"austria-hungary": [
+			{
+				"facts": ["from", "to"],
+				"page": "https://history.state.gov/countries/austrian-empire",
+				"says": "the Austrian Empire (until 1867), and the Austro-Hungarian Empire (until 1918)"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Austria-Hungary",
+				"says": "The two capitals, Vienna and Budapest"
+			}
+		],
+		"prussia": [
+			{
+				"facts": ["from"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Prussia",
+				"says": "raised into a kingdom by the emperor in favour of Frederick III., elector of Brandenburg, on the 18th of January 1701"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/germany",
+				"says": "The establishment of the German Empire in 1871 recognized the Prussian King as the German Emperor"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Berlin",
+				"says": "BERLIN, the largest city of the German empire, the capital of the kingdom of Prussia"
+			}
+		],
+		"serbia-and-montenegro": [
+			{
+				"facts": ["from"],
+				"page": "https://history.state.gov/countries/serbia",
+				"says": "The republics of Serbia and Montenegro declared a new Federal Republic of Yugoslavia (FRY) in April 1992"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/serbia",
+				"says": "declared itself an independent nation on June 3, 2006"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://www.gutenberg.org/cache/epub/48/pg48.txt",
+				"says": "Serbia and Montenegro Government Long-form name: none Type: republic Capital: Belgrade"
+			}
+		],
+		"south-vietnam": [
+			{
+				"facts": ["from"],
+				"page": "https://history.state.gov/countries/vietnam",
+				"says": "South Vietnam, which in 1955 reorganized itself as the Republic"
+			},
+			{
+				"facts": ["to", "capital"],
+				"page": "https://history.state.gov/milestones/1969-1976/ending-vietnam",
+				"says": "On April 30, 1975, NVA tanks rolled through the gate of the Presidential Palace in Saigon"
+			}
+		],
+		"papal-states": [
+			{
+				"facts": ["from"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Italy",
+				"says": "This donation of Pippin in 756 confirmed the papal see"
+			},
+			{
+				"facts": ["to", "capital"],
+				"page": "https://history.state.gov/countries/papal-states",
+				"says": "maintained a legation in Rome until the Papal States were incorporated into the Kingdom of Italy in 1870"
+			}
+		],
+		"united-arab-republic": [
+			{
+				"facts": ["from"],
+				"page": "https://history.state.gov/countries/egypt",
+				"says": "Egypt and Syria united to form a new state, the United Arab Republic (UAR), on February 22, 1958"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/syria",
+				"says": "Syria seceded from the UAR on September 28, 1961"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://history.state.gov/countries/egypt",
+				"says": "The UAR’s capital was established at Cairo"
+			}
+		],
+		"two-sicilies": [
+			{
+				"facts": ["from"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Naples,_Kingdom_of",
+				"says": "incorporating Naples and Sicily into one state, and abolished the Sicilian constitution (December 1816)"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://history.state.gov/countries/two-sicilies",
+				"says": "the new Kingdom of Italy was proclaimed on March 17, 1861"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Naples",
+				"says": "NAPLES (Ital. Napoli, and Lat. Neapolis), formerly the capital of the kingdom of the Two Sicilies"
+			}
+		],
+		"gran-colombia": [
+			{
+				"facts": ["from"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Bolivar,_Simon",
+				"says": "the fundamental law of the 17th of December 1819, by which the republics of Venezuela and New Granada were henceforth to be united in a single state"
+			},
+			{
+				"facts": ["to"],
+				"page": "https://en.wikisource.org/w/index.php?action=render&title=1911_Encyclopædia_Britannica/Colombia",
+				"says": "The Republic of New Granada was founded on the 21st of November 1831"
+			},
+			{
+				"facts": ["capital"],
+				"page": "https://countrystudies.us/venezuela/4.htm",
+				"says": "the Republic of Gran Colombia, with its capital in Bogot"
+			}
+		]
+	}
+}

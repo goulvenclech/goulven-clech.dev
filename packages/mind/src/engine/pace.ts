@@ -1,4 +1,4 @@
-import { CARD_TYPES, type CardType, type Deck } from "$src/deck/exercise"
+import type { CardType, Deck } from "$src/deck/exercise"
 import type { ReviewEntry } from "$src/log/schema"
 import { cardKey, type Progress } from "./progress"
 import { isSentenceVariant } from "./variants"
@@ -17,6 +17,10 @@ const ANSWER_SECONDS = {
 	listen: 12,
 	write: 11,
 	cloze: 14,
+	find: 8,
+	name: 9,
+	capital: 9,
+	flag: 8,
 } satisfies Record<CardType, number>
 /** A sentence is heard, typed and read, or written whole and compared. */
 const SENTENCE_SECONDS: Partial<Record<CardType, number>> = {
@@ -35,6 +39,8 @@ export interface PricedCard {
 	type: CardType
 	/** Never reviewed before that day. */
 	isNew: boolean
+	/** Shown with its answer before it is asked. */
+	isPresented: boolean
 	/** A listen card that plays a sentence, a gap card that asks for one. */
 	isSentence: boolean
 }
@@ -43,10 +49,10 @@ export interface PricedCard {
 export function expectedSeconds({
 	type,
 	isNew,
+	isPresented,
 	isSentence,
 }: PricedCard): number {
-	const presentation =
-		isNew && type === CARD_TYPES[0] ? PRESENTATION_SECONDS : 0
+	const presentation = isPresented ? PRESENTATION_SECONDS : 0
 	const answer =
 		(isSentence ? SENTENCE_SECONDS[type] : undefined) ?? ANSWER_SECONDS[type]
 	// A missed sentence comes back as the word alone, or as a gap.
@@ -73,6 +79,9 @@ const FASTEST = 0.5
 export function paceOf(progress: Progress, deck: Deck, today: string): number {
 	let active = PRIOR_SECONDS
 	let expected = PRIOR_SECONDS
+	const introduced = new Map(
+		deck.notes.map((note) => [note.id, note.introduced]),
+	)
 	for (const lesson of lastLessons(progress.reviews, deck.id, today)) {
 		// An entry without its time says nothing of the lesson's length.
 		if (lesson.some(({ ms }) => ms === undefined)) continue
@@ -83,9 +92,11 @@ export function paceOf(progress: Progress, deck: Deck, today: string): number {
 			const key = cardKey(deck.id, note, type)
 			if (asked.has(key)) return
 			asked.add(key)
+			const isNew = progress.tracks.get(key)?.firstDay === day
 			expected += expectedSeconds({
 				type,
-				isNew: progress.tracks.get(key)?.firstDay === day,
+				isNew,
+				isPresented: isNew && !!introduced.get(note)?.includes(type),
 				isSentence:
 					type !== "write" &&
 					isSentenceVariant(deck.exercises(note, type), variant),

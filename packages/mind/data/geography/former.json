@@ -1,0 +1,579 @@
+{
+	"_rule": "Independent states that ended in the last two centuries, after 1825, because they were dissolved, divided, united with another or annexed, and that at least 75 Wikipedia languages cover. A country that only changed its name or its regime is still there: Persia, Siam, the Russian Empire, the Weimar Republic. So is one that carried on under a new name after it grew: Sardinia became Italy, North Vietnam became Vietnam. Colonies and the republics of a federation were never independent.",
+	"_shapes": "Drawn from today's borders, with whole provinces where a border has moved since: `regions` keeps some, `without` leaves some out, and `within` cuts at a west, south, east and north, as at the 17th parallel or through Berlin. `borders` says which year they show, and `area` is the area of that time in km², against which the drawing is checked.",
+	"countries": [
+		{
+			"id": "soviet-union",
+			"name": "Soviet Union",
+			"the": true,
+			"accept": ["USSR", "Union of Soviet Socialist Republics"],
+			"qid": "Q15180",
+			"from": 1922,
+			"to": 1991,
+			"frame": "asia",
+			"capital": {
+				"name": "Moscow",
+				"today": "ru"
+			},
+			"borders": 1945,
+			"area": 22402200,
+			"end": "It split into fifteen countries.",
+			"parts": [
+				{
+					"country": "ru"
+				},
+				{
+					"country": "ua"
+				},
+				{
+					"country": "by"
+				},
+				{
+					"country": "md"
+				},
+				{
+					"country": "ge"
+				},
+				{
+					"country": "am"
+				},
+				{
+					"country": "az"
+				},
+				{
+					"country": "kz"
+				},
+				{
+					"country": "kg"
+				},
+				{
+					"country": "tj"
+				},
+				{
+					"country": "tm"
+				},
+				{
+					"country": "uz"
+				},
+				{
+					"country": "ee"
+				},
+				{
+					"country": "lv"
+				},
+				{
+					"country": "lt"
+				}
+			]
+		},
+		{
+			"id": "ottoman-empire",
+			"name": "Ottoman Empire",
+			"the": true,
+			"accept": ["Turkish Empire"],
+			"qid": "Q12560",
+			"to": 1922,
+			"from": 1299,
+			"frame": "middle-east",
+			"capital": {
+				"name": "Constantinople",
+				"accept": ["Istanbul"],
+				"today": "istanbul"
+			},
+			"borders": 1914,
+			"end": "It lost its lands in the First World War, and Türkiye took over from it.",
+			"parts": [
+				{
+					"country": "tr",
+					"without": ["Kars", "Ardahan", "Artvin", "Iğdir"]
+				},
+				{
+					"country": "sy"
+				},
+				{
+					"country": "iq"
+				},
+				{
+					"country": "lb"
+				},
+				{
+					"country": "il"
+				},
+				{
+					"country": "ps"
+				},
+				{
+					"country": "jo"
+				},
+				{
+					"country": "sa",
+					"regions": [
+						"Tabuk",
+						"Al Madinah",
+						"Makkah",
+						"`Asir",
+						"Al Bahah",
+						"Jizan"
+					]
+				},
+				{
+					"country": "ye",
+					"regions": [
+						"Sa`dah",
+						"Hajjah",
+						"Al Hudaydah",
+						"Ta`izz",
+						"Raymah",
+						"Amran",
+						"Ibb",
+						"Al Mahwit",
+						"Dhamar",
+						"Amanat Al Asimah",
+						"Sana'a"
+					]
+				}
+			]
+		},
+		{
+			"id": "yugoslavia",
+			"name": "Yugoslavia",
+			"qid": "Q36704",
+			"from": 1918,
+			"to": 1992,
+			"frame": "europe",
+			"capital": {
+				"name": "Belgrade",
+				"today": "rs"
+			},
+			"borders": 1947,
+			"area": 255804,
+			"end": "It broke up in the wars of the 1990s.",
+			"parts": [
+				{
+					"country": "si"
+				},
+				{
+					"country": "hr"
+				},
+				{
+					"country": "ba"
+				},
+				{
+					"country": "rs"
+				},
+				{
+					"country": "me"
+				},
+				{
+					"country": "mk"
+				},
+				{
+					"neutral": "Kosovo"
+				}
+			]
+		},
+		{
+			"id": "czechoslovakia",
+			"name": "Czechoslovakia",
+			"qid": "Q33946",
+			"from": 1918,
+			"to": 1992,
+			"frame": "europe",
+			"capital": {
+				"name": "Prague",
+				"today": "cz"
+			},
+			"borders": 1945,
+			"area": 127900,
+			"end": "It divided in peace into Czechia and Slovakia.",
+			"parts": [
+				{
+					"country": "cz"
+				},
+				{
+					"country": "sk"
+				}
+			]
+		},
+		{
+			"id": "east-germany",
+			"name": "East Germany",
+			"accept": ["German Democratic Republic", "GDR"],
+			"qid": "Q16957",
+			"from": 1949,
+			"to": 1990,
+			"frame": "europe",
+			"capital": {
+				"name": "East Berlin",
+				"accept": ["Berlin"],
+				"today": "de"
+			},
+			"borders": 1949,
+			"area": 108333,
+			"end": "It joined West Germany.",
+			"parts": [
+				{
+					"country": "de",
+					"regions": [
+						"Brandenburg",
+						"Mecklenburg-Vorpommern",
+						"Sachsen",
+						"Sachsen-Anhalt",
+						"Thüringen"
+					]
+				},
+				{
+					"country": "de",
+					"regions": ["Berlin"],
+					"within": [13.375, 52, 14, 53]
+				}
+			]
+		},
+		{
+			"id": "austria-hungary",
+			"name": "Austria-Hungary",
+			"accept": ["Austro-Hungarian Empire", "Austro-Hungary"],
+			"qid": "Q28513",
+			"from": 1867,
+			"to": 1918,
+			"frame": "europe",
+			"capital": {
+				"name": "Vienna",
+				"accept": ["Budapest"],
+				"note": "Vienna for Austria, Budapest for Hungary.",
+				"today": "at"
+			},
+			"borders": 1914,
+			"area": 676615,
+			"end": "It broke up at the end of the First World War.",
+			"parts": [
+				{
+					"country": "at"
+				},
+				{
+					"country": "hu"
+				},
+				{
+					"country": "cz"
+				},
+				{
+					"country": "sk"
+				},
+				{
+					"country": "si"
+				},
+				{
+					"country": "hr"
+				},
+				{
+					"country": "ba"
+				},
+				{
+					"country": "it",
+					"regions": ["Bozen", "Trento", "Gorizia", "Trieste"]
+				},
+				{
+					"country": "pl",
+					"regions": ["Lesser Poland", "Subcarpathian"]
+				},
+				{
+					"country": "ua",
+					"regions": [
+						"Transcarpathia",
+						"Ivano-Frankivs'k",
+						"L'viv",
+						"Ternopil'",
+						"Chernivtsi"
+					]
+				},
+				{
+					"country": "ro",
+					"regions": [
+						"Satu Mare",
+						"Arad",
+						"Bihor",
+						"Timis",
+						"Caras-Severin",
+						"Suceava",
+						"Maramures",
+						"Cluj",
+						"Bistrita-Nasaud",
+						"Salaj",
+						"Hunedoara",
+						"Covasna",
+						"Brasov",
+						"Sibiu",
+						"Mures",
+						"Harghita",
+						"Alba"
+					]
+				},
+				{
+					"country": "rs",
+					"regions": [
+						"Severno-Backi",
+						"Zapadno-Backi",
+						"Severno-Banatski",
+						"Sremski",
+						"Južno-Backi",
+						"Srednje-Banatski",
+						"Južno-Banatski"
+					]
+				}
+			],
+			"noFlag": "Austria and Hungary flew two flags and had none in common."
+		},
+		{
+			"id": "prussia",
+			"name": "Prussia",
+			"accept": ["Kingdom of Prussia"],
+			"qid": "Q38872",
+			"from": 1701,
+			"to": 1871,
+			"frame": "europe",
+			"capital": {
+				"name": "Berlin",
+				"today": "de"
+			},
+			"borders": 1867,
+			"area": 348779,
+			"end": "It united the German states and became the heart of the German Empire.",
+			"parts": [
+				{
+					"country": "de",
+					"regions": [
+						"Schleswig-Holstein",
+						"Niedersachsen",
+						"Nordrhein-Westfalen",
+						"Hessen",
+						"Saarland",
+						"Brandenburg",
+						"Berlin",
+						"Sachsen-Anhalt"
+					]
+				},
+				{
+					"country": "pl",
+					"regions": [
+						"Silesian",
+						"Lower Silesian",
+						"Opole",
+						"Warmian-Masurian",
+						"Lubusz",
+						"West Pomeranian",
+						"Pomeranian",
+						"Kuyavian-Pomeranian",
+						"Greater Poland"
+					]
+				},
+				{
+					"country": "ru",
+					"regions": ["Kaliningrad"]
+				}
+			]
+		},
+		{
+			"id": "serbia-and-montenegro",
+			"name": "Serbia and Montenegro",
+			"accept": ["Federal Republic of Yugoslavia"],
+			"qid": "Q37024",
+			"from": 1992,
+			"to": 2006,
+			"frame": "europe",
+			"capital": {
+				"name": "Belgrade",
+				"today": "rs"
+			},
+			"borders": 1992,
+			"area": 102173,
+			"end": "Montenegro voted to leave.",
+			"parts": [
+				{
+					"country": "rs"
+				},
+				{
+					"country": "me"
+				},
+				{
+					"neutral": "Kosovo"
+				}
+			]
+		},
+		{
+			"id": "south-vietnam",
+			"name": "South Vietnam",
+			"accept": ["Republic of Vietnam"],
+			"qid": "Q180573",
+			"from": 1955,
+			"to": 1975,
+			"frame": "east-asia",
+			"capital": {
+				"name": "Saigon",
+				"accept": ["Ho Chi Minh City"],
+				"today": "ho-chi-minh-city"
+			},
+			"borders": 1955,
+			"area": 173809,
+			"end": "North Vietnam won the war, and the two became one country.",
+			"parts": [
+				{
+					"country": "vn",
+					"within": [-180, -90, 180, 17]
+				}
+			]
+		},
+		{
+			"id": "papal-states",
+			"name": "Papal States",
+			"the": true,
+			"accept": ["States of the Church", "Papal State"],
+			"qid": "Q170174",
+			"from": 756,
+			"to": 1870,
+			"frame": "europe",
+			"capital": {
+				"name": "Rome",
+				"today": "it"
+			},
+			"borders": 1815,
+			"area": 41000,
+			"end": "Italy annexed them.",
+			"parts": [
+				{
+					"country": "it",
+					"regions": [
+						"Roma",
+						"Viterbo",
+						"Rieti",
+						"Frosinone",
+						"Perugia",
+						"Terni",
+						"Pesaro e Urbino",
+						"Ancona",
+						"Macerata",
+						"Fermo",
+						"Ascoli Piceno",
+						"Rimini",
+						"Forlì-Cesena",
+						"Ravenna",
+						"Bologna",
+						"Ferrara"
+					]
+				}
+			]
+		},
+		{
+			"id": "united-arab-republic",
+			"name": "United Arab Republic",
+			"the": true,
+			"accept": ["UAR"],
+			"qid": "Q170468",
+			"from": 1958,
+			"to": 1961,
+			"frame": "middle-east",
+			"capital": {
+				"name": "Cairo",
+				"today": "eg"
+			},
+			"borders": 1958,
+			"area": 1187630,
+			"end": "Syria left the union.",
+			"parts": [
+				{
+					"country": "eg"
+				},
+				{
+					"country": "sy"
+				}
+			]
+		},
+		{
+			"id": "two-sicilies",
+			"name": "Kingdom of the Two Sicilies",
+			"the": true,
+			"accept": ["Two Sicilies"],
+			"qid": "Q180393",
+			"from": 1816,
+			"to": 1861,
+			"frame": "europe",
+			"capital": {
+				"name": "Naples",
+				"today": "naples"
+			},
+			"borders": 1816,
+			"area": 111900,
+			"end": "It became part of the new Italy.",
+			"parts": [
+				{
+					"country": "it",
+					"regions": [
+						"L'Aquila",
+						"Teramo",
+						"Pescara",
+						"Chieti",
+						"Campobasso",
+						"Isernia",
+						"Foggia",
+						"Barletta-Andria Trani",
+						"Bari",
+						"Brindisi",
+						"Lecce",
+						"Taranto",
+						"Matera",
+						"Potenza",
+						"Cosenza",
+						"Crotene",
+						"Catanzaro",
+						"Reggio Calabria",
+						"Vibo Valentia",
+						"Salerno",
+						"Napoli",
+						"Caserta",
+						"Benevento",
+						"Avellino",
+						"Trapani",
+						"Messina",
+						"Palermo",
+						"Agrigento",
+						"Caltanissetta",
+						"Ragusa",
+						"Siracusa",
+						"Catania",
+						"Enna"
+					]
+				}
+			]
+		},
+		{
+			"id": "gran-colombia",
+			"name": "Gran Colombia",
+			"accept": ["Greater Colombia"],
+			"qid": "Q199821",
+			"from": 1819,
+			"to": 1831,
+			"frame": "south-america",
+			"capital": {
+				"name": "Bogotá",
+				"today": "co"
+			},
+			"borders": 1824,
+			"area": 2417270,
+			"end": "It split into Colombia, Venezuela and Ecuador.",
+			"parts": [
+				{
+					"country": "co"
+				},
+				{
+					"country": "ve"
+				},
+				{
+					"country": "ec",
+					"without": ["Galápagos"]
+				},
+				{
+					"country": "pa"
+				}
+			]
+		}
+	]
+}

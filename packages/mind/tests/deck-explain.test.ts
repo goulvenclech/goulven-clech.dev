@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { audioManifestSchema } from "$src/deck/audioManifest"
 import { compileDeck } from "$src/deck/compile"
 import { openDeck, type CompiledDeck } from "$src/deck/compiled"
-import type { CardType, Exercise } from "$src/deck/exercise"
+import type { CardType, FinnishExercise } from "$src/deck/exercise"
 import { finnishSources } from "$src/deck/finnish"
 import { fold } from "$src/spelling"
 import attestation from "../data/fi/attestation.generated.json"
@@ -21,7 +21,11 @@ const compiled = JSON.parse(
 ) as CompiledDeck
 const deck = openDeck(compiled)
 
-function card(note: string, type: CardType, variant = "entry"): Exercise {
+function card(
+	note: string,
+	type: CardType,
+	variant = "entry",
+): FinnishExercise {
 	const found = deck
 		.exercises(note, type)
 		.find((exercise) => exercise.variant === variant)
@@ -29,7 +33,7 @@ function card(note: string, type: CardType, variant = "entry"): Exercise {
 	return found
 }
 /** The line a correction would add, in the words of the pack. */
-const explain = (typed: string, exercise: Exercise) =>
+const explain = (typed: string, exercise: FinnishExercise) =>
 	deck.explain(typed, exercise)
 
 describe("another word of the pack", () => {

@@ -132,6 +132,118 @@ describe("arrangeLesson", () => {
 	})
 })
 
+describe("arrangeLesson, for cards answered on a map", () => {
+	const taps = (fresh: number, known: number) =>
+		arrangeLesson(
+			Array.from({ length: fresh + known }, (_, index): QueuedCard => ({
+				note: { ...notes[index]!, introduced: ["find"] },
+				type: "find",
+				track: index < fresh ? null : track,
+			})),
+			"2026-01-05",
+		)
+	const outlined = (fresh: number, known: number) =>
+		taps(fresh, known)
+			.map(({ kind, card }) =>
+				kind === "learn" ? "N" : card.track ? "k" : "t",
+			)
+			.join("")
+
+	it("presents four at a time at most, with known cards between", () => {
+		expect(outlined(8, 6)).toBe("NNNNttttkkkNNNNttttkkk")
+		expect(outlined(7, 4)).toBe("NNNNttttkkNNNktttk")
+		expect(outlined(0, 3)).toBe("kkk")
+	})
+
+	it("keeps a test away from its presentation when nothing is known yet", () => {
+		expect(outlined(7, 0)).toBe("NNNNtttNNNtttt")
+		for (const fresh of range(20))
+			for (const known of range(12)) {
+				if (fresh + known <= 3) continue
+				const plan = taps(fresh, known)
+				expect(plan).toHaveLength(2 * fresh + known)
+				for (const [index, { kind, card }] of plan.entries())
+					if (kind === "learn")
+						expect(
+							plan.findIndex(
+								(step) => step.kind === "test" && step.card === card,
+							) - index,
+							`${fresh} new, ${known} known`,
+						).toBeGreaterThan(3)
+			}
+	})
+})
+
+describe("arrangeLesson, for the typed cards of a place", () => {
+	const types = ["name", "capital", "flag"] as const
+	/** So many new cards of each type, then so many known ones. */
+	const plan = (fresh: readonly number[], known: readonly number[]) => {
+		const cards = (counts: readonly number[], isNew: boolean) =>
+			types.flatMap((type, i) =>
+				Array.from({ length: counts[i]! }, () => ({ type, isNew })),
+			)
+		return arrangeLesson(
+			[...cards(fresh, true), ...cards(known, false)].map(
+				({ type, isNew }, index): QueuedCard => ({
+					note: { ...notes[index]!, introduced: types },
+					type,
+					track: isNew ? null : track,
+				}),
+			),
+			"2026-01-05",
+		)
+	}
+
+	it("presents four at a time at most, whatever their types", () => {
+		for (const fresh of [
+			[0, 4, 6],
+			[2, 3, 2],
+			[1, 0, 0],
+			[5, 5, 5],
+		])
+			for (const known of [
+				[0, 0, 0],
+				[3, 1, 0],
+				[14, 9, 9],
+			]) {
+				const steps = plan(fresh, known)
+				const label = `${fresh} new, ${known} known`
+				const kinds = steps.map(({ kind }) => (kind === "learn" ? "N" : "t"))
+				expect(kinds.join(""), label).not.toContain("NNNNN")
+				const total = [...fresh, ...known].reduce((sum, n) => sum + n)
+				const tested = steps.filter(({ kind }) => kind === "test")
+				expect(new Set(tested.map(({ card }) => card)).size).toBe(total)
+				expect(tested).toHaveLength(total)
+				if (total <= 3) continue
+				for (const [index, { kind, card }] of steps.entries())
+					if (kind === "learn")
+						expect(
+							steps.findIndex(
+								(step) => step.kind === "test" && step.card === card,
+							) - index,
+							label,
+						).toBeGreaterThan(3)
+			}
+	})
+
+	it("mixes them, new or known", () => {
+		for (const fresh of [
+			[0, 3, 3],
+			[0, 4, 6],
+			[2, 3, 2],
+			[5, 5, 5],
+		])
+			for (const known of [
+				[14, 9, 9],
+				[0, 0, 0],
+			])
+				expect(
+					longestRun(plan(fresh, known).map(({ card }) => card.type)),
+					`${fresh} new, ${known} known`,
+				).toBeLessThanOrEqual(3)
+	})
+})
+
 describe("returnIndex", () => {
 	const upcoming = (outline: string) =>
 		[...outline].map((letter): CardType =>

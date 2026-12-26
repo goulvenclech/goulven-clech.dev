@@ -13,7 +13,7 @@
  *   typed,
  *   ms,
  *   stamp: createStamp(),
- *   judge: deck.judge,
+ *   judge: cards.judge,
  * })
  * await appendEntries([answered.entry])
  * session = answered.session

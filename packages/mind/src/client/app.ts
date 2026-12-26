@@ -22,19 +22,9 @@ import { homeModel, homeNotice, isLitOn, type DeckSlot } from "./home"
 import { createHome, noticeText, storageView, type Home } from "./homeView"
 import { createJournal } from "./journal"
 import { keyAction, type KeyPress } from "./keyboard"
-import {
-	clipOf,
-	clipsOf,
-	createLesson,
-	startsWithSound,
-	type Lesson,
-} from "./lesson"
-import {
-	lessonView,
-	saying,
-	type LessonNotice,
-	type LessonScreen,
-} from "./lessonView"
+import { clipOf, createLesson, startsWithSound, type Lesson } from "./lesson"
+import type { CardSet, LessonNotice, LessonScreen } from "./card"
+import { lessonView, saying } from "./lessonView"
 import { packs as allPacks, type Pack } from "./packs"
 import { passwordDialog } from "./passwordDialog"
 import { FOCUS_ATTRIBUTE, KEEPER_FOCUS, showSound } from "./sheet"
@@ -44,6 +34,7 @@ const TABBING = "tabbing"
 interface OpenLesson {
 	lesson: Lesson
 	deck: Deck
+	cards: CardSet
 	day: string
 	notice: LessonNotice
 }
@@ -202,8 +193,12 @@ export async function startApp(
 	function startLesson(id: string, notice: LessonNotice = offlineNotice()) {
 		// Left open overnight, the last lesson may have lit yesterday's.
 		relitFrom = undefined
+		const pack = packs.find((candidate) => candidate.id === id)
 		const deck = slots.get(id)
-		if (!progress || !deck || typeof deck === "string") return renderHome()
+		if (!pack || !progress || !deck || typeof deck === "string")
+			return renderHome()
+		const cards = pack.cards(deck)
+		if (cards instanceof Promise) return void openWhenReady(id, deck, cards)
 		const day = today()
 		const session = startSession({ deck, progress, today: day })
 		if (session.phase.kind === "done")
@@ -211,7 +206,7 @@ export async function startApp(
 		if (!open) history.pushState({ lesson: true }, "")
 		const lesson = createLesson({
 			session,
-			judge: deck.judge,
+			judge: cards.judge,
 			record(entry) {
 				// Read now: another device may have lit it since the lesson opened.
 				if (progress && !isLitOn(entry.day, progress))
@@ -220,11 +215,30 @@ export async function startApp(
 			},
 			onChange: () => onLessonChange(lesson),
 		})
-		open = { lesson, deck, day, notice }
+		open = { lesson, deck, cards, day, notice }
 		home = null
 		shownCard = null
-		player.preload(clipsOf(session))
+		cards.preload(session, player)
 		onLessonChange(lesson)
+	}
+
+	/** Home stays, and its pack shows the wait. */
+	async function openWhenReady(
+		id: string,
+		deck: Deck,
+		cards: Promise<CardSet>,
+	) {
+		slots.set(id, "loading")
+		renderHome()
+		const isReady = await cards.then(
+			() => true,
+			() => false,
+		)
+		slots.set(id, isReady ? deck : "failed")
+		// Another pack may have opened meanwhile.
+		if (open || root.querySelector("dialog")) return
+		if (isReady) startLesson(id)
+		else renderHome()
 	}
 
 	let shownCard: unknown = null
@@ -245,14 +259,13 @@ export async function startApp(
 
 	function renderLesson() {
 		if (!open) return
-		const { element, announce } = lessonView(screenOf(open))
+		const { element, announce } = lessonView(screenOf(open), open.cards)
 		show(element, announce)
 	}
 
-	function screenOf({ lesson, deck, notice }: OpenLesson): LessonScreen {
+	function screenOf({ lesson, notice }: OpenLesson): LessonScreen {
 		return {
 			lesson,
-			explain: deck.explain,
 			sound: player.sound,
 			notice,
 			unsaved,

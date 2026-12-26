@@ -1,9 +1,9 @@
 import { localDay } from "$src/dates"
 import {
 	counts,
-	isWholeSentence,
 	type Deck,
 	type Exercise,
+	type Judge,
 	type Judgement,
 } from "$src/deck/exercise"
 import {
@@ -35,7 +35,7 @@ export interface Feedback {
 	/** Whether "I was right" applies: something was typed, and refused. */
 	canOverrule: boolean
 	review: ReviewEntry
-	/** How a whole sentence was read; it decided `passed`. */
+	/** When the pack read the answer itself; it decided `passed`. */
 	judgement?: Judgement
 }
 
@@ -150,15 +150,13 @@ export function submitAnswer(
 		ms,
 		stamp,
 		judge,
-	}: { typed: string; ms?: number; stamp: Stamp; judge: Deck["judge"] },
+	}: { typed: string; ms?: number; stamp: Stamp; judge: Judge },
 ): { session: Session; entry: ReviewEntry } {
 	const exercise = testedExercise(session)
 	if (exercise.type === "listen")
 		throw new Error("listen cards are self-graded, not typed")
 	const comparison = compareAnswer(typed, exercise.answer)
-	const judgement = isWholeSentence(exercise)
-		? judge(typed, exercise)
-		: undefined
+	const judgement = judge(typed, exercise)
 	const passed = judgement ? counts(judgement) : comparison.correct
 	const entry = reviewOf(session, exercise, {
 		grade: passed ? "good" : "again",

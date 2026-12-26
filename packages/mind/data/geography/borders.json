@@ -1,0 +1,63 @@
+{
+	"_convention": "The United Nations' view of the world, the same authority as the list of countries. A change of border that its resolutions reject is not drawn. Land whose status it leaves open belongs to no country here, and no card asks for it. Lines the UN only dots, as in Kashmir, are drawn where they run today.",
+	"moved": [
+		{ "area": "Crimea", "code": "B89", "to": "ua", "why": "A/RES/68/262" },
+		{ "area": "N. Cyprus", "code": "B20", "to": "cy", "why": "S/RES/541" },
+		{
+			"area": "Cyprus U.N. Buffer Zone",
+			"code": "B43",
+			"to": "cy",
+			"why": "S/RES/541"
+		},
+		{ "area": "Golan Heights", "code": "B16", "to": "sy", "why": "S/RES/497" },
+		{
+			"area": "Shebaa Farms",
+			"code": "B58",
+			"to": "sy",
+			"why": "taken with the Golan Heights"
+		},
+		{ "area": "East Jerusalem", "code": "B98", "to": "ps", "why": "S/RES/478" },
+		{
+			"area": "Somaliland",
+			"code": "B30",
+			"to": "so",
+			"why": "the UN draws it within Somalia"
+		},
+		{
+			"area": "Baykonur",
+			"code": "B40",
+			"to": "kz",
+			"why": "leased, not ceded"
+		},
+		{
+			"area": "Guantanamo Bay USNB",
+			"code": "B50",
+			"to": "cu",
+			"why": "leased, not ceded"
+		},
+		{
+			"area": "Kosovo",
+			"code": "B57",
+			"to": null,
+			"why": "S/RES/1244 leaves its status open"
+		},
+		{
+			"area": "Taiwan",
+			"code": "B77",
+			"to": null,
+			"why": "not a UN member; claimed by China"
+		},
+		{
+			"area": "W. Sahara",
+			"code": "B19",
+			"to": null,
+			"why": "on the UN list of non-self-governing territories"
+		},
+		{
+			"area": "W. Sahara",
+			"code": "B28",
+			"to": null,
+			"why": "on the UN list of non-self-governing territories"
+		}
+	]
+}

@@ -1,0 +1,737 @@
+{
+	"lagos": {
+		"in": ["ng"]
+	},
+	"cape-town": {
+		"in": ["za"]
+	},
+	"alexandria": {
+		"in": ["eg"]
+	},
+	"johannesburg": {
+		"in": ["za"]
+	},
+	"abidjan": {
+		"in": ["ci"]
+	},
+	"casablanca": {
+		"in": ["ma"]
+	},
+	"dar-es-salaam": {
+		"in": ["tz"]
+	},
+	"durban": {
+		"in": ["za"]
+	},
+	"kano": {
+		"in": ["ng"]
+	},
+	"douala": {
+		"in": ["cm"]
+	},
+	"kumasi": {
+		"in": ["gh"]
+	},
+	"ibadan": {
+		"in": ["ng"]
+	},
+	"benghazi": {
+		"in": ["ly"]
+	},
+	"lubumbashi": {
+		"in": ["cd"]
+	},
+	"fez": {
+		"in": ["ma"]
+	},
+	"shanghai": {
+		"in": ["cn"]
+	},
+	"istanbul": {
+		"in": ["tr"]
+	},
+	"mumbai": {
+		"in": ["in"]
+	},
+	"hong-kong": {
+		"in": ["cn"]
+	},
+	"kolkata": {
+		"in": ["in"]
+	},
+	"karachi": {
+		"in": ["pk"]
+	},
+	"osaka": {
+		"in": ["jp"]
+	},
+	"guangzhou": {
+		"in": ["cn"]
+	},
+	"ho-chi-minh-city": {
+		"in": ["vn"]
+	},
+	"wuhan": {
+		"in": ["cn"]
+	},
+	"bengaluru": {
+		"in": ["in"]
+	},
+	"chennai": {
+		"in": ["in"]
+	},
+	"kyoto": {
+		"in": ["jp"]
+	},
+	"lahore": {
+		"in": ["pk"]
+	},
+	"tel-aviv": {
+		"in": ["il"]
+	},
+	"saint-petersburg": {
+		"in": ["ru"]
+	},
+	"barcelona": {
+		"in": ["es"]
+	},
+	"milan": {
+		"in": ["it"]
+	},
+	"frankfurt": {
+		"in": ["de"]
+	},
+	"hamburg": {
+		"in": ["de"]
+	},
+	"naples": {
+		"in": ["it"]
+	},
+	"stuttgart": {
+		"in": ["de"]
+	},
+	"florence": {
+		"in": ["it"]
+	},
+	"manchester": {
+		"in": ["gb"]
+	},
+	"lyon": {
+		"in": ["fr"]
+	},
+	"munich": {
+		"in": ["de"]
+	},
+	"turin": {
+		"in": ["it"]
+	},
+	"marseille": {
+		"in": ["fr"]
+	},
+	"birmingham": {
+		"in": ["gb"]
+	},
+	"zurich": {
+		"in": ["ch"]
+	},
+	"new-york": {
+		"in": ["us"]
+	},
+	"los-angeles": {
+		"in": ["us"]
+	},
+	"chicago": {
+		"in": ["us"]
+	},
+	"toronto": {
+		"in": ["ca"]
+	},
+	"philadelphia": {
+		"in": ["us"]
+	},
+	"miami": {
+		"in": ["us"]
+	},
+	"boston": {
+		"in": ["us"]
+	},
+	"atlanta": {
+		"in": ["us"]
+	},
+	"san-francisco": {
+		"in": ["us"]
+	},
+	"montreal": {
+		"in": ["ca"]
+	},
+	"guadalajara": {
+		"in": ["mx"]
+	},
+	"vancouver": {
+		"in": ["ca"]
+	},
+	"monterrey": {
+		"in": ["mx"]
+	},
+	"houston": {
+		"in": ["us"]
+	},
+	"tijuana": {
+		"in": ["mx"]
+	},
+	"rio-de-janeiro": {
+		"in": ["br"]
+	},
+	"sao-paulo": {
+		"in": ["br"]
+	},
+	"belo-horizonte": {
+		"in": ["br"]
+	},
+	"curitiba": {
+		"in": ["br"]
+	},
+	"medellin": {
+		"in": ["co"]
+	},
+	"salvador": {
+		"in": ["br"]
+	},
+	"recife": {
+		"in": ["br"]
+	},
+	"porto-alegre": {
+		"in": ["br"]
+	},
+	"guayaquil": {
+		"in": ["ec"]
+	},
+	"cali": {
+		"in": ["co"]
+	},
+	"la-paz": {
+		"in": ["bo"]
+	},
+	"barranquilla": {
+		"in": ["co"]
+	},
+	"maracaibo": {
+		"in": ["ve"]
+	},
+	"santa-cruz-de-la-sierra": {
+		"in": ["bo"]
+	},
+	"rosario": {
+		"in": ["ar"]
+	},
+	"sydney": {
+		"in": ["au"]
+	},
+	"melbourne": {
+		"in": ["au"]
+	},
+	"perth": {
+		"in": ["au"]
+	},
+	"brisbane": {
+		"in": ["au"]
+	},
+	"auckland": {
+		"in": ["nz"]
+	},
+	"adelaide": {
+		"in": ["au"]
+	},
+	"newcastle": {
+		"in": ["au"]
+	},
+	"christchurch": {
+		"in": ["nz"]
+	},
+	"gold-coast": {
+		"in": ["au"]
+	},
+	"nile": {
+		"to": "the Mediterranean Sea"
+	},
+	"congo": {
+		"from": "cd",
+		"to": "the Atlantic Ocean"
+	},
+	"niger": {
+		"from": "gn",
+		"to": "the Gulf of Guinea"
+	},
+	"zambezi": {
+		"to": "the Indian Ocean"
+	},
+	"blue-nile": {
+		"from": "et",
+		"to": "the Nile"
+	},
+	"limpopo": {
+		"to": "the Indian Ocean"
+	},
+	"orange": {
+		"to": "the Atlantic Ocean"
+	},
+	"white-nile": {
+		"to": "the Nile"
+	},
+	"senegal": {
+		"to": "the Atlantic Ocean"
+	},
+	"gambia": {
+		"from": "gn",
+		"to": "the Atlantic Ocean"
+	},
+	"ganges": {
+		"from": "in",
+		"to": "the Bay of Bengal"
+	},
+	"yangtze": {
+		"from": "cn",
+		"to": "the East China Sea"
+	},
+	"indus": {
+		"from": "cn",
+		"to": "the Arabian Sea"
+	},
+	"yellow-river": {
+		"from": "cn",
+		"to": "the Bohai Sea"
+	},
+	"euphrates": {
+		"from": "tr"
+	},
+	"tigris": {
+		"from": "tr"
+	},
+	"jordan": {
+		"to": "the Dead Sea"
+	},
+	"mekong": {
+		"from": "cn",
+		"to": "the South China Sea"
+	},
+	"amur": {
+		"to": "the Sea of Okhotsk"
+	},
+	"brahmaputra": {
+		"to": "the Ganges"
+	},
+	"ob-river": {
+		"from": "ru",
+		"to": "the Kara Sea"
+	},
+	"lena": {
+		"from": "ru",
+		"to": "the Laptev Sea"
+	},
+	"ural": {
+		"from": "ru",
+		"to": "the Caspian Sea"
+	},
+	"yenisei": {
+		"from": "ru",
+		"to": "the Kara Sea"
+	},
+	"danube": {
+		"from": "de",
+		"to": "the Black Sea"
+	},
+	"rhine": {
+		"from": "ch",
+		"to": "the North Sea"
+	},
+	"volga": {
+		"from": "ru",
+		"to": "the Caspian Sea"
+	},
+	"thames": {
+		"from": "gb",
+		"to": "the North Sea"
+	},
+	"seine": {
+		"from": "fr",
+		"to": "the English Channel"
+	},
+	"dnieper": {
+		"from": "ru",
+		"to": "the Black Sea"
+	},
+	"elbe": {
+		"from": "cz",
+		"to": "the North Sea"
+	},
+	"vistula": {
+		"from": "pl"
+	},
+	"po-river": {
+		"from": "it",
+		"to": "the Adriatic Sea"
+	},
+	"don-river": {
+		"from": "ru",
+		"to": "the Sea of Azov"
+	},
+	"rhone": {
+		"from": "ch",
+		"to": "the Mediterranean Sea"
+	},
+	"loire": {
+		"from": "fr",
+		"to": "the Bay of Biscay"
+	},
+	"oder": {
+		"from": "cz",
+		"to": "the Baltic Sea"
+	},
+	"dniester": {
+		"from": "ua"
+	},
+	"tiber": {
+		"from": "it",
+		"to": "the Tyrrhenian Sea"
+	},
+	"mississippi": {
+		"from": "us",
+		"to": "the Gulf of Mexico"
+	},
+	"missouri": {
+		"from": "us",
+		"to": "the Mississippi"
+	},
+	"colorado": {
+		"from": "us"
+	},
+	"yukon": {
+		"from": "ca",
+		"to": "the Bering Sea"
+	},
+	"hudson": {
+		"from": "us"
+	},
+	"rio-grande": {
+		"from": "us",
+		"to": "the Gulf of Mexico"
+	},
+	"columbia": {
+		"from": "ca",
+		"to": "the Pacific Ocean"
+	},
+	"ohio": {
+		"from": "us",
+		"to": "the Mississippi"
+	},
+	"mackenzie": {
+		"from": "ca",
+		"to": "the Beaufort Sea"
+	},
+	"amazon": {
+		"from": "pe"
+	},
+	"orinoco": {
+		"to": "the Atlantic Ocean"
+	},
+	"parana": {
+		"from": "br",
+		"to": "the Río de la Plata"
+	},
+	"uruguay": {
+		"from": "br",
+		"to": "the Río de la Plata"
+	},
+	"paraguay": {
+		"from": "br",
+		"to": "the Paraná"
+	},
+	"rio-negro": {
+		"to": "the Amazon"
+	},
+	"madeira": {
+		"to": "the Amazon"
+	},
+	"magdalena": {
+		"from": "co",
+		"to": "the Caribbean Sea"
+	},
+	"sao-francisco": {
+		"from": "br",
+		"to": "the Atlantic Ocean"
+	},
+	"murray": {
+		"from": "au",
+		"to": "the Indian Ocean"
+	},
+	"darling": {
+		"from": "au",
+		"to": "the Murray"
+	},
+	"sepik": {
+		"to": "the Bismarck Sea"
+	},
+	"fly": {
+		"from": "pg",
+		"to": "the Gulf of Papua"
+	},
+	"waikato": {
+		"from": "nz",
+		"to": "the Tasman Sea"
+	},
+	"sahara": {
+		"in": ["dz", "sd", "ly", "ne", "td", "mr", "ml", "eg", "tn", "ma"]
+	},
+	"gobi": {
+		"in": ["cn", "mn"]
+	},
+	"thar-desert": {
+		"in": ["in", "pk"]
+	},
+	"syrian-desert": {
+		"in": ["iq", "sa", "jo", "sy"]
+	},
+	"taklamakan": {
+		"in": ["cn"]
+	},
+	"kyzylkum": {
+		"in": ["kz", "uz", "tm"]
+	},
+	"rub-al-khali": {
+		"in": ["sa", "ye", "om", "ae"]
+	},
+	"negev": {
+		"in": ["il"]
+	},
+	"dasht-e-lut": {
+		"in": ["ir"]
+	},
+	"sonoran-desert": {
+		"in": ["us", "mx"]
+	},
+	"mojave-desert": {
+		"in": ["us"]
+	},
+	"chihuahuan-desert": {
+		"in": ["mx", "us"]
+	},
+	"atacama-desert": {
+		"in": ["cl"]
+	},
+	"great-victoria-desert": {
+		"in": ["au"]
+	},
+	"great-sandy-desert": {
+		"in": ["au"]
+	},
+	"gibson-desert": {
+		"in": ["au"]
+	},
+	"simpson-desert": {
+		"in": ["au"]
+	},
+	"atlas-mountains": {
+		"peak": {
+			"name": "Toubkal",
+			"metres": 4167
+		}
+	},
+	"ethiopian-highlands": {
+		"peak": {
+			"name": "Ras Dashen",
+			"metres": 4533
+		}
+	},
+	"drakensberg": {
+		"peak": {
+			"name": "Thabana Ntlenyana",
+			"metres": 3482
+		}
+	},
+	"air-mountains": {
+		"peak": {
+			"name": "Mont Idoukal-n-Taghès",
+			"metres": 2022
+		}
+	},
+	"tibesti-mountains": {
+		"peak": {
+			"name": "Emi Koussi",
+			"metres": 3445
+		}
+	},
+	"rif": {
+		"peak": {
+			"name": "Tidighin",
+			"metres": 2448
+		}
+	},
+	"himalayas": {
+		"peak": {
+			"name": "Mount Everest",
+			"metres": 8849
+		}
+	},
+	"tian-shan": {
+		"peak": {
+			"name": "Jengish Chokusu",
+			"metres": 7439
+		}
+	},
+	"hindu-kush": {
+		"peak": {
+			"name": "Tirich Mir",
+			"metres": 7708
+		}
+	},
+	"karakoram": {
+		"peak": {
+			"name": "K2",
+			"metres": 8611
+		}
+	},
+	"altai-mountains": {
+		"peak": {
+			"name": "Belukha Mountain",
+			"metres": 4506
+		}
+	},
+	"western-ghats": {
+		"peak": {
+			"name": "Anamudi",
+			"metres": 2695
+		}
+	},
+	"alborz": {
+		"peak": {
+			"name": "Mount Damavand",
+			"metres": 5610
+		}
+	},
+	"alps": {
+		"peak": {
+			"name": "Mont Blanc",
+			"metres": 4806
+		}
+	},
+	"ural-mountains": {
+		"peak": {
+			"name": "Mount Narodnaya",
+			"metres": 1895
+		}
+	},
+	"caucasus-mountains": {
+		"peak": {
+			"name": "Mount Elbrus",
+			"metres": 5642
+		}
+	},
+	"pyrenees": {
+		"peak": {
+			"name": "Aneto",
+			"metres": 3404
+		}
+	},
+	"carpathian-mountains": {
+		"peak": {
+			"name": "Gerlachovský štít",
+			"metres": 2654
+		}
+	},
+	"apennine-mountains": {
+		"peak": {
+			"name": "Corno Grande",
+			"metres": 2912
+		}
+	},
+	"scandinavian-mountains": {
+		"peak": {
+			"name": "Galdhøpiggen",
+			"metres": 2469
+		}
+	},
+	"balkan-mountains": {
+		"peak": {
+			"name": "Botev Peak",
+			"metres": 2376
+		}
+	},
+	"ardennes": {
+		"peak": {
+			"name": "Signal de Botrange",
+			"metres": 694
+		}
+	},
+	"jura-mountains": {
+		"peak": {
+			"name": "Crêt de la Neige",
+			"metres": 1718
+		}
+	},
+	"rocky-mountains": {
+		"peak": {
+			"name": "Mount Elbert",
+			"metres": 4401
+		}
+	},
+	"appalachian-mountains": {
+		"peak": {
+			"name": "Mount Mitchell",
+			"metres": 2037
+		}
+	},
+	"cascade-range": {
+		"peak": {
+			"name": "Mount Rainier",
+			"metres": 4389
+		}
+	},
+	"sierra-nevada": {
+		"peak": {
+			"name": "Mount Whitney",
+			"metres": 4421
+		}
+	},
+	"alaska-range": {
+		"peak": {
+			"name": "Denali",
+			"metres": 6190
+		}
+	},
+	"adirondack-mountains": {
+		"peak": {
+			"name": "Mount Marcy",
+			"metres": 1629
+		}
+	},
+	"sierra-madre-occidental": {
+		"peak": {
+			"name": "Cerro Mohinora",
+			"metres": 3308
+		}
+	},
+	"andes": {
+		"peak": {
+			"name": "Aconcagua",
+			"metres": 6962
+		}
+	},
+	"guiana-highlands": {
+		"peak": {
+			"name": "Pico da Neblina",
+			"metres": 2994
+		}
+	},
+	"southern-alps": {
+		"peak": {
+			"name": "Aoraki / Mount Cook",
+			"metres": 3724
+		}
+	},
+	"great-dividing-range": {
+		"peak": {
+			"name": "Mount Kosciuszko",
+			"metres": 2228
+		}
+	}
+}

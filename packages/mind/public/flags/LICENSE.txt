@@ -1,0 +1,19 @@
+Flags from Wikimedia Commons (https://commons.wikimedia.org), rendered from
+SVG to WebP at 560 pixels wide. The file, revision, author and licence of each
+are in data/geography/flags.attested.json. All are in the public domain, except:
+
+gran-colombia.webp
+  "Flag of Gran Colombia.svg" by Milenioscuro, CC BY-SA 3.0
+  https://creativecommons.org/licenses/by-sa/3.0/
+papal-states.webp
+  "Flag of the Papal States (1825-1870).svg" by Tibetan Pop Rocks, CC BY-SA 3.0
+  https://creativecommons.org/licenses/by-sa/3.0/
+two-sicilies.webp
+  "Flag of the Kingdom of the Two Sicilies (1816) (Sodacan style).svg"
+  by Flopao and ZuppaDiCarlo, CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+prussia.webp
+  "Flag of the Kingdom of Prussia (1803-1892).svg", drawing created by
+  David Liuzzo, free to use with attribution
+om.webp
+  "Flag of Oman.svg", Open Government Licence of Oman 1.0

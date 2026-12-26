@@ -35,7 +35,7 @@ import {
 	parseDeckSources,
 } from "$src/deck/compile"
 import { openDeck } from "$src/deck/compiled"
-import { CARD_TYPES } from "$src/deck/exercise"
+import { finnishCards } from "$src/client/finnishCards"
 import { finnishSources } from "$src/deck/finnish"
 import {
 	continueSession,
@@ -80,8 +80,8 @@ describe("the Finnish deck", () => {
 		compileDeck("fi", finnishSources, { voice: "test", clips }),
 	)
 
-	const cards = deck.notes.flatMap(({ id }) =>
-		CARD_TYPES.map((type) => ({
+	const cards = deck.notes.flatMap(({ id, types }) =>
+		types.map((type) => ({
 			key: cardKey(deck.id, id, type),
 			type,
 			exercises: deck.exercises(id, type),
@@ -114,7 +114,7 @@ describe("the Finnish deck", () => {
 						: submitAnswer(session, {
 								typed: exercise.answer,
 								stamp,
-								judge: deck.judge,
+								judge: finnishCards(deck).judge,
 							})
 				log.push(entry)
 				session = next

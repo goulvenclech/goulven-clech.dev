@@ -5,3 +5,4 @@ packages/*/dist
 packages/*/data/**/*.generated.json
 packages/*/.cloudflare
 packages/*/.wrangler
+packages/mind/public/maps

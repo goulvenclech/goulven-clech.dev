@@ -120,7 +120,7 @@ describe("the sentences of the pack to write whole", () => {
 	})
 
 	it("give the card's own word as its note spells it", () => {
-		const words = deck.notes.filter(({ kind }) => kind === "word")
+		const words = compiled.notes.filter(({ kind }) => kind === "word")
 		for (const note of words)
 			for (const { whole, answer } of deck
 				.exercises(note.id, "cloze")

@@ -1,0 +1,358 @@
+/* A map or a flag takes the room a Finnish word leaves empty: these sheets are
+   as tall as the screen allows, and the picture is what stretches. */
+.sheet:has(.geography) {
+	--sea: light-dark(#f2eee9, #191715);
+	--land: light-dark(#dbd4ca, #403a34);
+	--faint: light-dark(#e8e2da, #2b2723);
+	--coast: light-dark(#fefdfc, #211e1b);
+	--water: light-dark(#958a7d, #857a6e);
+	height: min(calc(100dvh - 16px), 860px);
+	grid-template-rows: 40px 44px minmax(0, 1fr) 64px minmax(58px, auto) 54px;
+	row-gap: 6px;
+}
+/* Found on the map: its name above, and no field below. */
+.sheet:has(.geography):has(.atlas.is-reply) {
+	grid-template-rows: 40px 30px 46px minmax(0, 1fr) minmax(58px, auto) 54px;
+}
+/* No picture: the country's name, as the Finnish cards set a prompt. */
+.sheet:has(.geography):has(#place) {
+	grid-template-rows: 40px 44px 52px 70px minmax(0, 1fr) 54px;
+}
+.sheet:has(.geography) .reply {
+	font-size: 40px;
+	padding-bottom: 10px;
+}
+.sheet:has(.geography) .reply.is-long {
+	font-size: 32px;
+}
+.sheet:has(.geography) .reply.is-wrap {
+	font-size: 25px;
+	white-space: nowrap;
+}
+.sheet:has(.geography) .reply.is-full {
+	font-size: 18px;
+	white-space: nowrap;
+	letter-spacing: -0.02em;
+}
+.sheet:has(.geography) .more {
+	padding-top: 6px;
+	display: block;
+}
+.sheet:has(.geography) .more:has(.atlas) {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 14px;
+	padding-bottom: 14px;
+}
+.more .atlas {
+	flex: 1;
+}
+.sheet:has(.geography) .note {
+	font-size: 16px;
+	line-height: 1.35;
+	color: var(--ink);
+	text-wrap: pretty;
+}
+
+.atlas {
+	position: relative;
+	min-height: 0;
+	/* To the edges of the sheet: a map needs all the width there is. */
+	margin: 0 calc(12px - var(--in));
+	border-radius: 18px;
+	background: var(--sea);
+	overflow: hidden;
+	contain: strict;
+}
+.atlas > svg {
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+.atlas[role="application"] > svg {
+	cursor: pointer;
+}
+.atlas:focus-visible {
+	outline-offset: -2px;
+}
+:root:not(.tabbing) .atlas:focus-visible {
+	outline: 0;
+}
+.atlas [hidden] {
+	display: none;
+}
+.atlas path {
+	vector-effect: non-scaling-stroke;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.land path {
+	fill: var(--land);
+	stroke: var(--coast);
+	stroke-width: 1px;
+}
+.land .neutral {
+	fill: var(--faint);
+}
+.land .home {
+	fill: color-mix(in oklab, var(--pencil) 26%, var(--land));
+}
+.places {
+	pointer-events: none;
+}
+.places .line {
+	fill: none;
+	stroke: var(--water);
+	stroke-width: 3px;
+}
+.places .area {
+	fill: var(--water);
+	fill-opacity: 0.75;
+	stroke: none;
+}
+.places .rim {
+	stroke: var(--coast);
+	stroke-width: 13px;
+}
+.places .spot {
+	stroke: var(--soft);
+	stroke-width: 8px;
+}
+.land .asked,
+.land .right,
+.places .area.asked,
+.places .area.right {
+	fill: var(--pencil);
+	fill-opacity: 1;
+}
+.land .picked,
+.land .wrong,
+.places .area.picked,
+.places .area.wrong {
+	fill: var(--ink);
+	fill-opacity: 1;
+}
+.places .asked,
+.places .right {
+	stroke: var(--pencil);
+}
+.places .picked,
+.places .wrong {
+	stroke: var(--ink);
+}
+.places .area.asked,
+.places .area.right,
+.places .area.picked,
+.places .area.wrong {
+	stroke: none;
+}
+.places .line:is(.asked, .right, .picked, .wrong) {
+	stroke-width: 5px;
+}
+.places .rim:is(.asked, .right, .picked, .wrong) {
+	stroke: var(--coast);
+	stroke-width: 20px;
+}
+.places .spot:is(.asked, .right, .picked, .wrong) {
+	stroke-width: 14px;
+}
+.places .rim.seat {
+	stroke-width: 17px;
+}
+.places .spot.seat {
+	stroke: var(--ink);
+	stroke-width: 9px;
+}
+/* A river with banks: never thinner than the others. */
+.places .area.water {
+	fill-opacity: 1;
+	stroke: var(--water);
+	stroke-width: 3px;
+}
+.places .area.water:is(.asked, .right) {
+	stroke: var(--pencil);
+	stroke-width: 5px;
+}
+.places .area.water:is(.picked, .wrong) {
+	stroke: var(--ink);
+	stroke-width: 5px;
+}
+/* What a finger can hit, as wide as `TOLERANCE` says. */
+.touch path {
+	fill: transparent;
+	stroke: transparent;
+	pointer-events: all;
+}
+.touch .line {
+	fill: none;
+	pointer-events: stroke;
+}
+.names span {
+	position: absolute;
+	left: 0;
+	top: 0;
+	padding: 3px 9px 4px;
+	border-radius: 9px;
+	background: var(--ink);
+	color: var(--sheet);
+	font-size: 15px;
+	line-height: 1.2;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.names .right {
+	background: var(--pencil);
+}
+/* Two places on a map have their year with their name. */
+.year {
+	position: absolute;
+	left: 10px;
+	bottom: 8px;
+	font-size: 14px;
+	color: var(--soft);
+	pointer-events: none;
+}
+.names:not(:empty) ~ .year {
+	display: none;
+}
+.failure:not(:empty) {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 14px;
+}
+.whole {
+	position: absolute;
+	right: 8px;
+	top: 8px;
+	width: 44px;
+	height: 44px;
+	border-radius: 14px;
+	display: grid;
+	place-items: center;
+	background: var(--sheet);
+	transition: var(--press);
+}
+.whole:active {
+	transform: scale(0.94);
+}
+
+.flags {
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 20px;
+}
+.flags figure {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-height: 100%;
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+}
+.flags img {
+	aspect-ratio: var(--ratio);
+	width: min(100%, 300px, calc(var(--ratio) * 200px));
+	border-radius: 4px;
+	/* A white flag must not melt into the sheet. */
+	box-shadow: 0 0 0 1px light-dark(#221e1a26, #efebe533);
+}
+.flags figcaption {
+	font-size: 15px;
+	color: var(--soft);
+	text-align: center;
+}
+
+@media (min-width: 720px) {
+	/* As wide as a map can use: a word needs less. */
+	.lesson:has(.geography) {
+		grid-template-columns: min(100vw - 64px, 880px);
+	}
+	.sheet:has(.geography) {
+		height: min(calc(100dvh - 32px), 860px);
+		grid-template-rows: 44px 44px minmax(0, 1fr) 84px minmax(58px, auto) 54px;
+	}
+	.sheet:has(.geography):has(.atlas.is-reply) {
+		grid-template-rows: 44px 34px 52px minmax(0, 1fr) minmax(40px, auto) 54px;
+	}
+	.sheet:has(.geography):has(#place) {
+		grid-template-rows: 44px 44px 60px 84px minmax(0, 1fr) 54px;
+	}
+	.sheet:has(.geography) .reply {
+		font-size: 52px;
+	}
+	.sheet:has(.geography) .reply.is-long {
+		font-size: 42px;
+	}
+	.sheet:has(.geography) .reply.is-wrap {
+		font-size: 36px;
+	}
+	.sheet:has(.geography) .reply.is-full {
+		font-size: 30px;
+	}
+	.sheet:has(.geography) .note {
+		font-size: 18px;
+	}
+	.atlas {
+		margin-inline: -20px;
+	}
+	.flags img {
+		width: min(100%, 420px, calc(var(--ratio) * 280px));
+	}
+	.whole:hover {
+		background: var(--page);
+	}
+}
+@media (max-width: 719px) {
+	.short .sheet:has(.geography) {
+		height: auto;
+		min-height: 364px;
+		grid-template-rows: 40px 22px minmax(100px, 1fr) 44px auto 50px;
+	}
+	.short .sheet:has(.geography):has(#place) {
+		grid-template-rows: 40px 22px 34px 42px minmax(0, 1fr) 50px;
+		row-gap: 2px;
+	}
+	.short .more .whole {
+		display: none;
+	}
+	.short .sheet:has(.geography) #place {
+		font-size: 21px;
+	}
+	/* Where the capital is matters more than the prompt's usual air. */
+	.short .sheet:has(.geography) .more:has(.atlas) {
+		gap: 6px;
+		padding-bottom: 6px;
+	}
+	.short .sheet:has(.geography) .reply {
+		padding-bottom: 6px;
+	}
+	.short .sheet:has(.geography) .reply:not(.is-wrap, .is-full) {
+		font-size: 28px;
+	}
+	.short .sheet:has(.geography) .more {
+		padding-block: 2px;
+	}
+	.short .sheet:has(.geography) .note {
+		font-size: 15px;
+	}
+	.short .flags img {
+		width: min(100%, 260px, calc(var(--ratio) * 104px));
+	}
+	.short .flags:has(figure + figure) img {
+		width: min(100%, calc(var(--ratio) * 74px));
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.whole {
+		transform: none !important;
+	}
+}

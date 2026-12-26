@@ -6,7 +6,7 @@ import {
 	submitAnswer,
 	type Session,
 } from "$src/engine"
-import type { Deck, Exercise } from "$src/deck/exercise"
+import type { Exercise, Judge } from "$src/deck/exercise"
 import type { Grade, LogEntry } from "$src/log/schema"
 
 /** Within a double tap, the second was meant for what the first replaced. */
@@ -46,7 +46,7 @@ export function createLesson({
 	stamp = createStamp,
 }: {
 	session: Session
-	judge: Deck["judge"]
+	judge: Judge
 	record: (entry: LogEntry) => void
 	onChange: () => void
 	now?: () => number

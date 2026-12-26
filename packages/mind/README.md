@@ -1,18 +1,29 @@
 # Mind
 
-Personal flashcard app at [mind.goulven-clech.dev](https://mind.goulven-clech.dev), with one pack for now: Finnish at level A1. A static Astro site. The pack is JSON compiled at build time, the sound is one small file per text, and the runtime state is an append-only log of reviews in the browser's IndexedDB.
+Personal flashcard app at [mind.goulven-clech.dev](https://mind.goulven-clech.dev), with two packs: Finnish at level A1, and the countries of the world. A static Astro site. Each pack is JSON compiled at build time, sounds, maps and flags are small static files, and the runtime state is an append-only log of reviews in the browser's IndexedDB.
 
 ## How it works
 
 - `data/fi/` holds the Finnish pack: 604 words and 294 expressions, each with two or three short sentences, and the patterns that generate more sentences from a list of nouns. [src/deck/compile.ts](./src/deck/compile.ts) parses it against the Zod schemas in [src/deck/schema.ts](./src/deck/schema.ts) and [src/pages/decks/fi.json.ts](./src/pages/decks/fi.json.ts) serves the result as `/decks/fi.json`. An invalid file breaks the build.
-- A note gives three cards, each with its own memory: hear it and recall the meaning, write it from English, and fill the gap in a sentence. Typed answers are compared letter by letter ([src/engine/answer.ts](./src/engine/answer.ts)), so `tuli` is not `tuuli`, and the card shows where they differ. « I was right » overrules a refusal.
+- A Finnish note gives three cards, each with its own memory: hear it and recall the meaning, write it from English, and fill the gap in a sentence. Typed answers are compared letter by letter ([src/engine/answer.ts](./src/engine/answer.ts)), so `tuli` is not `tuuli`, and the card shows where they differ. « I was right » overrules a refusal.
 - The listening card takes what was heard before it shows the answer. That text is kept in the log and never grades the card. Once the word alone has passed twice, one review in three plays one of its sentences ([src/engine/variants.ts](./src/engine/variants.ts)).
 - Once its gap has passed twice, the gap card asks for the whole sentence one review in two, first from its words in their dictionary form, then from the English alone ([src/deck/sentence.ts](./src/deck/sentence.ts)). It only asks for a sentence whose every word the pack asks for somewhere. The note's word decides the grade. A subject pronoun more or less passes, a slip on another word passes with its mark, and another order or another sentence is the learner's to grade.
 - A correction adds one line when the pack is certain of it: the answer is another word of the pack, or the right word in another form ([src/deck/explain.ts](./src/deck/explain.ts)). The forms come from the morphology check of `data/fi/attestation.generated.json`, compiled into the pack.
 - The only runtime state is the log ([src/store/logStore.ts](./src/store/logStore.ts), entries in [src/log/schema.ts](./src/log/schema.ts)). A correction appends too. [src/engine](./src/engine) replays the log on every load: FSRS at 90% retention with two grades ([scheduler.ts](./src/engine/scheduler.ts)), a lesson chosen when the day starts to last about 20 minutes at the pace of the last lessons, with at most 20 new cards ([queue.ts](./src/engine/queue.ts), [pace.ts](./src/engine/pace.ts)), and the fire on the home page, which dies down over three days without a lesson ([flame.ts](./src/engine/flame.ts)).
-- A new note starts with its listening card. Each of the next two, writing then the gap, opens once the one before has passed on an earlier day.
+- A new Finnish note starts with its listening card. Each of the next two, writing then the gap, opens once the one before has passed on an earlier day.
 - Sync goes through [Mind API](../mind-api), the Cloudflare Worker that also serves the site, in front of a Turso database ([src/store/sync.ts](./src/store/sync.ts)). The first lesson of a browser asks for the shared catalogue password and keeps a token in localStorage. IndexedDB takes every answer first, and a finished lesson pushes its entries and pulls the other devices'.
 - `public/audio/fi` holds one AAC clip per Finnish text, named by a hash of the voice and the text. `data/fi/audio.generated.json` lists them, and a sentence whose clip failed screening stays silent.
+- A pack is one entry of [src/client/packs.ts](./src/client/packs.ts): what home needs to count its cards, then a `CardSet` ([src/client/card.ts](./src/client/card.ts)) that judges its answers and draws its cards. The engine, the log and the shell of the lesson are the same for all of them.
+
+### Geography
+
+- `data/geography/` holds the pack: the 193 members and 2 observers of the United Nations, 13 countries that no longer exist, and the best known cities, rivers, deserts and mountain ranges of each continent. What gets in, and what stays out, is written at the top of `selection.json` and `former.json`.
+- A country gives up to four cards: find it on the map, name it once it is highlighted, give its capital, and name it from its flag. A city, a river, a desert or a range gives the first two, and a former country all but the first. [src/geography/compile.ts](./src/geography/compile.ts) orders them, the best known countries first and those that are easy to mix up some way apart. At most four new cards come in a row ([src/engine/order.ts](./src/engine/order.ts)).
+- A typed name passes with a slip or two, unless it is as close to another name that kind of card can ask for ([src/geography/names.ts](./src/geography/names.ts)). A wrong answer shows the place, the flag or the country it belongs to beside the right one. `lookalikes.json` has one line for each flag that is easy to take for another.
+- The answer about a city, a river, a desert or a range adds one line: its countries, where it rises and ends, or its highest peak. The map tints the country of a city, never on the question. `about.json` holds the facts, and leaves out what two sources do not agree on.
+- A question opens on the part of the map that has the places to pick from. A tap that could mean several of them brings the map closer instead of picking one. A tap on another country is a mistake, but one just off a coast, a river or a range still counts, within the pixels `TOLERANCE` gives ([src/geography/view.ts](./src/geography/view.ts)).
+- Borders follow the resolutions of the United Nations. `borders.json` lists each area this moves, with the resolution or the reason.
+- Home loads only the list of places. The code, the maps and the flags wait for the first geography lesson.
 
 ## Local development
 
@@ -25,7 +36,7 @@ pnpm test             # vitest
 
 A lesson needs the sync backend. Start it from `packages/mind-api` as its [README](../mind-api/README.md) says (`pnpm db`, then `pnpm dev`): the development server of Mind passes `/api` on to `http://localhost:8787` and the password is the one in `.dev.vars`. That address also serves the production build of Mind, as the deployed Worker does.
 
-## Editing the pack
+## Editing the Finnish pack
 
 The notes are in `data/fi/notes/`. The tests refuse a note that no tool has attested or that no reviewer has read since its last edit. A note is read twice, in a `finnish` pass and an `english` pass.
 
@@ -41,6 +52,21 @@ pnpm audio:check                 # compares the clips with the pack and the mani
 
 `pnpm audio:generate` needs a Mac with Apple silicon and `uv`. Its first run downloads about 9 GB of models into `~/.cache/mind-tools/audio`. The voice is Piper's `fi_FI-harri-medium`, and a clip is kept only when speech recognisers hear the text it was made from. Commit the new clips with the manifest, `scripts/audio/screen.fi.jsonl` and `scripts/audio/refused.fi.jsonl`. `screen.fi.jsonl` holds what the screen measured on each clip, and `refused.fi.jsonl` lists the sentences left without a clip. The tests fail while a Finnish text has neither a clip nor a refusal.
 
+## Editing the geography pack
+
+The tests refuse a country that the United Nations does not list, a capital that two of three sources do not give, and a city, a river, a desert or a range that is not where both sources put it, unless `settled.json` says why. A former country also needs a page of `witnesses.json` for its years and its capital. `attested.json` keeps what each source says. The scripts download what they read into `~/.cache/mind-tools/geo`.
+
+```sh
+npm install --prefix ~/.cache/mind-tools/geo/tool mapshaper@0.8.23 sharp@0.35.6   # once
+pnpm geography:select   # applies the rule of selection.json, writes places.json
+pnpm geography:maps     # draws public/maps
+pnpm geography:about    # writes about.json, what an answer adds about a place
+pnpm geography:attest   # freezes what the sources say about every fact
+pnpm geography:flags    # renders public/flags
+```
+
+The id of a place is in the review log, so it never changes.
+
 ## Deployment
 
 The [Mind API](../mind-api/README.md#deployment) Worker serves the build of this package next to its API, on one origin. A push to `main` deploys both, once the checks have passed.
@@ -48,3 +74,12 @@ The [Mind API](../mind-api/README.md#deployment) Worker serves the build of this
 ## Licence of the clips
 
 The clips are synthetic speech from the Piper voice [`fi_FI-harri-medium`](https://huggingface.co/rhasspy/piper-voices/tree/main/fi/fi_FI/harri/medium), trained on the [Finnish Single Speaker Speech Dataset](https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset) (CC0).
+
+## Sources of the geography pack
+
+- Maps, cities, rivers, deserts and ranges: [Natural Earth](https://www.naturalearthdata.com) 5.1.2, public domain. The Mojave Desert comes from the [ecoregions of the EPA](https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states), public domain.
+- Names, dates and capitals: [Wikidata](https://www.wikidata.org) (CC0), checked against the [United Nations](https://www.un.org/en/about-us/member-states), Natural Earth and [GeoNames](https://www.geonames.org) (CC BY 4.0).
+- Populations of the countries, which weigh in their order: GeoNames.
+- Former countries: the pages of the US State Department, the Library of Congress, the CIA World Factbook and the 1911 Encyclopædia Britannica that `witnesses.json` quotes, all in the public domain.
+- Heights of the peaks: Wikidata and Natural Earth, checked against [OpenStreetMap](https://www.openstreetmap.org/copyright), from which nothing is copied.
+- Flags: [Wikimedia Commons](https://commons.wikimedia.org). Most are in the public domain, and [public/flags/LICENSE.txt](./public/flags/LICENSE.txt) credits the others.

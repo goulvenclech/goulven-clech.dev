@@ -1,0 +1,2243 @@
+[
+	{
+		"id": "af",
+		"name": "Afghanistan",
+		"qid": "Q889",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Kabul",
+			"qid": "Q5838"
+		}
+	},
+	{
+		"id": "al",
+		"name": "Albania",
+		"qid": "Q222",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Tirana",
+			"qid": "Q19689"
+		}
+	},
+	{
+		"id": "dz",
+		"name": "Algeria",
+		"qid": "Q262",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Algiers",
+			"qid": "Q3561"
+		}
+	},
+	{
+		"id": "ad",
+		"name": "Andorra",
+		"qid": "Q228",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Andorra la Vella",
+			"qid": "Q1863"
+		}
+	},
+	{
+		"id": "ao",
+		"name": "Angola",
+		"qid": "Q916",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Luanda",
+			"qid": "Q3897"
+		}
+	},
+	{
+		"id": "ag",
+		"name": "Antigua and Barbuda",
+		"accept": ["Antigua"],
+		"qid": "Q781",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Saint John's",
+			"qid": "Q36262"
+		}
+	},
+	{
+		"id": "ar",
+		"name": "Argentina",
+		"qid": "Q414",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Buenos Aires",
+			"qid": "Q1486"
+		}
+	},
+	{
+		"id": "am",
+		"name": "Armenia",
+		"qid": "Q399",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Yerevan",
+			"qid": "Q1953"
+		}
+	},
+	{
+		"id": "au",
+		"name": "Australia",
+		"qid": "Q408",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Canberra",
+			"qid": "Q3114"
+		}
+	},
+	{
+		"id": "at",
+		"name": "Austria",
+		"qid": "Q40",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Vienna",
+			"qid": "Q1741"
+		}
+	},
+	{
+		"id": "az",
+		"name": "Azerbaijan",
+		"qid": "Q227",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Baku",
+			"qid": "Q9248"
+		}
+	},
+	{
+		"id": "bs",
+		"name": "Bahamas",
+		"the": true,
+		"accept": ["The Bahamas"],
+		"qid": "Q778",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Nassau",
+			"qid": "Q2467"
+		}
+	},
+	{
+		"id": "bh",
+		"name": "Bahrain",
+		"qid": "Q398",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Manama",
+			"qid": "Q3882"
+		}
+	},
+	{
+		"id": "bd",
+		"name": "Bangladesh",
+		"qid": "Q902",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Dhaka",
+			"qid": "Q1354"
+		}
+	},
+	{
+		"id": "bb",
+		"name": "Barbados",
+		"qid": "Q244",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Bridgetown",
+			"qid": "Q36168"
+		}
+	},
+	{
+		"id": "by",
+		"name": "Belarus",
+		"qid": "Q184",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Minsk",
+			"qid": "Q2280"
+		}
+	},
+	{
+		"id": "be",
+		"name": "Belgium",
+		"qid": "Q31",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Brussels",
+			"qid": "Q239"
+		}
+	},
+	{
+		"id": "bz",
+		"name": "Belize",
+		"qid": "Q242",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Belmopan",
+			"qid": "Q3043"
+		}
+	},
+	{
+		"id": "bj",
+		"name": "Benin",
+		"qid": "Q962",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Porto-Novo",
+			"qid": "Q3799",
+			"note": "The government sits in Cotonou, the largest city."
+		}
+	},
+	{
+		"id": "bt",
+		"name": "Bhutan",
+		"qid": "Q917",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Thimphu",
+			"qid": "Q9270"
+		}
+	},
+	{
+		"id": "bo",
+		"name": "Bolivia",
+		"qid": "Q750",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Sucre",
+			"accept": ["La Paz"],
+			"qid": "Q2907",
+			"note": "Sucre is the capital by the constitution. The government sits in La Paz."
+		}
+	},
+	{
+		"id": "ba",
+		"name": "Bosnia and Herzegovina",
+		"accept": ["Bosnia", "Bosnia-Herzegovina"],
+		"qid": "Q225",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Sarajevo",
+			"qid": "Q11194"
+		}
+	},
+	{
+		"id": "bw",
+		"name": "Botswana",
+		"qid": "Q963",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Gaborone",
+			"qid": "Q3919"
+		}
+	},
+	{
+		"id": "br",
+		"name": "Brazil",
+		"qid": "Q155",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Brasília",
+			"qid": "Q2844",
+			"note": "Brasília has been the capital since 1960. It was Rio de Janeiro before."
+		}
+	},
+	{
+		"id": "bn",
+		"name": "Brunei",
+		"accept": ["Brunei Darussalam"],
+		"qid": "Q921",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Bandar Seri Begawan",
+			"qid": "Q9279"
+		}
+	},
+	{
+		"id": "bg",
+		"name": "Bulgaria",
+		"qid": "Q219",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Sofia",
+			"qid": "Q472"
+		}
+	},
+	{
+		"id": "bf",
+		"name": "Burkina Faso",
+		"qid": "Q965",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Ouagadougou",
+			"qid": "Q3777"
+		}
+	},
+	{
+		"id": "bi",
+		"name": "Burundi",
+		"qid": "Q967",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Gitega",
+			"qid": "Q167551",
+			"note": "Gitega has been the capital since 2019. It was Bujumbura before."
+		}
+	},
+	{
+		"id": "kh",
+		"name": "Cambodia",
+		"qid": "Q424",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Phnom Penh",
+			"qid": "Q1850"
+		}
+	},
+	{
+		"id": "cm",
+		"name": "Cameroon",
+		"qid": "Q1009",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Yaoundé",
+			"qid": "Q3808"
+		}
+	},
+	{
+		"id": "ca",
+		"name": "Canada",
+		"qid": "Q16",
+		"continent": "north-america",
+		"frame": "north-america",
+		"capital": {
+			"name": "Ottawa",
+			"qid": "Q1930"
+		}
+	},
+	{
+		"id": "cv",
+		"name": "Cape Verde",
+		"accept": ["Cabo Verde"],
+		"qid": "Q1011",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Praia",
+			"qid": "Q3751"
+		}
+	},
+	{
+		"id": "cf",
+		"name": "Central African Republic",
+		"the": true,
+		"accept": ["CAR"],
+		"qid": "Q929",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Bangui",
+			"qid": "Q3832"
+		}
+	},
+	{
+		"id": "td",
+		"name": "Chad",
+		"qid": "Q657",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "N'Djamena",
+			"qid": "Q3659"
+		}
+	},
+	{
+		"id": "cl",
+		"name": "Chile",
+		"qid": "Q298",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Santiago",
+			"accept": ["Santiago de Chile"],
+			"qid": "Q2887",
+			"note": "Congress sits in Valparaíso."
+		}
+	},
+	{
+		"id": "cn",
+		"name": "China",
+		"accept": ["People's Republic of China", "PRC"],
+		"qid": "Q148",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Beijing",
+			"accept": ["Peking"],
+			"qid": "Q956"
+		}
+	},
+	{
+		"id": "co",
+		"name": "Colombia",
+		"qid": "Q739",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Bogotá",
+			"qid": "Q2841"
+		}
+	},
+	{
+		"id": "km",
+		"name": "Comoros",
+		"the": true,
+		"qid": "Q970",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Moroni",
+			"qid": "Q3901"
+		}
+	},
+	{
+		"id": "cr",
+		"name": "Costa Rica",
+		"qid": "Q800",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "San José",
+			"qid": "Q3070"
+		}
+	},
+	{
+		"id": "ci",
+		"name": "Côte d'Ivoire",
+		"accept": ["Ivory Coast"],
+		"qid": "Q1008",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Yamoussoukro",
+			"qid": "Q3768",
+			"note": "The government still sits in Abidjan, the capital until 1983."
+		}
+	},
+	{
+		"id": "hr",
+		"name": "Croatia",
+		"qid": "Q224",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Zagreb",
+			"qid": "Q1435"
+		}
+	},
+	{
+		"id": "cu",
+		"name": "Cuba",
+		"qid": "Q241",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Havana",
+			"qid": "Q1563"
+		}
+	},
+	{
+		"id": "cy",
+		"name": "Cyprus",
+		"qid": "Q229",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Nicosia",
+			"qid": "Q3856"
+		}
+	},
+	{
+		"id": "cz",
+		"name": "Czechia",
+		"accept": ["Czech Republic"],
+		"qid": "Q213",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Prague",
+			"qid": "Q1085"
+		}
+	},
+	{
+		"id": "dk",
+		"name": "Denmark",
+		"qid": "Q35",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Copenhagen",
+			"qid": "Q1748"
+		}
+	},
+	{
+		"id": "dj",
+		"name": "Djibouti",
+		"qid": "Q977",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Djibouti",
+			"accept": ["Djibouti City"],
+			"qid": "Q3604"
+		}
+	},
+	{
+		"id": "dm",
+		"name": "Dominica",
+		"qid": "Q784",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Roseau",
+			"qid": "Q36281"
+		}
+	},
+	{
+		"id": "do",
+		"name": "Dominican Republic",
+		"the": true,
+		"qid": "Q786",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Santo Domingo",
+			"qid": "Q34820"
+		}
+	},
+	{
+		"id": "cd",
+		"name": "DR Congo",
+		"the": true,
+		"accept": [
+			"Democratic Republic of the Congo",
+			"DRC",
+			"Congo-Kinshasa",
+			"Congo DR"
+		],
+		"qid": "Q974",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Kinshasa",
+			"qid": "Q3838"
+		}
+	},
+	{
+		"id": "ec",
+		"name": "Ecuador",
+		"qid": "Q736",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Quito",
+			"qid": "Q2900"
+		}
+	},
+	{
+		"id": "eg",
+		"name": "Egypt",
+		"qid": "Q79",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Cairo",
+			"qid": "Q85"
+		}
+	},
+	{
+		"id": "sv",
+		"name": "El Salvador",
+		"qid": "Q792",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "San Salvador",
+			"qid": "Q3110"
+		},
+		"accept": ["Salvador"]
+	},
+	{
+		"id": "gq",
+		"name": "Equatorial Guinea",
+		"qid": "Q983",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Ciudad de la Paz",
+			"accept": ["Malabo"],
+			"qid": "Q1140136",
+			"note": "Ciudad de la Paz has been the capital since January 2026, when it took over from Malabo."
+		}
+	},
+	{
+		"id": "er",
+		"name": "Eritrea",
+		"qid": "Q986",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Asmara",
+			"qid": "Q3642"
+		}
+	},
+	{
+		"id": "ee",
+		"name": "Estonia",
+		"qid": "Q191",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Tallinn",
+			"qid": "Q1770"
+		}
+	},
+	{
+		"id": "sz",
+		"name": "Eswatini",
+		"accept": ["Swaziland"],
+		"qid": "Q1050",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Mbabane",
+			"accept": ["Lobamba"],
+			"qid": "Q3904",
+			"note": "The king and parliament sit in Lobamba."
+		}
+	},
+	{
+		"id": "et",
+		"name": "Ethiopia",
+		"qid": "Q115",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Addis Ababa",
+			"qid": "Q3624"
+		}
+	},
+	{
+		"id": "fj",
+		"name": "Fiji",
+		"qid": "Q712",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Suva",
+			"qid": "Q38807"
+		}
+	},
+	{
+		"id": "fi",
+		"name": "Finland",
+		"qid": "Q33",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Helsinki",
+			"qid": "Q1757"
+		}
+	},
+	{
+		"id": "fr",
+		"name": "France",
+		"qid": "Q142",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Paris",
+			"qid": "Q90"
+		}
+	},
+	{
+		"id": "ga",
+		"name": "Gabon",
+		"qid": "Q1000",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Libreville",
+			"qid": "Q3825"
+		}
+	},
+	{
+		"id": "gm",
+		"name": "Gambia",
+		"the": true,
+		"accept": ["The Gambia"],
+		"qid": "Q1005",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Banjul",
+			"qid": "Q3726"
+		}
+	},
+	{
+		"id": "ge",
+		"name": "Georgia",
+		"qid": "Q230",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Tbilisi",
+			"qid": "Q994"
+		}
+	},
+	{
+		"id": "de",
+		"name": "Germany",
+		"qid": "Q183",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Berlin",
+			"qid": "Q64"
+		}
+	},
+	{
+		"id": "gh",
+		"name": "Ghana",
+		"qid": "Q117",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Accra",
+			"qid": "Q3761"
+		}
+	},
+	{
+		"id": "gr",
+		"name": "Greece",
+		"qid": "Q41",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Athens",
+			"qid": "Q1524"
+		}
+	},
+	{
+		"id": "gd",
+		"name": "Grenada",
+		"qid": "Q769",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Saint George's",
+			"qid": "Q41547"
+		}
+	},
+	{
+		"id": "gt",
+		"name": "Guatemala",
+		"qid": "Q774",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Guatemala City",
+			"qid": "Q1555"
+		}
+	},
+	{
+		"id": "gn",
+		"name": "Guinea",
+		"qid": "Q1006",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Conakry",
+			"qid": "Q3733"
+		}
+	},
+	{
+		"id": "gw",
+		"name": "Guinea-Bissau",
+		"qid": "Q1007",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Bissau",
+			"qid": "Q3739"
+		}
+	},
+	{
+		"id": "gy",
+		"name": "Guyana",
+		"qid": "Q734",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Georgetown",
+			"qid": "Q10717"
+		}
+	},
+	{
+		"id": "ht",
+		"name": "Haiti",
+		"qid": "Q790",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Port-au-Prince",
+			"qid": "Q34261"
+		}
+	},
+	{
+		"id": "hn",
+		"name": "Honduras",
+		"qid": "Q783",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Tegucigalpa",
+			"qid": "Q3238"
+		}
+	},
+	{
+		"id": "hu",
+		"name": "Hungary",
+		"qid": "Q28",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Budapest",
+			"qid": "Q1781"
+		}
+	},
+	{
+		"id": "is",
+		"name": "Iceland",
+		"qid": "Q189",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Reykjavík",
+			"qid": "Q1764"
+		}
+	},
+	{
+		"id": "in",
+		"name": "India",
+		"qid": "Q668",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "New Delhi",
+			"accept": ["Delhi"],
+			"qid": "Q987"
+		}
+	},
+	{
+		"id": "id",
+		"name": "Indonesia",
+		"qid": "Q252",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Jakarta",
+			"qid": "Q3630"
+		}
+	},
+	{
+		"id": "ir",
+		"name": "Iran",
+		"qid": "Q794",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Tehran",
+			"qid": "Q3616"
+		}
+	},
+	{
+		"id": "iq",
+		"name": "Iraq",
+		"qid": "Q796",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Baghdad",
+			"qid": "Q1530"
+		},
+		"accept": ["Irak"]
+	},
+	{
+		"id": "ie",
+		"name": "Ireland",
+		"accept": ["Republic of Ireland"],
+		"qid": "Q27",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Dublin",
+			"qid": "Q1761"
+		}
+	},
+	{
+		"id": "il",
+		"name": "Israel",
+		"qid": "Q801",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Jerusalem",
+			"qid": "Q1218",
+			"note": "Israel names Jerusalem. Most states do not recognise it, and keep their embassies in Tel Aviv."
+		}
+	},
+	{
+		"id": "it",
+		"name": "Italy",
+		"qid": "Q38",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Rome",
+			"qid": "Q220"
+		}
+	},
+	{
+		"id": "jm",
+		"name": "Jamaica",
+		"qid": "Q766",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Kingston",
+			"qid": "Q34692"
+		}
+	},
+	{
+		"id": "jp",
+		"name": "Japan",
+		"qid": "Q17",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Tokyo",
+			"qid": "Q1490"
+		}
+	},
+	{
+		"id": "jo",
+		"name": "Jordan",
+		"qid": "Q810",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Amman",
+			"qid": "Q3805"
+		}
+	},
+	{
+		"id": "kz",
+		"name": "Kazakhstan",
+		"qid": "Q232",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Astana",
+			"accept": ["Nur-Sultan"],
+			"qid": "Q1520",
+			"note": "Astana has been the capital since 1997, when it took over from Almaty. It was called Nur-Sultan from 2019 to 2022."
+		}
+	},
+	{
+		"id": "ke",
+		"name": "Kenya",
+		"qid": "Q114",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Nairobi",
+			"qid": "Q3870"
+		}
+	},
+	{
+		"id": "ki",
+		"name": "Kiribati",
+		"qid": "Q710",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "South Tarawa",
+			"accept": ["Tarawa"],
+			"qid": "Q131233"
+		}
+	},
+	{
+		"id": "kw",
+		"name": "Kuwait",
+		"qid": "Q817",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Kuwait City",
+			"qid": "Q35178"
+		}
+	},
+	{
+		"id": "kg",
+		"name": "Kyrgyzstan",
+		"accept": ["Kirghizstan", "Kyrgyz Republic"],
+		"qid": "Q813",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Bishkek",
+			"qid": "Q9361"
+		}
+	},
+	{
+		"id": "la",
+		"name": "Laos",
+		"accept": ["Lao PDR"],
+		"qid": "Q819",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Vientiane",
+			"qid": "Q9326"
+		}
+	},
+	{
+		"id": "lv",
+		"name": "Latvia",
+		"qid": "Q211",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Riga",
+			"qid": "Q1773"
+		}
+	},
+	{
+		"id": "lb",
+		"name": "Lebanon",
+		"qid": "Q822",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Beirut",
+			"qid": "Q3820"
+		}
+	},
+	{
+		"id": "ls",
+		"name": "Lesotho",
+		"qid": "Q1013",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Maseru",
+			"qid": "Q3909"
+		}
+	},
+	{
+		"id": "lr",
+		"name": "Liberia",
+		"qid": "Q1014",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Monrovia",
+			"qid": "Q3748"
+		}
+	},
+	{
+		"id": "ly",
+		"name": "Libya",
+		"qid": "Q1016",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Tripoli",
+			"qid": "Q3579"
+		}
+	},
+	{
+		"id": "li",
+		"name": "Liechtenstein",
+		"qid": "Q347",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Vaduz",
+			"qid": "Q1844"
+		}
+	},
+	{
+		"id": "lt",
+		"name": "Lithuania",
+		"qid": "Q37",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Vilnius",
+			"qid": "Q216"
+		}
+	},
+	{
+		"id": "lu",
+		"name": "Luxembourg",
+		"qid": "Q32",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Luxembourg",
+			"accept": ["Luxembourg City"],
+			"qid": "Q1842"
+		}
+	},
+	{
+		"id": "mg",
+		"name": "Madagascar",
+		"qid": "Q1019",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Antananarivo",
+			"qid": "Q3915"
+		}
+	},
+	{
+		"id": "mw",
+		"name": "Malawi",
+		"qid": "Q1020",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Lilongwe",
+			"qid": "Q3876"
+		}
+	},
+	{
+		"id": "my",
+		"name": "Malaysia",
+		"qid": "Q833",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Kuala Lumpur",
+			"qid": "Q1865",
+			"note": "The government sits in Putrajaya."
+		}
+	},
+	{
+		"id": "mv",
+		"name": "Maldives",
+		"the": true,
+		"qid": "Q826",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Malé",
+			"qid": "Q9347"
+		}
+	},
+	{
+		"id": "ml",
+		"name": "Mali",
+		"qid": "Q912",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Bamako",
+			"qid": "Q3703"
+		}
+	},
+	{
+		"id": "mt",
+		"name": "Malta",
+		"qid": "Q233",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Valletta",
+			"qid": "Q23800"
+		}
+	},
+	{
+		"id": "mh",
+		"name": "Marshall Islands",
+		"the": true,
+		"qid": "Q709",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Majuro",
+			"qid": "Q12919"
+		}
+	},
+	{
+		"id": "mr",
+		"name": "Mauritania",
+		"qid": "Q1025",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Nouakchott",
+			"qid": "Q3688"
+		}
+	},
+	{
+		"id": "mu",
+		"name": "Mauritius",
+		"qid": "Q1027",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Port Louis",
+			"qid": "Q3929"
+		}
+	},
+	{
+		"id": "mx",
+		"name": "Mexico",
+		"qid": "Q96",
+		"continent": "north-america",
+		"frame": "north-america",
+		"capital": {
+			"name": "Mexico City",
+			"qid": "Q1489"
+		}
+	},
+	{
+		"id": "fm",
+		"name": "Micronesia",
+		"accept": ["Federated States of Micronesia"],
+		"qid": "Q702",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Palikir",
+			"qid": "Q42751"
+		}
+	},
+	{
+		"id": "md",
+		"name": "Moldova",
+		"accept": ["Republic of Moldova"],
+		"qid": "Q217",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Chișinău",
+			"accept": ["Kishinev"],
+			"qid": "Q21197"
+		}
+	},
+	{
+		"id": "mc",
+		"name": "Monaco",
+		"qid": "Q235",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": null,
+		"noCapital": "Monaco is a city-state."
+	},
+	{
+		"id": "mn",
+		"name": "Mongolia",
+		"qid": "Q711",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Ulaanbaatar",
+			"accept": ["Ulan Bator"],
+			"qid": "Q23430"
+		}
+	},
+	{
+		"id": "me",
+		"name": "Montenegro",
+		"qid": "Q236",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Podgorica",
+			"qid": "Q23564"
+		}
+	},
+	{
+		"id": "ma",
+		"name": "Morocco",
+		"qid": "Q1028",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Rabat",
+			"qid": "Q3551"
+		}
+	},
+	{
+		"id": "mz",
+		"name": "Mozambique",
+		"qid": "Q1029",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Maputo",
+			"qid": "Q3889"
+		}
+	},
+	{
+		"id": "mm",
+		"name": "Myanmar",
+		"accept": ["Burma"],
+		"qid": "Q836",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Naypyidaw",
+			"accept": ["Nay Pyi Taw"],
+			"qid": "Q37400",
+			"note": "The government moved to Naypyidaw from Yangon in 2005."
+		}
+	},
+	{
+		"id": "na",
+		"name": "Namibia",
+		"qid": "Q1030",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Windhoek",
+			"qid": "Q3935"
+		}
+	},
+	{
+		"id": "nr",
+		"name": "Naoero",
+		"qid": "Q697",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": null,
+		"noCapital": "Naoero has no official capital. The government sits in Yaren.",
+		"accept": ["Nauru"]
+	},
+	{
+		"id": "np",
+		"name": "Nepal",
+		"qid": "Q837",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Kathmandu",
+			"qid": "Q3037"
+		}
+	},
+	{
+		"id": "nl",
+		"name": "Netherlands",
+		"the": true,
+		"accept": ["Holland"],
+		"qid": "Q55",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Amsterdam",
+			"qid": "Q727",
+			"note": "The government and parliament sit in The Hague."
+		}
+	},
+	{
+		"id": "nz",
+		"name": "New Zealand",
+		"accept": ["Aotearoa"],
+		"qid": "Q664",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Wellington",
+			"qid": "Q23661"
+		}
+	},
+	{
+		"id": "ni",
+		"name": "Nicaragua",
+		"qid": "Q811",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Managua",
+			"qid": "Q3274"
+		}
+	},
+	{
+		"id": "ne",
+		"name": "Niger",
+		"qid": "Q1032",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Niamey",
+			"qid": "Q3674"
+		}
+	},
+	{
+		"id": "ng",
+		"name": "Nigeria",
+		"qid": "Q1033",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Abuja",
+			"qid": "Q3787",
+			"note": "Abuja has been the capital since 1991. It was Lagos before."
+		}
+	},
+	{
+		"id": "kp",
+		"name": "North Korea",
+		"accept": ["Democratic People's Republic of Korea", "DPRK"],
+		"qid": "Q423",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Pyongyang",
+			"qid": "Q18808"
+		}
+	},
+	{
+		"id": "mk",
+		"name": "North Macedonia",
+		"accept": ["Macedonia"],
+		"qid": "Q221",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Skopje",
+			"qid": "Q384"
+		}
+	},
+	{
+		"id": "no",
+		"name": "Norway",
+		"qid": "Q20",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Oslo",
+			"qid": "Q585"
+		}
+	},
+	{
+		"id": "om",
+		"name": "Oman",
+		"qid": "Q842",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Muscat",
+			"qid": "Q3826"
+		}
+	},
+	{
+		"id": "pk",
+		"name": "Pakistan",
+		"qid": "Q843",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Islamabad",
+			"qid": "Q1362",
+			"note": "Islamabad was built in the 1960s to take over from Karachi."
+		}
+	},
+	{
+		"id": "pw",
+		"name": "Palau",
+		"qid": "Q695",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Ngerulmud",
+			"accept": ["Melekeok"],
+			"qid": "Q515229",
+			"note": "Ngerulmud stands in the state of Melekeok, and took over from Koror in 2006."
+		}
+	},
+	{
+		"id": "ps",
+		"name": "Palestine",
+		"accept": ["State of Palestine"],
+		"qid": "Q23792",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "East Jerusalem",
+			"accept": ["Jerusalem"],
+			"note": "Palestine names Jerusalem, and claims its eastern part. The government sits in Ramallah.",
+			"qid": "Q212938"
+		}
+	},
+	{
+		"id": "pa",
+		"name": "Panama",
+		"qid": "Q804",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Panama City",
+			"qid": "Q3306"
+		}
+	},
+	{
+		"id": "pg",
+		"name": "Papua New Guinea",
+		"accept": ["PNG"],
+		"qid": "Q691",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Port Moresby",
+			"qid": "Q36526"
+		}
+	},
+	{
+		"id": "py",
+		"name": "Paraguay",
+		"qid": "Q733",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Asunción",
+			"qid": "Q2933"
+		}
+	},
+	{
+		"id": "pe",
+		"name": "Peru",
+		"qid": "Q419",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Lima",
+			"qid": "Q2868"
+		}
+	},
+	{
+		"id": "ph",
+		"name": "Philippines",
+		"the": true,
+		"qid": "Q928",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Manila",
+			"qid": "Q1461"
+		}
+	},
+	{
+		"id": "pl",
+		"name": "Poland",
+		"qid": "Q36",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Warsaw",
+			"qid": "Q270"
+		}
+	},
+	{
+		"id": "pt",
+		"name": "Portugal",
+		"qid": "Q45",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Lisbon",
+			"qid": "Q597"
+		}
+	},
+	{
+		"id": "qa",
+		"name": "Qatar",
+		"qid": "Q846",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Doha",
+			"qid": "Q3861"
+		}
+	},
+	{
+		"id": "cg",
+		"name": "Republic of the Congo",
+		"the": true,
+		"accept": ["Congo", "Congo-Brazzaville", "Congo Republic"],
+		"qid": "Q971",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Brazzaville",
+			"qid": "Q3844"
+		}
+	},
+	{
+		"id": "ro",
+		"name": "Romania",
+		"qid": "Q218",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Bucharest",
+			"qid": "Q19660"
+		}
+	},
+	{
+		"id": "ru",
+		"name": "Russia",
+		"accept": ["Russian Federation"],
+		"qid": "Q159",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Moscow",
+			"qid": "Q649"
+		}
+	},
+	{
+		"id": "rw",
+		"name": "Rwanda",
+		"qid": "Q1037",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Kigali",
+			"qid": "Q3859"
+		}
+	},
+	{
+		"id": "kn",
+		"name": "Saint Kitts and Nevis",
+		"accept": ["Saint Kitts"],
+		"qid": "Q763",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Basseterre",
+			"qid": "Q41295"
+		}
+	},
+	{
+		"id": "lc",
+		"name": "Saint Lucia",
+		"qid": "Q760",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Castries",
+			"qid": "Q41699"
+		}
+	},
+	{
+		"id": "vc",
+		"name": "Saint Vincent and the Grenadines",
+		"accept": ["Saint Vincent"],
+		"qid": "Q757",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Kingstown",
+			"qid": "Q41474"
+		}
+	},
+	{
+		"id": "ws",
+		"name": "Samoa",
+		"qid": "Q683",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Apia",
+			"qid": "Q36260"
+		}
+	},
+	{
+		"id": "sm",
+		"name": "San Marino",
+		"qid": "Q238",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "San Marino",
+			"accept": ["City of San Marino"],
+			"qid": "Q1848"
+		}
+	},
+	{
+		"id": "st",
+		"name": "São Tomé and Príncipe",
+		"accept": ["São Tomé"],
+		"qid": "Q1039",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "São Tomé",
+			"qid": "Q3932"
+		}
+	},
+	{
+		"id": "sa",
+		"name": "Saudi Arabia",
+		"qid": "Q851",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Riyadh",
+			"qid": "Q3692"
+		}
+	},
+	{
+		"id": "sn",
+		"name": "Senegal",
+		"qid": "Q1041",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Dakar",
+			"qid": "Q3718"
+		}
+	},
+	{
+		"id": "rs",
+		"name": "Serbia",
+		"qid": "Q403",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Belgrade",
+			"qid": "Q3711"
+		}
+	},
+	{
+		"id": "sc",
+		"name": "Seychelles",
+		"qid": "Q1042",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Victoria",
+			"qid": "Q3940"
+		}
+	},
+	{
+		"id": "sl",
+		"name": "Sierra Leone",
+		"qid": "Q1044",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Freetown",
+			"qid": "Q3780"
+		}
+	},
+	{
+		"id": "sg",
+		"name": "Singapore",
+		"qid": "Q334",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": null,
+		"noCapital": "Singapore is a city-state."
+	},
+	{
+		"id": "sk",
+		"name": "Slovakia",
+		"qid": "Q214",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Bratislava",
+			"qid": "Q1780"
+		}
+	},
+	{
+		"id": "si",
+		"name": "Slovenia",
+		"qid": "Q215",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Ljubljana",
+			"qid": "Q437"
+		}
+	},
+	{
+		"id": "sb",
+		"name": "Solomon Islands",
+		"the": true,
+		"qid": "Q685",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Honiara",
+			"qid": "Q40921"
+		}
+	},
+	{
+		"id": "so",
+		"name": "Somalia",
+		"qid": "Q1045",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Mogadishu",
+			"qid": "Q2449"
+		}
+	},
+	{
+		"id": "za",
+		"name": "South Africa",
+		"qid": "Q258",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Pretoria",
+			"accept": ["Cape Town", "Bloemfontein"],
+			"qid": "Q3926",
+			"note": "South Africa has three: Pretoria (government), Cape Town (parliament) and Bloemfontein (courts)."
+		}
+	},
+	{
+		"id": "kr",
+		"name": "South Korea",
+		"accept": ["Republic of Korea", "ROK"],
+		"qid": "Q884",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Seoul",
+			"qid": "Q8684"
+		}
+	},
+	{
+		"id": "ss",
+		"name": "South Sudan",
+		"qid": "Q958",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Juba",
+			"qid": "Q1947"
+		}
+	},
+	{
+		"id": "es",
+		"name": "Spain",
+		"qid": "Q29",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Madrid",
+			"qid": "Q2807"
+		}
+	},
+	{
+		"id": "lk",
+		"name": "Sri Lanka",
+		"qid": "Q854",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Sri Jayawardenepura Kotte",
+			"accept": ["Kotte", "Colombo"],
+			"qid": "Q41963",
+			"note": "Parliament moved to Kotte, a suburb of Colombo, in 1982. Colombo keeps most of the government."
+		}
+	},
+	{
+		"id": "sd",
+		"name": "Sudan",
+		"qid": "Q1049",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Khartoum",
+			"qid": "Q1963"
+		}
+	},
+	{
+		"id": "sr",
+		"name": "Suriname",
+		"qid": "Q730",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Paramaribo",
+			"qid": "Q3001"
+		}
+	},
+	{
+		"id": "se",
+		"name": "Sweden",
+		"qid": "Q34",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Stockholm",
+			"qid": "Q1754"
+		}
+	},
+	{
+		"id": "ch",
+		"name": "Switzerland",
+		"qid": "Q39",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Bern",
+			"accept": ["Berne"],
+			"qid": "Q70",
+			"note": "The law names no capital. Bern is the “federal city”."
+		}
+	},
+	{
+		"id": "sy",
+		"name": "Syria",
+		"qid": "Q858",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Damascus",
+			"qid": "Q3766"
+		}
+	},
+	{
+		"id": "tj",
+		"name": "Tajikistan",
+		"qid": "Q863",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Dushanbe",
+			"qid": "Q9365"
+		}
+	},
+	{
+		"id": "tz",
+		"name": "Tanzania",
+		"qid": "Q924",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Dodoma",
+			"qid": "Q3866",
+			"note": "Dodoma took over from Dar es Salaam, the largest city."
+		}
+	},
+	{
+		"id": "th",
+		"name": "Thailand",
+		"qid": "Q869",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Bangkok",
+			"qid": "Q1861"
+		}
+	},
+	{
+		"id": "tl",
+		"name": "Timor-Leste",
+		"accept": ["East Timor"],
+		"qid": "Q574",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Dili",
+			"qid": "Q9310"
+		}
+	},
+	{
+		"id": "tg",
+		"name": "Togo",
+		"qid": "Q945",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Lomé",
+			"qid": "Q3792"
+		}
+	},
+	{
+		"id": "to",
+		"name": "Tonga",
+		"qid": "Q678",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Nuku'alofa",
+			"qid": "Q38834"
+		}
+	},
+	{
+		"id": "tt",
+		"name": "Trinidad and Tobago",
+		"accept": ["Trinidad"],
+		"qid": "Q754",
+		"continent": "north-america",
+		"frame": "central-america",
+		"capital": {
+			"name": "Port of Spain",
+			"qid": "Q39178"
+		}
+	},
+	{
+		"id": "tn",
+		"name": "Tunisia",
+		"qid": "Q948",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Tunis",
+			"qid": "Q3572"
+		}
+	},
+	{
+		"id": "tr",
+		"name": "Türkiye",
+		"accept": ["Turkey"],
+		"qid": "Q43",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Ankara",
+			"qid": "Q3640"
+		}
+	},
+	{
+		"id": "tm",
+		"name": "Turkmenistan",
+		"qid": "Q874",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Ashgabat",
+			"qid": "Q23438"
+		}
+	},
+	{
+		"id": "tv",
+		"name": "Tuvalu",
+		"qid": "Q672",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Funafuti",
+			"qid": "Q34126"
+		}
+	},
+	{
+		"id": "ug",
+		"name": "Uganda",
+		"qid": "Q1036",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Kampala",
+			"qid": "Q3894"
+		}
+	},
+	{
+		"id": "ua",
+		"name": "Ukraine",
+		"qid": "Q212",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "Kyiv",
+			"accept": ["Kiev"],
+			"qid": "Q1899"
+		}
+	},
+	{
+		"id": "ae",
+		"name": "United Arab Emirates",
+		"the": true,
+		"accept": ["UAE", "Emirates"],
+		"qid": "Q878",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Abu Dhabi",
+			"qid": "Q1519"
+		}
+	},
+	{
+		"id": "gb",
+		"name": "United Kingdom",
+		"the": true,
+		"accept": ["UK", "Great Britain", "Britain"],
+		"qid": "Q145",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": {
+			"name": "London",
+			"qid": "Q84"
+		}
+	},
+	{
+		"id": "us",
+		"name": "United States",
+		"the": true,
+		"accept": ["United States of America", "USA", "US", "America"],
+		"qid": "Q30",
+		"continent": "north-america",
+		"frame": "north-america",
+		"capital": {
+			"name": "Washington, D.C.",
+			"accept": ["Washington", "Washington DC"],
+			"qid": "Q61"
+		}
+	},
+	{
+		"id": "uy",
+		"name": "Uruguay",
+		"qid": "Q77",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Montevideo",
+			"qid": "Q1335"
+		}
+	},
+	{
+		"id": "uz",
+		"name": "Uzbekistan",
+		"qid": "Q265",
+		"continent": "asia",
+		"frame": "central-south-asia",
+		"capital": {
+			"name": "Tashkent",
+			"qid": "Q269"
+		}
+	},
+	{
+		"id": "vu",
+		"name": "Vanuatu",
+		"qid": "Q686",
+		"continent": "oceania",
+		"frame": "oceania",
+		"capital": {
+			"name": "Port Vila",
+			"qid": "Q37806"
+		}
+	},
+	{
+		"id": "va",
+		"name": "Vatican City",
+		"accept": ["Vatican", "Holy See", "Vatican City State"],
+		"qid": "Q237",
+		"continent": "europe",
+		"frame": "europe",
+		"capital": null,
+		"noCapital": "The Vatican is a city-state."
+	},
+	{
+		"id": "ve",
+		"name": "Venezuela",
+		"qid": "Q717",
+		"continent": "south-america",
+		"frame": "south-america",
+		"capital": {
+			"name": "Caracas",
+			"qid": "Q1533"
+		}
+	},
+	{
+		"id": "vn",
+		"name": "Vietnam",
+		"qid": "Q881",
+		"continent": "asia",
+		"frame": "east-asia",
+		"capital": {
+			"name": "Hanoi",
+			"qid": "Q1858"
+		}
+	},
+	{
+		"id": "ye",
+		"name": "Yemen",
+		"qid": "Q805",
+		"continent": "asia",
+		"frame": "middle-east",
+		"capital": {
+			"name": "Sanaa",
+			"accept": ["Sana'a"],
+			"qid": "Q2471",
+			"note": "Sanaa is the capital by the constitution. The government the UN recognises sits in Aden."
+		}
+	},
+	{
+		"id": "zm",
+		"name": "Zambia",
+		"qid": "Q953",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Lusaka",
+			"qid": "Q3881"
+		}
+	},
+	{
+		"id": "zw",
+		"name": "Zimbabwe",
+		"qid": "Q954",
+		"continent": "africa",
+		"frame": "africa",
+		"capital": {
+			"name": "Harare",
+			"qid": "Q3921"
+		}
+	}
+]

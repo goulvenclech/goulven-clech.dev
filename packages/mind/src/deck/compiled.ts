@@ -2,8 +2,10 @@ import type {
 	CardType,
 	ClozeExercise,
 	Deck,
-	DeckNote,
-	Exercise,
+	Explanation,
+	FinnishExercise,
+	Judgement,
+	SentenceExercise,
 } from "./exercise.ts"
 import { explainer, indexer, type Index } from "./explain.ts"
 import type { EnglishSlot, Role } from "./schema.ts"
@@ -39,8 +41,14 @@ export interface CompiledDeck {
  */
 export type CompiledForms = Record<string, Record<string, string>>
 
-export interface CompiledNote extends DeckNote {
-	/** For the write card alone, so `DeckNote` does not have it. */
+export interface CompiledNote {
+	id: string
+	kind: "word" | "expression"
+	fi: string
+	en: string
+	/** Order of introduction, most useful first. */
+	rank: number
+	/** For the write card alone. */
 	cue?: string
 	/** Other entries that also answer this note's cards, for explanations. */
 	also?: string[]
@@ -87,18 +95,30 @@ const FIXED_TIER = 1
 /** A sentence is heard once its word alone was recognised twice. */
 const LISTEN_SENTENCE_TIER = 3
 
-export function openDeck(compiled: CompiledDeck): Deck {
+/** Understanding before producing, producing before using. */
+const TYPES = ["listen", "write", "cloze"] as const
+
+export interface FinnishDeck extends Deck {
+	exercises(noteId: string, type: CardType): readonly FinnishExercise[]
+	/**
+	 * What a correction may add about an answer that differs from the
+	 * exercise's own, and only when it is certain; `null` otherwise.
+	 */
+	explain(typed: string, exercise: FinnishExercise): Explanation | null
+	judge(typed: string, exercise: SentenceExercise): Judgement
+}
+
+export function openDeck(compiled: CompiledDeck): FinnishDeck {
 	const notes = new Map(compiled.notes.map((note) => [note.id, note]))
 	const index = indexer(compiled)
 	return {
 		id: compiled.id,
 		title: compiled.title,
-		notes: compiled.notes.map(({ id, kind, fi, en, rank }) => ({
+		notes: compiled.notes.map(({ id, rank }) => ({
 			id,
-			kind,
-			fi,
-			en,
 			rank,
+			types: TYPES,
+			introduced: ["listen"],
 		})),
 		exercises(noteId, type) {
 			const note = notes.get(noteId)
@@ -114,7 +134,7 @@ function exercisesOf(
 	note: CompiledNote,
 	type: CardType,
 	index: () => Index,
-): Exercise[] {
+): FinnishExercise[] {
 	const entry = { noteId: note.id, variant: "entry", tier: FIXED_TIER }
 	switch (type) {
 		case "listen": {
@@ -173,6 +193,8 @@ function exercisesOf(
 				...generatedClozes(deck, note.id),
 				...sentenceCards(note, index()),
 			]
+		default:
+			return []
 	}
 }
 

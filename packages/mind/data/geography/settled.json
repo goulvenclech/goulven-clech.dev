@@ -1,0 +1,90 @@
+{
+	"_note": "Where the sources in attested.json do not agree with the pack, what settled it.",
+	"unNames": {
+		"gb": "listed as United Kingdom of Great Britain and Northern Ireland",
+		"la": "listed as Lao People’s Democratic Republic",
+		"sy": "listed as Syrian Arab Republic",
+		"tz": "listed as United Republic of Tanzania",
+		"ve": "listed as Venezuela, Bolivarian Republic of"
+	},
+	"capitals": {
+		"kz": "Nur-Sultan took the name Astana back in September 2022; two of the sources are older",
+		"ki": "the same place: Tarawa is the atoll, South Tarawa its capital",
+		"pw": "the same place: Ngerulmud stands in the state of Melekeok, and both names are accepted",
+		"ps": "the capital Palestine names, in the 2003 Basic Law and GeoNames; no source gives another",
+		"lk": "the seat of Parliament since 1982 by its own account; Colombo is accepted, and the card says both"
+	},
+	"places": {
+		"white-nile": "Wikidata places it where it leaves Lake Victoria; Natural Earth draws it from South Sudan’s border"
+	},
+	"former": {
+		"prussia": "the kingdom, from 1701, until it entered the German Empire in 1871 and stopped being an independent state",
+		"serbia-and-montenegro": "from 1992, as the Federal Republic of Yugoslavia; it took this name in 2003",
+		"papal-states": "from the gift of the king of the Franks in 756; Wikidata counts from the promise of 754",
+		"united-arab-republic": "until Syria left in 1961; Egypt alone kept the name until 1971",
+		"two-sicilies": "from the union of the two crowns in 1816",
+		"east-germany": "Wikidata also holds 1989, the end of one-party rule",
+		"ottoman-empire": "Constantinople was the last of its capitals; the sultanate ended in November 1922"
+	},
+	"flags": "Compared on 2026-12-26 with hampusborgos/country-flags. Those that differ do so by shade, or show the plain flag where the second set shows the one with the arms.",
+	"flagNotes": "Afghanistan: the United Nations gives the seat, and the flag, to the Republic.",
+	"names": {
+		"nr": "The country took back the name Naoero in July 2026, and the UN lists it so; Nauru is accepted."
+	},
+	"about": {
+		"_note": "For the line on each place. `leftOut` drops a fact both sources give but that misleads, `highest` says why a higher place that a source puts in a range is no reason for doubt, `countries` adds a source for a country that Wikidata leaves out of a desert, `names` has the usual spelling of a peak, as Natural Earth gives it.",
+		"leftOut": {
+			"amur": {
+				"from": "it starts where the border of Russia and China does"
+			},
+			"limpopo": {
+				"from": "it starts on the border of South Africa and Botswana"
+			},
+			"amu-darya": {
+				"from": "it starts on the border of Tajikistan and Afghanistan",
+				"to": "it runs dry before what is left of the Aral Sea"
+			},
+			"saint-lawrence": {
+				"from": "it leaves Lake Ontario on the border of Canada and the United States"
+			},
+			"jordan": {
+				"from": "its springs are on land whose status is disputed"
+			},
+			"nile": {
+				"from": "the name starts at Khartoum, where the Blue Nile and the White Nile meet, and neither rises there"
+			},
+			"pamir-mountains": {
+				"peak": "Wikidata puts Kongur Tagh in the Kashgar Range, and that in the Kunlun Mountains"
+			},
+			"colorado": {
+				"to": "it seldom reaches the Gulf of California since its dams were built"
+			},
+			"senegal": {
+				"from": "the name starts where the Bafing and the Bakoy meet, and the longer one rises in Guinea"
+			},
+			"madeira": {
+				"from": "it starts on the border of Bolivia and Brazil, where the Beni and the Mamoré meet"
+			},
+			"kalahari": {
+				"in": "both sources put a part of it in Angola, which most others leave to the wider Kalahari Basin"
+			}
+		},
+		"highest": {
+			"hindu-kush": "Nanga Parbat is in the Himalayas: the shape of the range is wide enough to hold it",
+			"jura-mountains": "the Lac du Bourget is a lake, with a wrong height",
+			"sierra-madre-occidental": "the higher point of Natural Earth is Cerro Mohinora too, under another item"
+		},
+		"countries": {
+			"sahara": [
+				{
+					"country": "ly",
+					"page": "https://countrystudies.us/libya/35.htm",
+					"says": "The Mediterranean coast and the Sahara Desert are the country's most prominent natural features"
+				}
+			]
+		},
+		"names": {
+			"Terich Mir": "Tirich Mir"
+		}
+	}
+}

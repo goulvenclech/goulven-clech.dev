@@ -1,13 +1,21 @@
 /**
- * What the deck hands to the engine and the interface. The deck's own files
- * and its generator stay behind this module: nothing else reads them.
+ * What a deck hands to the engine and the interface. Its own files and its
+ * generator stay behind this module: nothing else reads them.
  */
 
 /**
- * One card per note and type, each with its own FSRS track. A lesson mixes
- * the three types.
+ * The types of every pack, as the log writes them. One card per note and type,
+ * each with its own FSRS track.
  */
-export const CARD_TYPES = ["listen", "write", "cloze"] as const
+export const CARD_TYPES = [
+	"listen",
+	"write",
+	"cloze",
+	"find",
+	"name",
+	"capital",
+	"flag",
+] as const
 export type CardType = (typeof CARD_TYPES)[number]
 
 interface ExerciseBase {
@@ -71,7 +79,17 @@ export type SentenceExercise = ClozeExercise & {
 	whole: NonNullable<ClozeExercise["whole"]>
 }
 
-export type Exercise = ListenExercise | WriteExercise | ClozeExercise
+export type FinnishExercise = ListenExercise | WriteExercise | ClozeExercise
+
+/** A question on a place; the geography pack knows the place by its note. */
+export interface PlaceExercise extends ExerciseBase {
+	type: "find" | "name" | "capital" | "flag"
+	/** The name to type, or on a `find` card the note to tap. */
+	answer: string
+	audio?: string
+}
+
+export type Exercise = FinnishExercise | PlaceExercise
 
 export const isWholeSentence = (
 	exercise: Exercise,
@@ -80,11 +98,15 @@ export const isWholeSentence = (
 
 export interface DeckNote {
 	id: string
-	kind: "word" | "expression"
-	fi: string
-	en: string
 	/** Order of introduction, most useful first. */
 	rank: number
+	/** Its cards, in the order they open. */
+	types: readonly CardType[]
+	/**
+	 * Those whose answer no earlier card has taught: the first time, they show
+	 * it before they ask for it.
+	 */
+	introduced: readonly CardType[]
 }
 
 /** A pack: what one lesson button on the home screen opens. */
@@ -100,13 +122,10 @@ export interface Deck {
 	 * lists.
 	 */
 	exercises(noteId: string, type: CardType): readonly Exercise[]
-	/**
-	 * What a correction may add about an answer that differs from the
-	 * exercise's own, and only when it is certain; `null` otherwise.
-	 */
-	explain(typed: string, exercise: Exercise): Explanation | null
-	judge(typed: string, exercise: SentenceExercise): Judgement
 }
+
+/** `null` leaves it to the comparison, letter by letter. */
+export type Judge = (typed: string, exercise: Exercise) => Judgement | null
 
 export type Explanation =
 	/** Another word of the pack. */
@@ -142,7 +161,18 @@ export type Judgement =
 	 * the same, so no rule passes one.
 	 */
 	| { verdict: "open"; why: "order" | "sentence" }
+	/** The right name, misspelt. */
+	| { verdict: "slip" }
+	/** The name of another note of the pack, or a tap on it; `null` for none. */
+	| { verdict: "mistaken"; other: string | null }
+
+const PASSING: readonly Judgement["verdict"][] = [
+	"exact",
+	"wording",
+	"word",
+	"slip",
+]
 
 /** Whether the answer passes before the learner says more. */
 export const counts = ({ verdict }: Judgement): boolean =>
-	verdict === "exact" || verdict === "wording" || verdict === "word"
+	PASSING.includes(verdict)

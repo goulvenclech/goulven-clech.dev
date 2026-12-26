@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { packs } from "$src/client/packs"
+import type { FinnishDeck } from "$src/deck/compiled"
 import { GET } from "$src/pages/decks/fi.json"
 
 const [finnish] = packs
@@ -18,7 +19,7 @@ describe("the Finnish pack", () => {
 				? GET({} as never)
 				: new Response("", { status: 404 }),
 		)
-		const deck = await finnish.load()
+		const deck = (await finnish.load()) as FinnishDeck
 		expect(deck).toMatchObject({ id: finnish.id, title: finnish.title })
 		expect(deck.exercises("kauppa", "listen")[0]).toMatchObject({
 			fi: "kauppa",

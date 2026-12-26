@@ -1,0 +1,526 @@
+{
+	"_rule": "Ranked by the mean of two ranks: the Wikipedia languages that cover the place, and the people of a city or, for a desert or a range, the rank Natural Earth gives it. Rivers go by languages alone. A continent gets up to 5 rivers, deserts or ranges among those with 40 languages or more, up to 10 among those with 55 or more or that Natural Earth draws in its first three ranks, and up to 15 among those with 100 or more. It gets up to 15 cities, with 60 languages or more. A continent that has fewer gets fewer.",
+	"_cities": "A city counts when it is not the capital its country's card asks for, when its agglomeration passes the population below in Natural Earth, and when it lies more than 40 km from a capital and from a better known city. A country gives at most its share of the 15 by the people of its continent, or four if that is more.",
+	"cityPopulation": {
+		"default": 1000000,
+		"oceania": 300000
+	},
+	"_continents": "A city is on the continent the UN gives its country (M49). A river is on the continent of its mouth, a desert or a range on the one that holds most of it.",
+	"_rivers": "`stretches` are the numbers Natural Earth gives the pieces of the river. `south` and `north` cut one that carries two rivers under one number. `waters` names a sea area that holds the mouth.",
+	"rivers": [
+		{
+			"qid": "Q3392",
+			"name": "Nile",
+			"continent": "africa",
+			"stretches": [4]
+		},
+		{
+			"qid": "Q3503",
+			"name": "Congo",
+			"continent": "africa",
+			"stretches": [45, 43, 41]
+		},
+		{
+			"qid": "Q3542",
+			"name": "Niger",
+			"continent": "africa",
+			"stretches": [59]
+		},
+		{
+			"qid": "Q43106",
+			"name": "Zambezi",
+			"continent": "africa",
+			"stretches": [70]
+		},
+		{
+			"qid": "Q882739",
+			"name": "Blue Nile",
+			"continent": "africa",
+			"stretches": [73, 85]
+		},
+		{
+			"qid": "Q173017",
+			"name": "Limpopo",
+			"continent": "africa",
+			"stretches": [336]
+		},
+		{
+			"qid": "Q181475",
+			"name": "Orange",
+			"continent": "africa",
+			"stretches": [98, 222]
+		},
+		{
+			"qid": "Q4814791",
+			"name": "White Nile",
+			"continent": "africa",
+			"stretches": [17, 16, 14]
+		},
+		{
+			"qid": "Q3569",
+			"name": "Senegal",
+			"continent": "africa",
+			"stretches": [132]
+		},
+		{
+			"qid": "Q160819",
+			"name": "Gambia",
+			"continent": "africa",
+			"stretches": [431]
+		},
+		{
+			"qid": "Q5089",
+			"name": "Ganges",
+			"continent": "asia",
+			"stretches": [55]
+		},
+		{
+			"qid": "Q5413",
+			"name": "Yangtze",
+			"continent": "asia",
+			"stretches": [1, 18, 15, 13, 11]
+		},
+		{
+			"qid": "Q7348",
+			"name": "Indus",
+			"continent": "asia",
+			"stretches": [56]
+		},
+		{
+			"qid": "Q7355",
+			"name": "Yellow River",
+			"continent": "asia",
+			"stretches": [66, 95]
+		},
+		{
+			"qid": "Q34589",
+			"name": "Euphrates",
+			"continent": "asia",
+			"stretches": [62, 65]
+		},
+		{
+			"qid": "Q35591",
+			"name": "Tigris",
+			"continent": "asia",
+			"stretches": [135, 120]
+		},
+		{
+			"qid": "Q40059",
+			"name": "Jordan",
+			"continent": "asia",
+			"stretches": [229]
+		},
+		{
+			"qid": "Q41179",
+			"name": "Mekong",
+			"continent": "asia",
+			"stretches": [46, 40]
+		},
+		{
+			"qid": "Q6862",
+			"name": "Amur",
+			"continent": "asia",
+			"stretches": [72, 93]
+		},
+		{
+			"qid": "Q45403",
+			"name": "Brahmaputra",
+			"continent": "asia",
+			"stretches": [51, 42]
+		},
+		{
+			"qid": "Q973",
+			"name": "Ob",
+			"continent": "asia",
+			"stretches": [24, 114]
+		},
+		{
+			"qid": "Q46841",
+			"name": "Lena",
+			"continent": "asia",
+			"stretches": [12]
+		},
+		{
+			"qid": "Q80240",
+			"name": "Ural",
+			"continent": "asia",
+			"stretches": [111]
+		},
+		{
+			"qid": "Q78707",
+			"name": "Yenisei",
+			"continent": "asia",
+			"stretches": [113, 145]
+		},
+		{
+			"qid": "Q8493",
+			"name": "Amu Darya",
+			"continent": "asia",
+			"stretches": [199]
+		},
+		{
+			"qid": "Q1653",
+			"name": "Danube",
+			"continent": "europe",
+			"stretches": [25, 38]
+		},
+		{
+			"qid": "Q584",
+			"name": "Rhine",
+			"continent": "europe",
+			"stretches": [105, 140, 150]
+		},
+		{
+			"qid": "Q626",
+			"name": "Volga",
+			"continent": "europe",
+			"stretches": [68]
+		},
+		{
+			"qid": "Q19686",
+			"name": "Thames",
+			"continent": "europe",
+			"stretches": [302]
+		},
+		{
+			"qid": "Q1471",
+			"name": "Seine",
+			"continent": "europe",
+			"stretches": [129]
+		},
+		{
+			"qid": "Q40855",
+			"name": "Dnieper",
+			"continent": "europe",
+			"stretches": [116]
+		},
+		{
+			"qid": "Q1644",
+			"name": "Elbe",
+			"continent": "europe",
+			"stretches": [160]
+		},
+		{
+			"qid": "Q548",
+			"name": "Vistula",
+			"continent": "europe",
+			"stretches": [166]
+		},
+		{
+			"qid": "Q643",
+			"name": "Po",
+			"continent": "europe",
+			"stretches": [219]
+		},
+		{
+			"qid": "Q1229",
+			"name": "Don",
+			"continent": "europe",
+			"stretches": [277]
+		},
+		{
+			"qid": "Q602",
+			"name": "Rhône",
+			"continent": "europe",
+			"stretches": [255]
+		},
+		{
+			"qid": "Q1469",
+			"name": "Loire",
+			"continent": "europe",
+			"stretches": [178]
+		},
+		{
+			"qid": "Q552",
+			"name": "Oder",
+			"continent": "europe",
+			"stretches": [130]
+		},
+		{
+			"qid": "Q131210",
+			"name": "Dniester",
+			"continent": "europe",
+			"stretches": [231]
+		},
+		{
+			"qid": "Q13712",
+			"name": "Tiber",
+			"continent": "europe",
+			"stretches": [443]
+		},
+		{
+			"qid": "Q1497",
+			"name": "Mississippi",
+			"continent": "north-america",
+			"stretches": [3, 156]
+		},
+		{
+			"qid": "Q5419",
+			"name": "Missouri",
+			"continent": "north-america",
+			"stretches": [8]
+		},
+		{
+			"qid": "Q134750",
+			"name": "Saint Lawrence",
+			"continent": "north-america",
+			"stretches": [23],
+			"waters": "Saint Lawrence River"
+		},
+		{
+			"qid": "Q1265",
+			"name": "Colorado",
+			"continent": "north-america",
+			"stretches": [163]
+		},
+		{
+			"qid": "Q104437",
+			"name": "Yukon",
+			"continent": "north-america",
+			"stretches": [53]
+		},
+		{
+			"qid": "Q3140",
+			"name": "Hudson",
+			"continent": "north-america",
+			"stretches": [326]
+		},
+		{
+			"qid": "Q160636",
+			"name": "Rio Grande",
+			"continent": "north-america",
+			"stretches": [110]
+		},
+		{
+			"qid": "Q2251",
+			"name": "Columbia",
+			"continent": "north-america",
+			"stretches": [64]
+		},
+		{
+			"qid": "Q4915",
+			"name": "Ohio",
+			"continent": "north-america",
+			"stretches": [92]
+		},
+		{
+			"qid": "Q3411",
+			"name": "Mackenzie",
+			"continent": "north-america",
+			"stretches": [34]
+		},
+		{
+			"qid": "Q3783",
+			"name": "Amazon",
+			"continent": "south-america",
+			"stretches": [2]
+		},
+		{
+			"qid": "Q131792",
+			"name": "Orinoco",
+			"continent": "south-america",
+			"stretches": [75]
+		},
+		{
+			"qid": "Q127892",
+			"name": "Paraná",
+			"continent": "south-america",
+			"stretches": [99, 36],
+			"cut": {
+				"stretch": 36,
+				"south": -27.29
+			}
+		},
+		{
+			"qid": "Q18278",
+			"name": "Uruguay",
+			"continent": "south-america",
+			"stretches": [293]
+		},
+		{
+			"qid": "Q179396",
+			"name": "Paraguay",
+			"continent": "south-america",
+			"stretches": [36],
+			"cut": {
+				"stretch": 36,
+				"north": -27.29
+			}
+		},
+		{
+			"qid": "Q118771",
+			"name": "Rio Negro",
+			"continent": "south-america",
+			"stretches": [78]
+		},
+		{
+			"qid": "Q118251",
+			"name": "Madeira",
+			"continent": "south-america",
+			"stretches": [91]
+		},
+		{
+			"qid": "Q191829",
+			"name": "Magdalena",
+			"continent": "south-america",
+			"stretches": [126]
+		},
+		{
+			"qid": "Q142148",
+			"name": "São Francisco",
+			"continent": "south-america",
+			"stretches": [104]
+		},
+		{
+			"qid": "Q156054",
+			"name": "Tocantins",
+			"continent": "south-america",
+			"stretches": [335, 115]
+		},
+		{
+			"qid": "Q183078",
+			"name": "Murray",
+			"continent": "oceania",
+			"stretches": [54, 97]
+		},
+		{
+			"qid": "Q181482",
+			"name": "Darling",
+			"continent": "oceania",
+			"stretches": [86]
+		},
+		{
+			"qid": "Q848308",
+			"name": "Sepik",
+			"continent": "oceania",
+			"stretches": [601]
+		},
+		{
+			"qid": "Q739751",
+			"name": "Fly",
+			"continent": "oceania",
+			"stretches": [487]
+		},
+		{
+			"qid": "Q1048219",
+			"name": "Waikato",
+			"continent": "oceania",
+			"stretches": [274]
+		}
+	],
+	"_swaps": "Cities changed by hand after the rule has picked, `out` for `in`, where people and languages give an odd choice.",
+	"swaps": [
+		{
+			"out": "Q588",
+			"in": "Q72",
+			"why": "Katowice counts the people of the whole Silesian conurbation. Zurich is the largest city of Switzerland, and often taken for its capital"
+		},
+		{
+			"out": "Q125293",
+			"in": "Q16555",
+			"why": "Puebla is the third city that Mexico gives. Houston is the fourth city of the United States, and only missed their share of the continent by one"
+		},
+		{
+			"out": "Q1361",
+			"in": "Q34600",
+			"why": "Hyderabad is the fifth city that India gives. Kyoto was the capital of Japan for a thousand years"
+		}
+	],
+	"_leftOut": "What the rule would take and the pack does not, with the reason.",
+	"leftOut": {
+		"Q132726": "Yamuna: a tributary of the Ganges level with the Amu Darya on languages, fifteen are already in",
+		"Q334": "Singapore: a country of the pack",
+		"Q26955": "Sierra Nevada of Spain: it shares its name with the one of North America",
+		"Q169132": "Punjab: a region, not a desert",
+		"Q76122": "Salar de Uyuni: a salt flat",
+		"Q190048": "Tassili n'Ajjer: a plateau inside the Sahara",
+		"Q181528": "Libyan Desert: part of the Sahara, which is in",
+		"Q464909": "Nubian Desert: part of the Sahara, which is in",
+		"Q624170": "Eastern Desert: part of the Sahara, which is in",
+		"Q272521": "Ténéré: part of the Sahara, which is in",
+		"Q584279": "High Atlas: part of the Atlas, which is in",
+		"Q667529": "Blue Mountains: part of the Great Dividing Range, which is in",
+		"Q390226": "Australian Alps: part of the Great Dividing Range, which is in",
+		"Q660304": "Pacific Coast Ranges: a wider group that holds the Cascades"
+	},
+	"_names": "The name to show where it is not the English label of Wikidata.",
+	"names": {
+		"Q60": "New York",
+		"Q72": "Zurich",
+		"Q5474": "Tian Shan",
+		"Q1288": "Carpathian Mountains",
+		"Q206650": "Southern Alps",
+		"Q35997": "Izmir",
+		"Q1285": "Apennine Mountains",
+		"Q184364": "Kyzylkum",
+		"Q42070": "Gobi",
+		"Q47700": "Kalahari"
+	},
+	"accept": {
+		"Q60": ["New York City", "NYC"],
+		"Q65": ["LA"],
+		"Q1854": ["Saigon", "Ho Chi Minh"],
+		"Q1156": ["Bombay"],
+		"Q1348": ["Calcutta"],
+		"Q1355": ["Bangalore"],
+		"Q16572": ["Canton"],
+		"Q80985": ["Fes"],
+		"Q5806": ["Makkah"],
+		"Q36600": ["Den Haag"],
+		"Q1726": ["München"],
+		"Q365": ["Köln"],
+		"Q5474": ["Tien Shan", "Tianshan"],
+		"Q1288": ["Carpathians"],
+		"Q1285": ["Apennines"],
+		"Q484725": ["Elburz"],
+		"Q5463": ["Rockies"],
+		"Q93332": ["Appalachians"],
+		"Q4558": ["Cascades"],
+		"Q357546": ["Adirondacks"],
+		"Q184364": ["Kyzyl Kum"],
+		"Q172702": ["Kara Kum"],
+		"Q229269": ["Empty Quarter"],
+		"Q132956": ["Taklimakan"],
+		"Q5451": ["Himalaya"],
+		"Q35600": ["Urals"],
+		"Q161750": ["Pamirs"],
+		"Q7355": ["Huang He"],
+		"Q5413": ["Yangzi", "Chang Jiang"],
+		"Q78707": ["Yenisey"],
+		"Q548": ["Wisła"],
+		"Q552": ["Odra"],
+		"Q13712": ["Tevere"],
+		"Q6862": ["Heilongjiang"],
+		"Q160636": ["Rio Bravo"],
+		"Q8493": ["Oxus"],
+		"Q134750": ["Saint Laurent"],
+		"Q172556": ["Toros"]
+	},
+	"_drawnElsewhere": "Great landforms that Natural Earth has no shape for. `ecoregion` is the number of a Level III ecoregion on the map of the United States Environmental Protection Agency: the Mojave Basin and Range is the desert's own extent.",
+	"drawnElsewhere": [
+		{
+			"qid": "Q184355",
+			"name": "Mojave Desert",
+			"kind": "desert",
+			"continent": "north-america",
+			"ecoregion": "14"
+		}
+	],
+	"_landforms": "Corrections to Natural Earth: `fixedItems` gives a shape its Wikidata item, `kinds` and `continents` the kind and the continent it should have.",
+	"fixedItems": {
+		"1159103939": "Q1285"
+	},
+	"kinds": {},
+	"continents": {
+		"Q162843": "asia"
+	},
+	"_ids": "An id is for ever: it names the memory of a card in the log.",
+	"ids": {
+		"Q643": "po-river",
+		"Q973": "ob-river",
+		"Q1229": "don-river"
+	},
+	"homes": {
+		"HK": "cn"
+	}
+}

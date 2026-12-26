@@ -1,11 +1,11 @@
 import { expect, it } from "vitest"
 import { addDays } from "$src/dates"
 import { homeSummary, replayLog } from "$src/engine"
-import { CARD_TYPES } from "$src/deck/exercise"
 import type { LogEntry } from "$src/log/schema"
 import { deckOf } from "./helpers/deck"
 import { correctionOf, review, uuid } from "./helpers/log"
 
+const TYPES = ["listen", "write", "cloze"] as const
 const REVIEWS = 50_000
 const NOTES = 900
 const DAILY_CARDS = 30
@@ -20,7 +20,7 @@ function bigLog(): LogEntry[] {
 			id: uuid((index * 7919) % REVIEWS),
 			at: `${day}T08:00:${seconds}.000Z`,
 			note: `note-${(index % NOTES) + 1}`,
-			type: CARD_TYPES[Math.floor(index / NOTES) % 3],
+			type: TYPES[Math.floor(index / NOTES) % 3],
 			grade: index % 9 === 0 ? "again" : "good",
 		})
 	})

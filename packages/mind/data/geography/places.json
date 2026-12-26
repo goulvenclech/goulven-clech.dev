@@ -1,0 +1,2094 @@
+[
+	{
+		"id": "lagos",
+		"kind": "city",
+		"name": "Lagos",
+		"qid": "Q8673",
+		"continent": "africa",
+		"country": "ng",
+		"languages": 192,
+		"people": 9466000,
+		"at": [3.39, 6.445]
+	},
+	{
+		"id": "cape-town",
+		"kind": "city",
+		"name": "Cape Town",
+		"qid": "Q5465",
+		"continent": "africa",
+		"country": "za",
+		"languages": 220,
+		"people": 3215000,
+		"at": [18.433, -33.918]
+	},
+	{
+		"id": "alexandria",
+		"kind": "city",
+		"name": "Alexandria",
+		"qid": "Q87",
+		"continent": "africa",
+		"country": "eg",
+		"languages": 178,
+		"people": 4165000,
+		"at": [29.948, 31.202]
+	},
+	{
+		"id": "johannesburg",
+		"kind": "city",
+		"name": "Johannesburg",
+		"qid": "Q34647",
+		"continent": "africa",
+		"country": "za",
+		"languages": 188,
+		"people": 3435000,
+		"at": [28.028, -26.168]
+	},
+	{
+		"id": "abidjan",
+		"kind": "city",
+		"name": "Abidjan",
+		"qid": "Q1515",
+		"continent": "africa",
+		"country": "ci",
+		"languages": 158,
+		"people": 3802000,
+		"at": [-4.042, 5.322]
+	},
+	{
+		"id": "casablanca",
+		"kind": "city",
+		"name": "Casablanca",
+		"qid": "Q7903",
+		"continent": "africa",
+		"country": "ma",
+		"languages": 153,
+		"people": 3181000,
+		"at": [-7.618, 33.602]
+	},
+	{
+		"id": "dar-es-salaam",
+		"kind": "city",
+		"name": "Dar es Salaam",
+		"qid": "Q1960",
+		"continent": "africa",
+		"country": "tz",
+		"languages": 142,
+		"people": 2930000,
+		"at": [39.266, -6.798]
+	},
+	{
+		"id": "durban",
+		"kind": "city",
+		"name": "Durban",
+		"qid": "Q5468",
+		"continent": "africa",
+		"country": "za",
+		"languages": 137,
+		"people": 2729000,
+		"at": [30.978, -29.863]
+	},
+	{
+		"id": "kano",
+		"kind": "city",
+		"name": "Kano",
+		"qid": "Q182984",
+		"continent": "africa",
+		"country": "ng",
+		"languages": 87,
+		"people": 3140000,
+		"at": [8.518, 12.002]
+	},
+	{
+		"id": "douala",
+		"kind": "city",
+		"name": "Douala",
+		"qid": "Q132830",
+		"continent": "africa",
+		"country": "cm",
+		"languages": 103,
+		"people": 1906000,
+		"at": [9.708, 4.062]
+	},
+	{
+		"id": "kumasi",
+		"kind": "city",
+		"name": "Kumasi",
+		"qid": "Q182059",
+		"continent": "africa",
+		"country": "gh",
+		"languages": 95,
+		"people": 1646000,
+		"at": [-1.632, 6.692]
+	},
+	{
+		"id": "ibadan",
+		"kind": "city",
+		"name": "Ibadan",
+		"qid": "Q183298",
+		"continent": "africa",
+		"country": "ng",
+		"languages": 79,
+		"people": 2628000,
+		"at": [3.928, 7.382]
+	},
+	{
+		"id": "benghazi",
+		"kind": "city",
+		"name": "Benghazi",
+		"qid": "Q40816",
+		"continent": "africa",
+		"country": "ly",
+		"languages": 104,
+		"people": 1180000,
+		"at": [20.065, 32.119]
+	},
+	{
+		"id": "lubumbashi",
+		"kind": "city",
+		"name": "Lubumbashi",
+		"qid": "Q187593",
+		"continent": "africa",
+		"country": "cd",
+		"languages": 79,
+		"people": 1352000,
+		"at": [27.478, -11.678]
+	},
+	{
+		"id": "fez",
+		"kind": "city",
+		"name": "Fez",
+		"accept": ["Fes"],
+		"qid": "Q80985",
+		"continent": "africa",
+		"country": "ma",
+		"languages": 125,
+		"people": 1002000,
+		"at": [-5.002, 34.057]
+	},
+	{
+		"id": "shanghai",
+		"kind": "city",
+		"name": "Shanghai",
+		"qid": "Q8686",
+		"continent": "asia",
+		"country": "cn",
+		"languages": 252,
+		"people": 14987000,
+		"at": [121.435, 31.218]
+	},
+	{
+		"id": "istanbul",
+		"kind": "city",
+		"name": "Istanbul",
+		"qid": "Q406",
+		"continent": "asia",
+		"country": "tr",
+		"languages": 290,
+		"people": 10061000,
+		"at": [29.008, 41.107]
+	},
+	{
+		"id": "mumbai",
+		"kind": "city",
+		"name": "Mumbai",
+		"accept": ["Bombay"],
+		"qid": "Q1156",
+		"continent": "asia",
+		"country": "in",
+		"languages": 233,
+		"people": 18978000,
+		"at": [72.855, 19.019]
+	},
+	{
+		"id": "hong-kong",
+		"kind": "city",
+		"name": "Hong Kong",
+		"qid": "Q8646",
+		"continent": "asia",
+		"country": "cn",
+		"languages": 304,
+		"people": 7206000,
+		"at": [114.183, 22.307]
+	},
+	{
+		"id": "kolkata",
+		"kind": "city",
+		"name": "Kolkata",
+		"accept": ["Calcutta"],
+		"qid": "Q1348",
+		"continent": "asia",
+		"country": "in",
+		"languages": 208,
+		"people": 14787000,
+		"at": [88.323, 22.497]
+	},
+	{
+		"id": "karachi",
+		"kind": "city",
+		"name": "Karachi",
+		"qid": "Q8660",
+		"continent": "asia",
+		"country": "pk",
+		"languages": 207,
+		"people": 12130000,
+		"at": [66.988, 24.872]
+	},
+	{
+		"id": "osaka",
+		"kind": "city",
+		"name": "Osaka",
+		"qid": "Q35765",
+		"continent": "asia",
+		"country": "jp",
+		"languages": 198,
+		"people": 11294000,
+		"at": [135.458, 34.752]
+	},
+	{
+		"id": "guangzhou",
+		"kind": "city",
+		"name": "Guangzhou",
+		"accept": ["Canton"],
+		"qid": "Q16572",
+		"continent": "asia",
+		"country": "cn",
+		"languages": 173,
+		"people": 8829000,
+		"at": [113.323, 23.147]
+	},
+	{
+		"id": "ho-chi-minh-city",
+		"kind": "city",
+		"name": "Ho Chi Minh City",
+		"accept": ["Saigon", "Ho Chi Minh"],
+		"qid": "Q1854",
+		"continent": "asia",
+		"country": "vn",
+		"languages": 258,
+		"people": 5314000,
+		"at": [106.693, 10.782]
+	},
+	{
+		"id": "wuhan",
+		"kind": "city",
+		"name": "Wuhan",
+		"qid": "Q11746",
+		"continent": "asia",
+		"country": "cn",
+		"languages": 181,
+		"people": 7243000,
+		"at": [114.268, 30.582]
+	},
+	{
+		"id": "bengaluru",
+		"kind": "city",
+		"name": "Bengaluru",
+		"accept": ["Bangalore"],
+		"qid": "Q1355",
+		"continent": "asia",
+		"country": "in",
+		"languages": 167,
+		"people": 6787000,
+		"at": [77.558, 12.972]
+	},
+	{
+		"id": "chennai",
+		"kind": "city",
+		"name": "Chennai",
+		"qid": "Q1352",
+		"continent": "asia",
+		"country": "in",
+		"languages": 163,
+		"people": 7163000,
+		"at": [80.278, 13.092]
+	},
+	{
+		"id": "kyoto",
+		"kind": "city",
+		"name": "Kyoto",
+		"qid": "Q34600",
+		"continent": "asia",
+		"country": "jp",
+		"languages": 260,
+		"people": 1805000,
+		"at": [135.748, 35.032]
+	},
+	{
+		"id": "lahore",
+		"kind": "city",
+		"name": "Lahore",
+		"qid": "Q11739",
+		"continent": "asia",
+		"country": "pk",
+		"languages": 144,
+		"people": 6577000,
+		"at": [74.348, 31.562]
+	},
+	{
+		"id": "tel-aviv",
+		"kind": "city",
+		"name": "Tel Aviv",
+		"qid": "Q33935",
+		"continent": "asia",
+		"country": "il",
+		"languages": 192,
+		"people": 3112000,
+		"at": [34.768, 32.082]
+	},
+	{
+		"id": "saint-petersburg",
+		"kind": "city",
+		"name": "Saint Petersburg",
+		"qid": "Q656",
+		"continent": "europe",
+		"country": "ru",
+		"languages": 273,
+		"people": 4553000,
+		"at": [30.314, 59.941]
+	},
+	{
+		"id": "barcelona",
+		"kind": "city",
+		"name": "Barcelona",
+		"qid": "Q1492",
+		"continent": "europe",
+		"country": "es",
+		"languages": 246,
+		"people": 4920000,
+		"at": [2.181, 41.385]
+	},
+	{
+		"id": "milan",
+		"kind": "city",
+		"name": "Milan",
+		"qid": "Q490",
+		"continent": "europe",
+		"country": "it",
+		"languages": 226,
+		"people": 2945000,
+		"at": [9.203, 45.472]
+	},
+	{
+		"id": "frankfurt",
+		"kind": "city",
+		"name": "Frankfurt",
+		"qid": "Q1794",
+		"continent": "europe",
+		"country": "de",
+		"languages": 211,
+		"people": 2895000,
+		"at": [8.675, 50.1]
+	},
+	{
+		"id": "hamburg",
+		"kind": "city",
+		"name": "Hamburg",
+		"qid": "Q1055",
+		"continent": "europe",
+		"country": "de",
+		"languages": 229,
+		"people": 1757000,
+		"at": [9.998, 53.552]
+	},
+	{
+		"id": "naples",
+		"kind": "city",
+		"name": "Naples",
+		"qid": "Q2634",
+		"continent": "europe",
+		"country": "it",
+		"languages": 207,
+		"people": 2250000,
+		"at": [14.243, 40.842]
+	},
+	{
+		"id": "stuttgart",
+		"kind": "city",
+		"name": "Stuttgart",
+		"qid": "Q1022",
+		"continent": "europe",
+		"country": "de",
+		"languages": 182,
+		"people": 2944700,
+		"at": [9.2, 48.78]
+	},
+	{
+		"id": "florence",
+		"kind": "city",
+		"name": "Florence",
+		"qid": "Q2044",
+		"continent": "europe",
+		"country": "it",
+		"languages": 215,
+		"people": 1500000,
+		"at": [11.25, 43.78]
+	},
+	{
+		"id": "manchester",
+		"kind": "city",
+		"name": "Manchester",
+		"qid": "Q18125",
+		"continent": "europe",
+		"country": "gb",
+		"languages": 186,
+		"people": 2230000,
+		"at": [-2.25, 53.502]
+	},
+	{
+		"id": "lyon",
+		"kind": "city",
+		"name": "Lyon",
+		"qid": "Q456",
+		"continent": "europe",
+		"country": "fr",
+		"languages": 197,
+		"people": 1423000,
+		"at": [4.828, 45.772]
+	},
+	{
+		"id": "munich",
+		"kind": "city",
+		"name": "Munich",
+		"accept": ["München"],
+		"qid": "Q1726",
+		"continent": "europe",
+		"country": "de",
+		"languages": 241,
+		"people": 1275000,
+		"at": [11.573, 48.132]
+	},
+	{
+		"id": "turin",
+		"kind": "city",
+		"name": "Turin",
+		"qid": "Q495",
+		"continent": "europe",
+		"country": "it",
+		"languages": 180,
+		"people": 1652000,
+		"at": [7.668, 45.072]
+	},
+	{
+		"id": "marseille",
+		"kind": "city",
+		"name": "Marseille",
+		"qid": "Q23482",
+		"continent": "europe",
+		"country": "fr",
+		"languages": 192,
+		"people": 1400000,
+		"at": [5.373, 43.292]
+	},
+	{
+		"id": "birmingham",
+		"kind": "city",
+		"name": "Birmingham",
+		"qid": "Q2256",
+		"continent": "europe",
+		"country": "gb",
+		"languages": 164,
+		"people": 2285000,
+		"at": [-1.922, 52.477]
+	},
+	{
+		"id": "zurich",
+		"kind": "city",
+		"name": "Zurich",
+		"qid": "Q72",
+		"continent": "europe",
+		"country": "ch",
+		"languages": 199,
+		"people": 1108000,
+		"at": [8.548, 47.382]
+	},
+	{
+		"id": "new-york",
+		"kind": "city",
+		"name": "New York",
+		"accept": ["New York City", "NYC"],
+		"qid": "Q60",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 326,
+		"people": 19040000,
+		"at": [-73.982, 40.752]
+	},
+	{
+		"id": "los-angeles",
+		"kind": "city",
+		"name": "Los Angeles",
+		"accept": ["LA"],
+		"qid": "Q65",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 280,
+		"people": 12500000,
+		"at": [-118.182, 33.992]
+	},
+	{
+		"id": "chicago",
+		"kind": "city",
+		"name": "Chicago",
+		"qid": "Q1297",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 280,
+		"people": 8990000,
+		"at": [-87.752, 41.832]
+	},
+	{
+		"id": "toronto",
+		"kind": "city",
+		"name": "Toronto",
+		"qid": "Q172",
+		"continent": "north-america",
+		"country": "ca",
+		"languages": 225,
+		"people": 5213000,
+		"at": [-79.422, 43.702]
+	},
+	{
+		"id": "philadelphia",
+		"kind": "city",
+		"name": "Philadelphia",
+		"qid": "Q1345",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 206,
+		"people": 5492000,
+		"at": [-75.172, 40.002]
+	},
+	{
+		"id": "miami",
+		"kind": "city",
+		"name": "Miami",
+		"qid": "Q8652",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 203,
+		"people": 5585000,
+		"at": [-80.226, 25.79]
+	},
+	{
+		"id": "boston",
+		"kind": "city",
+		"name": "Boston",
+		"qid": "Q100",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 218,
+		"people": 4467000,
+		"at": [-71.072, 42.332]
+	},
+	{
+		"id": "atlanta",
+		"kind": "city",
+		"name": "Atlanta",
+		"qid": "Q23556",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 209,
+		"people": 4506000,
+		"at": [-84.402, 33.832]
+	},
+	{
+		"id": "san-francisco",
+		"kind": "city",
+		"name": "San Francisco",
+		"qid": "Q62",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 240,
+		"people": 3450000,
+		"at": [-122.417, 37.769]
+	},
+	{
+		"id": "montreal",
+		"kind": "city",
+		"name": "Montreal",
+		"qid": "Q340",
+		"continent": "north-america",
+		"country": "ca",
+		"languages": 195,
+		"people": 3678000,
+		"at": [-73.585, 45.502]
+	},
+	{
+		"id": "guadalajara",
+		"kind": "city",
+		"name": "Guadalajara",
+		"qid": "Q9022",
+		"continent": "north-america",
+		"country": "mx",
+		"languages": 183,
+		"people": 4198000,
+		"at": [-103.332, 20.672]
+	},
+	{
+		"id": "vancouver",
+		"kind": "city",
+		"name": "Vancouver",
+		"qid": "Q24639",
+		"continent": "north-america",
+		"country": "ca",
+		"languages": 184,
+		"people": 2313328,
+		"at": [-123.124, 49.275]
+	},
+	{
+		"id": "monterrey",
+		"kind": "city",
+		"name": "Monterrey",
+		"qid": "Q81033",
+		"continent": "north-america",
+		"country": "mx",
+		"languages": 122,
+		"people": 3712000,
+		"at": [-100.332, 25.672]
+	},
+	{
+		"id": "houston",
+		"kind": "city",
+		"name": "Houston",
+		"qid": "Q16555",
+		"continent": "north-america",
+		"country": "us",
+		"languages": 192,
+		"people": 4459000,
+		"at": [-95.342, 29.822]
+	},
+	{
+		"id": "tijuana",
+		"kind": "city",
+		"name": "Tijuana",
+		"qid": "Q124739",
+		"continent": "north-america",
+		"country": "mx",
+		"languages": 118,
+		"people": 1553000,
+		"at": [-117.082, 32.502]
+	},
+	{
+		"id": "rio-de-janeiro",
+		"kind": "city",
+		"name": "Rio de Janeiro",
+		"qid": "Q8678",
+		"continent": "south-america",
+		"country": "br",
+		"languages": 303,
+		"people": 11748000,
+		"at": [-43.227, -22.923]
+	},
+	{
+		"id": "sao-paulo",
+		"kind": "city",
+		"name": "São Paulo",
+		"qid": "Q174",
+		"continent": "south-america",
+		"country": "br",
+		"languages": 256,
+		"people": 18845000,
+		"at": [-46.627, -23.557]
+	},
+	{
+		"id": "belo-horizonte",
+		"kind": "city",
+		"name": "Belo Horizonte",
+		"qid": "Q42800",
+		"continent": "south-america",
+		"country": "br",
+		"languages": 138,
+		"people": 5575000,
+		"at": [-43.917, -19.913]
+	},
+	{
+		"id": "curitiba",
+		"kind": "city",
+		"name": "Curitiba",
+		"qid": "Q4361",
+		"continent": "south-america",
+		"country": "br",
+		"languages": 259,
+		"people": 3084000,
+		"at": [-49.322, -25.418]
+	},
+	{
+		"id": "medellin",
+		"kind": "city",
+		"name": "Medellín",
+		"qid": "Q48278",
+		"continent": "south-america",
+		"country": "co",
+		"languages": 151,
+		"people": 3297000,
+		"at": [-75.577, 6.277]
+	},
+	{
+		"id": "salvador",
+		"kind": "city",
+		"name": "Salvador",
+		"qid": "Q36947",
+		"continent": "south-america",
+		"country": "br",
+		"languages": 138,
+		"people": 3484000,
+		"at": [-38.482, -12.968]
+	},
+	{
+		"id": "recife",
+		"kind": "city",
+		"name": "Recife",
+		"qid": "Q48344",
+		"continent": "south-america",
+		"country": "br",
+		"languages": 131,
+		"people": 3651000,
+		"at": [-34.918, -8.074]
+	},
+	{
+		"id": "porto-alegre",
+		"kind": "city",
+		"name": "Porto Alegre",
+		"qid": "Q40269",
+		"continent": "south-america",
+		"country": "br",
+		"languages": 127,
+		"people": 3917000,
+		"at": [-51.202, -30.048]
+	},
+	{
+		"id": "guayaquil",
+		"kind": "city",
+		"name": "Guayaquil",
+		"qid": "Q43509",
+		"continent": "south-america",
+		"country": "ec",
+		"languages": 117,
+		"people": 2514000,
+		"at": [-79.922, -2.218]
+	},
+	{
+		"id": "cali",
+		"kind": "city",
+		"name": "Cali",
+		"qid": "Q51103",
+		"continent": "south-america",
+		"country": "co",
+		"languages": 116,
+		"people": 2254000,
+		"at": [-76.502, 3.402]
+	},
+	{
+		"id": "la-paz",
+		"kind": "city",
+		"name": "La Paz",
+		"qid": "Q1491",
+		"continent": "south-america",
+		"country": "bo",
+		"languages": 158,
+		"people": 1590000,
+		"at": [-68.152, -16.496]
+	},
+	{
+		"id": "barranquilla",
+		"kind": "city",
+		"name": "Barranquilla",
+		"qid": "Q62823",
+		"continent": "south-america",
+		"country": "co",
+		"languages": 104,
+		"people": 1798000,
+		"at": [-74.802, 10.962]
+	},
+	{
+		"id": "maracaibo",
+		"kind": "city",
+		"name": "Maracaibo",
+		"qid": "Q171632",
+		"continent": "south-america",
+		"country": "ve",
+		"languages": 95,
+		"people": 2072000,
+		"at": [-71.662, 10.732]
+	},
+	{
+		"id": "santa-cruz-de-la-sierra",
+		"kind": "city",
+		"name": "Santa Cruz de la Sierra",
+		"qid": "Q170688",
+		"continent": "south-america",
+		"country": "bo",
+		"languages": 92,
+		"people": 2102998,
+		"at": [-63.228, -17.752]
+	},
+	{
+		"id": "rosario",
+		"kind": "city",
+		"name": "Rosario",
+		"qid": "Q52535",
+		"continent": "south-america",
+		"country": "ar",
+		"languages": 115,
+		"people": 1203000,
+		"at": [-60.668, -32.949]
+	},
+	{
+		"id": "sydney",
+		"kind": "city",
+		"name": "Sydney",
+		"qid": "Q3130",
+		"continent": "oceania",
+		"country": "au",
+		"languages": 267,
+		"people": 4630000,
+		"at": [151.183, -33.918]
+	},
+	{
+		"id": "melbourne",
+		"kind": "city",
+		"name": "Melbourne",
+		"qid": "Q3141",
+		"continent": "oceania",
+		"country": "au",
+		"languages": 211,
+		"people": 4170000,
+		"at": [144.973, -37.818]
+	},
+	{
+		"id": "perth",
+		"kind": "city",
+		"name": "Perth",
+		"qid": "Q3183",
+		"continent": "oceania",
+		"country": "au",
+		"languages": 178,
+		"people": 1532000,
+		"at": [115.838, -31.953]
+	},
+	{
+		"id": "brisbane",
+		"kind": "city",
+		"name": "Brisbane",
+		"qid": "Q34932",
+		"continent": "oceania",
+		"country": "au",
+		"languages": 168,
+		"people": 1860000,
+		"at": [153.033, -27.453]
+	},
+	{
+		"id": "auckland",
+		"kind": "city",
+		"name": "Auckland",
+		"qid": "Q37100",
+		"continent": "oceania",
+		"country": "nz",
+		"languages": 163,
+		"people": 1377200,
+		"at": [174.763, -36.848]
+	},
+	{
+		"id": "adelaide",
+		"kind": "city",
+		"name": "Adelaide",
+		"qid": "Q5112",
+		"continent": "oceania",
+		"country": "au",
+		"languages": 161,
+		"people": 1145000,
+		"at": [138.598, -34.933]
+	},
+	{
+		"id": "newcastle",
+		"kind": "city",
+		"name": "Newcastle",
+		"qid": "Q57278",
+		"continent": "oceania",
+		"country": "au",
+		"languages": 100,
+		"people": 540796,
+		"at": [151.815, -32.845]
+	},
+	{
+		"id": "christchurch",
+		"kind": "city",
+		"name": "Christchurch",
+		"qid": "Q79990",
+		"continent": "oceania",
+		"country": "nz",
+		"languages": 130,
+		"people": 363200,
+		"at": [172.63, -43.535]
+	},
+	{
+		"id": "gold-coast",
+		"kind": "city",
+		"name": "Gold Coast",
+		"qid": "Q140075",
+		"continent": "oceania",
+		"country": "au",
+		"languages": 94,
+		"people": 527660,
+		"at": [153.448, -28.082]
+	},
+	{
+		"id": "nile",
+		"kind": "river",
+		"name": "Nile",
+		"qid": "Q3392",
+		"continent": "africa",
+		"languages": 249,
+		"stretches": [4]
+	},
+	{
+		"id": "congo",
+		"kind": "river",
+		"name": "Congo",
+		"qid": "Q3503",
+		"continent": "africa",
+		"languages": 169,
+		"stretches": [45, 43, 41]
+	},
+	{
+		"id": "niger",
+		"kind": "river",
+		"name": "Niger",
+		"qid": "Q3542",
+		"continent": "africa",
+		"languages": 157,
+		"stretches": [59]
+	},
+	{
+		"id": "zambezi",
+		"kind": "river",
+		"name": "Zambezi",
+		"qid": "Q43106",
+		"continent": "africa",
+		"languages": 111,
+		"stretches": [70]
+	},
+	{
+		"id": "blue-nile",
+		"kind": "river",
+		"name": "Blue Nile",
+		"qid": "Q882739",
+		"continent": "africa",
+		"languages": 95,
+		"stretches": [73, 85]
+	},
+	{
+		"id": "limpopo",
+		"kind": "river",
+		"name": "Limpopo",
+		"qid": "Q173017",
+		"continent": "africa",
+		"languages": 90,
+		"stretches": [336]
+	},
+	{
+		"id": "orange",
+		"kind": "river",
+		"name": "Orange",
+		"qid": "Q181475",
+		"continent": "africa",
+		"languages": 90,
+		"stretches": [98, 222]
+	},
+	{
+		"id": "white-nile",
+		"kind": "river",
+		"name": "White Nile",
+		"qid": "Q4814791",
+		"continent": "africa",
+		"languages": 89,
+		"stretches": [17, 16, 14]
+	},
+	{
+		"id": "senegal",
+		"kind": "river",
+		"name": "Senegal",
+		"qid": "Q3569",
+		"continent": "africa",
+		"languages": 86,
+		"stretches": [132]
+	},
+	{
+		"id": "gambia",
+		"kind": "river",
+		"name": "Gambia",
+		"qid": "Q160819",
+		"continent": "africa",
+		"languages": 83,
+		"stretches": [431]
+	},
+	{
+		"id": "ganges",
+		"kind": "river",
+		"name": "Ganges",
+		"qid": "Q5089",
+		"continent": "asia",
+		"languages": 182,
+		"stretches": [55]
+	},
+	{
+		"id": "yangtze",
+		"kind": "river",
+		"name": "Yangtze",
+		"accept": ["Yangzi", "Chang Jiang"],
+		"qid": "Q5413",
+		"continent": "asia",
+		"languages": 168,
+		"stretches": [1, 18, 15, 13, 11]
+	},
+	{
+		"id": "indus",
+		"kind": "river",
+		"name": "Indus",
+		"qid": "Q7348",
+		"continent": "asia",
+		"languages": 159,
+		"stretches": [56]
+	},
+	{
+		"id": "yellow-river",
+		"kind": "river",
+		"name": "Yellow River",
+		"accept": ["Huang He"],
+		"qid": "Q7355",
+		"continent": "asia",
+		"languages": 155,
+		"stretches": [66, 95]
+	},
+	{
+		"id": "euphrates",
+		"kind": "river",
+		"name": "Euphrates",
+		"qid": "Q34589",
+		"continent": "asia",
+		"languages": 144,
+		"stretches": [62, 65]
+	},
+	{
+		"id": "tigris",
+		"kind": "river",
+		"name": "Tigris",
+		"qid": "Q35591",
+		"continent": "asia",
+		"languages": 131,
+		"stretches": [135, 120]
+	},
+	{
+		"id": "jordan",
+		"kind": "river",
+		"name": "Jordan",
+		"qid": "Q40059",
+		"continent": "asia",
+		"languages": 124,
+		"stretches": [229]
+	},
+	{
+		"id": "mekong",
+		"kind": "river",
+		"name": "Mekong",
+		"qid": "Q41179",
+		"continent": "asia",
+		"languages": 119,
+		"stretches": [46, 40]
+	},
+	{
+		"id": "amur",
+		"kind": "river",
+		"name": "Amur",
+		"accept": ["Heilongjiang"],
+		"qid": "Q6862",
+		"continent": "asia",
+		"languages": 114,
+		"stretches": [72, 93]
+	},
+	{
+		"id": "brahmaputra",
+		"kind": "river",
+		"name": "Brahmaputra",
+		"qid": "Q45403",
+		"continent": "asia",
+		"languages": 113,
+		"stretches": [51, 42]
+	},
+	{
+		"id": "ob-river",
+		"kind": "river",
+		"name": "Ob",
+		"qid": "Q973",
+		"continent": "asia",
+		"languages": 113,
+		"stretches": [24, 114]
+	},
+	{
+		"id": "lena",
+		"kind": "river",
+		"name": "Lena",
+		"qid": "Q46841",
+		"continent": "asia",
+		"languages": 112,
+		"stretches": [12]
+	},
+	{
+		"id": "ural",
+		"kind": "river",
+		"name": "Ural",
+		"qid": "Q80240",
+		"continent": "asia",
+		"languages": 112,
+		"stretches": [111]
+	},
+	{
+		"id": "yenisei",
+		"kind": "river",
+		"name": "Yenisei",
+		"accept": ["Yenisey"],
+		"qid": "Q78707",
+		"continent": "asia",
+		"languages": 105,
+		"stretches": [113, 145]
+	},
+	{
+		"id": "amu-darya",
+		"kind": "river",
+		"name": "Amu Darya",
+		"accept": ["Oxus"],
+		"qid": "Q8493",
+		"continent": "asia",
+		"languages": 104,
+		"stretches": [199]
+	},
+	{
+		"id": "danube",
+		"kind": "river",
+		"name": "Danube",
+		"qid": "Q1653",
+		"continent": "europe",
+		"languages": 202,
+		"stretches": [25, 38]
+	},
+	{
+		"id": "rhine",
+		"kind": "river",
+		"name": "Rhine",
+		"qid": "Q584",
+		"continent": "europe",
+		"languages": 190,
+		"stretches": [105, 140, 150]
+	},
+	{
+		"id": "volga",
+		"kind": "river",
+		"name": "Volga",
+		"qid": "Q626",
+		"continent": "europe",
+		"languages": 190,
+		"stretches": [68]
+	},
+	{
+		"id": "thames",
+		"kind": "river",
+		"name": "Thames",
+		"qid": "Q19686",
+		"continent": "europe",
+		"languages": 132,
+		"stretches": [302]
+	},
+	{
+		"id": "seine",
+		"kind": "river",
+		"name": "Seine",
+		"qid": "Q1471",
+		"continent": "europe",
+		"languages": 132,
+		"stretches": [129]
+	},
+	{
+		"id": "dnieper",
+		"kind": "river",
+		"name": "Dnieper",
+		"qid": "Q40855",
+		"continent": "europe",
+		"languages": 127,
+		"stretches": [116]
+	},
+	{
+		"id": "elbe",
+		"kind": "river",
+		"name": "Elbe",
+		"qid": "Q1644",
+		"continent": "europe",
+		"languages": 122,
+		"stretches": [160]
+	},
+	{
+		"id": "vistula",
+		"kind": "river",
+		"name": "Vistula",
+		"accept": ["Wisła"],
+		"qid": "Q548",
+		"continent": "europe",
+		"languages": 120,
+		"stretches": [166]
+	},
+	{
+		"id": "po-river",
+		"kind": "river",
+		"name": "Po",
+		"qid": "Q643",
+		"continent": "europe",
+		"languages": 111,
+		"stretches": [219]
+	},
+	{
+		"id": "don-river",
+		"kind": "river",
+		"name": "Don",
+		"qid": "Q1229",
+		"continent": "europe",
+		"languages": 109,
+		"stretches": [277]
+	},
+	{
+		"id": "rhone",
+		"kind": "river",
+		"name": "Rhône",
+		"qid": "Q602",
+		"continent": "europe",
+		"languages": 108,
+		"stretches": [255]
+	},
+	{
+		"id": "loire",
+		"kind": "river",
+		"name": "Loire",
+		"qid": "Q1469",
+		"continent": "europe",
+		"languages": 108,
+		"stretches": [178]
+	},
+	{
+		"id": "oder",
+		"kind": "river",
+		"name": "Oder",
+		"accept": ["Odra"],
+		"qid": "Q552",
+		"continent": "europe",
+		"languages": 107,
+		"stretches": [130]
+	},
+	{
+		"id": "dniester",
+		"kind": "river",
+		"name": "Dniester",
+		"qid": "Q131210",
+		"continent": "europe",
+		"languages": 105,
+		"stretches": [231]
+	},
+	{
+		"id": "tiber",
+		"kind": "river",
+		"name": "Tiber",
+		"accept": ["Tevere"],
+		"qid": "Q13712",
+		"continent": "europe",
+		"languages": 105,
+		"stretches": [443]
+	},
+	{
+		"id": "mississippi",
+		"kind": "river",
+		"name": "Mississippi",
+		"qid": "Q1497",
+		"continent": "north-america",
+		"languages": 183,
+		"stretches": [3, 156]
+	},
+	{
+		"id": "missouri",
+		"kind": "river",
+		"name": "Missouri",
+		"qid": "Q5419",
+		"continent": "north-america",
+		"languages": 109,
+		"stretches": [8]
+	},
+	{
+		"id": "saint-lawrence",
+		"kind": "river",
+		"name": "Saint Lawrence",
+		"accept": ["Saint Laurent"],
+		"qid": "Q134750",
+		"continent": "north-america",
+		"languages": 104,
+		"stretches": [23],
+		"waters": "Saint Lawrence River"
+	},
+	{
+		"id": "colorado",
+		"kind": "river",
+		"name": "Colorado",
+		"qid": "Q1265",
+		"continent": "north-america",
+		"languages": 100,
+		"stretches": [163]
+	},
+	{
+		"id": "yukon",
+		"kind": "river",
+		"name": "Yukon",
+		"qid": "Q104437",
+		"continent": "north-america",
+		"languages": 94,
+		"stretches": [53]
+	},
+	{
+		"id": "hudson",
+		"kind": "river",
+		"name": "Hudson",
+		"qid": "Q3140",
+		"continent": "north-america",
+		"languages": 93,
+		"stretches": [326]
+	},
+	{
+		"id": "rio-grande",
+		"kind": "river",
+		"name": "Rio Grande",
+		"accept": ["Rio Bravo"],
+		"qid": "Q160636",
+		"continent": "north-america",
+		"languages": 91,
+		"stretches": [110]
+	},
+	{
+		"id": "columbia",
+		"kind": "river",
+		"name": "Columbia",
+		"qid": "Q2251",
+		"continent": "north-america",
+		"languages": 91,
+		"stretches": [64]
+	},
+	{
+		"id": "ohio",
+		"kind": "river",
+		"name": "Ohio",
+		"qid": "Q4915",
+		"continent": "north-america",
+		"languages": 89,
+		"stretches": [92]
+	},
+	{
+		"id": "mackenzie",
+		"kind": "river",
+		"name": "Mackenzie",
+		"qid": "Q3411",
+		"continent": "north-america",
+		"languages": 81,
+		"stretches": [34]
+	},
+	{
+		"id": "amazon",
+		"kind": "river",
+		"name": "Amazon",
+		"qid": "Q3783",
+		"continent": "south-america",
+		"languages": 218,
+		"stretches": [2]
+	},
+	{
+		"id": "orinoco",
+		"kind": "river",
+		"name": "Orinoco",
+		"qid": "Q131792",
+		"continent": "south-america",
+		"languages": 102,
+		"stretches": [75]
+	},
+	{
+		"id": "parana",
+		"kind": "river",
+		"name": "Paraná",
+		"qid": "Q127892",
+		"continent": "south-america",
+		"languages": 90,
+		"stretches": [99, 36],
+		"cut": {
+			"stretch": 36,
+			"south": -27.29
+		}
+	},
+	{
+		"id": "uruguay",
+		"kind": "river",
+		"name": "Uruguay",
+		"qid": "Q18278",
+		"continent": "south-america",
+		"languages": 86,
+		"stretches": [293]
+	},
+	{
+		"id": "paraguay",
+		"kind": "river",
+		"name": "Paraguay",
+		"qid": "Q179396",
+		"continent": "south-america",
+		"languages": 82,
+		"stretches": [36],
+		"cut": {
+			"stretch": 36,
+			"north": -27.29
+		}
+	},
+	{
+		"id": "rio-negro",
+		"kind": "river",
+		"name": "Rio Negro",
+		"qid": "Q118771",
+		"continent": "south-america",
+		"languages": 82,
+		"stretches": [78]
+	},
+	{
+		"id": "madeira",
+		"kind": "river",
+		"name": "Madeira",
+		"qid": "Q118251",
+		"continent": "south-america",
+		"languages": 81,
+		"stretches": [91]
+	},
+	{
+		"id": "magdalena",
+		"kind": "river",
+		"name": "Magdalena",
+		"qid": "Q191829",
+		"continent": "south-america",
+		"languages": 79,
+		"stretches": [126]
+	},
+	{
+		"id": "sao-francisco",
+		"kind": "river",
+		"name": "São Francisco",
+		"qid": "Q142148",
+		"continent": "south-america",
+		"languages": 75,
+		"stretches": [104]
+	},
+	{
+		"id": "tocantins",
+		"kind": "river",
+		"name": "Tocantins",
+		"qid": "Q156054",
+		"continent": "south-america",
+		"languages": 72,
+		"stretches": [335, 115]
+	},
+	{
+		"id": "murray",
+		"kind": "river",
+		"name": "Murray",
+		"qid": "Q183078",
+		"continent": "oceania",
+		"languages": 88,
+		"stretches": [54, 97]
+	},
+	{
+		"id": "darling",
+		"kind": "river",
+		"name": "Darling",
+		"qid": "Q181482",
+		"continent": "oceania",
+		"languages": 74,
+		"stretches": [86]
+	},
+	{
+		"id": "sepik",
+		"kind": "river",
+		"name": "Sepik",
+		"qid": "Q848308",
+		"continent": "oceania",
+		"languages": 45,
+		"stretches": [601]
+	},
+	{
+		"id": "fly",
+		"kind": "river",
+		"name": "Fly",
+		"qid": "Q739751",
+		"continent": "oceania",
+		"languages": 45,
+		"stretches": [487]
+	},
+	{
+		"id": "waikato",
+		"kind": "river",
+		"name": "Waikato",
+		"qid": "Q1048219",
+		"continent": "oceania",
+		"languages": 45,
+		"stretches": [274]
+	},
+	{
+		"id": "sahara",
+		"kind": "desert",
+		"name": "Sahara",
+		"qid": "Q6583",
+		"continent": "africa",
+		"languages": 226,
+		"region": 1159104337
+	},
+	{
+		"id": "kalahari",
+		"kind": "desert",
+		"name": "Kalahari",
+		"qid": "Q47700",
+		"continent": "africa",
+		"languages": 106,
+		"region": 1159104253
+	},
+	{
+		"id": "namib",
+		"kind": "desert",
+		"name": "Namib",
+		"qid": "Q131377",
+		"continent": "africa",
+		"languages": 90,
+		"region": 1159104059
+	},
+	{
+		"id": "danakil-desert",
+		"kind": "desert",
+		"name": "Danakil Desert",
+		"qid": "Q141513",
+		"continent": "africa",
+		"languages": 44,
+		"region": 1159103257
+	},
+	{
+		"id": "gobi",
+		"kind": "desert",
+		"name": "Gobi",
+		"qid": "Q42070",
+		"continent": "asia",
+		"languages": 118,
+		"region": 1159104335
+	},
+	{
+		"id": "karakum-desert",
+		"kind": "desert",
+		"name": "Karakum Desert",
+		"accept": ["Kara Kum"],
+		"qid": "Q172702",
+		"continent": "asia",
+		"languages": 91,
+		"region": 1159104077
+	},
+	{
+		"id": "thar-desert",
+		"kind": "desert",
+		"name": "Thar Desert",
+		"qid": "Q172691",
+		"continent": "asia",
+		"languages": 83,
+		"region": 1159104073
+	},
+	{
+		"id": "syrian-desert",
+		"kind": "desert",
+		"name": "Syrian Desert",
+		"qid": "Q339162",
+		"continent": "asia",
+		"languages": 74,
+		"region": 1159104075
+	},
+	{
+		"id": "taklamakan",
+		"kind": "desert",
+		"name": "Taklamakan",
+		"accept": ["Taklimakan"],
+		"qid": "Q132956",
+		"continent": "asia",
+		"languages": 92,
+		"region": 1159103651
+	},
+	{
+		"id": "kyzylkum",
+		"kind": "desert",
+		"name": "Kyzylkum",
+		"accept": ["Kyzyl Kum"],
+		"qid": "Q184364",
+		"continent": "asia",
+		"languages": 73,
+		"region": 1159104079
+	},
+	{
+		"id": "rub-al-khali",
+		"kind": "desert",
+		"name": "Rub' al Khali",
+		"accept": ["Empty Quarter"],
+		"qid": "Q229269",
+		"continent": "asia",
+		"languages": 70,
+		"region": 1159104247
+	},
+	{
+		"id": "negev",
+		"kind": "desert",
+		"name": "Negev",
+		"qid": "Q162843",
+		"continent": "asia",
+		"languages": 98,
+		"region": 1159103261
+	},
+	{
+		"id": "dasht-e-lut",
+		"kind": "desert",
+		"name": "Dasht-e Lut",
+		"qid": "Q767128",
+		"continent": "asia",
+		"languages": 65,
+		"region": 1159103653
+	},
+	{
+		"id": "sonoran-desert",
+		"kind": "desert",
+		"name": "Sonoran Desert",
+		"qid": "Q189429",
+		"continent": "north-america",
+		"languages": 67,
+		"region": 1159103643
+	},
+	{
+		"id": "mojave-desert",
+		"kind": "desert",
+		"name": "Mojave Desert",
+		"qid": "Q184355",
+		"continent": "north-america",
+		"languages": 71,
+		"ecoregion": "14"
+	},
+	{
+		"id": "chihuahuan-desert",
+		"kind": "desert",
+		"name": "Chihuahuan Desert",
+		"qid": "Q855658",
+		"continent": "north-america",
+		"languages": 48,
+		"region": 1159103641
+	},
+	{
+		"id": "atacama-desert",
+		"kind": "desert",
+		"name": "Atacama Desert",
+		"qid": "Q47141",
+		"continent": "south-america",
+		"languages": 104,
+		"region": 1159104081
+	},
+	{
+		"id": "great-victoria-desert",
+		"kind": "desert",
+		"name": "Great Victoria Desert",
+		"qid": "Q145165",
+		"continent": "oceania",
+		"languages": 77,
+		"region": 1159104071
+	},
+	{
+		"id": "great-sandy-desert",
+		"kind": "desert",
+		"name": "Great Sandy Desert",
+		"qid": "Q326896",
+		"continent": "oceania",
+		"languages": 55,
+		"region": 1159104065
+	},
+	{
+		"id": "gibson-desert",
+		"kind": "desert",
+		"name": "Gibson Desert",
+		"qid": "Q272577",
+		"continent": "oceania",
+		"languages": 50,
+		"region": 1159103647
+	},
+	{
+		"id": "simpson-desert",
+		"kind": "desert",
+		"name": "Simpson Desert",
+		"qid": "Q211839",
+		"continent": "oceania",
+		"languages": 47,
+		"region": 1159103279
+	},
+	{
+		"id": "atlas-mountains",
+		"kind": "range",
+		"name": "Atlas Mountains",
+		"qid": "Q130135",
+		"continent": "africa",
+		"languages": 99,
+		"region": 1159104189
+	},
+	{
+		"id": "ethiopian-highlands",
+		"kind": "range",
+		"name": "Ethiopian Highlands",
+		"qid": "Q319288",
+		"continent": "africa",
+		"languages": 66,
+		"region": 1159104165
+	},
+	{
+		"id": "drakensberg",
+		"kind": "range",
+		"name": "Drakensberg",
+		"qid": "Q183295",
+		"continent": "africa",
+		"languages": 78,
+		"region": 1159103881
+	},
+	{
+		"id": "air-mountains",
+		"kind": "range",
+		"name": "Aïr Mountains",
+		"qid": "Q170383",
+		"continent": "africa",
+		"languages": 57,
+		"region": 1159103891
+	},
+	{
+		"id": "tibesti-mountains",
+		"kind": "range",
+		"name": "Tibesti Mountains",
+		"qid": "Q309104",
+		"continent": "africa",
+		"languages": 48,
+		"region": 1159103885
+	},
+	{
+		"id": "rwenzori-mountains",
+		"kind": "range",
+		"name": "Rwenzori Mountains",
+		"qid": "Q106540",
+		"continent": "africa",
+		"languages": 59,
+		"region": 1730070733
+	},
+	{
+		"id": "rif",
+		"kind": "range",
+		"name": "Rif",
+		"qid": "Q275491",
+		"continent": "africa",
+		"languages": 57,
+		"region": 1159103005
+	},
+	{
+		"id": "himalayas",
+		"kind": "range",
+		"name": "Himalayas",
+		"accept": ["Himalaya"],
+		"qid": "Q5451",
+		"continent": "asia",
+		"languages": 213,
+		"region": 1159104307
+	},
+	{
+		"id": "tian-shan",
+		"kind": "range",
+		"name": "Tian Shan",
+		"accept": ["Tien Shan", "Tianshan"],
+		"qid": "Q5474",
+		"continent": "asia",
+		"languages": 100,
+		"region": 1159104299
+	},
+	{
+		"id": "hindu-kush",
+		"kind": "range",
+		"name": "Hindu Kush",
+		"qid": "Q5472",
+		"continent": "asia",
+		"languages": 103,
+		"region": 1159104183
+	},
+	{
+		"id": "karakoram",
+		"kind": "range",
+		"name": "Karakoram",
+		"qid": "Q5469",
+		"continent": "asia",
+		"languages": 100,
+		"region": 1159104185
+	},
+	{
+		"id": "altai-mountains",
+		"kind": "range",
+		"name": "Altai Mountains",
+		"qid": "Q5955",
+		"continent": "asia",
+		"languages": 97,
+		"region": 1159104169
+	},
+	{
+		"id": "pamir-mountains",
+		"kind": "range",
+		"name": "Pamir Mountains",
+		"accept": ["Pamirs"],
+		"qid": "Q161750",
+		"continent": "asia",
+		"languages": 97,
+		"region": 1159104181
+	},
+	{
+		"id": "zagros-mountains",
+		"kind": "range",
+		"name": "Zagros Mountains",
+		"qid": "Q167021",
+		"continent": "asia",
+		"languages": 89,
+		"region": 1159104167
+	},
+	{
+		"id": "kunlun-mountains",
+		"kind": "range",
+		"name": "Kunlun Mountains",
+		"qid": "Q187871",
+		"continent": "asia",
+		"languages": 79,
+		"region": 1159104187
+	},
+	{
+		"id": "western-ghats",
+		"kind": "range",
+		"name": "Western Ghats",
+		"qid": "Q4527",
+		"continent": "asia",
+		"languages": 84,
+		"region": 1159103915
+	},
+	{
+		"id": "alborz",
+		"kind": "range",
+		"name": "Alborz",
+		"accept": ["Elburz"],
+		"qid": "Q484725",
+		"continent": "asia",
+		"languages": 81,
+		"region": 1730073425
+	},
+	{
+		"id": "alps",
+		"kind": "range",
+		"name": "Alps",
+		"qid": "Q1286",
+		"continent": "europe",
+		"languages": 215,
+		"region": 1159104297
+	},
+	{
+		"id": "ural-mountains",
+		"kind": "range",
+		"name": "Ural Mountains",
+		"accept": ["Urals"],
+		"qid": "Q35600",
+		"continent": "europe",
+		"languages": 140,
+		"region": 1159104301
+	},
+	{
+		"id": "caucasus-mountains",
+		"kind": "range",
+		"name": "Caucasus Mountains",
+		"qid": "Q5477",
+		"continent": "europe",
+		"languages": 118,
+		"region": 1159104305
+	},
+	{
+		"id": "pyrenees",
+		"kind": "range",
+		"name": "Pyrenees",
+		"qid": "Q12431",
+		"continent": "europe",
+		"languages": 134,
+		"region": 1159103941
+	},
+	{
+		"id": "carpathian-mountains",
+		"kind": "range",
+		"name": "Carpathian Mountains",
+		"accept": ["Carpathians"],
+		"qid": "Q1288",
+		"continent": "europe",
+		"languages": 129,
+		"region": 1159103937
+	},
+	{
+		"id": "apennine-mountains",
+		"kind": "range",
+		"name": "Apennine Mountains",
+		"accept": ["Apennines"],
+		"qid": "Q1285",
+		"continent": "europe",
+		"languages": 105,
+		"region": 1159103939
+	},
+	{
+		"id": "scandinavian-mountains",
+		"kind": "range",
+		"name": "Scandinavian Mountains",
+		"qid": "Q186547",
+		"continent": "europe",
+		"languages": 74,
+		"region": 1159103935
+	},
+	{
+		"id": "balkan-mountains",
+		"kind": "range",
+		"name": "Balkan Mountains",
+		"qid": "Q170427",
+		"continent": "europe",
+		"languages": 83,
+		"region": 1159103605
+	},
+	{
+		"id": "ardennes",
+		"kind": "range",
+		"name": "Ardennes",
+		"qid": "Q151985",
+		"continent": "europe",
+		"languages": 82,
+		"region": 1159103101
+	},
+	{
+		"id": "jura-mountains",
+		"kind": "range",
+		"name": "Jura Mountains",
+		"qid": "Q178611",
+		"continent": "europe",
+		"languages": 67,
+		"region": 1159103103
+	},
+	{
+		"id": "rocky-mountains",
+		"kind": "range",
+		"name": "Rocky Mountains",
+		"accept": ["Rockies"],
+		"qid": "Q5463",
+		"continent": "north-america",
+		"languages": 163,
+		"region": 1159104311
+	},
+	{
+		"id": "appalachian-mountains",
+		"kind": "range",
+		"name": "Appalachian Mountains",
+		"accept": ["Appalachians"],
+		"qid": "Q93332",
+		"continent": "north-america",
+		"languages": 98,
+		"region": 1159104191
+	},
+	{
+		"id": "cascade-range",
+		"kind": "range",
+		"name": "Cascade Range",
+		"accept": ["Cascades"],
+		"qid": "Q4558",
+		"continent": "north-america",
+		"languages": 73,
+		"region": 1159104199
+	},
+	{
+		"id": "sierra-nevada",
+		"kind": "range",
+		"name": "Sierra Nevada",
+		"qid": "Q26777",
+		"continent": "north-america",
+		"languages": 82,
+		"region": 1159103951
+	},
+	{
+		"id": "alaska-range",
+		"kind": "range",
+		"name": "Alaska Range",
+		"qid": "Q156684",
+		"continent": "north-america",
+		"languages": 48,
+		"region": 1159104201
+	},
+	{
+		"id": "adirondack-mountains",
+		"kind": "range",
+		"name": "Adirondack Mountains",
+		"accept": ["Adirondacks"],
+		"qid": "Q357546",
+		"continent": "north-america",
+		"languages": 60,
+		"region": 1730071761
+	},
+	{
+		"id": "sierra-madre-occidental",
+		"kind": "range",
+		"name": "Sierra Madre Occidental",
+		"qid": "Q1124584",
+		"continent": "north-america",
+		"languages": 40,
+		"region": 1159103953
+	},
+	{
+		"id": "andes",
+		"kind": "range",
+		"name": "Andes",
+		"qid": "Q5456",
+		"continent": "south-america",
+		"languages": 191,
+		"region": 1159104309
+	},
+	{
+		"id": "serra-do-mar",
+		"kind": "range",
+		"name": "Serra do Mar",
+		"qid": "Q559784",
+		"continent": "south-america",
+		"languages": 51,
+		"region": 1730072581
+	},
+	{
+		"id": "guiana-highlands",
+		"kind": "range",
+		"name": "Guiana Highlands",
+		"qid": "Q208807",
+		"continent": "south-america",
+		"languages": 47,
+		"region": 1730072595
+	},
+	{
+		"id": "southern-alps",
+		"kind": "range",
+		"name": "Southern Alps",
+		"qid": "Q206650",
+		"continent": "oceania",
+		"languages": 75,
+		"region": 1159104623
+	},
+	{
+		"id": "great-dividing-range",
+		"kind": "range",
+		"name": "Great Dividing Range",
+		"qid": "Q192583",
+		"continent": "oceania",
+		"languages": 70,
+		"region": 1159104295
+	}
+]

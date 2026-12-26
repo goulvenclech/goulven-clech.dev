@@ -69,5 +69,7 @@ export type LogEntry = z.infer<typeof logEntrySchema>
  * Bump whenever `logEntrySchema` starts accepting more than it did: a stale
  * client drops entries it cannot parse while still advancing its pull
  * cursor, so updated code must re-pull from scratch.
+ *
+ * 2: the card types of the geography pack.
  */
-export const LOG_WIRE_VERSION = 1
+export const LOG_WIRE_VERSION = 2

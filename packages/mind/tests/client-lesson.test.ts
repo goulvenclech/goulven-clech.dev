@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from "vitest"
 import { clipOf, clipsOf, createLesson, SETTLE_MS } from "$src/client/lesson"
 import { addDays } from "$src/dates"
-import type { CardType, Deck } from "$src/deck/exercise"
+import { finnishCards } from "$src/client/finnishCards"
+import type { FinnishDeck } from "$src/deck/compiled"
+import type { CardType } from "$src/deck/exercise"
 import {
 	continueSession,
 	startSession,
@@ -18,7 +20,7 @@ const TODAY = "2026-03-10"
 const YESTERDAY = "2026-03-09"
 
 /** A lesson whose first card has been there long enough to take an answer. */
-function lessonOf(progress: Progress, size?: number, deck?: Deck) {
+function lessonOf(progress: Progress, size?: number, deck?: FinnishDeck) {
 	const opened = justOpened(progress, size, deck)
 	opened.wait()
 	return opened
@@ -31,7 +33,7 @@ function justOpened(progress: Progress, size = 1, deck = deckOf(size)) {
 	const onChange = vi.fn()
 	const lesson = createLesson({
 		session: startSession({ deck, progress, today: TODAY }),
-		judge: deck.judge,
+		judge: finnishCards(deck).judge,
 		record: (entry) => void entries.push(entry),
 		onChange,
 		now: () => time,
@@ -214,7 +216,7 @@ describe("a sentence to write whole", () => {
 		const twice = [-90, -60].map((days) =>
 			review(addDays(TODAY, days), { note: "note-1", type: "cloze" }),
 		)
-		const deck: Deck = {
+		const deck: FinnishDeck = {
 			...deckOf(1, { whole: [3] }),
 			judge: (typed) =>
 				typed === "Minä olen note-1 nyt"
@@ -276,12 +278,19 @@ describe("clips", () => {
 		const stamp = { id: uuid(1), at: `${TODAY}T10:00:00.000Z`, day: TODAY }
 		const miss = (session: Session) =>
 			continueSession(
-				submitAnswer(session, { typed: "", stamp, judge: deck.judge }).session,
+				submitAnswer(session, {
+					typed: "",
+					stamp,
+					judge: finnishCards(deck).judge,
+				}).session,
 			)
 		const heardAfter = (session: Session) =>
 			clipOf(
-				submitAnswer(session, { typed: "note-1", stamp, judge: deck.judge })
-					.session,
+				submitAnswer(session, {
+					typed: "note-1",
+					stamp,
+					judge: finnishCards(deck).judge,
+				}).session,
 			)
 		const opened = startSession({
 			deck: {

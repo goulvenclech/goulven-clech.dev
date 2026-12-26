@@ -1,5 +1,5 @@
 import type { CompiledDeck, CompiledNote } from "./compiled.ts"
-import type { Exercise, Explanation } from "./exercise.ts"
+import type { Explanation, FinnishExercise } from "./exercise.ts"
 import { fold } from "../spelling.ts"
 import { BASIC_FORM, formName } from "./formName.ts"
 
@@ -11,7 +11,7 @@ import { BASIC_FORM, formName } from "./formName.ts"
  */
 export function explainer(
 	indexOf: () => Index,
-): (typed: string, exercise: Exercise) => Explanation | null {
+): (typed: string, exercise: FinnishExercise) => Explanation | null {
 	return (typed, exercise) => {
 		const index = indexOf()
 		const note = index.notes.get(exercise.noteId)

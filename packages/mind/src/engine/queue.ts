@@ -1,9 +1,4 @@
-import {
-	CARD_TYPES,
-	type CardType,
-	type Deck,
-	type DeckNote,
-} from "$src/deck/exercise"
+import type { CardType, Deck, DeckNote } from "$src/deck/exercise"
 import {
 	expectedSeconds,
 	LESSON_SECONDS,
@@ -29,6 +24,9 @@ export interface QueuedCard {
 	track: Track | null
 }
 
+export const isPresented = ({ note, type, track }: QueuedCard): boolean =>
+	track === null && note.introduced.includes(type)
+
 export interface QueueInput {
 	deck: Deck
 	progress: Progress
@@ -43,9 +41,6 @@ interface PlannedCard extends QueuedCard {
 }
 
 type DueCard = PlannedCard & { found: TrackState }
-
-/** Most advanced first, so that started notes move on before others begin. */
-const NEW_CARD_CYCLE = CARD_TYPES.toReversed()
 
 /**
  * The cards left in today's lesson, one per note at most: a card must not give
@@ -62,12 +57,13 @@ export function buildQueue({
 }: QueueInput): QueuedCard[] {
 	const due: DueCard[] = []
 	const failed: QueuedCard[] = []
-	const candidates = emptyPiles()
+	/** By how many cards of the note came before. */
+	const candidates: PlannedCard[][] = []
 	const seen = new Set<string>()
 
 	const byRank = [...deck.notes].sort((a, b) => a.rank - b.rank)
 	for (const note of byRank) {
-		const cards = CARD_TYPES.map((type): PlannedCard => {
+		const cards = note.types.map((type): PlannedCard => {
 			const key = cardKey(deck.id, note.id, type)
 			const track = progress.tracks.get(key) ?? null
 			return { note, type, track, found: atDayStart(track, today) }
@@ -82,7 +78,7 @@ export function buildQueue({
 		if (mostOverdue) due.push(mostOverdue)
 		else {
 			const next = nextNewCard(cards, today)
-			if (next) candidates[next.type].push(next)
+			if (next) (candidates[cards.indexOf(next)] ??= []).push(next)
 		}
 	}
 
@@ -130,29 +126,19 @@ const byDueDay = (a: DueCard, b: DueCard): number =>
 
 /** A card is priced as what it will ask: its word, or a sentence. */
 function pricedOf({ note, type, found }: PlannedCard, deck: Deck): PricedCard {
-	if (!found) return { type, isNew: true, isSentence: false }
-	if (type === "write") return { type, isNew: false, isSentence: false }
+	const word = { type, isNew: !found, isPresented: false, isSentence: false }
+	if (!found) return { ...word, isPresented: note.introduced.includes(type) }
+	if (type === "write") return word
 	const exercises = deck.exercises(note.id, type)
 	const { variant } = chooseExercise(exercises, {
 		key: cardKey(deck.id, note.id, type),
 		passes: found.passes,
 		variants: found.variants,
 	})
-	return {
-		type,
-		isNew: false,
-		isSentence: isSentenceVariant(exercises, variant),
-	}
+	return { ...word, isSentence: isSentenceVariant(exercises, variant) }
 }
 
-type Piles = Record<CardType, PlannedCard[]>
-
-const emptyPiles = (): Piles => ({ listen: [], write: [], cloze: [] })
-
-/**
- * A note is learnt in the order of `CARD_TYPES`, understanding before
- * producing: each type opens once the one before was passed on an earlier day.
- */
+/** Each card opens once the one before was passed on an earlier day. */
 function nextNewCard(
 	cards: readonly PlannedCard[],
 	today: string,
@@ -164,9 +150,15 @@ function nextNewCard(
 	return passedOn && passedOn < today ? cards[index] : null
 }
 
-/** Deals new cards one type after the other, skipping a type that ran out. */
-function dealNewCards(candidates: Piles, count: number): PlannedCard[] {
-	const piles = NEW_CARD_CYCLE.map((type) => candidates[type])
+/**
+ * Deals from each pile in turn, skipping one that ran out. Most advanced first,
+ * so that started notes move on before others begin.
+ */
+function dealNewCards(
+	candidates: readonly PlannedCard[][],
+	count: number,
+): PlannedCard[] {
+	const piles = Array.from(candidates, (pile) => pile ?? []).reverse()
 	const dealt: PlannedCard[] = []
 	for (let round = 0; dealt.length < count; round++) {
 		const cards = piles.flatMap((pile) => pile.slice(round, round + 1))

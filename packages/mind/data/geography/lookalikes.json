@@ -1,0 +1,236 @@
+{
+	"_note": "Flags that are easy to take for one another, and what tells each from the rest of its group. The line of a flag shows when it is new; the lines of two show when one is taken for the other. `cue` lists two that no eye tells apart: their cards also say where the country is.",
+	"flags": [
+		{
+			"cue": ["td", "ro"],
+			"tells": {
+				"td": "Chad’s flag is plain. Its blue is a shade darker than Romania’s.",
+				"ro": "Romania’s flag is plain. Its blue is a shade lighter than Chad’s.",
+				"md": "Moldova has an eagle in the middle.",
+				"ad": "Andorra has a shield in the middle."
+			}
+		},
+		{
+			"tells": {
+				"ht": "Haiti has a palm tree in a white square.",
+				"li": "Liechtenstein has a gold crown in the corner."
+			}
+		},
+		{
+			"cue": ["id", "mc"],
+			"tells": {
+				"id": "Indonesia puts red on top. Its flag is longer than Monaco’s.",
+				"mc": "Monaco puts red on top. Its flag is squarer than Indonesia’s.",
+				"pl": "Poland puts white on top."
+			}
+		},
+		{
+			"tells": {
+				"ie": "Ireland has green by the pole.",
+				"ci": "Côte d’Ivoire has orange by the pole."
+			}
+		},
+		{
+			"tells": {
+				"nl": "The Netherlands has dark blue at the bottom.",
+				"lu": "Luxembourg has pale blue at the bottom.",
+				"yugoslavia": "Yugoslavia had blue on top, and a red star.",
+				"serbia-and-montenegro": "Serbia and Montenegro had blue on top, and no star."
+			}
+		},
+		{
+			"tells": {
+				"ru": "Russia’s flag is plain.",
+				"si": "Slovenia’s arms show a mountain.",
+				"sk": "Slovakia’s arms show a double cross.",
+				"rs": "Serbia has red on top."
+			}
+		},
+		{
+			"tells": {
+				"au": "Australia’s stars are white.",
+				"nz": "New Zealand’s stars are red."
+			}
+		},
+		{
+			"tells": {
+				"ml": "Mali starts with green, and has no star.",
+				"gn": "Guinea starts with red.",
+				"sn": "Senegal has a green star.",
+				"cm": "Cameroon has red in the middle."
+			}
+		},
+		{
+			"tells": {
+				"no": "Norway is red with a blue cross.",
+				"is": "Iceland is blue with a red cross."
+			}
+		},
+		{
+			"tells": {
+				"co": "Colombia’s flag is plain.",
+				"ec": "Ecuador has a condor over its arms.",
+				"ve": "Venezuela has an arc of stars.",
+				"gran-colombia": "Gran Colombia had arms in a green wreath."
+			}
+		},
+		{
+			"tells": {
+				"hn": "Honduras has five stars.",
+				"ni": "Nicaragua’s arms have no wreath.",
+				"sv": "El Salvador’s arms sit in a green wreath."
+			}
+		},
+		{
+			"tells": {
+				"jo": "Jordan’s triangle holds a star.",
+				"ps": "Palestine’s triangle is red, with no star.",
+				"sd": "Sudan’s triangle is green."
+			}
+		},
+		{
+			"tells": {
+				"eg": "Egypt has an eagle.",
+				"iq": "Iraq has a line of script.",
+				"ye": "Yemen’s flag is plain.",
+				"sy": "Syria has green on top, and three red stars.",
+				"united-arab-republic": "The United Arab Republic had two green stars."
+			}
+		},
+		{
+			"tells": {
+				"in": "India has a blue wheel.",
+				"ne": "Niger has an orange disc."
+			}
+		},
+		{
+			"tells": {
+				"bh": "Bahrain is red, with five points.",
+				"qa": "Qatar is maroon, with nine points."
+			}
+		},
+		{
+			"tells": {
+				"tr": "Türkiye’s crescent sits on the red.",
+				"tn": "Tunisia’s crescent sits in a white disc.",
+				"ottoman-empire": "The Ottoman Empire’s crescent was thicker than Türkiye’s."
+			}
+		},
+		{
+			"tells": {
+				"lr": "Liberia has a single star.",
+				"us": "The United States has fifty stars.",
+				"my": "Malaysia has a yellow crescent."
+			}
+		},
+		{
+			"tells": {
+				"lv": "Latvia’s red is dark, and its white band thin.",
+				"at": "Austria’s three bands are equal."
+			}
+		},
+		{
+			"tells": {
+				"it": "Italy’s flag is plain.",
+				"mx": "Mexico has an eagle in the middle."
+			}
+		},
+		{
+			"tells": {
+				"cg": "The Republic of the Congo has a yellow diagonal.",
+				"tz": "Tanzania has a black diagonal, with no star.",
+				"kn": "Saint Kitts and Nevis has two stars on a black diagonal."
+			}
+		},
+		{
+			"tells": {
+				"cz": "Czechia kept Czechoslovakia’s flag. A card with no dates asks for Czechia.",
+				"czechoslovakia": "Czechoslovakia’s flag is Czechia’s today. Its card gives the dates."
+			}
+		},
+		{
+			"tells": {
+				"va": "Vatican City’s flag is square.",
+				"papal-states": "The Papal States’ flag was longer than Vatican City’s."
+			}
+		},
+		{
+			"tells": {
+				"sl": "Sierra Leone has white in the middle, and no stars.",
+				"uz": "Uzbekistan has a crescent and stars.",
+				"ga": "Gabon has yellow in the middle."
+			}
+		},
+		{
+			"tells": {
+				"de": "Germany’s flag is plain, with horizontal bands.",
+				"be": "Belgium’s bands are vertical.",
+				"east-germany": "East Germany had a hammer and a compass."
+			}
+		},
+		{
+			"tells": {
+				"gh": "Ghana has a black star.",
+				"bo": "Bolivia has red on top, and no star.",
+				"et": "Ethiopia has a blue disc.",
+				"lt": "Lithuania has yellow on top."
+			}
+		},
+		{
+			"tells": {
+				"cr": "Costa Rica’s middle band is red, with no star.",
+				"th": "Thailand’s middle band is blue.",
+				"kp": "North Korea has a red star."
+			}
+		}
+	],
+	"_names": "Places whose names, or whose spots on the map, are easy to mix up. The lesson brings them in some way apart.",
+	"apart": [
+		["ne", "ng"],
+		["cg", "cd"],
+		["gn", "gw", "gq", "pg", "gy"],
+		["si", "sk"],
+		["dm", "do"],
+		["at", "au"],
+		["gm", "zm"],
+		["ir", "iq"],
+		["py", "uy"],
+		["ml", "mw", "mt", "mv"],
+		["mr", "mu"],
+		["lv", "lt", "ee"],
+		["kp", "kr"],
+		["sd", "ss"],
+		["lc", "vc", "kn", "gd", "ag", "bb"],
+		["ki", "tv", "to", "ws", "vu", "sb", "nr", "mh", "fm", "pw"],
+		["kz", "kg", "uz", "tm", "tj"],
+		["bj", "tg", "gh"],
+		["rw", "bi"],
+		["zm", "zw"],
+		["sn", "gm"],
+		["ls", "sz"],
+		["hn", "ni", "sv", "gt"],
+		["li", "lu"],
+		["rs", "me", "mk"],
+		["blue-nile", "white-nile", "nile"],
+		["kyzylkum", "karakum-desert"],
+		["amazon", "madeira", "rio-negro"],
+		["paraguay", "parana", "uruguay"],
+		[
+			"great-victoria-desert",
+			"great-sandy-desert",
+			"gibson-desert",
+			"simpson-desert"
+		],
+		[
+			"hindu-kush",
+			"karakoram",
+			"pamir-mountains",
+			"tian-shan",
+			"kunlun-mountains"
+		],
+		["mississippi", "missouri", "ohio"],
+		["osaka", "kyoto"],
+		["yugoslavia", "serbia-and-montenegro"],
+		["mojave-desert", "sonoran-desert", "chihuahuan-desert"]
+	]
+}

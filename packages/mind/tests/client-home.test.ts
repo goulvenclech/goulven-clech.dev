@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { homeModel, homeNotice, type DeckSlot } from "$src/client/home"
 import type { Pack } from "$src/client/packs"
+import { finnishCards } from "$src/client/finnishCards"
 import { replayLog } from "$src/engine"
 import { deckOf } from "./helpers/deck"
 import { review } from "./helpers/log"
@@ -10,6 +11,7 @@ const pack = (id: string): Pack => ({
 	id,
 	title: id,
 	load: async () => deckOf(1, {}, id),
+	cards: finnishCards,
 })
 const modelOf = (slot: DeckSlot, log: Parameters<typeof replayLog>[0] = []) =>
 	homeModel({
