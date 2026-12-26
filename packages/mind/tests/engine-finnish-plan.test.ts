@@ -16,7 +16,7 @@ import { uuid } from "./helpers/log"
  * added since must leave these lessons as they were, card for card.
  */
 it("plans the Finnish lessons it always planned", () => {
-	const deck = deckOf(40, { listen: [1, 2], cloze: [1, 2], whole: [3] })
+	const deck = deckOf(40, { listen: [1, 2], cloze: [1, 2], grown: [3] })
 	const log: LogEntry[] = []
 	const plans = [0, 1, 2, 5, 9].map((offset) => {
 		const day = addDays("2026-01-01", offset)

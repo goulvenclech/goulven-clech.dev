@@ -9,7 +9,7 @@ import { deckOf } from "./helpers/deck"
 import { review } from "./helpers/log"
 
 const TODAY = "2026-03-10"
-const deck = deckOf(200, { listen: [1, 3], whole: [3] })
+const deck = deckOf(200, { listen: [1, 3], grown: [3] })
 const CARDS = 40
 /** What a word heard before is expected to take, its misses included. */
 const WORD = expectedSeconds({
@@ -17,6 +17,7 @@ const WORD = expectedSeconds({
 	isNew: false,
 	isPresented: false,
 	isSentence: false,
+	words: 1,
 })
 
 const pace = (log: readonly LogEntry[], today = TODAY): number =>
@@ -124,6 +125,7 @@ describe("the learner's pace", () => {
 			isNew: true,
 			isPresented: true,
 			isSentence: false,
+			words: 1,
 		})
 		expect(pace(lesson(1, first))).toBeCloseTo(1, 5)
 	})
@@ -155,15 +157,20 @@ describe("the learner's pace", () => {
 		expect(sentences).toBeLessThan(words)
 	})
 
-	it("expects a sentence to write to take longer than its gap", () => {
+	it("expects each word more in a blank to take longer, an old sentence as four", () => {
 		const written = (variant: string) =>
-			Array.from({ length: 14 }, (_, index) =>
-				lesson(1 + index, WORD, { type: "cloze", variant }),
-			).flat()
-		expect(pace(written("w1"))).toBeLessThan(pace(written("v1")))
+			pace(
+				Array.from({ length: 14 }, (_, index) =>
+					lesson(1 + index, WORD, { type: "cloze", variant }),
+				).flat(),
+			)
+		expect(written("v1.0-1")).toBeLessThan(written("v1"))
+		expect(written("v1.0-2")).toBeLessThan(written("v1.0-1"))
+		for (const old of ["words.v1", "whole.v1"])
+			expect(written(old)).toBe(written("v1.0-3"))
 	})
 
-	it("reads the gaps of a stored log the same once their cards have sentences", () => {
+	it("reads the gaps of a stored log the same once their blanks grow", () => {
 		const gaps = Array.from({ length: 14 }, (_, index) =>
 			lesson(1 + index, WORD * 1.3, { type: "cloze" }),
 		).flat()

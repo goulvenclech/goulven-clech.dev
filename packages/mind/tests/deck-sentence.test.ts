@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest"
 import { audioManifestSchema } from "$src/deck/audioManifest"
 import { compileDeck } from "$src/deck/compile"
 import { openDeck, type CompiledDeck } from "$src/deck/compiled"
-import { isWholeSentence, type SentenceExercise } from "$src/deck/exercise"
+import {
+	isGrown,
+	isWholeSentence,
+	type GrownExercise,
+	type Passed,
+} from "$src/deck/exercise"
 import { finnishSources } from "$src/deck/finnish"
 import attestation from "../data/fi/attestation.generated.json"
 import manifest from "../data/fi/audio.generated.json"
@@ -18,114 +23,137 @@ const compiled = JSON.parse(
 		),
 	),
 ) as CompiledDeck
+/** Every word written and every gap filled: all the blanks there can be. */
+const everything = compiled.notes.flatMap(({ id, sentences }): Passed[] => [
+	{ note: id, type: "write", variant: "entry" },
+	...sentences.map((sentence): Passed => ({
+		note: id,
+		type: "cloze",
+		variant: sentence.id,
+	})),
+])
 const deck = openDeck(compiled)
+const learnt = deck.grownBy!(everything)
+const blanks = compiled.notes.flatMap(({ id }) =>
+	learnt.exercises(id, "cloze").filter(isGrown),
+)
 
-function card(note: string, variant: string): SentenceExercise {
-	const found = deck
-		.exercises(note, "cloze")
-		.filter(isWholeSentence)
-		.find((exercise) => exercise.variant === variant)
-	if (!found) throw new Error(`no sentence ${variant} for ${note}`)
-	return found
+/** Any sentence of a note asked whole, or from one of its words to another. */
+function card(
+	note: string,
+	sentence: string,
+	first = 0,
+	last = Infinity,
+): GrownExercise {
+	const { before, answer, after, en } = compiled.notes
+		.find(({ id }) => id === note)!
+		.sentences.find(({ id }) => id === sentence)!
+	const words = `${before}${answer}${after}`.split(" ")
+	const end = Math.min(last, words.length - 1)
+	return {
+		type: "cloze",
+		noteId: note,
+		variant: `${sentence}.${first}-${end}`,
+		tier: 1,
+		before: words
+			.slice(0, first)
+			.map((word) => `${word} `)
+			.join(""),
+		answer: words.slice(first, end + 1).join(" "),
+		after: words
+			.slice(end + 1)
+			.map((word) => ` ${word}`)
+			.join(""),
+		en,
+		own: answer,
+	}
 }
-const shop = card("kauppa", "words.s2")
-const tired = card("olla", "whole.s1")
+const shop = card("kauppa", "s2")
+const tired = card("olla", "s1")
 const judge = (typed: string, exercise = shop) => deck.judge(typed, exercise)
 
-describe("the sentences of the pack to write whole", () => {
-	it("come after the gaps of their note, from their words then from the English", () => {
-		expect(shop).toMatchObject({
-			tier: 3,
-			before: "",
-			answer: "Menen kauppaan tänään.",
-			after: "",
-			en: "I’m going to the shop today.",
-			whole: {
-				gap: "s2",
-				word: "kauppaan",
-				given: ["mennä", "kauppa", "tänään"],
-			},
-		})
-		expect(shop).not.toHaveProperty("hint")
-		const english = card("kauppa", "whole.s2")
-		expect(english).toMatchObject({ tier: 4, answer: shop.answer })
-		expect(english.whole).not.toHaveProperty("given")
-		const gaps = deck.exercises("kauppa", "cloze").map(isWholeSentence)
-		expect(gaps.indexOf(true)).toBeGreaterThan(gaps.lastIndexOf(false))
+describe("the blanks of the pack", () => {
+	it("come after the gaps of their note", () => {
+		const grown = learnt.exercises("kauppa", "cloze")
+		const { tier: _, ...whole } = shop
+		expect(grown).toContainEqual(expect.objectContaining(whole))
+		const isLong = grown.map(isGrown)
+		expect(isLong.indexOf(true)).toBeGreaterThan(isLong.lastIndexOf(false))
 	})
 
-	it("never give a name as the verb it could be", () => {
-		// « Anna » is a name, and what `antaa` gives.
-		const sentences = deck.notes.flatMap(({ id }) =>
-			deck.exercises(id, "cloze").filter(isWholeSentence),
+	it("take in nothing but names for someone who knows no word", () => {
+		const first = compiled.notes.flatMap(({ id }) =>
+			deck.exercises(id, "cloze").filter(isGrown),
 		)
-		const named = sentences.filter(({ answer }) => / Anna\b/.test(answer))
+		for (const { answer, own, en } of first)
+			for (const word of answer.replace(own, "").match(/\p{L}+/gu) ?? [])
+				expect(en, answer).toContain(word)
+	})
+
+	it("read as the sentence, whatever they hold", () => {
+		const sentences = new Set(
+			compiled.notes.flatMap((note) =>
+				note.sentences.map(
+					({ before, answer, after }) => `${before}${answer}${after}`,
+				),
+			),
+		)
+		expect(blanks.length).toBeGreaterThan(4000)
+		for (const { before, answer, after, own } of blanks) {
+			expect(sentences).toContain(`${before}${answer}${after}`)
+			expect(answer).toContain(own)
+			expect(answer, "its ends").toBe(answer.trim())
+		}
+	})
+
+	it("fit on a phone until they are the whole sentence", () => {
+		for (const blank of blanks)
+			if (!isWholeSentence(blank))
+				expect(blank.answer.length, blank.answer).toBeLessThan(26)
+	})
+
+	it("ask most sentences whole in the end", () => {
+		expect(blanks.filter(isWholeSentence).length).toBeGreaterThan(1300)
+	})
+
+	const wordsOf = (note: string, sentence: string) =>
+		compiled.notes
+			.find(({ id }) => id === note)!
+			.sentences.find(({ id }) => id === sentence)!.words
+
+	it("take in a name, and never read it as the verb it could be", () => {
+		// « Anna » is a name, and what `antaa` gives.
+		const named = compiled.notes
+			.flatMap(({ sentences }) => sentences)
+			.filter(
+				({ before, answer, after, en }) =>
+					/\bAnna\b/.test(`${before}${after}`) &&
+					answer !== "Anna" &&
+					/\bAnna\b/.test(en),
+			)
 		expect(named.length).toBeGreaterThan(5)
-		for (const { answer, whole } of named)
-			expect(whole.given ?? [], answer).not.toContain("antaa")
-		expect(card("antaa", "words.s2")).toMatchObject({
-			answer: "Anna minulle se kirja!",
-			whole: { given: ["antaa", "minä", "se", "kirja"] },
-		})
+		for (const { words } of named) {
+			expect(words).toContainEqual({})
+			expect(words).not.toContainEqual(
+				expect.objectContaining({ note: "antaa" }),
+			)
+		}
 	})
 
-	it("keep a form that the pack teaches as a word of its own", () => {
-		// `missä` is a form of `mikä`, and an entry.
-		for (const [note, variant] of [
-			["missa", "words.s2"],
-			["missa-vessa-on", "words.s2"],
-			["vessa", "words.s1"],
+	it("wait for the word and the form of what they take in", () => {
+		expect(wordsOf("kauppa", "s2")).toEqual([
+			{ note: "menna", forms: ["prs sg1"] },
+			null,
+			{ note: "tanaan" },
 		])
-			expect(card(note, variant).whole.given, note).toContain("missä")
 	})
 
-	it("give a language in lower case, though the pack only asks for its country", () => {
-		expect(card("vahan", "words.s1")).toMatchObject({
-			answer: "Puhun vähän suomea.",
-			whole: { given: ["puhua", "vähän", "suomi"] },
-		})
-		expect(card("puhua", "words.s1")).toMatchObject({
-			answer: "Puhun ranskaa ja englantia.",
-			whole: { given: ["puhua", "ranska", "ja", "englanti"] },
-		})
-	})
-
-	it("give a word that never changes as it is, whatever it is filed under", () => {
-		// One analyser files `tänne` under `täällä`.
-		expect(card("jaada", "words.s2")).toMatchObject({
-			answer: "Haluatko jäädä tänne?",
-			whole: { given: ["haluta", "jäädä", "tänne"] },
-		})
-	})
-
-	it("give a word as the pack files it where its sentences blank it", () => {
-		// The analysers only read `hitaammin` as a form of `hidas`.
-		expect(card("puhu-hitaammin", "words.s2")).toMatchObject({
-			answer: "Puhu vähän hitaammin!",
-			whole: { given: ["puhua", "vähän", "hitaasti"] },
-		})
-	})
-
-	it("give no words when one of them may be two words of the pack", () => {
+	it("keep giving a word that may be two words of the pack", () => {
 		// `Voin` is of `voida`, and of `voi`, butter.
-		const unwell = deck
-			.exercises("voin-huonosti", "cloze")
-			.filter(isWholeSentence)
-			.filter(({ answer }) => answer === "Voin tänään huonosti.")
-		expect(unwell.map(({ variant }) => variant)).toEqual(["whole.s1"])
-		expect(card("voida", "words.s3")).toMatchObject({
-			answer: "En voi tulla tänään.",
-			whole: { given: ["ei", "voida", "tulla", "tänään"] },
-		})
-	})
-
-	it("give the card's own word as its note spells it", () => {
-		const words = compiled.notes.filter(({ kind }) => kind === "word")
-		for (const note of words)
-			for (const { whole, answer } of deck
-				.exercises(note.id, "cloze")
-				.filter(isWholeSentence))
-				if (whole.given) expect(whole.given, answer).toContain(note.fi)
+		for (const { before, words } of compiled.notes.flatMap(
+			({ sentences }) => sentences,
+		))
+			if (/^(Voin|Voi) /.test(before)) expect(words[0], before).toBeNull()
 	})
 
 	it("never corrects another sentence of the pack that has the same English", () => {
@@ -136,16 +164,14 @@ describe("the sentences of the pack to write whole", () => {
 				const finnish = sameEnglish.get(prompt(en)) ?? new Set()
 				sameEnglish.set(prompt(en), finnish.add(`${before}${answer}${after}`))
 			}
-		const corrected = deck.notes
-			.flatMap(({ id }) => deck.exercises(id, "cloze").filter(isWholeSentence))
-			.flatMap((exercise) =>
-				[...(sameEnglish.get(prompt(exercise.en)) ?? [])]
-					.filter((fi) => fi !== exercise.answer)
-					.filter((fi) =>
-						["missed", "word"].includes(deck.judge(fi, exercise).verdict),
-					)
-					.map((fi) => `${exercise.en} / ${fi}`),
-			)
+		const corrected = blanks.filter(isWholeSentence).flatMap((exercise) =>
+			[...(sameEnglish.get(prompt(exercise.en)) ?? [])]
+				.filter((fi) => fi !== exercise.answer)
+				.filter((fi) =>
+					["missed", "word"].includes(deck.judge(fi, exercise).verdict),
+				)
+				.map((fi) => `${exercise.en} / ${fi}`),
+		)
 		// The one pair that a « (singular) » tells apart.
 		expect([...new Set(corrected)]).toEqual([
 			"What is your (singular) name? / Mikä teidän nimenne on?",
@@ -153,7 +179,7 @@ describe("the sentences of the pack to write whole", () => {
 	})
 })
 
-describe("a sentence that was written", () => {
+describe("a blank that was filled", () => {
 	it.each(["menen kauppaan tänään", "MENEN kauppaan, tänään!"])(
 		"is right whatever its capitals and punctuation: %s",
 		(typed) => {
@@ -173,18 +199,18 @@ describe("a sentence that was written", () => {
 
 	it("is right with a pronoun beside a verb spelled like another word", () => {
 		// `etsin` is also a noun, `teet` the plural of `tee`.
-		const seeking = card("tyo", "whole.s3")
+		const seeking = card("tyo", "s3")
 		expect(seeking.answer).toBe("Etsin uutta työtä.")
 		expect(judge("Minä etsin uutta työtä", seeking)).toEqual({
 			verdict: "wording",
 		})
-		const tomorrow = card("tehda", "whole.s2")
+		const tomorrow = card("tehda", "s2")
 		expect(tomorrow.answer).toBe("Mitä sinä teet huomenna?")
 		expect(judge("Mitä teet huomenna?", tomorrow)).toEqual({
 			verdict: "wording",
 		})
 		// The analysers file `seisot` under `seisoa`, which the pack does not ask.
-		const standing = card("seista", "whole.s2")
+		const standing = card("seista", "s2")
 		expect(standing.answer).toBe("Miksi sinä seisot siellä?")
 		expect(judge("Miksi seisot siellä?", standing)).toEqual({
 			verdict: "wording",
@@ -197,14 +223,14 @@ describe("a sentence that was written", () => {
 			why: "sentence",
 		})
 		// `puhelin` is also a past of `puhella`, no word of the pack.
-		const phone = card("uusi", "whole.s1")
+		const phone = card("uusi", "s1")
 		expect(phone.answer).toBe("Tämä puhelin on uusi.")
 		expect(judge("Minä tämä puhelin on uusi", phone)).toEqual({
 			verdict: "open",
 			why: "sentence",
 		})
 		// An order names no subject.
-		const give = card("antaa", "whole.s2")
+		const give = card("antaa", "s2")
 		expect(give.answer).toBe("Anna minulle se kirja!")
 		expect(judge("Sinä anna minulle se kirja", give)).toEqual({
 			verdict: "open",
@@ -213,24 +239,18 @@ describe("a sentence that was written", () => {
 	})
 
 	it.each([
-		["Minä menen kauppaan", shop],
-		["Minä menen tänään", shop],
 		["Olen hyvin väsynyt", tired],
 		["Olen väsynyt nyt", tired],
-	])(
-		"does not take a pronoun for the word left out or added: %s",
-		(typed, exercise) => {
-			expect(judge(typed, exercise)).toEqual({
-				verdict: "open",
-				why: "sentence",
-			})
-		},
-	)
+	])("does not take a pronoun for the word added: %s", (typed, exercise) => {
+		expect(judge(typed, exercise)).toEqual({
+			verdict: "open",
+			why: "sentence",
+		})
+	})
 
 	it.each([
 		["Mina olen väsynyt", tired],
 		["Nyt olen väsynyt", tired],
-		["Minä kauppaan tänään", shop],
 		["Minä menen minä kauppaan tänään", shop],
 		["Olen minä minä väsynyt", tired],
 	])(
@@ -244,11 +264,12 @@ describe("a sentence that was written", () => {
 	)
 
 	const whole = (answer: string) => {
-		const found = deck.notes
-			.flatMap(({ id }) => deck.exercises(id, "cloze"))
-			.filter(isWholeSentence)
-			.find((exercise) => exercise.answer === answer)
-		if (!found) throw new Error(`no sentence card for ${answer}`)
+		const [found] = compiled.notes.flatMap(({ id, sentences }) =>
+			sentences
+				.filter((one) => `${one.before}${one.answer}${one.after}` === answer)
+				.map((sentence) => card(id, sentence.id)),
+		)
+		if (!found) throw new Error(`no sentence says ${answer}`)
 		return found
 	}
 
@@ -271,7 +292,7 @@ describe("a sentence that was written", () => {
 	)
 
 	it("corrects a « you » the English names", () => {
-		const tea = card("haluta", "whole.s2")
+		const tea = card("haluta", "s2")
 		expect(tea).toMatchObject({
 			answer: "Haluatko lisää teetä?",
 			en: "Do you (singular) want some more tea?",
@@ -311,21 +332,25 @@ describe("a sentence that was written", () => {
 	})
 
 	it("keeps the pronoun that « myös » bears on", () => {
-		const too = card("myos", "whole.s1")
+		const too = card("myos", "s1")
 		expect(too.answer).toBe("Myös minä asun Helsingissä.")
+		// Left out, it is marked, where an optional one is another right wording.
 		expect(judge("Myös asun Helsingissä", too)).toEqual({
-			verdict: "open",
-			why: "sentence",
+			verdict: "word",
+			slips: [],
 		})
 	})
 
 	it("does not leave out the pronoun a card asks for", () => {
-		const me = card("mina", "whole.s1")
+		const me = card("mina", "s1")
 		expect(me).toMatchObject({
 			answer: "Minä olen Anna.",
-			whole: { word: "Minä" },
+			own: "Minä",
 		})
-		expect(judge("Olen Anna", me)).toEqual({ verdict: "open", why: "sentence" })
+		expect(judge("Olen Anna", me)).toEqual({
+			verdict: "missed",
+			explanation: null,
+		})
 	})
 
 	it("leaves another order to the learner", () => {
@@ -345,12 +370,158 @@ describe("a sentence that was written", () => {
 
 	it.each([
 		"Käyn kaupassa tänään",
-		"Menen kauppaan",
-		"kauppaan",
 		// Another order, and a slip on another word.
 		"Menen tänään kaupaan",
 	])("leaves another sentence to the learner: %s", (typed) => {
 		expect(judge(typed)).toEqual({ verdict: "open", why: "sentence" })
+	})
+
+	it.each([
+		"Menen kauppaan",
+		"kauppaan tänään",
+		// However many are left out.
+		"kauppaan",
+	])(
+		"passes when only other words than the card's are left out: %s",
+		(typed) => {
+			expect(judge(typed)).toEqual({ verdict: "word", slips: [] })
+		},
+	)
+
+	it("spares the pronoun written beside a word left out", () => {
+		for (const typed of ["Minä menen kauppaan", "Minä kauppaan tänään"])
+			expect(judge(typed)).toEqual({
+				verdict: "word",
+				slips: [],
+				pronouns: ["minä"],
+			})
+	})
+
+	it.each(["Menen tänään", "tänään"])(
+		"is missed when the card's word is left out: %s",
+		(typed) => {
+			expect(judge(typed)).toEqual({ verdict: "missed", explanation: null })
+		},
+	)
+
+	it.each([
+		["kaupassa", "menen kaupassa"],
+		["kaupaan", "menen kaupaan"],
+		// No letter with dots, and nearly every word off.
+		["tanaan", "menee kauppan tanaan"],
+	])(
+		"is missed when the card's word is off, whatever else is: %s",
+		(_, typed) => {
+			expect(judge(typed)).toMatchObject({ verdict: "missed" })
+		},
+	)
+
+	it("tells the form of the card's word beside a word left out", () => {
+		expect(judge("menen kaupassa")).toMatchObject({
+			explanation: { kind: "form", fi: "kaupassa" },
+		})
+	})
+
+	it.each([
+		["Menee kauppaan", "menee", "menen"],
+		["kauppaan tanaan", "tanaan", "tänään"],
+	])(
+		"passes with a word left out and another one off: %s",
+		(typed, slip, answer) => {
+			expect(judge(typed)).toMatchObject({
+				verdict: "word",
+				slips: [{ typed: slip, answer }],
+			})
+		},
+	)
+
+	it("knows a short word from half of its letters", () => {
+		expect(judge("pullo o tyhjä", card("pullo", "s1"))).toMatchObject({
+			verdict: "word",
+			slips: [{ typed: "o", answer: "on" }],
+		})
+	})
+
+	it.each([
+		"Käyn kauppaan",
+		"Menen kahvia",
+		"menen nyt kauppaan",
+		"tänään kaupaan",
+		"Sinä menet kauppaan",
+	])("leaves a shorter sentence of other words to the learner: %s", (typed) => {
+		expect(judge(typed)).toEqual({ verdict: "open", why: "sentence" })
+	})
+
+	describe("with given words around it", () => {
+		/** « Menen ___ » of « Menen kauppaan tänään. », then « ___ tänään. » */
+		const after = card("kauppa", "s2", 1, 2)
+		const before = card("kauppa", "s2", 0, 1)
+
+		it("is read within its sentence", () => {
+			expect(before).toMatchObject({
+				answer: "Menen kauppaan",
+				after: " tänään.",
+			})
+			expect(judge("menen kauppaan", before)).toEqual({ verdict: "exact" })
+			expect(judge("minä menen kauppaan", before)).toEqual({
+				verdict: "wording",
+			})
+			expect(judge("kauppaan", before)).toEqual({ verdict: "word", slips: [] })
+			expect(judge("menen kaupassa", before)).toMatchObject({
+				verdict: "missed",
+				explanation: { fi: "kaupassa" },
+			})
+			expect(judge("kauppaan menen", before)).toEqual({
+				verdict: "open",
+				why: "order",
+			})
+			expect(judge("menen nyt kauppaan", before)).toEqual({
+				verdict: "open",
+				why: "sentence",
+			})
+		})
+
+		it("forgives the given words typed again", () => {
+			expect(judge("menen kauppaan tänään", before)).toEqual({
+				verdict: "exact",
+			})
+			expect(judge("Menen kauppaan tänään", after)).toEqual({
+				verdict: "exact",
+			})
+			expect(judge("menen kaupassa tänään", before)).toMatchObject({
+				verdict: "missed",
+			})
+			// Nothing but what the card already gives.
+			expect(judge("menen", after)).toEqual({
+				verdict: "missed",
+				explanation: null,
+			})
+		})
+
+		it("keeps a word of the answer that is also the given one beside it", () => {
+			const twice = {
+				...before,
+				before: "Hei ",
+				answer: "hei, Liisa",
+				after: "!",
+				own: "hei",
+			}
+			expect(judge("hei Liisa", twice)).toEqual({ verdict: "exact" })
+			expect(judge("Hei hei, Liisa!", twice)).toEqual({ verdict: "exact" })
+		})
+
+		it("asks for a word the sentence holds twice only once", () => {
+			const twice = card("hei-hei", "s1")
+			expect(twice.answer).toBe("Hei hei, Liisa!")
+			for (const typed of ["hei Liisa", "hei", "hei heei Liisa"])
+				expect(judge(typed, twice), typed).toMatchObject({ verdict: "word" })
+			expect(judge("Liisa", twice)).toMatchObject({ verdict: "missed" })
+			// The one the card gives does not count.
+			for (const typed of ["kaikki", "heu kaikki"])
+				expect(judge(typed, card("hei-hei", "s2", 1, 2)), typed).toMatchObject({
+					verdict: "missed",
+				})
+		})
 	})
 
 	it("passes when only another word than the card's is off, and says which", () => {
@@ -376,7 +547,7 @@ describe("a sentence that was written", () => {
 	})
 
 	it("reads each slip against the word written in its place", () => {
-		const phone = card("uusi", "whole.s1")
+		const phone = card("uusi", "s1")
 		expect(judge("Tama puhelin om uusi", phone)).toMatchObject({
 			verdict: "word",
 			slips: [
@@ -387,7 +558,7 @@ describe("a sentence that was written", () => {
 	})
 
 	it("leaves a moved pronoun to the learner, with a slip or without", () => {
-		const tomorrow = card("tehda", "whole.s2")
+		const tomorrow = card("tehda", "s2")
 		expect(tomorrow.answer).toBe("Mitä sinä teet huomenna?")
 		expect(judge("Mitä teet sinä huomenna", tomorrow)).toEqual({
 			verdict: "open",
@@ -404,7 +575,7 @@ describe("a sentence that was written", () => {
 	})
 
 	it("leaves two words swapped to the learner, one of them misspelled", () => {
-		const phone = card("uusi", "whole.s1")
+		const phone = card("uusi", "s1")
 		expect(judge("Puhelin tama on uusi", phone)).toEqual({
 			verdict: "open",
 			why: "sentence",
@@ -424,7 +595,7 @@ describe("a sentence that was written", () => {
 	})
 
 	it("says nothing of a slip on a word the pack has no form of", () => {
-		const opens = card("kymmenen", "whole.s2")
+		const opens = card("kymmenen", "s2")
 		expect(opens).toMatchObject({ answer: "Kauppa aukeaa kymmeneltä." })
 		expect(judge("Kauppa aukea kymmeneltä", opens)).toEqual({
 			verdict: "word",
@@ -434,7 +605,7 @@ describe("a sentence that was written", () => {
 
 	it("says nothing of a slip on a word that may be two words of the pack", () => {
 		// `Voin` is of `voida`, and of `voi`, butter.
-		const unwell = card("voin-huonosti", "whole.s1")
+		const unwell = card("voin-huonosti", "s1")
 		expect(unwell).toMatchObject({ answer: "Voin tänään huonosti." })
 		expect(judge("Voit tänään huonosti", unwell)).toEqual({
 			verdict: "word",

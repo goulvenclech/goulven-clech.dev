@@ -48,12 +48,12 @@ export interface WriteExercise extends ExerciseBase {
 	audio?: string
 }
 
-/** Type the missing word of a Finnish sentence. */
+/** Type what a Finnish sentence leaves blank: a word, or more around it. */
 export interface ClozeExercise extends ExerciseBase {
 	type: "cloze"
 	before: string
 	after: string
-	/** Dictionary form of the answer, shown in brackets after the blank. */
+	/** Dictionary form of the card's word, shown in brackets after the blank. */
 	hint?: string
 	answer: string
 	en: string
@@ -62,22 +62,13 @@ export interface ClozeExercise extends ExerciseBase {
 	/** Absent for generated sentences: only fixed ones are recorded. */
 	audio?: string
 	/**
-	 * Set when the whole sentence is to write: `answer` is the sentence, with
-	 * nothing before or after, and the note's word in it decides the grade.
+	 * The card's word as the sentence spells it, when the blank holds others
+	 * too. It decides the grade.
 	 */
-	whole?: {
-		/** The variant that asks for the note's word alone. */
-		gap: string
-		/** The note's word as the sentence spells it. */
-		word: string
-		/** Every word as the dictionary gives it, on the card that shows them. */
-		given?: readonly string[]
-	}
+	own?: string
 }
 
-export type SentenceExercise = ClozeExercise & {
-	whole: NonNullable<ClozeExercise["whole"]>
-}
+export type GrownExercise = ClozeExercise & { own: string }
 
 export type FinnishExercise = ListenExercise | WriteExercise | ClozeExercise
 
@@ -91,10 +82,19 @@ export interface PlaceExercise extends ExerciseBase {
 
 export type Exercise = FinnishExercise | PlaceExercise
 
-export const isWholeSentence = (
-	exercise: Exercise,
-): exercise is SentenceExercise =>
-	exercise.type === "cloze" && exercise.whole !== undefined
+export const isGrown = (exercise: Exercise): exercise is GrownExercise =>
+	exercise.type === "cloze" && exercise.own !== undefined
+
+/** Nothing is left around the blank. */
+export const isWholeSentence = (exercise: Exercise): boolean =>
+	isGrown(exercise) && exercise.before === "" && exercise.after === ""
+
+/** A review that was passed, as far as a pack reads it. */
+export interface Passed {
+	note: string
+	type: CardType
+	variant: string
+}
 
 export interface DeckNote {
 	id: string
@@ -118,10 +118,12 @@ export interface Deck {
 	/**
 	 * Every exercise the note can produce for a type, in a stable order: the
 	 * word alone or the gaps, lower tiers first, then the sentences a listen
-	 * card plays or a gap card asks whole. Never empty for a note the deck
+	 * card plays or the blanks that have grown. Never empty for a note the deck
 	 * lists.
 	 */
 	exercises(noteId: string, type: CardType): readonly Exercise[]
+	/** The same pack, asking for more where the learner has passed enough. */
+	grownBy?(passed: Iterable<Passed>): Deck
 }
 
 /** `null` leaves it to the comparison, letter by letter. */
@@ -133,7 +135,7 @@ export type Explanation =
 	/** The right word in another form; both forms by name. */
 	| { kind: "form"; fi: string; typedForm: string; answerForm: string }
 
-/** A word of a written sentence that is not the card's own, and is off. */
+/** A word of a grown blank that is not the card's own, and is off. */
 export interface Slip {
 	typed: string
 	answer: string
@@ -144,7 +146,10 @@ export type Judgement =
 	| { verdict: "exact" }
 	/** Another right wording: a subject pronoun more or less. */
 	| { verdict: "wording" }
-	/** The card's word is right; other words are off and change no grade. */
+	/**
+	 * The card's word is right; other words are off, or left out, and change no
+	 * grade.
+	 */
 	| { verdict: "word"; slips: readonly Slip[]; pronouns?: readonly string[] }
 	/**
 	 * The card's word is wrong or missing. `pronouns`, here and above: the

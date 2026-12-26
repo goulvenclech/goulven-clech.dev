@@ -340,6 +340,7 @@ textarea.field {
 }
 .gap {
 	display: inline-block;
+	max-width: 100%;
 	margin: 0 0.12em -0.26em 0;
 	border-bottom: 1.5px solid var(--ink);
 	line-height: calc(1.35em - 1.5px);
@@ -348,7 +349,7 @@ textarea.field {
 	width: auto;
 	field-sizing: content;
 	min-width: calc(3.7em + 2 * var(--room));
-	max-width: calc(9em + 2 * var(--room));
+	max-width: calc(100% + 2 * var(--room));
 	padding-right: var(--room);
 }
 /* The same width, with the room in the text. */
@@ -430,14 +431,6 @@ textarea.field {
 	color: var(--ink);
 	box-shadow: inset 0 0 0 1.5px var(--soft);
 	margin-top: -2px;
-}
-.more.with-words {
-	display: grid;
-	align-content: start;
-	gap: 10px;
-}
-.more.with-words .note [lang="fi"] {
-	color: var(--ink);
 }
 /* An answer and the one line that may follow it; beside a sound, the line
    runs under both, on the full width. */
@@ -871,6 +864,21 @@ dialog .field {
 		font-size: 34px;
 	}
 }
+/* A blank may take its sentence to a third line, and a correction hold two
+   sentences and a line on two: the button makes room. */
+@media (max-width: 719px) {
+	.sheet:has(.gap) {
+		grid-template-rows: 40px 58px 58px minmax(94px, auto) 1fr 54px;
+	}
+	.sheet:has(.is-sentence) {
+		grid-template-rows: 40px 58px 58px 94px auto 54px;
+		height: auto;
+		min-height: 452px;
+	}
+	.is-sentence {
+		padding-bottom: 12px;
+	}
+}
 /* A phone's keyboard is up. Safari also floats its address over the bottom
    of what is left, so the sheet ends well above it. */
 @media (max-width: 719px) {
@@ -888,6 +896,13 @@ dialog .field {
 	}
 	.short .answer.is-full {
 		line-height: 1.3;
+	}
+	/* Nothing is marked in a question: its lines can be closer. */
+	.short .reply.is-wrap:has(.gap) {
+		line-height: 1.35;
+	}
+	.short .sheet:has(.gap) {
+		grid-template-rows: 40px 30px 50px minmax(94px, auto) 1fr 50px;
 	}
 	/* A written sentence, its answer and a line: what was typed gives up the
 	   room it does not use. */

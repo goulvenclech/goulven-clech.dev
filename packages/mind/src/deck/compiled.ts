@@ -4,12 +4,13 @@ import type {
 	Deck,
 	Explanation,
 	FinnishExercise,
+	GrownExercise,
 	Judgement,
-	SentenceExercise,
 } from "./exercise.ts"
-import { explainer, indexer, type Index } from "./explain.ts"
+import { grownBlanks, knownFrom, type Known } from "./blank.ts"
+import { explainer, indexer } from "./explain.ts"
 import type { EnglishSlot, Role } from "./schema.ts"
-import { judge, sentenceCards } from "./sentence.ts"
+import { judge } from "./sentence.ts"
 
 /**
  * The deck as the browser receives it. `compile.ts` checks everything while
@@ -67,8 +68,18 @@ export interface CompiledSentence {
 	audio?: string
 	/** The answer's form in the deck's notation: `sg ine`, `prs sg1`. */
 	form: string
-	/** Every word as the dictionary gives it, when each is one word only. */
-	given?: string[]
+	/**
+	 * Its words in order, for the blank that grows over them. `null` for the
+	 * blank's own, and for a word no single note teaches: it stays given.
+	 */
+	words: (CompiledWord | null)[]
+}
+
+export interface CompiledWord {
+	/** The note that teaches it; none for a name, which the English shows. */
+	note?: string
+	/** What its form may be, as `formKey`s; none for the dictionary form. */
+	forms?: string[]
 }
 
 export interface CompiledPattern {
@@ -105,13 +116,15 @@ export interface FinnishDeck extends Deck {
 	 * exercise's own, and only when it is certain; `null` otherwise.
 	 */
 	explain(typed: string, exercise: FinnishExercise): Explanation | null
-	judge(typed: string, exercise: SentenceExercise): Judgement
+	judge(typed: string, exercise: GrownExercise): Judgement
 }
+
+const NOTHING: Known = { notes: new Set(), forms: new Set() }
 
 export function openDeck(compiled: CompiledDeck): FinnishDeck {
 	const notes = new Map(compiled.notes.map((note) => [note.id, note]))
 	const index = indexer(compiled)
-	return {
+	const deckFor = (known: Known): FinnishDeck => ({
 		id: compiled.id,
 		title: compiled.title,
 		notes: compiled.notes.map(({ id, rank }) => ({
@@ -122,18 +135,20 @@ export function openDeck(compiled: CompiledDeck): FinnishDeck {
 		})),
 		exercises(noteId, type) {
 			const note = notes.get(noteId)
-			return note ? exercisesOf(compiled, note, type, index) : []
+			return note ? exercisesOf(compiled, note, type, known) : []
 		},
+		grownBy: (passed) => deckFor(knownFrom(passed, notes)),
 		explain: explainer(index),
 		judge: (typed, exercise) => judge(typed, exercise, index()),
-	}
+	})
+	return deckFor(NOTHING)
 }
 
 function exercisesOf(
 	deck: CompiledDeck,
 	note: CompiledNote,
 	type: CardType,
-	index: () => Index,
+	known: Known,
 ): FinnishExercise[] {
 	const entry = { noteId: note.id, variant: "entry", tier: FIXED_TIER }
 	switch (type) {
@@ -183,15 +198,19 @@ function exercisesOf(
 			]
 		case "cloze":
 			return [
-				...note.sentences.map(({ id, form: _form, ...sentence }) => ({
-					...sentence,
-					noteId: note.id,
-					type,
-					variant: id,
-					tier: FIXED_TIER,
-				})),
+				...note.sentences.map(
+					({ id, form: _form, words: _words, ...sentence }) => ({
+						...sentence,
+						noteId: note.id,
+						type,
+						variant: id,
+						tier: FIXED_TIER,
+					}),
+				),
 				...generatedClozes(deck, note.id),
-				...sentenceCards(note, index()),
+				...note.sentences.flatMap((sentence) =>
+					grownBlanks(note.id, sentence, known),
+				),
 			]
 		default:
 			return []

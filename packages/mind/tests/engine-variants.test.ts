@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest"
+import { sentenceOf, wordsAsked } from "$src/deck/blank"
+import type { Exercise } from "$src/deck/exercise"
 import {
 	chooseExercise,
 	chooseRetry,
 	isSentenceVariant,
 	WORDS_BETWEEN_SENTENCES,
 } from "$src/engine/variants"
-import { exercisesOf, sentencesOf } from "./helpers/deck"
+import { exercisesOf, grownOf } from "./helpers/deck"
 
 const pick = (
 	tiers: readonly number[],
@@ -149,87 +151,81 @@ describe("a listen card", () => {
 	})
 })
 
-describe("a gap card with sentences to write whole", () => {
+describe("a gap card whose blank has grown", () => {
 	const KEY = "fi/kauppa:cloze"
-	const card = (...tiers: number[]) => [
+	/** The two sentences, and what each blank may take in. */
+	const card = (...counts: number[][]) => [
 		...exercisesOf("kauppa", "cloze", [1, 1]),
-		...sentencesOf("kauppa", tiers),
+		...counts.flatMap((words, index) =>
+			words
+				.flatMap((count) => grownOf("kauppa", [count]))
+				.map((blank) => ({
+					...blank,
+					variant: blank.variant.replace("v1", `v${index + 1}`),
+				})),
+		),
 	]
-	const isWhole = (variant: string) => variant.startsWith("w")
-	function writtenInARow(tiers: number[], count: number): string[] {
+	const answeredInARow = (exercises: Exercise[], count: number): string[] => {
 		const variants: string[] = []
 		for (let passes = 0; passes < count; passes++)
 			variants.push(
-				chooseExercise(card(...tiers), { key: KEY, passes, variants }).variant,
+				chooseExercise(exercises, { key: KEY, passes, variants }).variant,
 			)
 		return variants
 	}
 
-	it("asks for the word alone until the gap was filled twice", () => {
-		expect(writtenInARow([3, 3], 2).some(isWhole)).toBe(false)
+	it("opens on the word alone, then asks for more one review in two", () => {
+		const asked = answeredInARow(card([2, 3, 4]), 12)
+		expect(asked.map((variant) => wordsAsked(variant) > 1)).toEqual(
+			asked.map((_, at) => at % 2 === 1),
+		)
 	})
 
-	it("then asks for a sentence one review in two", () => {
-		const written = writtenInARow([3, 3], 12).slice(2)
-		for (const [at, variant] of written.entries())
-			expect(isWhole(variant), `review ${at + 3}`).toBe(at % 2 === 0)
+	it("takes in one word more with each pass", () => {
+		const asked = answeredInARow(card([2, 3, 4, 5, 6]), 8)
+		expect(asked.map(wordsAsked)).toEqual([1, 2, 1, 4, 1, 6, 1, 6])
 	})
 
-	it("keeps a higher tier of sentences for one more pass", () => {
-		expect(writtenInARow([3, 4], 3)).toEqual([
-			expect.stringMatching(/^v/),
-			expect.stringMatching(/^v/),
-			"w1",
-		])
-		const later = writtenInARow([3, 4], 9).filter(isWhole)
-		expect(new Set(later)).toEqual(new Set(["w1", "w2"]))
+	it("grows both of a note's sentences, without asking one twice in a row", () => {
+		const asked = answeredInARow(card([2, 3, 4], [2, 3, 4]), 40)
+		const sentences = asked.map(sentenceOf)
+		for (const [at, sentence] of sentences.entries())
+			expect(sentence, `review ${at + 1}`).not.toBe(sentences[at - 1])
+		const longer = asked.filter((variant) => wordsAsked(variant) > 1)
+		expect(longer.length).toBeGreaterThanOrEqual(17)
+		const times = (sentence: string) =>
+			longer.filter((variant) => sentenceOf(variant) === sentence).length
+		expect(Math.abs(times("v1") - times("v2"))).toBeLessThanOrEqual(3)
 	})
 
-	it("asks for a sentence from its words before from the English alone", () => {
-		const [words, english] = sentencesOf("kauppa", [3, 4])
-		const twice = [
-			...exercisesOf("kauppa", "cloze", [1, 1]),
-			{ ...words, whole: { ...words.whole, given: ["olla", "kauppa", "nyt"] } },
-			english,
-		]
-		// A card passed many times before it had sentences.
-		for (const reviews of [4, 6, 8, 10, 12, 14]) {
-			const variants = Array.from(
-				{ length: reviews },
-				(_, at) => `v${1 + (at % 2)}`,
-			)
-			const history = { key: KEY, passes: reviews, variants }
-			expect(chooseExercise(twice, history).variant, `${reviews}`).toBe("w1")
-			const next = { ...history, variants: [...variants, "w1", "v1"] }
-			expect(chooseExercise(twice, next).variant, `${reviews}`).toBe("w2")
-		}
+	it("goes from a sentence to another, whatever their blanks held", () => {
+		const grown = (variants: string[]) =>
+			chooseExercise(card([2, 3], [2, 3]), { key: KEY, passes: 9, variants })
+				.variant
+		expect(grown(["v2", "v1.0-1", "v2"])).toBe("v1.0-2")
+		expect(grown(["v1", "v2.0-1", "v1"])).toBe("v2.0-2")
 	})
 
-	it("waits for the tier of its only sentence", () => {
-		expect(writtenInARow([4], 4).map(isWhole)).toEqual([
-			false,
-			false,
-			false,
-			true,
-		])
+	it("comes back as one word in the lesson where anything was missed", () => {
+		const after = (variants: string[]) =>
+			chooseRetry(card([2, 3]), { key: KEY, passes: 3, variants }).variant
+		expect(after(["v1", "v2", "v1.0-2"])).toBe("v2")
+		// Missed on one word when the longer blank was next in turn.
+		expect(after(["v2", "v1.0-2", "v2"])).toBe("v1")
 	})
 
-	it("comes back as a gap in the lesson where anything was missed", () => {
-		const missedSentence = { key: KEY, passes: 2, variants: ["v1", "v2", "w1"] }
-		expect(isWhole(chooseRetry(card(3), missedSentence).variant)).toBe(false)
-		// A gap missed when a sentence was next in turn.
-		const missedGap = {
-			key: KEY,
-			passes: 3,
-			variants: ["v1", "v2", "w1", "v1"],
-		}
-		expect(chooseRetry(card(3), missedGap).variant).toBe("v2")
-	})
-
-	it("asks for the sentence again the day after it was missed", () => {
-		const history = { key: KEY, passes: 3, variants: ["v1", "v2", "w1", "v1"] }
-		expect(chooseExercise(card(3), history).variant).toBe("w1")
-	})
+	it.each(["words.v1", "whole.v1"])(
+		"reads %s, of the log before blanks grew, as sentence v1 asked whole",
+		(old) => {
+			const history = { key: KEY, passes: 3 }
+			const exercises = card([2, 3], [2, 3])
+			const next = (variants: string[]) =>
+				chooseExercise(exercises, { ...history, variants }).variant
+			expect(next(["v1", "v2", old])).toBe("v2")
+			expect(next(["v1", "v2", old, "v2"])).toBe("v1.0-2")
+			expect(next(["v2", "v2.0-1", "v2", old, "v2"])).toBe("v1.0-2")
+		},
+	)
 })
 
 describe("chooseRetry", () => {
@@ -241,15 +237,11 @@ describe("chooseRetry", () => {
 })
 
 describe("isSentenceVariant", () => {
-	it("tells a sentence from the word alone, heard or written", () => {
+	it("tells a sentence heard from the word alone", () => {
 		const listen = exercisesOf("kauppa", "listen", [1, 3])
 		expect(isSentenceVariant(listen, "v1")).toBe(false)
 		expect(isSentenceVariant(listen, "v2")).toBe(true)
-		const gap = [
-			...exercisesOf("kauppa", "cloze", [1, 2]),
-			...sentencesOf("kauppa", [3]),
-		]
+		const gap = exercisesOf("kauppa", "cloze", [1, 2])
 		expect(isSentenceVariant(gap, "v2")).toBe(false)
-		expect(isSentenceVariant(gap, "w1")).toBe(true)
 	})
 })

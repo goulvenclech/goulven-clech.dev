@@ -1,14 +1,14 @@
 import type { FinnishDeck } from "$src/deck/compiled"
 import {
+	isGrown,
 	isWholeSentence,
 	type ClozeExercise,
 	type Explanation,
 	type FinnishExercise,
-	type Judgement,
 	type ListenExercise,
-	type SentenceExercise,
 	type WriteExercise,
 } from "$src/deck/exercise"
+import { withoutGiven } from "$src/deck/sentence"
 import type { Feedback } from "$src/engine"
 import { compareAnswer, type Comparison } from "$src/engine/answer"
 import { fold } from "$src/spelling"
@@ -49,7 +49,7 @@ interface FinnishScreen extends LessonScreen {
 
 export const finnishCards = (deck: FinnishDeck): CardSet => ({
 	judge: (typed, exercise) =>
-		isWholeSentence(exercise) ? deck.judge(typed, exercise) : null,
+		isGrown(exercise) ? deck.judge(typed, exercise) : null,
 	preload: (session, player) => player.preload(clipsOf(session)),
 	icon: ({ type }: FinnishExercise) => icons[type](),
 	name: typeName,
@@ -76,14 +76,9 @@ function faceOf(screen: FinnishScreen, exercise: FinnishExercise): Face {
 			return meaningFace(screen, exercise)
 		return soundFace(screen, exercise)
 	}
-	if (phase.kind !== "feedback")
-		return isWholeSentence(exercise)
-			? sentenceFace(screen, exercise)
-			: questionFace(screen, exercise)
-	const { judgement } = phase.feedback
-	return judgement && isWholeSentence(exercise)
-		? sentenceFeedbackFace(screen, exercise, phase.feedback, judgement)
-		: feedbackFace(screen, exercise, phase.feedback)
+	return phase.kind === "feedback"
+		? feedbackFace(screen, exercise, phase.feedback)
+		: questionFace(screen, exercise)
 }
 
 /** Listening, before the answer: the sound is the card. */
@@ -307,6 +302,10 @@ const whyOf = (explanation: Explanation): HTMLElement =>
 
 type TypedExercise = WriteExercise | ClozeExercise
 
+/** A blank with words around it: a whole sentence is written like any text. */
+const isGap = (exercise: TypedExercise): exercise is ClozeExercise =>
+	exercise.type === "cloze" && !isWholeSentence(exercise)
+
 const promptOf = ({ en, cue = "" }: TypedExercise) =>
 	el(
 		"p",
@@ -315,11 +314,9 @@ const promptOf = ({ en, cue = "" }: TypedExercise) =>
 		cue && el("span", { class: "cue" }, ` ${cue}`),
 	)
 
-/** The sentence around a cloze answer; nothing around a written one. */
+/** The sentence around a gap; nothing around a written answer. */
 const inSentence = (exercise: TypedExercise, ...answer: Child[]): Child[] =>
-	exercise.type === "cloze"
-		? [exercise.before, ...answer, exercise.after]
-		: answer
+	isGap(exercise) ? [exercise.before, ...answer, exercise.after] : answer
 
 const hintText = ({ hint }: ClozeExercise) => (hint ? ` (${hint})` : "")
 
@@ -327,7 +324,7 @@ const hintText = ({ hint }: ClozeExercise) => (hint ? ` (${hint})` : "")
 function answerSize(exercise: TypedExercise, typed = ""): string {
 	const longest =
 		typed.length > exercise.answer.length ? typed : exercise.answer
-	if (exercise.type === "write") return sizeClass(longest, ANSWER_LINE)
+	if (!isGap(exercise)) return sizeClass(longest, ANSWER_LINE)
 	const size = sizeClass(
 		exercise.before + longest + exercise.after + hintText(exercise),
 		SENTENCE_LINE,
@@ -341,12 +338,12 @@ function questionFace(
 	{ lesson }: FinnishScreen,
 	exercise: TypedExercise,
 ): Face {
-	const cloze = exercise.type === "cloze"
+	const gap = isGap(exercise)
 	const field = answerField(exercise.answer, {
 		lang: LANG,
-		label: text.field,
-		describedBy: cloze ? `${PROMPT_ID} ${SENTENCE_ID}` : PROMPT_ID,
-		inSentence: cloze,
+		label: isWholeSentence(exercise) ? text.sentenceField : text.field,
+		describedBy: gap ? `${PROMPT_ID} ${SENTENCE_ID}` : PROMPT_ID,
+		inSentence: gap,
 	})
 	const { submit, update } = checkButton(field)
 
@@ -354,8 +351,8 @@ function questionFace(
 		given: promptOf(exercise),
 		reply: el(
 			"div",
-			{ class: `reply ${answerSize(exercise)} ${cloze ? "" : "is-field"}` },
-			cloze
+			{ class: `reply ${answerSize(exercise)} ${gap ? "" : "is-field"}` },
+			gap
 				? el(
 						"p",
 						{ lang: "fi" },
@@ -366,7 +363,7 @@ function questionFace(
 						),
 					)
 				: field,
-			cloze && sentenceWithGap(exercise),
+			gap && sentenceWithGap(exercise),
 		),
 		more: letterKeys(field, update),
 		actions: [submit],
@@ -413,190 +410,105 @@ const sentenceWithGap = (exercise: ClozeExercise) =>
 		exercise.before + text.gap + hintText(exercise) + exercise.after,
 	)
 
-function sentenceFace(
-	{ lesson }: FinnishScreen,
-	exercise: SentenceExercise,
-): Face {
-	const field = answerField(exercise.answer, {
-		lang: LANG,
-		label: text.sentenceField,
-		describedBy: PROMPT_ID,
-	})
-	const { submit, update } = checkButton(field)
-	const keys = letterKeys(field, update)
-	const { given } = exercise.whole
-	return {
-		given: promptOf(exercise),
-		reply: el(
-			"div",
-			{ class: `reply ${sizeClass(exercise.answer, ANSWER_LINE)} is-field` },
-			field,
-		),
-		more: given
-			? el(
-					"div",
-					{ class: "more with-words" },
-					el(
-						"p",
-						{ class: "note" },
-						spoken(`${text.givenWords} `),
-						...given.flatMap((word, at) => [
-							at > 0 ? " · " : "",
-							el("span", { lang: "fi" }, word),
-						]),
-					),
-					keys,
-				)
-			: keys,
-		actions: [submit],
-		onSubmit: () => lesson.check(field.value),
+/** What the card says of an answer that is not the one it shows. */
+interface Reading {
+	/** `null` where nothing is marked: the answer may be right as it is. */
+	correction: Correction | null
+	line: HTMLElement | null
+}
+
+const noteOf = (line: string) => el("p", { class: "note why" }, line)
+
+function readingOf(
+	explain: FinnishDeck["explain"],
+	exercise: TypedExercise,
+	wrote: string,
+	{ comparison, judgement }: Feedback,
+): Reading {
+	const explained = (explanation: Explanation | null | undefined) =>
+		explanation ? whyOf(explanation) : null
+	if (!judgement || !isGrown(exercise))
+		return {
+			correction: correctionOf(wrote, comparison),
+			line: explained(explain(wrote, exercise)),
+		}
+	switch (judgement.verdict) {
+		case "open":
+			return {
+				correction: null,
+				line: noteOf(text.otherSentence[judgement.why]),
+			}
+		case "missed":
+			return {
+				correction: correctionBeside(judgement, wrote, exercise.answer),
+				line: explained(judgement.explanation),
+			}
+		case "word":
+			return {
+				correction: correctionBeside(judgement, wrote, exercise.answer),
+				line:
+					explained(
+						judgement.slips.find(({ explanation }) => explanation)?.explanation,
+					) ?? noteOf(text.wordRight(exercise.own)),
+			}
+		default:
+			return { correction: null, line: noteOf(text.otherWording) }
 	}
 }
 
-/**
- * A sentence that is not the card's own, word for word, yet is no miss of
- * the card's word. Exact or missed, it gets the correction of any typed card.
- */
-function sentenceFeedbackFace(
-	screen: FinnishScreen,
-	exercise: SentenceExercise,
-	feedback: Feedback,
-	judgement: Judgement,
-): Face {
-	if (judgement.verdict === "exact")
-		return feedbackFace(screen, exercise, feedback)
-
-	const { lesson, sound, touch, onReplay } = screen
-	const { typed } = lesson
-	const { answer } = exercise
-	const pronouns = ("pronouns" in judgement && judgement.pronouns) || []
+/** The marks, which spare a subject pronoun that is no mistake. */
+function correctionBeside(
+	{ pronouns = [] }: { pronouns?: readonly string[] },
+	wrote: string,
+	answer: string,
+): Correction {
 	const isOptional = (part: string) => {
 		const word = part.replace(INNER_MARKS, "").trim()
 		return word === "" ? part.trim() !== "" : pronouns.includes(fold(word))
 	}
-	const marked = () =>
-		correctionOf(typed, compareSparing(typed, answer, isOptional), isOptional)
-	if (judgement.verdict === "missed")
-		return feedbackFace(screen, exercise, feedback, {
-			explanation: judgement.explanation,
-			correction: marked(),
-		})
-
-	const size = sizeClass(
-		typed.length > answer.length ? typed : answer,
-		ANSWER_LINE,
+	return correctionOf(
+		wrote,
+		compareSparing(wrote, answer, isOptional),
+		isOptional,
 	)
-	const isOpen = judgement.verdict === "open"
-	const correction = judgement.verdict === "word" ? marked() : null
-	const explained =
-		judgement.verdict === "word"
-			? judgement.slips.find(({ explanation }) => explanation)?.explanation
-			: null
-	const line = (): HTMLElement =>
-		explained
-			? whyOf(explained)
-			: el(
-					"p",
-					{ class: "note why" },
-					judgement.verdict === "word"
-						? text.wordRight(exercise.whole.word)
-						: judgement.verdict === "open"
-							? text.otherSentence[judgement.why]
-							: text.otherWording,
-				)
-	return {
-		given: promptOf(exercise),
-		reply: el(
-			"div",
-			{ class: `reply ${size}` },
-			el(
-				"p",
-				{ lang: "fi" },
-				spoken(`${text.wrote} `, "en"),
-				...(correction
-					? [
-							spoken(typed),
-							el(
-								"span",
-								{ class: "marked", "aria-hidden": "true" },
-								...markedWords(correction.wrote),
-							),
-						]
-					: [el("span", { class: "marked" }, typed)]),
-				// The tick says the sentence is right, which only this verdict knows.
-				judgement.verdict === "wording" &&
-					el("span", { class: "tick" }, icons.tick()),
-			),
-		),
-		more: el(
-			"div",
-			{ class: "more is-told is-sentence" },
-			el(
-				"div",
-				{ class: "told" },
-				el(
-					"p",
-					{ class: `answer ${size}`, lang: "fi" },
-					spoken(`${text.answer} `, "en"),
-					...(correction ? underlined(correction.answer) : [answer]),
-				),
-				line(),
-			),
-			exercise.audio ? soundButton("ear", sound, onReplay) : null,
-		),
-		actions: isOpen
-			? selfGrade(LANG, text.gradeWording, touch, {
-					missed: lesson.next,
-					gotIt: lesson.overrule,
-				})
-			: [
-					...(touch ? [keyboardKeeper(LANG, text.next, "next")] : []),
-					nextButton({ submit: true }),
-				],
-		// Enter must not answer « Is it right? » for the learner.
-		onSubmit: isOpen ? undefined : lesson.next,
-		announce: [
-			el("p", {}, `${text.wrote} `, el("span", { lang: "fi" }, `${typed}.`)),
-			el("p", {}, `${text.answer} `, el("span", { lang: "fi" }, answer)),
-			line(),
-		],
-	}
 }
 
+/** Whether the answer on screen says it all: it was typed, or nothing was. */
+const saysItAll = ({ passed, canOverrule, judgement }: Feedback): boolean =>
+	passed ? !judgement || judgement.verdict === "exact" : !canOverrule
+
+const tick = () => el("span", { class: "tick" }, icons.tick())
+
 function feedbackFace(
-	{ lesson, sound, touch, onReplay, explain }: FinnishScreen,
+	screen: FinnishScreen,
 	exercise: TypedExercise,
-	{ passed, comparison, canOverrule }: Feedback,
-	/** Given for a whole sentence, which the pack has read already. */
-	read?: { explanation: Explanation | null; correction: Correction },
+	feedback: Feedback,
 ): Face {
+	const { lesson, sound, touch, onReplay } = screen
 	const { typed } = lesson
 	const { answer } = exercise
-	const size = answerSize(exercise, canOverrule ? typed : "")
+	const { passed, canOverrule, judgement } = feedback
 	const replay = exercise.audio ? soundButton("ear", sound, onReplay) : null
-	const shared = {
-		given: promptOf(exercise),
-		onSubmit: lesson.next,
-	}
 	const keeper = touch ? [keyboardKeeper(LANG, text.next, "next")] : []
 
-	if (!canOverrule) {
+	if (saysItAll(feedback)) {
 		// Italic is the learner's voice, as in the field, and upright the app's.
 		const shown = el(passed ? "i" : "b", {}, answer)
 		return {
-			...shared,
+			given: promptOf(exercise),
 			reply: el(
 				"div",
-				{ class: `reply ${size}` },
+				{ class: `reply ${answerSize(exercise)}` },
 				el(
 					"p",
 					{ lang: "fi" },
 					...inSentence(exercise, shown),
-					passed && el("span", { class: "tick" }, icons.tick()),
+					passed && tick(),
 				),
 			),
 			more: el("div", { class: "more" }, el("span"), replay),
 			actions: [...keeper, nextButton({ submit: true })],
+			onSubmit: lesson.next,
 			announce: [
 				el("p", {}, `${passed ? text.right : text.answer}.`),
 				el(
@@ -608,10 +520,18 @@ function feedbackFace(
 		}
 	}
 
-	const correction = read?.correction ?? correctionOf(typed, comparison)
-	const explanation = read ? read.explanation : explain(typed, exercise)
+	// The card shows the given words already. Alone, they are what was typed.
+	const wrote = (isGrown(exercise) && withoutGiven(typed, exercise)) || typed
+	const size = answerSize(exercise, wrote)
+	const { correction, line } = readingOf(
+		screen.explain,
+		exercise,
+		wrote,
+		feedback,
+	)
+	const isOpen = judgement?.verdict === "open"
 	return {
-		...shared,
+		given: promptOf(exercise),
 		reply: el(
 			"div",
 			{ class: `reply ${size}` },
@@ -625,17 +545,21 @@ function feedbackFace(
 					{ "aria-hidden": "true" },
 					...inSentence(
 						exercise,
-						el("span", { class: "marked" }, ...markedWords(correction.wrote)),
+						el(
+							"span",
+							{ class: "marked" },
+							...(correction ? markedWords(correction.wrote) : [wrote]),
+						),
 					),
 				),
+				// The tick says the sentence is right, which only this verdict knows.
+				judgement?.verdict === "wording" && tick(),
 			),
 		),
 		more: el(
 			"div",
 			{
-				class: isWholeSentence(exercise)
-					? "more is-told is-sentence"
-					: "more is-told",
+				class: isGrown(exercise) ? "more is-told is-sentence" : "more is-told",
 			},
 			el(
 				"div",
@@ -646,27 +570,43 @@ function feedbackFace(
 					spoken(`${text.answer} `, "en"),
 					...inSentence(
 						exercise,
-						el("b", {}, ...underlined(correction.answer)),
+						el(
+							// Bold tells the blank from the words given around it.
+							isWholeSentence(exercise) ? "span" : "b",
+							{},
+							...(correction ? underlined(correction.answer) : [answer]),
+						),
 					),
 				),
-				explanation && whyOf(explanation),
+				line,
 			),
 			replay,
 		),
-		actions: [
-			...keeper,
-			button("quiet", {
-				label: text.wasRight,
-				key: "r",
-				hint: "R",
-				onPress: lesson.overrule,
-			}),
-			nextButton({ submit: true }),
-		],
+		actions: isOpen
+			? selfGrade(LANG, text.gradeWording, touch, {
+					missed: lesson.next,
+					gotIt: lesson.overrule,
+				})
+			: [
+					...keeper,
+					...(canOverrule
+						? [
+								button("quiet", {
+									label: text.wasRight,
+									key: "r",
+									hint: "R",
+									onPress: lesson.overrule,
+								}),
+							]
+						: []),
+					nextButton({ submit: true }),
+				],
+		// Enter must not answer « Is it right? » for the learner.
+		onSubmit: isOpen ? undefined : lesson.next,
 		announce: [
 			el("p", {}, `${text.wrote} `, el("span", { lang: "fi" }, `${typed}.`)),
 			el("p", {}, `${text.answer} `, el("span", { lang: "fi" }, answer)),
-			...(explanation ? [whyOf(explanation)] : []),
+			...(line ? [line.cloneNode(true)] : []),
 		],
 	}
 }

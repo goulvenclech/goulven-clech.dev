@@ -42,6 +42,10 @@ const TENSES: Record<string, string> = {
 /** The label of a word as the dictionary gives it. */
 export const ENTRY_FORM = "entry"
 
+/** A label's marks come in the order of whoever wrote them: `sg ine`, `ine sg`. */
+export const formKey = (label: string): string =>
+	label.split(" ").sort().join(" ")
+
 export function formName(label: string): string | null {
 	if (label === ENTRY_FORM || label === "inv" || label === "inf")
 		return BASIC_FORM

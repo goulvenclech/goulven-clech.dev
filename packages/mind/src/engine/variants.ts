@@ -1,4 +1,5 @@
-import { isWholeSentence, type Exercise } from "$src/deck/exercise"
+import { sentenceOf, wordsAsked } from "$src/deck/blank"
+import { isGrown, type Exercise } from "$src/deck/exercise"
 import { hash } from "./hash"
 
 export interface VariantHistory {
@@ -24,8 +25,9 @@ export const WORDS_BETWEEN_SENTENCES = 2
  * A listen card is first the word alone, then also its sentences. It opens no
  * tier early, and comes back to the word between two sentences.
  *
- * A gap card asks for a whole sentence one review in two, once a tier of them
- * is open: writing one takes twice the time of a gap.
+ * A gap card asks for more than its word one review in two, as much as is
+ * open: at every review, the longer answers would cost new words. That turn
+ * waits for a sentence left too far behind.
  */
 export function chooseExercise(
 	exercises: readonly Exercise[],
@@ -46,41 +48,60 @@ function chooseTyped(
 	exercises: readonly Exercise[],
 	history: VariantHistory,
 ): Exercise {
-	const sentences = exercises.filter(isWholeSentence)
-	const open = sentences.filter(({ tier }) => tier <= 1 + history.passes)
-	const isNew = ({ variant }: Exercise) => !history.variants.includes(variant)
-	const ready = open.filter(
-		({ whole }) =>
-			whole.given ||
-			!open.some(
-				(other) =>
-					other.whole.gap === whole.gap && other.whole.given && isNew(other),
-			),
+	const { passes, variants } = history
+	const open = exercises
+		.filter(isGrown)
+		.filter(({ tier }) => tier <= 1 + passes)
+	// In growing order: the last one of a sentence is its longest.
+	const longest = new Map(
+		open.map((blank) => [sentenceOf(blank.variant), blank]),
 	)
-	const last = history.variants.at(-1)
-	const isSentenceTurn = !sentences.some(({ variant }) => variant === last)
-	return ready.length > 0 && isSentenceTurn
-		? leastReviewed(ready, history)
-		: leastReviewed(withoutSentences(exercises), history)
+	const isLongTurn =
+		wordsAsked(variants.at(-1) ?? "") === 1 &&
+		!isLastLeftBehind([...longest.keys()], variants)
+	return longest.size > 0 && isLongTurn
+		? leastReviewed([...longest.values()], history)
+		: leastReviewed(oneWord(exercises), history)
 }
 
-export function isSentenceVariant(
-	exercises: readonly Exercise[],
-	variant: string,
+/** Longer blanks a sentence may be short of before the others wait for it. */
+const LONG_TURNS_BEHIND = 3
+
+/**
+ * Never asking a sentence twice in a row, two sentences would take one the
+ * short turns and the other the long ones, for ever.
+ */
+function isLastLeftBehind(
+	sentences: readonly string[],
+	variants: readonly string[],
 ): boolean {
-	const [first] = exercises
-	if (first?.type === "listen") return variant !== first.variant
-	return exercises.some(
-		(exercise) => exercise.variant === variant && isWholeSentence(exercise),
+	const last = sentenceOf(variants.at(-1) ?? "")
+	const longTurns = (sentence: string) =>
+		variants.filter(
+			(variant) => wordsAsked(variant) > 1 && sentenceOf(variant) === sentence,
+		).length
+	const others = sentences.filter((sentence) => sentence !== last)
+	return (
+		others.length > 0 &&
+		sentences.includes(last) &&
+		others.every(
+			(other) => longTurns(other) >= longTurns(last) + LONG_TURNS_BEHIND,
+		)
 	)
 }
 
-const withoutSentences = (exercises: readonly Exercise[]): Exercise[] =>
-	exercises.filter((exercise) => !isWholeSentence(exercise))
+/** On a listen card, whose first exercise is the word alone. */
+export const isSentenceVariant = (
+	[first]: readonly Exercise[],
+	variant: string,
+): boolean => first?.type === "listen" && variant !== first.variant
+
+const oneWord = (exercises: readonly Exercise[]): Exercise[] =>
+	exercises.filter((exercise) => !isGrown(exercise))
 
 /**
  * What a failed card comes back as, in the same lesson: another variant,
- * never a whole sentence, and for a listen card the word alone.
+ * never more than its word, and for a listen card the word alone.
  */
 export function chooseRetry(
 	exercises: readonly Exercise[],
@@ -89,27 +110,29 @@ export function chooseRetry(
 	const [first] = exercises
 	return first?.type === "listen"
 		? first
-		: leastReviewed(withoutSentences(exercises), history)
+		: leastReviewed(oneWord(exercises), history)
 }
 
+/** A sentence counts as reviewed whatever its blank held. */
 function leastReviewed(
 	exercises: readonly Exercise[],
 	{ key, passes, variants }: VariantHistory,
 ): Exercise {
-	const last = variants.at(-1)
-	const others = exercises.filter(({ variant }) => variant !== last)
+	const reviewed = variants.map(sentenceOf)
+	const last = reviewed.at(-1)
+	const others = exercises.filter(({ variant }) => sentenceOf(variant) !== last)
 	const pool = others.length > 0 ? others : exercises
 	const lowestTier = Math.min(...pool.map(({ tier }) => tier))
 	const unlocked = Math.max(1 + passes, lowestTier)
 
 	const counts = new Map<string, number>()
-	for (const variant of variants)
-		counts.set(variant, (counts.get(variant) ?? 0) + 1)
+	for (const sentence of reviewed)
+		counts.set(sentence, (counts.get(sentence) ?? 0) + 1)
 	const open = pool
 		.filter(({ tier }) => tier <= unlocked)
 		.map((exercise) => ({
 			exercise,
-			count: counts.get(exercise.variant) ?? 0,
+			count: counts.get(sentenceOf(exercise.variant)) ?? 0,
 		}))
 	const fewest = Math.min(...open.map(({ count }) => count))
 	const candidates = open.filter(({ count }) => count === fewest)

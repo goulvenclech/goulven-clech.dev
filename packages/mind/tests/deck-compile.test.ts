@@ -224,148 +224,101 @@ describe("a compiled deck", () => {
 	})
 })
 
-describe("a sentence to write whole", () => {
-	const thanks = {
-		id: "kiitos",
+describe("the words around a blank", () => {
+	const word = (id: string, sentence: object) => ({
+		id,
 		kind: "word",
-		fi: "kiitos",
-		en: "thanks",
+		fi: id,
+		en: `the ${id}`,
 		sentences: [
-			{ id: "s1", fi: "{Kiitos}!", en: "Thanks!", form: "inv" },
-			{ id: "s2", fi: "Ei, {kiitos}.", en: "No, thanks.", form: "inv" },
+			{ id: "s1", form: "inv", ...sentence },
+			{ id: "s2", fi: `{${id}}!`, en: `${id}!`, form: "inv" },
 		],
-	} satisfies DeckSources["notes"][number]
-	/** With `kiitos` asked, « Saisinko laskun, kiitos? » holds no other word. */
-	const withThanks = {
-		...sources,
-		notes: [...sources.notes, thanks],
-		order: [...sources.order, "kiitos"],
-	}
-	const clips = {
-		voice: "test",
-		clips: { ...manifest.clips, kiitos: "0000000000000004.m4a" },
-	}
-	const reading = (...voikko: string[]) => ({ voikko, omorfi: [] })
-	const tokens = {
-		Saisinko: reading("saada|cnd sg1 ko"),
-		laskun: reading("lasku|gen sg", "laskea|prs sg1"),
-		kiitos: reading("kiitos|inv"),
-	}
-	const sentencesOf = (note: string, readings = tokens) =>
-		open(compileDeck("fi", withThanks, clips, readings))
-			.exercises(note, "cloze")
-			.filter(({ variant }) => /^(words|whole)\./.test(variant))
-
-	it("is asked once every word in it is asked somewhere in the deck", () => {
-		expect(sentencesOf("saisinko-laskun")).toEqual([
-			{
-				type: "cloze",
-				noteId: "saisinko-laskun",
-				variant: "words.s1",
-				tier: 3,
-				before: "",
-				answer: "Saisinko laskun, kiitos?",
-				after: "",
-				en: "Could I have the bill, please?",
-				whole: {
-					gap: "s1",
-					word: "Saisinko",
-					given: ["saada", "lasku", "kiitos"],
-				},
-			},
-			{
-				type: "cloze",
-				noteId: "saisinko-laskun",
-				variant: "whole.s1",
-				tier: 4,
-				before: "",
-				answer: "Saisinko laskun, kiitos?",
-				after: "",
-				en: "Could I have the bill, please?",
-				whole: { gap: "s1", word: "Saisinko" },
-			},
-		])
 	})
+	/** The words read in one sentence of `nyt`, beside notes for the others. */
+	function read(
+		sentence: { fi: string; en: string },
+		tokens: Record<string, string[]>,
+		taught: string[],
+	) {
+		const others = ["nyt", ...taught]
+		const { notes } = compileDeck(
+			"fi",
+			{
+				...sources,
+				notes: [
+					word("nyt", sentence),
+					...taught.map((id) =>
+						word(id, { fi: `Se on {${id}}.`, en: `It is ${id}.` }),
+					),
+				],
+				order: others,
+				patterns: [],
+				nouns: [],
+			},
+			{
+				voice: "test",
+				clips: Object.fromEntries(others.map((id) => [id, "0.m4a"])),
+			},
+			Object.fromEntries(
+				Object.entries(tokens).map(([text, voikko]) => [
+					text,
+					{ voikko, omorfi: [] },
+				]),
+			),
+		)
+		return notes[0].sentences[0].words
+	}
 
-	it("is not asked while it holds a word no card asks for", () => {
-		// « Anteeksi, saisinko laskun? » and « Juon kahvia. »
-		const variants = (note: string) =>
-			sentencesOf(note).map(({ variant }) => variant)
-		expect(variants("saisinko-laskun")).not.toContain("whole.s2")
-		expect(variants("kahvi")).toEqual([])
+	it("are each read as the note that teaches them, and their form", () => {
 		expect(
-			deck.exercises("saisinko-laskun", "cloze").map(({ variant }) => variant),
-		).toEqual(["s1", "s2", "saisinko.kahvi"])
-	})
-
-	it("is not asked when its gap already is the sentence", () => {
-		expect(sentencesOf("kiitos")).toEqual([])
+			read(
+				{ fi: "Juon {nyt} kahvia, kiitos.", en: "I drink coffee now, thanks." },
+				{
+					Juon: ["juoda|prs sg1"],
+					kahvia: ["kahvi|sg par"],
+					kiitos: ["kiitos|inv"],
+				},
+				["juoda", "kahvi", "kiitos"],
+			),
+		).toEqual([
+			{ note: "juoda", forms: ["prs sg1"] },
+			null,
+			{ note: "kahvi", forms: ["par sg"] },
+			{ note: "kiitos" },
+		])
 	})
 
 	it.each([
-		["has no reading", { ...tokens, laskun: reading() }],
+		["no note teaches it", ["kahvi|sg par"], []],
+		["no analyser reads it", [], ["kahvi"]],
 		[
-			"may be two words of the deck",
-			{ ...tokens, laskun: reading("lasku|gen sg", "kahvi|gen sg") },
+			"it may be two words of the deck",
+			["kahvi|sg par", "kahvio|sg par"],
+			["kahvi", "kahvio"],
 		],
-	])("is not asked from its words when one of them %s", (_, readings) => {
+		["its form has no name", ["kahvi|sg par poss"], ["kahvi"]],
+	])("stay given when %s", (_, kahvia, taught) => {
+		const sentence = { fi: "{Nyt} kahvia.", en: "Coffee now." }
+		expect(read(sentence, { kahvia }, taught)).toEqual([null, null])
+	})
+
+	it("stay given when a verb is spelled like another entry", () => {
+		// `voi` is butter, and what `voida` gives.
+		const readings = { voi: ["voi|sg nom", "voida|prs sg3"] }
+		const sentence = { fi: "Se voi {nyt}.", en: "It can now." }
+		expect(read(sentence, readings, ["voi", "voida"])[1]).toBeNull()
+	})
+
+	it("are asked for outright when they are names the English gives", () => {
+		// `Anna` is also what `antaa` gives.
+		const readings = { Anna: ["antaa|imp sg2"] }
 		expect(
-			sentencesOf("saisinko-laskun", readings).map(({ variant }) => variant),
-		).toEqual(["whole.s1"])
-	})
-
-	it("keeps the analysers' reading of a word that the deck files two ways", () => {
-		const bill = {
-			id: "lasku",
-			kind: "word",
-			fi: "lasku",
-			en: "bill",
-			sentences: [
-				{
-					id: "s1",
-					fi: "{Laskun}!",
-					en: "I count!",
-					form: "prs sg1",
-					lemma: "laskea",
-				},
-				{
-					id: "s2",
-					fi: "Ei {laskun}.",
-					en: "Not of the bill.",
-					form: "sg gen",
-				},
-			],
-		} satisfies DeckSources["notes"][number]
-		const twoWays = {
-			...withThanks,
-			notes: [...withThanks.notes, bill],
-			order: [...withThanks.order, "lasku"],
-		}
-		const withBill = {
-			voice: "test",
-			clips: { ...clips.clips, lasku: "0000000000000005.m4a" },
-		}
-		const readings = { ...tokens, laskun: reading("laskea|prs sg1") }
-		const [fromWords] = open(compileDeck("fi", twoWays, withBill, readings))
-			.exercises("saisinko-laskun", "cloze")
-			.filter(({ variant }) => variant === "words.s1")
-		expect(fromWords).toHaveProperty("whole.given", [
-			"saada",
-			"laskea",
-			"kiitos",
-		])
-	})
-
-	it("reads no name in a word written without a capital", () => {
-		// As `pellolla` is of `pelto`, and of a town called Pello.
-		const town = {
-			...tokens,
-			laskun: reading("lasku|gen sg", "Lasku|gen sg", "Laski|gen sg"),
-		}
-		expect(sentencesOf("saisinko-laskun", town)[0]).toHaveProperty(
-			"whole.given",
-			["saada", "lasku", "kiitos"],
-		)
+			read({ fi: "Anna on {nyt}.", en: "Anna is now." }, readings, ["antaa"]),
+		).toEqual([{}, null, null])
+		expect(
+			read({ fi: "Anna se {nyt}!", en: "Give it now!" }, readings, ["antaa"]),
+		).toEqual([{ note: "antaa", forms: ["imp sg2"] }, null, null])
 	})
 })
 

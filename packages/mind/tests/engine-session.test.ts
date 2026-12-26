@@ -458,12 +458,12 @@ describe("createStamp", () => {
 	})
 })
 
-describe("a sentence written whole", () => {
-	/** The gap was filled twice, so the review that is due asks for a sentence. */
+describe("a blank that has grown", () => {
+	/** The gap was filled twice, so the review that is due asks for more. */
 	const twice = [-90, -60].map((days) =>
 		review(addDays(TODAY, days), { note: "note-1", type: "cloze" }),
 	)
-	const deck = deckOf(1, { whole: [3] })
+	const deck = deckOf(1, { grown: [3] })
 	const submit = (typed: string, verdict: Judgement) =>
 		submitAnswer(start(twice, deck), {
 			typed,
@@ -471,9 +471,12 @@ describe("a sentence written whole", () => {
 			judge: () => verdict,
 		})
 
-	it("is what a gap card asks once its sentences are open", () => {
+	it("is what a gap card asks once enough was passed", () => {
 		const { phase } = start(twice, deck)
-		expect(phase).toMatchObject({ kind: "test", exercise: { variant: "w1" } })
+		expect(phase).toMatchObject({
+			kind: "test",
+			exercise: { variant: "v1.0-2" },
+		})
 	})
 
 	it.each<Judgement>([
@@ -484,7 +487,7 @@ describe("a sentence written whole", () => {
 		const { session, entry } = submit("Minä olen note-1 nyt", verdict)
 		expect(entry).toMatchObject({
 			type: "cloze",
-			variant: "w1",
+			variant: "v1.0-2",
 			grade: "good",
 			answer: "Minä olen note-1 nyt",
 		})
@@ -514,7 +517,7 @@ describe("a sentence written whole", () => {
 		expect(continueSession(overruled.session).phase.kind).toBe("done")
 	})
 
-	it("comes back as a gap when it was missed", () => {
+	it("comes back as one word when it was missed", () => {
 		const { session } = submit("", { verdict: "missed", explanation: null })
 		expect(continueSession(session).phase).toMatchObject({
 			kind: "test",

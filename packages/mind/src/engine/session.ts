@@ -15,7 +15,12 @@ import {
 import { compareAnswer, type Comparison } from "./answer"
 import { arrangeLesson, returnIndex } from "./order"
 import { cardKey } from "./progress"
-import { buildQueue, type QueuedCard, type QueueInput } from "./queue"
+import {
+	buildQueue,
+	deckOfDay,
+	type QueuedCard,
+	type QueueInput,
+} from "./queue"
 import { chooseExercise, chooseRetry, type VariantHistory } from "./variants"
 
 const MAX_ANSWER_LENGTH = 200
@@ -78,7 +83,8 @@ export function createStamp(now = new Date()): Stamp {
 
 /** Resumes an interrupted lesson too: the log alone says what is left. */
 export function startSession(input: QueueInput): Session {
-	const { deck, today } = input
+	const { today } = input
+	const deck = deckOfDay(input)
 	const cards = buildQueue(input)
 	const steps = arrangeLesson(cards, today).map(({ kind, card }): Step => ({
 		kind,

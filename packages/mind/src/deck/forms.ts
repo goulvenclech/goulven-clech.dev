@@ -1,7 +1,7 @@
-import { parseCloze } from "./cloze.ts"
-import type { CompiledForms } from "./compiled.ts"
+import { parseCloze, type Cloze } from "./cloze.ts"
+import type { CompiledForms, CompiledWord } from "./compiled.ts"
 import { fold } from "../spelling.ts"
-import { ENTRY_FORM, formName } from "./formName.ts"
+import { BASIC_FORM, ENTRY_FORM, formKey, formName } from "./formName.ts"
 import type { DeckSources, NounSource } from "./schema.ts"
 
 /**
@@ -35,61 +35,66 @@ const readingsOf = ({ voikko, omorfi }: Tokens[string]): Reading[] =>
 		return { lemma, form }
 	})
 
-const isCapitalised = (word: string): boolean =>
-	word[0] !== word[0].toLowerCase()
-
-/** What `givenWords` reads of the deck, by fold and as the deck spells it. */
-export interface AskedWords {
-	lemmas: ReadonlyMap<string, string>
-	/** The entries that are one word. */
-	entries: ReadonlyMap<string, string>
-	/** A spelling the sentences blank, as they file it when they all agree. */
-	filed: ReadonlyMap<string, string>
+/** Every word the deck asks for, by the dictionary form its files give. */
+function askedLemmas({
+	notes,
+	patterns,
+}: Pick<DeckSources, "notes" | "patterns">): Set<string> {
+	return new Set(
+		[
+			...notes.flatMap(({ fi, sentences }) => [
+				fi,
+				...sentences.map(({ lemma }) => lemma ?? fi),
+			]),
+			...patterns.flatMap(({ expression }) => expression?.lemma ?? []),
+		].map(fold),
+	)
 }
 
+const isOfVerb = ({ form }: Reading): boolean =>
+	/\b(prs|pst|cnd|imp|neg)\b/.test(form)
+
 /**
- * Each word of a sentence as the dictionary gives it, for the card that asks
- * for the sentence from its words; `undefined` when one of them may be two
- * words. A spelling is read among the words the deck asks for and as the name
- * it may be: `Anna` is also what `antaa` gives. A form the deck teaches as an
- * entry stays that entry: `missä`, not the `mikä` it comes from.
+ * The words around a sentence's blank, each with the note that teaches it and
+ * the forms it may be in. A word stays unread, and so given on every card,
+ * when it may be two words of the deck, or when its form has no name that
+ * another word could share. `noteOf` finds a word's note by its folded entry.
  */
-export function givenWords(
-	plain: string,
-	own: { answer: string; lemma: string },
-	deck: AskedWords,
+export function readWords(
+	{ before, plain }: Cloze,
+	en: string,
+	noteOf: ReadonlyMap<string, string>,
 	tokens: Tokens,
-): string[] | undefined {
-	const read = (word: string): string | undefined => {
+): (CompiledWord | null)[] {
+	const asked = before.split(" ").length - 1
+	const inEnglish = new Set(en.split(/[^\p{L}]+/u))
+	return plain.split(" ").map((spelled, at) => {
+		if (at === asked) return null
+		const word = spelled.replace(/[.,!?:]/g, "")
+		// `Anna` is a name, and what `antaa` gives.
+		if (/^\p{Lu}/u.test(word) && inEnglish.has(word)) return {}
 		const readings = word in tokens ? readingsOf(tokens[word]) : []
-		// A word that never changes is its own dictionary form, whatever it is
-		// filed under: `tänne`, not `täällä`.
-		const itself = deck.lemmas.get(fold(word))
-		const changes = readings.some(({ form }) => form !== "inv")
-		if (itself && !changes) return itself
-		const [basic, ...others] = new Set(
-			readings.flatMap(({ lemma }) => {
-				const asked = deck.lemmas.get(fold(lemma))
-				if (asked) return [asked]
-				return isCapitalised(lemma) && isCapitalised(word) ? [lemma] : []
-			}),
-		)
-		return others.length > 0 ? undefined : basic
-	}
-	const given: string[] = []
-	for (const word of plain.replace(/[.,!?:]/g, "").split(" ")) {
-		const certain = read(word)
-		// The deck knows better than the analysers what a word it blanks is:
-		// `hitaammin` is of `hitaasti`, not of `hidas`.
-		const filed = certain && (deck.filed.get(fold(word)) ?? certain)
-		const basic = fold(word) === fold(own.answer) ? own.lemma : filed
-		if (!basic) return undefined
-		const spelled = (certain && deck.entries.get(fold(word))) ?? basic
-		// Only a word written with a capital can be a name: `suomea` is the
-		// language, whose entry is the country.
-		given.push(isCapitalised(word) ? spelled : spelled.toLowerCase())
-	}
-	return given
+		const taught = readings.flatMap((reading) => {
+			const note = noteOf.get(fold(reading.lemma))
+			return note ? [{ ...reading, note }] : []
+		})
+		const entry = noteOf.get(fold(word))
+		// `minä` is also a form of `mikä` that nobody writes, but `voi` is as
+		// often what `voida` gives as butter.
+		if (entry)
+			return taught.some(
+				(reading) => reading.note !== entry && isOfVerb(reading),
+			)
+				? null
+				: { note: entry }
+		const [note, ...others] = new Set(taught.map((reading) => reading.note))
+		const forms = taught
+			.map(({ form }) => form)
+			.filter((form) => (formName(form) ?? BASIC_FORM) !== BASIC_FORM)
+		return note && others.length === 0 && forms.length > 0
+			? { note, forms: [...new Set(forms.map(formKey))] }
+			: null
+	})
 }
 
 /**
@@ -97,10 +102,10 @@ export function givenWords(
  * else it also is: `etsin` is a noun too. An order names no subject.
  */
 export function compilePersons(
-	notes: DeckSources["notes"],
-	deck: AskedWords,
+	{ notes, patterns }: DeckSources,
 	tokens: Tokens,
 ): Record<string, string[]> {
+	const asked = askedLemmas({ notes, patterns })
 	const persons: Record<string, string[]> = {}
 	const read = (spelling: string, form: string) => {
 		const tags = form.split(" ")
@@ -115,7 +120,7 @@ export function compilePersons(
 		for (const { fi, form } of sentences) read(parseCloze(fi)!.answer, form)
 	for (const [spelling, token] of Object.entries(tokens))
 		for (const { lemma, form } of readingsOf(token))
-			if (deck.lemmas.has(fold(lemma))) read(spelling, form)
+			if (asked.has(fold(lemma))) read(spelling, form)
 	return persons
 }
 
@@ -144,13 +149,12 @@ export function compileForms(
 		known.push({ lemma: fold(lemma), form })
 	}
 	const entries = new Set(notes.map((note) => fold(note.fi)))
-	const asked = new Set(entries)
+	const asked = askedLemmas({ notes, patterns })
 	/** `missä` is an entry, and what its own note files under `mikä`. */
 	const filedUnder = new Set<string>()
 	const declare = (lemma: string, spelling: string, form: string) => {
 		read(spelling, lemma, form)
 		read(lemma, lemma, ENTRY_FORM)
-		asked.add(fold(lemma))
 	}
 
 	const byId = new Map(notes.map((note) => [note.id, note]))

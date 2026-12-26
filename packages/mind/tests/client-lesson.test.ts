@@ -211,13 +211,13 @@ describe("double taps", () => {
 	})
 })
 
-describe("a sentence to write whole", () => {
+describe("a blank that has grown", () => {
 	it("is read by the pack, not letter by letter", () => {
 		const twice = [-90, -60].map((days) =>
 			review(addDays(TODAY, days), { note: "note-1", type: "cloze" }),
 		)
 		const deck: FinnishDeck = {
-			...deckOf(1, { whole: [3] }),
+			...deckOf(1, { grown: [3] }),
 			judge: (typed) =>
 				typed === "Minä olen note-1 nyt"
 					? { verdict: "wording" }
@@ -226,7 +226,7 @@ describe("a sentence to write whole", () => {
 		const { lesson, entries, wait } = lessonOf(replayLog(twice), 1, deck)
 		lesson.check("Minä olen note-1 nyt")
 		expect(entries).toMatchObject([
-			{ variant: "w1", grade: "good", answer: "Minä olen note-1 nyt" },
+			{ variant: "v1.0-2", grade: "good", answer: "Minä olen note-1 nyt" },
 		])
 		wait()
 		lesson.next()

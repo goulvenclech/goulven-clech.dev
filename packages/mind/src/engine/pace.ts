@@ -1,3 +1,4 @@
+import { wordsAsked } from "$src/deck/blank"
 import type { CardType, Deck } from "$src/deck/exercise"
 import type { ReviewEntry } from "$src/log/schema"
 import { cardKey, type Progress } from "./progress"
@@ -22,11 +23,10 @@ const ANSWER_SECONDS = {
 	capital: 9,
 	flag: 8,
 } satisfies Record<CardType, number>
-/** A sentence is heard, typed and read, or written whole and compared. */
-const SENTENCE_SECONDS: Partial<Record<CardType, number>> = {
-	listen: 25,
-	cloze: 30,
-}
+/** A sentence is heard, typed and read. */
+const HEARD_SENTENCE_SECONDS = 25
+/** Each word a gap asks for beyond the first. */
+const EXTRA_WORD_SECONDS = 5
 /** Reading a new note before it is asked. */
 const PRESENTATION_SECONDS = 8
 /** Reading a correction before the card comes back. */
@@ -41,8 +41,10 @@ export interface PricedCard {
 	isNew: boolean
 	/** Shown with its answer before it is asked. */
 	isPresented: boolean
-	/** A listen card that plays a sentence, a gap card that asks for one. */
+	/** A listen card that plays a sentence. */
 	isSentence: boolean
+	/** How many the answer has: more than one in a blank that has grown. */
+	words: number
 }
 
 /** What a card is expected to take in a lesson, its misses included. */
@@ -51,11 +53,13 @@ export function expectedSeconds({
 	isNew,
 	isPresented,
 	isSentence,
+	words,
 }: PricedCard): number {
 	const presentation = isPresented ? PRESENTATION_SECONDS : 0
-	const answer =
-		(isSentence ? SENTENCE_SECONDS[type] : undefined) ?? ANSWER_SECONDS[type]
-	// A missed sentence comes back as the word alone, or as a gap.
+	const answer = isSentence
+		? HEARD_SENTENCE_SECONDS
+		: ANSWER_SECONDS[type] + (words - 1) * EXTRA_WORD_SECONDS
+	// A missed card comes back as its word alone.
 	const retry = CORRECTION_SECONDS + ANSWER_SECONDS[type]
 	const misses = isNew ? MISS_RATE.new : MISS_RATE.known
 	return presentation + answer + (misses * retry) / RETRY_PASS_RATE
@@ -98,8 +102,9 @@ export function paceOf(progress: Progress, deck: Deck, today: string): number {
 				isNew,
 				isPresented: isNew && !!introduced.get(note)?.includes(type),
 				isSentence:
-					type !== "write" &&
+					type === "listen" &&
 					isSentenceVariant(deck.exercises(note, type), variant),
+				words: wordsAsked(variant),
 			})
 		})
 	}

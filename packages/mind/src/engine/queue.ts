@@ -12,6 +12,7 @@ import {
 	type Track,
 	type TrackState,
 } from "./progress"
+import { wordsAsked } from "$src/deck/blank"
 import { chooseExercise, isSentenceVariant } from "./variants"
 
 /** Per pack and day. Fewer when the day's reviews leave no time for them. */
@@ -34,6 +35,20 @@ export interface QueueInput {
 	today: string
 }
 
+/**
+ * The pack as the days before today have grown it, so that an answer never
+ * changes what the rest of the lesson asks.
+ */
+export const deckOfDay = ({ deck, progress, today }: QueueInput): Deck =>
+	deck.grownBy?.(
+		progress.reviews.filter(
+			(review) =>
+				review.deck === deck.id &&
+				review.day < today &&
+				review.grade === "good",
+		),
+	) ?? deck
+
 /** A card as the day found it. */
 interface PlannedCard extends QueuedCard {
 	/** `null` for a card that was new that morning. */
@@ -50,11 +65,9 @@ type DueCard = PlannedCard & { found: TrackState }
  * back in between. Due cards come first (most overdue first), then cards
  * failed today and not passed since, then new ones.
  */
-export function buildQueue({
-	deck,
-	progress,
-	today,
-}: QueueInput): QueuedCard[] {
+export function buildQueue(input: QueueInput): QueuedCard[] {
+	const { progress, today } = input
+	const deck = deckOfDay(input)
 	const due: DueCard[] = []
 	const failed: QueuedCard[] = []
 	/** By how many cards of the note came before. */
@@ -124,9 +137,15 @@ const isDue =
 const byDueDay = (a: DueCard, b: DueCard): number =>
 	a.found.dueDay < b.found.dueDay ? -1 : a.found.dueDay > b.found.dueDay ? 1 : 0
 
-/** A card is priced as what it will ask: its word, or a sentence. */
+/** A card is priced as what it will ask: its word, or more. */
 function pricedOf({ note, type, found }: PlannedCard, deck: Deck): PricedCard {
-	const word = { type, isNew: !found, isPresented: false, isSentence: false }
+	const word = {
+		type,
+		isNew: !found,
+		isPresented: false,
+		isSentence: false,
+		words: 1,
+	}
 	if (!found) return { ...word, isPresented: note.introduced.includes(type) }
 	if (type === "write") return word
 	const exercises = deck.exercises(note.id, type)
@@ -135,7 +154,11 @@ function pricedOf({ note, type, found }: PlannedCard, deck: Deck): PricedCard {
 		passes: found.passes,
 		variants: found.variants,
 	})
-	return { ...word, isSentence: isSentenceVariant(exercises, variant) }
+	return {
+		...word,
+		isSentence: isSentenceVariant(exercises, variant),
+		words: wordsAsked(variant),
+	}
 }
 
 /** Each card opens once the one before was passed on an earlier day. */

@@ -69,8 +69,6 @@ export interface Index {
 	filedUnder: ReadonlyMap<string, readonly string[]>
 	forms: CompiledDeck["forms"]
 	persons: CompiledDeck["persons"]
-	/** Every spelling a card of the deck asks for. */
-	asked: ReadonlySet<string>
 }
 
 export function indexer(deck: CompiledDeck): () => Index {
@@ -79,13 +77,7 @@ export function indexer(deck: CompiledDeck): () => Index {
 	return () => (index ??= indexOf(deck))
 }
 
-function indexOf({
-	notes,
-	nouns,
-	patterns,
-	forms,
-	persons,
-}: CompiledDeck): Index {
+function indexOf({ notes, forms, persons }: CompiledDeck): Index {
 	const entries = new Map<string, CompiledNote[]>()
 	for (const note of notes) {
 		const key = fold(note.fi)
@@ -102,14 +94,6 @@ function indexOf({
 	for (const [lemma, spellings] of Object.entries(forms))
 		for (const spelling of Object.keys(spellings))
 			lemmas.set(spelling, [...(lemmas.get(spelling) ?? []), lemma])
-	const asked = [
-		...notes.flatMap(({ fi, sentences }) => [
-			fi,
-			...sentences.map(({ answer }) => answer),
-		]),
-		...Object.values(nouns).flatMap(({ fi }) => Object.values(fi)),
-		...patterns.flatMap(({ expression }) => expression?.blank ?? []),
-	].flatMap((text) => wordsOf(fold(text)))
 	return {
 		notes: new Map(notes.map((note) => [note.id, note])),
 		entries,
@@ -117,7 +101,6 @@ function indexOf({
 		filedUnder,
 		forms,
 		persons,
-		asked: new Set(asked),
 	}
 }
 

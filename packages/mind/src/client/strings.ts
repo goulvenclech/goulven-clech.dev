@@ -75,7 +75,6 @@ export const strings = {
 		field: "Your answer in Finnish",
 		heard: "What you heard in Finnish",
 		sentenceField: "The sentence in Finnish",
-		givenWords: "Words to use:",
 		/** Read out where the sentence has its blank. */
 		gap: "gap",
 		check: "Check",

@@ -1,53 +1,12 @@
-import type { CompiledNote, CompiledSentence } from "./compiled.ts"
-import type { Explanation, Judgement, SentenceExercise } from "./exercise.ts"
+import { sentenceOf } from "./blank.ts"
+import type { Explanation, GrownExercise, Judgement } from "./exercise.ts"
 import { inGap, written, wordsOf, type Index } from "./explain.ts"
+import { compareAnswer } from "../engine/answer.ts"
 import { fold } from "../spelling.ts"
 
-/** A whole sentence to write, as the top tier of a note's gap card. */
-
-/** A sentence is written once its gap was filled twice: first from its words. */
-const GIVEN_WORDS_TIER = 3
-/** Then from its English alone. */
-const ENGLISH_TIER = 4
-
-const plainOf = ({ before, answer, after }: CompiledSentence): string =>
-	`${before}${answer}${after}`
+/** How a blank of several words is read, in its sentence. */
 
 const words = (text: string): string[] => wordsOf(fold(text))
-
-/**
- * Only a sentence whose every word is asked somewhere in the deck, in that
- * form: the others hold a form no card ever taught.
- */
-export function sentenceCards(
-	note: CompiledNote,
-	index: Index,
-): SentenceExercise[] {
-	return note.sentences.flatMap((sentence) => {
-		const said = words(plainOf(sentence))
-		// A gap that is the sentence already asks for all of it.
-		if (said.length === words(sentence.answer).length) return []
-		if (!said.every((word) => index.asked.has(word))) return []
-		const { id, form: _form, hint: _hint, given, ...shown } = sentence
-		const card = (variant: string, tier: number) => ({
-			...shown,
-			type: "cloze" as const,
-			noteId: note.id,
-			variant: `${variant}.${id}`,
-			tier,
-			before: "",
-			answer: plainOf(sentence),
-			after: "",
-		})
-		const whole = { gap: id, word: sentence.answer }
-		return [
-			...(given
-				? [{ ...card("words", GIVEN_WORDS_TIER), whole: { ...whole, given } }]
-				: []),
-			{ ...card("whole", ENGLISH_TIER), whole },
-		]
-	})
-}
 
 /**
  * `Menen` already says who goes: the pronoun is optional with these persons,
@@ -73,6 +32,41 @@ function unmatched(list: readonly string[], other: readonly string[]) {
 	})
 }
 
+/** An answer less the words around its blank, which are no mistake in it. */
+export function withoutGiven(
+	typed: string,
+	{ before, answer, after }: GrownExercise,
+): string {
+	const wrote = typed.trim().split(/\s+/)
+	const read = wrote.map((word) => words(word).join(" "))
+	const asked = words(answer)
+	const lead = repeated(words(before), read, asked)
+	const tail = repeated(
+		words(after).reverse(),
+		read.slice(lead).reverse(),
+		asked.toReversed(),
+	)
+	return wrote.slice(lead, wrote.length - tail).join(" ")
+}
+
+/**
+ * How many of the last given words were typed first. `Hei hei` starts with a
+ * word of the answer, unless that one comes again right after.
+ */
+function repeated(
+	given: readonly string[],
+	wrote: readonly string[],
+	asked: readonly string[],
+): number {
+	for (let count = given.length; count > 0; count--) {
+		const last = given.slice(-count)
+		if (!same(last, wrote.slice(0, count))) continue
+		const isAnswer = same(last, asked.slice(0, count))
+		if (!isAnswer || same(last, wrote.slice(count, 2 * count))) return count
+	}
+	return 0
+}
+
 const differences = (said: readonly string[], wrote: readonly string[]) => ({
 	missing: unmatched(said, wrote),
 	extra: unmatched(wrote, said),
@@ -80,19 +74,25 @@ const differences = (said: readonly string[], wrote: readonly string[]) => ({
 
 export function judge(
 	typed: string,
-	exercise: SentenceExercise,
+	exercise: GrownExercise,
 	index: Index,
 ): Judgement {
-	const said = words(exercise.answer)
-	const wrote = words(typed)
-	if (wrote.length === 0) return { verdict: "missed", explanation: null }
+	const answered = words(withoutGiven(typed, exercise))
+	if (answered.length === 0) return { verdict: "missed", explanation: null }
+	const inSentence = (blank: readonly string[]) => [
+		...words(exercise.before),
+		...blank,
+		...words(exercise.after),
+	]
+	const said = inSentence(words(exercise.answer))
+	const wrote = inSentence(answered)
 	if (same(said, wrote)) return { verdict: "exact" }
 	const asWritten = differences(said, wrote)
 	if (asWritten.missing.length === 0 && asWritten.extra.length === 0)
 		return { verdict: "open", why: "order" }
 
-	const own = words(exercise.whole.word)
-	const isSubject = (word: string) => word in PRONOUNS && !own.includes(word)
+	const [own] = words(exercise.own)
+	const isSubject = (word: string) => word in PRONOUNS && word !== own
 	// The answer's verbs only: a pronoun that agrees with a verb written in
 	// another person is another subject.
 	const persons = new Set(said.flatMap((word) => index.persons[word] ?? []))
@@ -123,40 +123,47 @@ export function judge(
 	// another word, a « you » where the English names none, and a word the
 	// deck gives the same sense.
 	const isOpen = ({ answer, typed }: Slip) =>
-		isSubject(answer) ||
-		isSubject(typed) ||
-		(!saysWhichYou && isYou(answer, index)) ||
-		alike(answer, typed, index)
+		typed === undefined
+			? pronouns.includes(answer)
+			: isSubject(answer) ||
+				isSubject(typed) ||
+				(!saysWhichYou && isYou(answer, index)) ||
+				alike(answer, typed, index)
 	const read = (said: readonly string[], wrote: readonly string[]) => {
-		const slips = slipsOf(said, wrote)
+		const slips = slipsOf(said, wrote) ?? slipsOfCut(said, wrote, index)
 		return slips?.some(isOpen) ? null : slips
 	}
 	const asIs = read(said, wrote)
 	const slips = asIs ?? (pronouns.length > 0 ? read(saidBare, wroteBare) : null)
 	if (!slips) return { verdict: "open", why: "sentence" }
 	const spared = !asIs && { pronouns }
-	const missed = slips.find(({ answer }) => own.includes(answer))
+	// `Hei hei` holds the card's word twice: once is enough.
+	const missed =
+		!answered.includes(own) && slips.find(({ answer }) => answer === own)
 	if (missed)
 		return {
 			verdict: "missed",
 			explanation:
-				own.length === 1 ? ownWord(missed.typed, exercise, index) : null,
+				missed.typed === undefined
+					? null
+					: ownWord(missed.typed, exercise, index),
 			...spared,
 		}
 	return {
 		verdict: "word",
-		slips: slips.map(({ typed, answer }) => ({
-			typed,
-			answer,
-			explanation: otherWord(typed, answer, index),
-		})),
+		slips: slips.flatMap(({ typed, answer }) =>
+			typed === undefined
+				? []
+				: [{ typed, answer, explanation: otherWord(typed, answer, index) }],
+		),
 		...spared,
 	}
 }
 
 interface Slip {
 	answer: string
-	typed: string
+	/** Absent for a word left out. */
+	typed?: string
 }
 
 const lemmasOf = (word: string, index: Index) =>
@@ -199,13 +206,54 @@ function slipsOf(
 	return inPlace && slips.length <= said.length / 2 ? slips : null
 }
 
+/**
+ * The same for an answer with words left out, or mostly misspelled. Nothing
+ * says which place a word was written in, so each must be the sentence's own,
+ * or meant for it.
+ */
+function slipsOfCut(
+	said: readonly string[],
+	wrote: readonly string[],
+	index: Index,
+): Slip[] | null {
+	let at = 0
+	const slips = said.flatMap((answer, place): Slip[] => {
+		const typed = wrote[at]
+		if (typed === answer) {
+			at++
+			return []
+		}
+		const isMeant =
+			typed !== undefined &&
+			!said.includes(typed, place) &&
+			isMeantFor(typed, answer, index)
+		if (!isMeant) return [{ answer }]
+		at++
+		return [{ answer, typed }]
+	})
+	return at === wrote.length ? slips : null
+}
+
+const undotted = (word: string) => word.normalize("NFD").replace(/\p{M}/gu, "")
+
+/** Another form of the word, or no word of the pack and half of its letters. */
+function isMeantFor(typed: string, answer: string, index: Index): boolean {
+	const lemmas = index.lemmas.get(typed)
+	if (lemmas) return lemmasOf(answer, index).some((it) => lemmas.includes(it))
+	const { diff } = compareAnswer(undotted(typed), undotted(answer))
+	const kept = diff
+		.filter(({ kind }) => kind === "same")
+		.reduce((sum, { text }) => sum + text.length, 0)
+	return kept >= Math.max(typed.length, answer.length) / 2
+}
+
 function ownWord(
 	wrote: string,
-	{ noteId, whole }: SentenceExercise,
+	{ noteId, variant }: GrownExercise,
 	index: Index,
 ): Explanation | null {
 	const note = index.notes.get(noteId)
-	const gap = note?.sentences.find(({ id }) => id === whole.gap)
+	const gap = note?.sentences.find(({ id }) => id === sentenceOf(variant))
 	return note && gap ? inGap(wrote, note, gap, index) : null
 }
 

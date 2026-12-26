@@ -1,10 +1,10 @@
 import type { FinnishDeck } from "$src/deck/compiled"
 import {
-	isWholeSentence,
+	isGrown,
 	type CardType,
 	type FinnishExercise,
+	type GrownExercise,
 	type Judge,
-	type SentenceExercise,
 } from "$src/deck/exercise"
 
 /** One exercise per tier listed, named `v1`, `v2`… in that order. */
@@ -29,27 +29,28 @@ export function exercisesOf(
 	})
 }
 
-export function sentencesOf(
+/** One blank per count of words listed, in the sentences `v1`, `v2`… */
+export function grownOf(
 	noteId: string,
-	tiers: readonly number[],
-): SentenceExercise[] {
-	return tiers.map((tier, index) => ({
+	counts: readonly number[],
+): GrownExercise[] {
+	return counts.map((count, index) => ({
 		noteId,
 		type: "cloze",
-		variant: `w${index + 1}`,
-		tier,
+		variant: `v${index + 1}.0-${count - 1}`,
+		tier: count,
 		before: "",
-		answer: `Olen ${noteId} nyt.`,
-		after: "",
+		answer: [noteId, ...Array(count - 1).fill("nyt")].join(" "),
+		after: ".",
 		en: "sentence",
-		whole: { gap: "v1", word: noteId },
+		own: noteId,
 	}))
 }
 
 /** Notes `note-1`… ranked in that order; `noteId` is also the typed answer. */
 export function deckOf(
 	size: number,
-	tiers: Partial<Record<CardType | "whole", readonly number[]>> = {},
+	tiers: Partial<Record<CardType | "grown", readonly number[]>> = {},
 	id = "fi",
 ): FinnishDeck {
 	const notes = Array.from({ length: size }, (_, index) => ({
@@ -64,7 +65,7 @@ export function deckOf(
 		notes,
 		exercises: (noteId, type) => [
 			...exercisesOf(noteId, type, tiers[type]),
-			...(type === "cloze" ? sentencesOf(noteId, tiers.whole ?? []) : []),
+			...(type === "cloze" ? grownOf(noteId, tiers.grown ?? []) : []),
 		],
 		explain: () => null,
 		judge: () => ({ verdict: "exact" }),
@@ -72,4 +73,4 @@ export function deckOf(
 }
 
 export const asRead: Judge = (_typed, exercise) =>
-	isWholeSentence(exercise) ? { verdict: "exact" } : null
+	isGrown(exercise) ? { verdict: "exact" } : null

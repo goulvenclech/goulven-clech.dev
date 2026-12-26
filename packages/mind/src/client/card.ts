@@ -95,6 +95,9 @@ const plainTyping = (lang: string) => ({
 	spellcheck: "false",
 })
 
+/** Room for any sentence of a pack, which may be typed whole in a gap. */
+const SENTENCE_ROOM = 60
+
 /** A long answer gets a field that grows. */
 export function answerField(
 	answer: string,
@@ -114,7 +117,7 @@ export function answerField(
 		...plainTyping(lang),
 		class: "field",
 		enterkeyhint: "done",
-		maxlength: String(Math.max(40, answer.length + 20)),
+		maxlength: String(Math.max(SENTENCE_ROOM, answer.length + 20)),
 		"aria-label": label,
 		"aria-describedby": describedBy,
 		[FOCUS_ATTRIBUTE]: "field",
