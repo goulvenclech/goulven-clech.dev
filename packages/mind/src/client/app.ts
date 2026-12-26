@@ -350,7 +350,7 @@ export async function startApp(
 		if (action.kind === "native") return
 		if (action.kind === "press") {
 			const target = [...root.querySelectorAll<HTMLElement>("[data-key]")].find(
-				({ dataset }) => dataset.key === action.key,
+				({ dataset }) => dataset.key!.split(",").includes(action.key),
 			)
 			// In a lesson Space only replays. With no sound to play, the browser
 			// would press the focused button, and skip what is being read.

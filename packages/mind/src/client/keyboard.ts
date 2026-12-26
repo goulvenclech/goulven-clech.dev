@@ -14,7 +14,7 @@ export type KeyAction =
 	/** Held down: without this, Enter would answer card after card. */
 	| { kind: "swallow" }
 	| { kind: "leave" }
-	/** Press the button that carries this `data-key`. */
+	/** Press the button that carries this key in its `data-key`. */
 	| { kind: "press"; key: string }
 
 /** One place for every key, so that typing never triggers a shortcut. */

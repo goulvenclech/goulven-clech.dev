@@ -12,7 +12,7 @@ export const KEEPER_FOCUS = "keeper"
 export interface ButtonOptions {
 	label: string
 	onPress?: () => void
-	/** Key that presses it, as `KeyboardEvent.key` in lower case. */
+	/** Keys that press it, as `KeyboardEvent.key` in lower case: "2,enter". */
 	key?: string
 	/** The key as shown beside the label, where there is a keyboard. */
 	hint?: string

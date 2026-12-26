@@ -217,7 +217,7 @@ function meaningFace(screen: FinnishScreen, exercise: ListenExercise): Face {
 				// `search`, not `test`: a global pattern remembers where it stopped.
 				...(correction && fi.search(INNER_MARKS) === -1
 					? underlined(correction.answer)
-					: [fi]),
+					: [heard?.correct ? el("i", {}, fi) : fi]),
 				heard?.correct ? el("span", { class: "tick" }, icons.tick()) : null,
 			),
 		),
@@ -264,6 +264,7 @@ function meaningFace(screen: FinnishScreen, exercise: ListenExercise): Face {
 			: selfGrade(LANG, gradeQuestion, touch, {
 					missed: () => lesson.grade("again"),
 					gotIt: () => lesson.grade("good"),
+					enterGotIt: true,
 				}),
 		announce: [
 			el(
@@ -358,7 +359,11 @@ function questionFace(
 				? el(
 						"p",
 						{ lang: "fi" },
-						...inSentence(exercise, field, ...hintOf(exercise)),
+						...inSentence(
+							exercise,
+							el("span", { class: "gap" }, field),
+							...hintOf(exercise),
+						),
 					)
 				: field,
 			cloze && sentenceWithGap(exercise),
@@ -576,7 +581,8 @@ function feedbackFace(
 	const keeper = touch ? [keyboardKeeper(LANG, text.next, "next")] : []
 
 	if (!canOverrule) {
-		const shown = el(passed ? "span" : "b", {}, answer)
+		// Italic is the learner's voice, as in the field, and upright the app's.
+		const shown = el(passed ? "i" : "b", {}, answer)
 		return {
 			...shared,
 			reply: el(
@@ -716,11 +722,22 @@ function selfGrade(
 	lang: string,
 	question: string,
 	touch: boolean,
-	on: { missed: () => void; gotIt: () => void },
+	{
+		missed,
+		gotIt,
+		enterGotIt = false,
+	}: {
+		missed: () => void
+		gotIt: () => void
+		/** Enter goes on, as from any card: not where the app itself is unsure. */
+		enterGotIt?: boolean
+	},
 ): HTMLElement[] {
 	return [
 		// Every card is typed, so the keyboard stays up here too.
-		...(touch ? [keyboardKeeper(lang, question, null)] : []),
+		...(touch
+			? [keyboardKeeper(lang, question, enterGotIt ? "next" : null)]
+			: []),
 		el(
 			"div",
 			{
@@ -735,14 +752,14 @@ function selfGrade(
 				icon: icons.cross(),
 				key: "1",
 				hint: "1",
-				onPress: on.missed,
+				onPress: missed,
 			}),
 			button("quiet", {
 				label: text.gotIt,
 				icon: icons.tick(),
-				key: "2",
-				hint: "2",
-				onPress: on.gotIt,
+				key: enterGotIt ? "2,enter" : "2",
+				hint: enterGotIt ? "Enter" : "2",
+				onPress: gotIt,
 			}),
 		),
 	]

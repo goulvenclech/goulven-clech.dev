@@ -233,8 +233,12 @@ mkdirSync(WORK, { recursive: true })
 const countries: any[] = readJson(join(DATA, "countries.json"))
 const places: any[] = readJson(join(DATA, "places.json"))
 const former: any[] = readJson(join(DATA, "former.json")).countries
+const borders = readJson(join(DATA, "borders.json"))
 const moved = new Map<string, string | null>(
-	readJson(join(DATA, "borders.json")).moved.map((m: any) => [m.code, m.to]),
+	borders.moved.map((m: any) => [m.code, m.to]),
+)
+const joinedTo = new Map<string, string>(
+	borders.joined.map((j: any) => [j.code, j.to]),
 )
 const NEUTRAL = "neutral"
 const known = new Set(countries.map(({ id }) => id))
@@ -242,6 +246,8 @@ const known = new Set(countries.map(({ id }) => id))
 const admin0 = await naturalEarth("ne_10m_admin_0_countries")
 const idOf = (p: any): string => {
 	if (p.ADM0_A3 === "PSX") return "ps"
+	const whole = joinedTo.get(p.ADM0_A3)
+	if (whole) return whole
 	const own =
 		["Sovereign country", "Country", "Sovereignty"].includes(p.TYPE) ||
 		p.ADM0_A3 === "ISR"

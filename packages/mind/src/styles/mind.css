@@ -300,25 +300,35 @@ kbd {
 .reply.is-field {
 	border-color: var(--ink);
 }
+/* A field cuts the ends of its italics, on every side. It is larger than its
+   text, and its margins take that room back: the text is where its answer
+   will be. */
 .field {
+	/* Whole pixels, or the text moves by one when its answer replaces it. */
+	--room: round(up, 0.25em, 1px);
 	font-style: italic;
 	letter-spacing: inherit;
-	line-height: 1.2;
 	caret-color: var(--pencil);
 	outline: 0;
-	width: 100%;
-	height: 1.2em;
-	margin-bottom: -0.12em;
+	width: calc(100% + 2 * var(--room));
+	margin: calc(-1 * var(--room));
 	border-radius: 0;
+}
+/* It cuts at its line and inside its padding, so the room is in the text. */
+input.field {
+	line-height: round(up, calc(1lh + 2 * var(--room)), 1px);
+	height: 1lh;
+	text-indent: var(--room);
 }
 textarea.field {
 	field-sizing: content;
-	height: auto;
 	line-height: inherit;
-	margin-bottom: 0;
+	padding: var(--room);
 	resize: none;
 }
+/* As wide as its row, whatever its tick leaves in the margin. */
 .reply p {
+	flex: 1;
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
@@ -328,18 +338,29 @@ textarea.field {
 	letter-spacing: -0.02em;
 	white-space: normal;
 }
-.reply.is-line input {
-	width: auto;
-	field-sizing: content;
-	min-width: 3.7em;
-	max-width: 9em;
+.gap {
+	display: inline-block;
 	margin: 0 0.12em -0.26em 0;
 	border-bottom: 1.5px solid var(--ink);
-	height: 1.35em;
+	line-height: calc(1.35em - 1.5px);
+}
+.gap input {
+	width: auto;
+	field-sizing: content;
+	min-width: calc(3.7em + 2 * var(--room));
+	max-width: calc(9em + 2 * var(--room));
+	padding-right: var(--room);
+}
+/* The same width, with the room in the text. */
+@supports (width: calc-size(max-content, size)) {
+	.gap input {
+		width: calc-size(max-content, size + var(--room));
+		padding-right: 0;
+	}
 }
 @supports not (field-sizing: content) {
-	.reply.is-line input {
-		width: var(--typed);
+	.gap input {
+		width: calc(var(--typed) + 2 * var(--room));
 	}
 }
 /* Holds a phone's keyboard open while a correction is read. */
@@ -363,9 +384,13 @@ textarea.field {
 	letter-spacing: -0.015em;
 	white-space: normal;
 }
+/* At this size, Safari cuts the letters on a whole pixel. */
 .reply.is-wrap input {
-	height: 1.3em;
+	--room: 0.25em;
+}
+.reply.is-wrap .gap {
 	margin-bottom: -0.1em;
+	line-height: calc(1.3em - 1.5px);
 }
 .reply.is-full {
 	font-size: 19px;
@@ -378,6 +403,13 @@ textarea.field {
 	display: inline-block;
 	vertical-align: -0.12em;
 	margin-left: 0.25em;
+}
+/* It leaves its line where it was typed: no taller, and in the sheet's margin
+   rather than alone on a second line. */
+.reply .tick {
+	vertical-align: -0.1em;
+	margin-right: calc(-0.5 * var(--in));
+	margin-bottom: -0.02em;
 }
 .tick svg {
 	width: 0.8em;
@@ -692,8 +724,10 @@ dialog {
 dialog::backdrop {
 	background: var(--page);
 }
-dialog .field {
+dialog .reply {
 	font-size: 34px;
+}
+dialog .field {
 	font-style: normal;
 	letter-spacing: 0.02em;
 }

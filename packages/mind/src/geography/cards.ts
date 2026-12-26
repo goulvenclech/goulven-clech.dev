@@ -5,6 +5,7 @@ import {
 	nextButton,
 	underlined,
 	type CardSet,
+	type Child,
 	type Face,
 	type LessonScreen,
 } from "$src/client/card"
@@ -20,7 +21,7 @@ import { inSentence, type Atlas, type Place } from "./deck"
 import { icons } from "./icons"
 import { flagUrl, loadMap } from "./mapData"
 import { createMap, type AtlasMap, type Drawn, type Mark } from "./mapView"
-import { nameJudge } from "./names"
+import { nameJudge, normalise } from "./names"
 import { strings } from "./strings"
 import styles from "./geography.css?inline"
 
@@ -309,13 +310,14 @@ export function placeCards(deck: Atlas): CardSet {
 			judgement?.verdict === "exact" || judgement?.verdict === "wording"
 		const letters =
 			isExact || mistaken || typed === ""
-				? [exercise.answer]
+				? [asTyped(exercise.answer, typed)]
 				: underlined(correctionOf(typed, comparison).answer)
-		const line = passed
-			? isExact
-				? cueOf(place, exercise)
-				: strings.youWrote(typed)
-			: whyOf(exercise, typed, mistaken)
+		const line = () =>
+			passed
+				? isExact
+					? [cueOf(place, exercise)]
+					: youWrote(typed)
+				: whyOf(exercise, typed, mistaken)
 		// « You wrote Almaty. » needs the rest: it was the capital until 1997.
 		const story =
 			exercise.type === "capital" &&
@@ -325,7 +327,10 @@ export function placeCards(deck: Atlas): CardSet {
 				: exercise.type === "name"
 					? aboutOf(place)
 					: undefined
-		const note = [line, story].filter(Boolean).join(" ")
+		const note = () => {
+			const why = line().filter(Boolean)
+			return story ? [...why, why.length > 0 ? " " : null, story] : why
+		}
 		return {
 			given: pictureOf(screen, exercise, mistaken),
 			reply: el(
@@ -339,7 +344,7 @@ export function placeCards(deck: Atlas): CardSet {
 				),
 			),
 			more: noteLine(
-				note,
+				note(),
 				exercise.type === "capital" ? seatMap(place, mistaken) : null,
 			),
 			actions: [
@@ -361,7 +366,8 @@ export function placeCards(deck: Atlas): CardSet {
 				el(
 					"p",
 					{},
-					`${passed ? text.right : text.answer}: ${exercise.answer}. ${note}`,
+					`${passed ? text.right : text.answer}: ${exercise.answer}. `,
+					...note(),
 				),
 			],
 		}
@@ -372,17 +378,17 @@ export function placeCards(deck: Atlas): CardSet {
 		{ type, noteId }: PlaceExercise,
 		typed: string,
 		other: Place | undefined,
-	): string {
-		if (typed === "") return (type === "flag" && tellOf(noteId)) || ""
-		if (!other) return strings.youWrote(typed)
+	): Child[] {
+		if (typed === "") return [(type === "flag" && tellOf(noteId)) || null]
+		if (!other) return youWrote(typed)
 		if (type === "capital")
-			return other.kind === "city"
-				? notCapital(other, places.get(noteId)!)
-				: seatOf(other)
-		return (
-			(type === "flag" && tellOf(noteId, other.id)) ||
-			strings.youWrote(other.name)
-		)
+			return [
+				other.kind === "city"
+					? notCapital(other, places.get(noteId)!)
+					: seatOf(other),
+			]
+		const tell = type === "flag" && tellOf(noteId, other.id)
+		return tell ? [tell] : youWrote(typed, other.name)
 	}
 
 	/** A card that shows its answer before it asks for it. */
@@ -502,14 +508,25 @@ const sizeOf = ({ length }: string): string =>
 
 const tick = (): HTMLElement => el("span", { class: "tick" }, shared.tick())
 
+/** Italic is the learner's voice, as in the field, and upright the app's. */
+const asTyped = (name: string, typed: string): Child =>
+	normalise(name) === normalise(typed) ? el("i", {}, name) : name
+
+/** Quotes the learner, by the pack's name for the place they meant. */
+const youWrote = (typed: string, name = typed): Child[] => [
+	`${text.wrote} `,
+	asTyped(name, typed),
+	".",
+]
+
 const noteLine = (
-	line: string | undefined,
+	line: string | Child[] | undefined,
 	below: HTMLElement | null = null,
 ): HTMLElement =>
 	el(
 		"div",
 		{ class: "more" },
-		line ? el("p", { class: "note" }, line) : null,
+		line?.length ? el("p", { class: "note" }, ...[line].flat()) : null,
 		below,
 	)
 

@@ -268,6 +268,7 @@ describe("a lesson", () => {
 		settle()
 		answer("Talo")
 		expect(live()).toBe("Right.talo")
+		expect($(".reply i")!.textContent).toBe("talo")
 		settle()
 		document.activeElement!.closest("form")!.requestSubmit()
 
@@ -518,6 +519,7 @@ describe("a lesson", () => {
 		answer("tuli")
 		expect($(".given [lang=fi]")!.textContent).toBe("tuuli")
 		expect($(".given u")!.textContent).toBe("u")
+		expect($(".given i")).toBeNull()
 		expect(live()).toContain("You wrote tuli.")
 		settle()
 		press("2")
@@ -559,6 +561,7 @@ describe("a lesson", () => {
 		settle()
 		answer("Tuuli.")
 		expect($(".given .tick")).not.toBeNull()
+		expect($(".given i")!.textContent).toBe("tuuli")
 		expect(live()).toMatch(/^Right\. tuuli/)
 		expect(live()).not.toContain("You wrote")
 	})
@@ -697,7 +700,7 @@ describe("a lesson", () => {
 		const keeper = document.activeElement as HTMLInputElement
 		expect(keeper.matches("input")).toBe(true)
 		expect(keeper.getAttribute("aria-label")).toBe("Did you know it?")
-		expect(keeper.hasAttribute("enterkeyhint")).toBe(false)
+		expect(keeper.getAttribute("enterkeyhint")).toBe("next")
 		player.play.mockClear()
 		expect(press(" ")).toBe(false)
 		expect(player.play).toHaveBeenCalledOnce()
@@ -748,6 +751,28 @@ describe("a lesson", () => {
 			)
 		},
 	)
+
+	it("takes Enter for « Got it », once it is let go", async () => {
+		signIn()
+		await open()
+		button("Finnish").click()
+		for (const label of ["Next", "Next", "Show the answer"]) {
+			settle()
+			button(label).click()
+		}
+		settle()
+		expect(button("Got it").textContent).toBe("Got itEnter")
+		expect(press("Enter", { repeat: true })).toBe(false)
+		expect(page()).toContain("Got it")
+		// The sound was replayed with the mouse, which leaves its button focused.
+		$<HTMLElement>("button.ear")!.focus()
+		expect(press("Enter")).toBe(false)
+		await vi.waitFor(async () =>
+			expect(await answersToday()).toMatchObject([
+				{ type: "listen", grade: "good" },
+			]),
+		)
+	})
 
 	it("goes silent when it is hidden or left", async () => {
 		signIn()
@@ -944,6 +969,7 @@ describe("a sentence to write whole", () => {
 	it("shows a right sentence with its tick, whatever its punctuation", async () => {
 		await write("tuuli, on kylmä", { verdict: "exact" })
 		expect($(".tick")).not.toBeNull()
+		expect($(".reply i")!.textContent).toBe(SENTENCE)
 		expect($(".why")).toBeNull()
 		expect(page()).toContain(SENTENCE)
 		expect(page()).not.toContain("You wrote")

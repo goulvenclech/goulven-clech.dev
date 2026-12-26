@@ -400,6 +400,28 @@ describe("typing an answer", () => {
 		expect(text(".note")).toBe("You wrote Romaia City.")
 	})
 
+	it("sets in italics what the learner wrote, and nothing else", () => {
+		const italics = (
+			id: string,
+			typed: string,
+			type: PlaceExercise["type"] = "capital",
+		) => {
+			const lesson = open(id, type)
+			lesson.next()
+			lesson.check(typed)
+			return ["reply", "note"].map((line) => text(`.${line} i`))
+		}
+		expect(italics("ro", "romania-city")).toEqual(["Romania City", null])
+		expect(italics("ro", "Romaia City")).toEqual([null, "Romaia City"])
+		expect(italics("ro", "Old Town")).toEqual([null, "Old Town"])
+		expect(italics("ro", "nigeria", "name")).toEqual([null, "Nigeria"])
+		// Another accepted name, another place, a name put right, and no answer.
+		expect(italics("old", "Harbour")).toEqual([null, null])
+		expect(italics("ro", "Harbour")).toEqual([null, null])
+		expect(italics("ro", "Nigerai", "name")).toEqual([null, null])
+		expect(italics("ro", "")).toEqual([null, null])
+	})
+
 	it("dates a former country, whose flag or land may still be in use", async () => {
 		const lesson = open("old", "name")
 		expect(text(".note")).toBe("1922–1991. It split.")

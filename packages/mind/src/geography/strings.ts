@@ -31,7 +31,6 @@ export const strings = {
 	youPicked: (name: string) => `You picked ${name}.`,
 	/** Read out: the map shows the right place. */
 	shown: "The right place is marked.",
-	youWrote: (typed: string) => `You wrote ${typed}.`,
 	capitalOf: (capital: string, country: string) =>
 		`${capital} is the capital of ${country}.`,
 	capitalWas: (capital: string, country: string) =>

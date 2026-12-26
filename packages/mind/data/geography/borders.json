@@ -1,5 +1,25 @@
 {
-	"_convention": "The United Nations' view of the world, the same authority as the list of countries. A change of border that its resolutions reject is not drawn. Land whose status it leaves open belongs to no country here, and no card asks for it. Lines the UN only dots, as in Kashmir, are drawn where they run today.",
+	"_convention": "The United Nations' view of the world, the same authority as the list of countries. A change of border that its resolutions reject is not drawn. Land whose status it leaves open belongs to no country here, and no card asks for it. Lines the UN only dots, as in Kashmir, are drawn where they run today. Natural Earth draws a few regions of a country apart: they join it here. Dependencies and overseas territories, such as Jersey or New Caledonia, are left apart.",
+	"joined": [
+		{
+			"area": "Åland",
+			"code": "ALD",
+			"to": "fi",
+			"why": "an autonomous region of Finland"
+		},
+		{
+			"area": "Hong Kong",
+			"code": "HKG",
+			"to": "cn",
+			"why": "a special administrative region of China"
+		},
+		{
+			"area": "Macao",
+			"code": "MAC",
+			"to": "cn",
+			"why": "a special administrative region of China"
+		}
+	],
 	"moved": [
 		{ "area": "Crimea", "code": "B89", "to": "ua", "why": "A/RES/68/262" },
 		{ "area": "N. Cyprus", "code": "B20", "to": "cy", "why": "S/RES/541" },
