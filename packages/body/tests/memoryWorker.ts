@@ -9,15 +9,21 @@ import { backend } from "$src/server/backend"
 export function memoryWorker(overrides?: Partial<SyncBackend>) {
 	const db = createClient({ url: ":memory:" })
 	const memory: SyncBackend = { ...backend, connect: () => db, ...overrides }
+	const requests: Promise<Response>[] = []
 	return {
 		db,
 		backend: memory,
+		/** Every request so far, for `settle` to wait on. */
+		requests,
 		/** The client names no origin: the site and its API share one. */
-		fetch: (input: string, init?: RequestInit): Promise<Response> =>
-			handleRequest(
+		fetch: (input: string, init?: RequestInit): Promise<Response> => {
+			const response = handleRequest(
 				new Request(new URL(input, "https://body.example"), init),
 				memory,
-			),
+			)
+			requests.push(response)
+			return response
+		},
 	}
 }
 

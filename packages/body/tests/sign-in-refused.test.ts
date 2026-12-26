@@ -54,7 +54,7 @@ async function open(
 	// Connected: a detached form never submits.
 	document.body.replaceChildren(root)
 	await screen(root)
-	await settle()
+	await settle(worker.requests)
 	return root
 }
 
@@ -86,7 +86,7 @@ describe.each(screens)("the %s screen", (_, screen) => {
 		dialog.querySelector<HTMLInputElement>("input[type=password]")!.value =
 			worker.backend.password
 		submit(dialog)
-		await settle()
+		await settle(worker.requests)
 
 		expect(await pendingCount()).toBe(0)
 		expect(alertsIn(root)).not.toContain("haven't synced")
@@ -111,7 +111,7 @@ it("says so right after a workout is logged", async () => {
 	dialog.querySelector<HTMLInputElement>(".level")!.value = "3"
 	dialog.querySelector<HTMLInputElement>(".sets")!.value = "4"
 	submit(dialog)
-	await settle()
+	await settle(worker.requests)
 
 	expect(root.textContent).toContain("Done")
 	expect(alertsIn(root)).toContain("Some entries haven't synced.")
@@ -126,7 +126,7 @@ it("says so right after a correction", async () => {
 	const dialog = openDialog(root)
 	dialog.querySelector<HTMLInputElement>(".sets")!.value = "4"
 	submit(dialog)
-	await settle()
+	await settle(worker.requests)
 
 	expect(alertsIn(root)).toContain("Some entries haven't synced.")
 })
