@@ -9,7 +9,7 @@ import {
 	type DayLog,
 } from "../dayLog"
 import { exerciseByRef } from "../program"
-import { readServerLog } from "../server/log"
+import { readLogPage } from "../server/log"
 
 export const prerender = false
 
@@ -30,7 +30,10 @@ export function parseLogQuery(url: URL): ParsedLogQuery {
 
 	const offsetParam = url.searchParams.get("offset")
 	const offset =
-		offsetParam && /^\d+$/.test(offsetParam) ? Number(offsetParam) : 0
+		offsetParam && /^\d+$/.test(offsetParam)
+			? // The database refuses a larger number.
+				Math.min(Number(offsetParam), Number.MAX_SAFE_INTEGER)
+			: 0
 
 	return { limit, offset }
 }
@@ -182,18 +185,15 @@ export async function GET(context: APIContext): Promise<Response> {
 		const { limit, offset } = parseLogQuery(context.url)
 		const showHelp = context.url.searchParams.get("help") !== "0"
 
-		const { entries, unreadable } = await readServerLog()
-		const days = groupByDay(entries)
+		const { entries, ...totals } = await readLogPage(limit, offset)
 
 		const document = renderLogMd({
 			site,
 			limit,
 			offset,
 			showHelp,
-			days: days.slice(offset, offset + limit),
-			totalDays: days.length,
-			totalEntries: entries.length,
-			unreadable,
+			days: groupByDay(entries),
+			...totals,
 		})
 
 		return new Response(document, {

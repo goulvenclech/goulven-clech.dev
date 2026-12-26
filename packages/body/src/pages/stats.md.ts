@@ -2,14 +2,15 @@ import type { APIContext } from "astro"
 import { localDateOf } from "../dates"
 import { formatHours } from "../duration"
 import { EXERCISES, WEEKLY_PLAN } from "../program"
-import { readServerLog } from "../server/log"
+import { readStatsLog, type StatsLog } from "../server/log"
 import {
 	adherence,
 	dailyWellnessTrend,
 	oneRepMaxTrends,
 	roundKg,
 	strengthAttendance,
-	weeklyTonnage,
+	tonnageTrend,
+	trackingStart,
 	type Adherence,
 	type DailyTrend,
 	type OneRepMaxTrend,
@@ -119,21 +120,29 @@ export function renderStatsMd(view: StatsView): string {
 	].join("\n")
 }
 
+export function buildStatsView(
+	site: string,
+	today: string,
+	{ entries, tonnage }: StatsLog,
+): StatsView {
+	return {
+		site,
+		attendance: adherence(entries, WEEKLY_PLAN, today),
+		strength: strengthAttendance(entries, WEEKLY_PLAN, today),
+		sleep: dailyWellnessTrend(entries, "sleepHours", today),
+		steps: dailyWellnessTrend(entries, "steps", today),
+		trends: oneRepMaxTrends(entries, EXERCISES, today),
+		tonnage: tonnageTrend(tonnage, trackingStart(entries), today),
+	}
+}
+
 export async function GET(context: APIContext): Promise<Response> {
 	try {
 		const site = context.site!.origin
 		const today = localDateOf(new Date())
-		const { entries } = await readServerLog()
-
-		const document = renderStatsMd({
-			site,
-			attendance: adherence(entries, WEEKLY_PLAN, today),
-			strength: strengthAttendance(entries, WEEKLY_PLAN, today),
-			sleep: dailyWellnessTrend(entries, "sleepHours", today),
-			steps: dailyWellnessTrend(entries, "steps", today),
-			trends: oneRepMaxTrends(entries, EXERCISES, today),
-			tonnage: weeklyTonnage(entries, EXERCISES, today),
-		})
+		const document = renderStatsMd(
+			buildStatsView(site, today, await readStatsLog(today, EXERCISES)),
+		)
 
 		return new Response(document, {
 			status: 200,

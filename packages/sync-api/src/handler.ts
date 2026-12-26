@@ -1,4 +1,4 @@
-import type { Client } from "@libsql/client/web"
+import type { Client, InStatement, ResultSet } from "@libsql/client/web"
 import { bearerToken, deriveSyncToken, safeEqual } from "./auth"
 import { clientKey } from "./clientKey"
 import {
@@ -124,16 +124,16 @@ async function pullEntries(
 	})
 }
 
-/** The whole log, for a page that the server renders. */
-export async function readEntries({
-	connect,
-	table,
-}: SyncBackend): Promise<unknown[]> {
-	const [, log] = await connect().batch([
+/** Reads the log for a page that the server renders. */
+export async function queryLog(
+	{ connect, table }: SyncBackend,
+	statements: InStatement[],
+): Promise<ResultSet[]> {
+	const [, ...results] = await connect().batch([
 		createLog(table),
-		`SELECT entry FROM ${table} ORDER BY rowid`,
+		...statements,
 	])
-	return log.rows.map((row) => JSON.parse(String(row.entry)) as unknown)
+	return results
 }
 
 async function pushEntries(

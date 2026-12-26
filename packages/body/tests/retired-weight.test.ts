@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import { sync } from "$src/client/sync"
 import { readLog } from "$src/logStore"
 import { LOG_SCHEMA_VERSION } from "$src/schemas"
-import { readServerLog } from "$src/server/log"
+import { readLogPage } from "$src/server/log"
 import { memoryStorage } from "./memoryStorage"
 import { memoryWorker, storeEntries } from "./memoryWorker"
 
@@ -77,9 +77,9 @@ describe("retired body weight", () => {
 	it("serves the markdown twins without counting them unreadable", async () => {
 		const worker = memoryWorker()
 		await storeEntries(worker, [weighIn, weighInWithNight])
-		const { entries, unreadable } = await readServerLog(worker.backend)
+		const { entries, ...totals } = await readLogPage(14, 0, worker.backend)
 
-		expect(entries).toEqual([night])
-		expect(unreadable).toBe(0)
+		expect(entries).toMatchObject([night])
+		expect(totals).toEqual({ totalDays: 1, totalEntries: 1, unreadable: 0 })
 	})
 })

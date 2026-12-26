@@ -73,18 +73,45 @@ export function weeklyTonnage(
 	today: string,
 	weeks = TREND_WEEKS,
 ): WeeklyTrend {
-	const weekKeys = lastIsoWeeks(today, weeks)
-	const start = trackingStart(log)
-	// Zero-padded keys sort chronologically.
-	const firstWeek = start === null ? null : isoWeekOf(start)
-	const totals = new Map<string, number>()
+	return tonnageTrend(
+		dailyTonnage(log, catalogue),
+		trackingStart(log),
+		today,
+		weeks,
+	)
+}
 
+function dailyTonnage(
+	log: readonly LogEntry[],
+	catalogue: Catalogue,
+): Map<string, number> {
+	const totals = new Map<string, number>()
 	for (const entry of log) {
 		if (entry.kind !== "strength") continue
 		if ((entry.unit ?? "reps") !== "reps") continue
 		if (catalogue[entry.ref]?.direction !== "ascending") continue
-		const week = isoWeekOf(entry.date)
-		totals.set(week, (totals.get(week) ?? 0) + entry.kg * entry.reps)
+		totals.set(
+			entry.date,
+			(totals.get(entry.date) ?? 0) + entry.kg * entry.reps,
+		)
+	}
+	return totals
+}
+
+/** `weeklyTonnage`, from the kg already added up per day. */
+export function tonnageTrend(
+	daily: ReadonlyMap<string, number>,
+	start: string | null,
+	today: string,
+	weeks = TREND_WEEKS,
+): WeeklyTrend {
+	const weekKeys = lastIsoWeeks(today, weeks)
+	// Zero-padded keys sort chronologically.
+	const firstWeek = start === null ? null : isoWeekOf(start)
+	const totals = new Map<string, number>()
+	for (const [date, kg] of daily) {
+		const week = isoWeekOf(date)
+		totals.set(week, (totals.get(week) ?? 0) + kg)
 	}
 
 	const points = weekKeys.map((week) => ({

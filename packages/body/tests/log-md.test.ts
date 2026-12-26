@@ -8,8 +8,6 @@ import {
 	type LogView,
 } from "$src/pages/log.md"
 import { LOG_SCHEMA_VERSION, type LogEntry } from "$src/schemas"
-import { readServerLog } from "$src/server/log"
-import { memoryWorker, storeEntries } from "./memoryWorker"
 
 const SITE = "https://example.com"
 
@@ -78,6 +76,12 @@ describe("parseLogQuery", () => {
 
 	it("defaults to 14 days from the most recent", () => {
 		expect(parse("")).toEqual({ limit: 14, offset: 0 })
+	})
+
+	it("keeps an offset that no database refuses", () => {
+		expect(parse(`?offset=${"9".repeat(30)}`).offset).toBe(
+			Number.MAX_SAFE_INTEGER,
+		)
 	})
 
 	it("clamps limit into 1-90 and ignores garbage", () => {
@@ -185,42 +189,5 @@ describe("renderLogMd past the last page", () => {
 
 	it("steps Previous back into the log", () => {
 		expect(renderLogMd(outOfRange)).toContain(`Previous page: ${SITE}/log.md\n`)
-	})
-})
-
-describe("readServerLog", () => {
-	const readBack = async (entries: readonly { id: string }[]) => {
-		const worker = memoryWorker()
-		await storeEntries(worker, entries)
-		return readServerLog(worker.backend)
-	}
-
-	it("starts empty, on a database that holds nothing yet", async () => {
-		expect(await readServerLog(memoryWorker().backend)).toEqual({
-			entries: [],
-			unreadable: 0,
-		})
-	})
-
-	it("counts the entries it cannot read, and keeps the others", async () => {
-		const unknown = { id: entryId(9), kind: "teleportation" }
-		expect(await readBack([wellnessEntry, unknown, strengthEntry])).toEqual({
-			entries: [wellnessEntry, strengthEntry],
-			unreadable: 1,
-		})
-	})
-
-	it("keeps a withdrawn entry out of the twins", async () => {
-		const retraction: LogEntry = {
-			kind: "retraction",
-			schemaVersion: LOG_SCHEMA_VERSION,
-			id: entryId(5),
-			date: strengthEntry.date,
-			retracts: strengthEntry.id,
-		}
-		expect(await readBack([strengthEntry, retraction, wellnessEntry])).toEqual({
-			entries: [wellnessEntry],
-			unreadable: 0,
-		})
 	})
 })

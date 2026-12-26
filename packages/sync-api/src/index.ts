@@ -1,2 +1,2 @@
 export { connectToTurso } from "./database"
-export { handleRequest, readEntries, type SyncBackend } from "./handler"
+export { handleRequest, queryLog, type SyncBackend } from "./handler"

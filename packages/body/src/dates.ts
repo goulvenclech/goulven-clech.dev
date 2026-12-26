@@ -66,12 +66,15 @@ export function lastIsoWeeks(date: string, count: number): string[] {
 	return weeks
 }
 
+// Shared: building one costs more than all the names of a page.
+const WEEKDAY_NAME = new Intl.DateTimeFormat("en-GB", {
+	timeZone: "UTC",
+	weekday: "long",
+})
+
 /** "Wednesday" */
 export function weekdayName(date: string): string {
-	return new Intl.DateTimeFormat("en-GB", {
-		timeZone: "UTC",
-		weekday: "long",
-	}).format(new Date(`${date}T00:00:00Z`))
+	return WEEKDAY_NAME.format(new Date(`${date}T00:00:00Z`))
 }
 
 /** "Wednesday 19 August" */

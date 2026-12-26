@@ -1,6 +1,6 @@
 import { createClient, type Client } from "@libsql/client"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { handleRequest, readEntries, type SyncBackend } from "../src"
+import { handleRequest, queryLog, type SyncBackend } from "../src"
 
 const PASSWORD = "correct horse"
 
@@ -409,15 +409,15 @@ describe("POST /log", () => {
 	})
 })
 
-describe("readEntries", () => {
-	it("reads the whole log in push order, past the size of a page", async () => {
-		expect(await readEntries(backend())).toEqual([])
-		await push(reviews(500))
-		await push([review("last")])
-		expect(await readEntries(backend())).toEqual([
-			...reviews(500),
-			review("last"),
-		])
+describe("queryLog", () => {
+	it("reads the log, on a database that holds nothing yet too", async () => {
+		const ids = async () => {
+			const [{ rows }] = await queryLog(backend(), ["SELECT id FROM app_log"])
+			return rows.map((row) => row.id)
+		}
+		expect(await ids()).toEqual([])
+		await push([review("a"), review("b")])
+		expect(await ids()).toEqual(["a", "b"])
 	})
 })
 
