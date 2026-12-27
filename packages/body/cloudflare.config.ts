@@ -6,8 +6,8 @@ export default defineConfig({
 		compatibilityDate: "2026-12-17",
 		// body.goulven-clech.dev comes through a Route set by hand: declared here,
 		// every deploy would send it again, which the token of the CI may not do.
-		workersDev: true,
-		// On by default with `workersDev`: each version would get a public address.
+		workersDev: false,
+		// On by default: each version would get a public address.
 		previewUrls: false,
 		env: {
 			// Each Cloudflare location keeps its own count.
