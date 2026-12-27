@@ -647,8 +647,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Milloin juna {lähtee} Tampereelle?",
-				"en": "When does the train leave for Tampere?",
+				"fi": "Milloin juna {lähtee} Joensuuhun?",
+				"en": "When does the train leave for Joensuu?",
 				"lemma": "lähteä",
 				"form": "prs sg3"
 			},
@@ -676,8 +676,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Milloin Turun {juna} saapuu?",
-				"en": "When does the Turku train arrive?",
+				"fi": "Milloin Kouvolan {juna} saapuu?",
+				"en": "When does the Kouvola train arrive?",
 				"lemma": "juna",
 				"form": "sg nom"
 			}
@@ -698,8 +698,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Tampereen {juna} on myöhässä.",
-				"en": "The Tampere train is late.",
+				"fi": "Oulun {juna} on myöhässä.",
+				"en": "The Oulu train is late.",
 				"lemma": "juna",
 				"form": "sg nom"
 			}

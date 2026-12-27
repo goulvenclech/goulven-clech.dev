@@ -82,8 +82,8 @@ const plainText = (allowed: RegExp) =>
 const finnishText = plainText(/^[a-zåäöšž0-9 ,.!?:-]+$/i)
 const markedText = plainText(/^[a-zåäöšž0-9 ,.!?:{}-]+$/i)
 /** Straight apostrophes: `compile.ts` curls them. */
-const englishText = plainText(/^[a-zé0-9 ,.!?:;'()-]+$/i)
-const markedEnglish = plainText(/^[a-zé0-9 ,.!?:;'(){}-]+$/i)
+const englishText = plainText(/^[a-zåäöé0-9 ,.!?:;'()-]+$/i)
+const markedEnglish = plainText(/^[a-zåäöé0-9 ,.!?:;'(){}-]+$/i)
 
 /**
  * How to word the answer, kept apart from the English because listen cards
@@ -122,6 +122,9 @@ const sentenceSchema = z.strictObject({
 })
 export type SentenceSource = z.infer<typeof sentenceSchema>
 
+/** Understanding before producing, producing before using. */
+export const NOTE_CARDS = ["listen", "write", "cloze"] as const
+
 const noteSchema = z.strictObject({
 	/** The review log refers to notes by id, for ever. */
 	id: slug.max(40),
@@ -135,6 +138,8 @@ const noteSchema = z.strictObject({
 	 * not call them another word. They are still not the answer.
 	 */
 	also: z.array(finnishText).min(1).optional(),
+	/** Its cards, when it has not all three. Only the first presents a note. */
+	cards: z.tuple([z.literal("listen")], z.enum(["write", "cloze"])).optional(),
 	sentences: z.array(sentenceSchema).min(2).max(3),
 })
 export type NoteSource = z.infer<typeof noteSchema>

@@ -196,6 +196,24 @@ describe("the right word in another form", () => {
 		})
 	})
 
+	it.each([
+		["tampere", "Tampereessa"],
+		["vantaa", "Vantaassa"],
+		["rauma", "Raumassa"],
+		["rovaniemi", "Rovaniemessä"],
+		["seinajoki", "Seinäjoessa"],
+	])(
+		"names the place form %s does not take, with its capital",
+		(town, typed) => {
+			expect(explain(typed.toLowerCase(), card(town, "cloze", "s1"))).toEqual({
+				kind: "form",
+				fi: typed,
+				typedForm: "the inessive (in)",
+				answerForm: "the adessive",
+			})
+		},
+	)
+
 	it("says nothing of a form on a card that is heard", () => {
 		expect(explain("kaupassa", card("kauppa", "listen"))).toBeNull()
 		const sentence = card("tuuli", "listen", "s1")

@@ -1,0 +1,401 @@
+[
+	{
+		"id": "helsinki",
+		"kind": "word",
+		"fi": "Helsinki",
+		"en": "Helsinki (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Äiti on töissä {Helsingissä}.",
+				"en": "Mum works in Helsinki.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Milloin menet {Helsinkiin}?",
+				"en": "When are you (singular) going to Helsinki?",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "tampere",
+		"kind": "word",
+		"fi": "Tampere",
+		"en": "Tampere (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olen {Tampereella} maanantaina.",
+				"en": "I'm in Tampere on Monday.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluan mennä {Tampereelle}.",
+				"en": "I want to go to Tampere.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "turku",
+		"kind": "word",
+		"fi": "Turku",
+		"en": "Turku (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olemme viikon {Turussa}.",
+				"en": "We're in Turku for a week.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Tulen {Turkuun} illalla.",
+				"en": "I'm coming to Turku in the evening.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "espoo",
+		"kind": "word",
+		"fi": "Espoo",
+		"en": "Espoo (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isä on tänään {Espoossa}.",
+				"en": "Dad is in Espoo today.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Menemme huomenna {Espooseen}.",
+				"en": "We're going to Espoo tomorrow.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "kuopio",
+		"kind": "word",
+		"fi": "Kuopio",
+		"en": "Kuopio (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olemme tänään {Kuopiossa}.",
+				"en": "We're in Kuopio today.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä juna menee {Kuopioon}.",
+				"en": "This train goes to Kuopio.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "oulu",
+		"kind": "word",
+		"fi": "Oulu",
+		"en": "Oulu (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ystäväni opiskelee {Oulussa}.",
+				"en": "My friend studies in Oulu.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Lähdemme huomenna {Ouluun}.",
+				"en": "We're leaving for Oulu tomorrow.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "lahti",
+		"kind": "word",
+		"fi": "Lahti",
+		"en": "Lahti (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Olin eilen {Lahdessa}.",
+				"en": "I was in Lahti yesterday.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Menemme autolla {Lahteen}.",
+				"en": "We're going to Lahti by car.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "jyvaskyla",
+		"kind": "word",
+		"fi": "Jyväskylä",
+		"en": "Jyväskylä (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Jyväskylässä} on tänään kylmä.",
+				"en": "It's cold in Jyväskylä today.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Juna {Jyväskylään} lähtee nyt.",
+				"en": "The train to Jyväskylä is leaving now.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "pori",
+		"kind": "word",
+		"fi": "Pori",
+		"en": "Pori (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Meillä on pieni talo {Porissa}.",
+				"en": "We have a small house in Pori.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Lapset lähtevät {Poriin} perjantaina.",
+				"en": "The children are leaving for Pori on Friday.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "vaasa",
+		"kind": "word",
+		"fi": "Vaasa",
+		"en": "Vaasa (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Vaasassa} puhutaan myös ruotsia.",
+				"en": "Swedish is also spoken in Vaasa.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Tuletko kanssani {Vaasaan}?",
+				"en": "Will you (singular) come to Vaasa with me?",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "seinajoki",
+		"kind": "word",
+		"fi": "Seinäjoki",
+		"en": "Seinäjoki (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kaverini asuu {Seinäjoella}.",
+				"en": "My mate lives in Seinäjoki.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Ajan illalla {Seinäjoelle}.",
+				"en": "I'm driving to Seinäjoki in the evening.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "lappeenranta",
+		"kind": "word",
+		"fi": "Lappeenranta",
+		"en": "Lappeenranta (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isä odottaa meitä {Lappeenrannassa}.",
+				"en": "Dad is waiting for us in Lappeenranta.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Ystäväni tulee {Lappeenrantaan} sunnuntaina.",
+				"en": "My friend is coming to Lappeenranta on Sunday.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "kouvola",
+		"kind": "word",
+		"fi": "Kouvola",
+		"en": "Kouvola (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juna on jo {Kouvolassa}.",
+				"en": "The train is already in Kouvola.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä juna ei mene {Kouvolaan}.",
+				"en": "This train doesn't go to Kouvola.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "vantaa",
+		"kind": "word",
+		"fi": "Vantaa",
+		"en": "Vantaa (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lentokenttä on {Vantaalla}.",
+				"en": "The airport is in Vantaa.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Minun täytyy mennä {Vantaalle}.",
+				"en": "I have to go to Vantaa.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "hameenlinna",
+		"kind": "word",
+		"fi": "Hämeenlinna",
+		"en": "Hämeenlinna (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tapaamme huomenna {Hämeenlinnassa}.",
+				"en": "We're meeting in Hämeenlinna tomorrow.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Paljonko lippu {Hämeenlinnaan} maksaa?",
+				"en": "How much is a ticket to Hämeenlinna?",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "savonlinna",
+		"kind": "word",
+		"fi": "Savonlinna",
+		"en": "Savonlinna (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Savonlinnassa} on kaunis linna.",
+				"en": "There's a beautiful castle in Savonlinna.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Haluatko tulla {Savonlinnaan} kesällä?",
+				"en": "Do you (singular) want to come to Savonlinna in the summer?",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "rauma",
+		"kind": "word",
+		"fi": "Rauma",
+		"en": "Rauma (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Raumalla} on paljon vanhoja taloja.",
+				"en": "There are a lot of old houses in Rauma.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Menen viikonloppuna {Raumalle}.",
+				"en": "I'm going to Rauma at the weekend.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "joensuu",
+		"kind": "word",
+		"fi": "Joensuu",
+		"en": "Joensuu (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Lapset ovat koulussa {Joensuussa}.",
+				"en": "The children are at school in Joensuu.",
+				"form": "sg ine"
+			},
+			{
+				"id": "s2",
+				"fi": "Matka {Joensuuhun} on pitkä.",
+				"en": "It's a long way to Joensuu.",
+				"form": "sg ill"
+			}
+		]
+	},
+	{
+		"id": "rovaniemi",
+		"kind": "word",
+		"fi": "Rovaniemi",
+		"en": "Rovaniemi (city)",
+		"cards": ["listen", "cloze"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Talvella {Rovaniemellä} on paljon lunta.",
+				"en": "In winter there is a lot of snow in Rovaniemi.",
+				"form": "sg ade"
+			},
+			{
+				"id": "s2",
+				"fi": "Ostan kaksi lippua {Rovaniemelle}.",
+				"en": "I'm buying two tickets to Rovaniemi.",
+				"form": "sg all"
+			}
+		]
+	}
+]

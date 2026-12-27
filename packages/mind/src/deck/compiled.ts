@@ -49,6 +49,8 @@ export interface CompiledNote {
 	en: string
 	/** Order of introduction, most useful first. */
 	rank: number
+	/** Its cards, in the order they open. */
+	types: readonly CardType[]
 	/** For the write card alone. */
 	cue?: string
 	/** Other entries that also answer this note's cards, for explanations. */
@@ -106,9 +108,6 @@ const FIXED_TIER = 1
 /** A sentence is heard once its word alone was recognised twice. */
 const LISTEN_SENTENCE_TIER = 3
 
-/** Understanding before producing, producing before using. */
-const TYPES = ["listen", "write", "cloze"] as const
-
 export interface FinnishDeck extends Deck {
 	exercises(noteId: string, type: CardType): readonly FinnishExercise[]
 	/**
@@ -127,10 +126,10 @@ export function openDeck(compiled: CompiledDeck): FinnishDeck {
 	const deckFor = (known: Known): FinnishDeck => ({
 		id: compiled.id,
 		title: compiled.title,
-		notes: compiled.notes.map(({ id, rank }) => ({
+		notes: compiled.notes.map(({ id, rank, types }) => ({
 			id,
 			rank,
-			types: TYPES,
+			types,
 			introduced: ["listen"],
 		})),
 		exercises(noteId, type) {

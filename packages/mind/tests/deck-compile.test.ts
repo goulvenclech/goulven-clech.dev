@@ -106,6 +106,18 @@ describe("a compiled deck", () => {
 		])
 	})
 
+	it("gives a note its three cards, or those it names", () => {
+		const [kahvi, laskun] = sources.notes
+		const notes = [{ ...kahvi, cards: ["listen", "cloze"] as const }, laskun]
+		const { notes: opened } = open(
+			compileDeck("fi", parseDeckSources({ ...sources, notes }), manifest),
+		)
+		expect(opened.map(({ types }) => types)).toEqual([
+			["listen", "write", "cloze"],
+			["listen", "cloze"],
+		])
+	})
+
 	it("carries the title of its lesson button", () => {
 		expect(deck.title).toBe("Finnish")
 	})
@@ -225,14 +237,14 @@ describe("a compiled deck", () => {
 })
 
 describe("the words around a blank", () => {
-	const word = (id: string, sentence: object) => ({
-		id,
+	const word = (fi: string, sentence: object) => ({
+		id: fi.toLowerCase(),
 		kind: "word",
-		fi: id,
-		en: `the ${id}`,
+		fi,
+		en: `the ${fi}`,
 		sentences: [
 			{ id: "s1", form: "inv", ...sentence },
-			{ id: "s2", fi: `{${id}}!`, en: `${id}!`, form: "inv" },
+			{ id: "s2", fi: `{${fi}}!`, en: `${fi}!`, form: "inv" },
 		],
 	})
 	/** The words read in one sentence of `nyt`, beside notes for the others. */
@@ -252,7 +264,7 @@ describe("the words around a blank", () => {
 						word(id, { fi: `Se on {${id}}.`, en: `It is ${id}.` }),
 					),
 				],
-				order: others,
+				order: others.map((fi) => fi.toLowerCase()),
 				patterns: [],
 				nouns: [],
 			},
@@ -320,6 +332,16 @@ describe("the words around a blank", () => {
 			read({ fi: "Anna se {nyt}!", en: "Give it now!" }, readings, ["antaa"]),
 		).toEqual([{ note: "antaa", forms: ["imp sg2"] }, null, null])
 	})
+
+	it("go by their note when they are names that have one", () => {
+		const sentence = { fi: "Oulu on {nyt}.", en: "Oulu is now." }
+		const readings = { Oulu: ["Oulu|sg nom"] }
+		expect(read(sentence, readings, ["Oulu"])).toEqual([
+			{ note: "oulu" },
+			null,
+			null,
+		])
+	})
 })
 
 describe("compileDeck", () => {
@@ -372,6 +394,11 @@ describe("parseDeckSources", () => {
 		["a curly apostrophe", withKahvi({ en: "a cup o\u2019 tea" }), '"en"'],
 		["braces outside a pattern", withKahvi({ en: "{coffee}" }), '"en"'],
 		["a trailing space", withKahvi({ fi: "kahvi " }), '"fi"'],
+		[
+			"a note first met on a card it must answer",
+			withKahvi({ cards: ["write", "cloze"] }),
+			'"cards"',
+		],
 		["a cue in parentheses", withKahvi({ cue: "(one word)" }), '"cue"'],
 		["a cue with a capital", withSentence({ cue: "One word" }), '"cue"'],
 		[

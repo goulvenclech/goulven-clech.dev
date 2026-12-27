@@ -2,7 +2,8 @@ import type { Reading } from "./morphology.ts"
 
 /**
  * Mistakes a Finnish deck written by a machine is likely to make. The sources
- * must tell the right form from the wrong ones, or the gate proves nothing.
+ * must tell the right form from the wrong ones, or the gate proves nothing. The
+ * attestation keeps how each is read, and a correction names a form from it.
  */
 interface Trap extends Reading {
 	about: string
@@ -122,5 +123,40 @@ export const TRAPS: Trap[] = [
 		form: "sg par",
 		right: "viiniä",
 		wrong: ["viintä"],
+	},
+	{
+		about: "outer cases: Tampere",
+		lemma: "Tampere",
+		form: "sg ade",
+		right: "Tampereella",
+		wrong: ["Tampereessa", "Tampereeseen"],
+	},
+	{
+		about: "outer cases: Vantaa",
+		lemma: "Vantaa",
+		form: "sg ade",
+		right: "Vantaalla",
+		wrong: ["Vantaassa", "Vantaaseen"],
+	},
+	{
+		about: "outer cases: Rauma",
+		lemma: "Rauma",
+		form: "sg ade",
+		right: "Raumalla",
+		wrong: ["Raumassa", "Raumaan"],
+	},
+	{
+		about: "outer cases: Rovaniemi",
+		lemma: "Rovaniemi",
+		form: "sg ade",
+		right: "Rovaniemellä",
+		wrong: ["Rovaniemessä", "Rovaniemeen"],
+	},
+	{
+		about: "outer cases: Seinäjoki",
+		lemma: "Seinäjoki",
+		form: "sg ade",
+		right: "Seinäjoella",
+		wrong: ["Seinäjoessa", "Seinäjokeen"],
 	},
 ]

@@ -206,8 +206,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Matkustan Turkuun ensi {viikolla}.",
-				"en": "I'm travelling to Turku next week.",
+				"fi": "Matkustan Ouluun ensi {viikolla}.",
+				"en": "I'm travelling to Oulu next week.",
 				"lemma": "viikko",
 				"form": "sg ade"
 			},
@@ -250,8 +250,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Muutan Tampereelle ensi {vuonna}.",
-				"en": "I'm moving to Tampere next year.",
+				"fi": "Muutan Vantaalle ensi {vuonna}.",
+				"en": "I'm moving to Vantaa next year.",
 				"lemma": "vuosi",
 				"form": "sg ess"
 			},
@@ -279,8 +279,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "{Viime} vuonna asuin Turussa.",
-				"en": "Last year I lived in Turku.",
+				"fi": "{Viime} vuonna asuin Kouvolassa.",
+				"en": "Last year I lived in Kouvola.",
 				"lemma": "viime",
 				"form": "inv"
 			}
@@ -602,8 +602,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Millainen {sää} Helsingissä on?",
-				"en": "What's the weather like in Helsinki?",
+				"fi": "Millainen {sää} Kuopiossa on?",
+				"en": "What's the weather like in Kuopio?",
 				"lemma": "sää",
 				"form": "sg nom"
 			},

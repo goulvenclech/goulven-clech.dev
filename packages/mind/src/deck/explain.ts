@@ -151,8 +151,17 @@ export function written(
 	// as it does on the typed side.
 	const answerForm = nameIn(labels[answer] || declared, answer, lemma)
 	if (!typedForm || !answerForm || typedForm === answerForm) return null
-	return { kind: "form", fi: wrote, typedForm, answerForm }
+	const fi = isName(lemma, index)
+		? wrote.charAt(0).toUpperCase() + wrote.slice(1)
+		: wrote
+	return { kind: "form", fi, typedForm, answerForm }
 }
+
+/** An expression has a capital because it is a sentence. */
+const isName = (lemma: string, { entries }: Index): boolean =>
+	entries
+		.get(lemma)
+		?.some(({ kind, fi }) => kind === "word" && /^\p{Lu}/u.test(fi)) ?? false
 
 /**
  * Only the dictionary's own spelling is "the basic form": `kotona` does not

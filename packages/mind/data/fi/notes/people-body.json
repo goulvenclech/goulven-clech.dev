@@ -117,8 +117,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Meidän {poikamme} asuu Turussa.",
-				"en": "Our son lives in Turku.",
+				"fi": "Meidän {poikamme} asuu Espoossa.",
+				"en": "Our son lives in Espoo.",
 				"form": "sg nom poss1pl"
 			},
 			{
@@ -163,8 +163,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Annan {tytär} opiskelee Helsingissä.",
-				"en": "Anna's daughter studies in Helsinki.",
+				"fi": "Annan {tytär} opiskelee Joensuussa.",
+				"en": "Anna's daughter studies in Joensuu.",
 				"form": "sg nom"
 			},
 			{
@@ -255,8 +255,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Minun {siskoni} asuu Tampereella.",
-				"en": "My sister lives in Tampere.",
+				"fi": "Minun {siskoni} asuu Kuopiossa.",
+				"en": "My sister lives in Kuopio.",
 				"form": "sg nom poss1sg"
 			},
 			{
@@ -503,8 +503,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Tuo {opiskelija} asuu Helsingissä.",
-				"en": "That student lives in Helsinki.",
+				"fi": "Tuo {opiskelija} asuu Vaasassa.",
+				"en": "That student lives in Vaasa.",
 				"form": "sg nom"
 			},
 			{

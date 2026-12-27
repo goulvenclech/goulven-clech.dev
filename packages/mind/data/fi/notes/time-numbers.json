@@ -529,8 +529,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Muutamme Turkuun {huhtikuussa}.",
-				"en": "We're moving to Turku in April.",
+				"fi": "Muutamme Lappeenrantaan {huhtikuussa}.",
+				"en": "We're moving to Lappeenranta in April.",
 				"form": "sg ine"
 			},
 			{
@@ -555,8 +555,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Olen Helsingissä {toukokuun} loppuun.",
-				"en": "I'm in Helsinki until the end of May.",
+				"fi": "Olen Hämeenlinnassa {toukokuun} loppuun.",
+				"en": "I'm in Hämeenlinna until the end of May.",
 				"form": "sg gen"
 			}
 		]
@@ -761,8 +761,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Lähden Tampereelle {ylihuomenna}.",
-				"en": "I'm leaving for Tampere the day after tomorrow.",
+				"fi": "Lähden Seinäjoelle {ylihuomenna}.",
+				"en": "I'm leaving for Seinäjoki the day after tomorrow.",
 				"form": "inv"
 			},
 			{
@@ -937,8 +937,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Olemme {lomalla} Turussa.",
-				"en": "We're on holiday in Turku.",
+				"fi": "Olemme {lomalla} Savonlinnassa.",
+				"en": "We're on holiday in Savonlinna.",
 				"form": "sg ade"
 			},
 			{

@@ -71,14 +71,14 @@ export function readWords(
 	return plain.split(" ").map((spelled, at) => {
 		if (at === asked) return null
 		const word = spelled.replace(/[.,!?:]/g, "")
-		// `Anna` is a name, and what `antaa` gives.
-		if (/^\p{Lu}/u.test(word) && inEnglish.has(word)) return {}
+		const entry = noteOf.get(fold(word))
+		// `Anna` is a name, and what `antaa` gives. A town has its own note.
+		if (!entry && /^\p{Lu}/u.test(word) && inEnglish.has(word)) return {}
 		const readings = word in tokens ? readingsOf(tokens[word]) : []
 		const taught = readings.flatMap((reading) => {
 			const note = noteOf.get(fold(reading.lemma))
 			return note ? [{ ...reading, note }] : []
 		})
-		const entry = noteOf.get(fold(word))
 		// `minä` is also a form of `mikä` that nobody writes, but `voi` is as
 		// often what `voida` gives as butter.
 		if (entry)

@@ -88,8 +88,23 @@ describe("the Finnish deck", () => {
 		})),
 	)
 
-	it("gives every note its three cards", () => {
+	it("has an exercise for every card", () => {
 		expect(cards.filter(({ exercises }) => exercises.length === 0)).toEqual([])
+	})
+
+	it("asks for being in a town and for going there, and never for its name", () => {
+		const towns = sources.notes.filter(({ en }) => en.endsWith("(city)"))
+		expect(towns).not.toEqual([])
+		for (const { id, cards, sentences } of towns) {
+			expect(cards, id).toEqual(["listen", "cloze"])
+			expect(
+				[
+					["sg ine", "sg ill"],
+					["sg ade", "sg all"],
+				],
+				id,
+			).toContainEqual(sentences.map(({ form }) => form))
+		}
 	})
 
 	it("fills ten lessons of the engine", () => {

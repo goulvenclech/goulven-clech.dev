@@ -1293,8 +1293,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "{Minun} mielestäni Turku on kaunis.",
-				"en": "In my opinion, Turku is beautiful.",
+				"fi": "{Minun} mielestäni Rauma on kaunis.",
+				"en": "In my opinion, Rauma is beautiful.",
 				"lemma": "minä",
 				"form": "sg gen"
 			}
@@ -1352,8 +1352,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "En asu {enää} Helsingissä.",
-				"en": "I don't live in Helsinki any more.",
+				"fi": "En asu {enää} Seinäjoella.",
+				"en": "I don't live in Seinäjoki any more.",
 				"lemma": "enää",
 				"form": "inv"
 			},

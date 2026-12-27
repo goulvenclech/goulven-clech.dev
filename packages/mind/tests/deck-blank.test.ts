@@ -50,7 +50,18 @@ const notes = [
 		"to be",
 		["{Olen} Anna.", "I'm Anna.", "prs sg1"],
 		["{On} kylmä.", "It is cold.", "prs sg3"],
+		["{Olen} Oulussa.", "I'm in Oulu.", "prs sg1"],
 	),
+	{
+		...word(
+			"Oulu",
+			"Oulu (city)",
+			["Menen {Ouluun}.", "I'm going to Oulu.", "sg ill"],
+			["{Oulussa} sataa.", "It's raining in Oulu.", "sg ine"],
+		),
+		id: "oulu",
+		cards: ["listen" as const, "cloze" as const],
+	},
 ]
 const deck = openDeck(
 	compileDeck(
@@ -69,6 +80,7 @@ const deck = openDeck(
 		{
 			Juon: { voikko: ["juoda|prs sg1"], omorfi: [] },
 			nyt: { voikko: ["nyt|inv"], omorfi: [] },
+			Oulussa: { voikko: ["Oulu|sg ine"], omorfi: [] },
 		},
 	),
 )
@@ -122,6 +134,19 @@ describe("the blanks of a sentence", () => {
 
 	it("take in a name from the start: the English shows it", () => {
 		expect(blanks([], "olla")).toEqual(["[Olen Anna.]"])
+	})
+
+	it("wait for the card that writes a word when it has one", () => {
+		const gap: Passed = { note: "juoda", type: "cloze", variant: "s1" }
+		expect(blanks([gap, FORM])).toEqual([])
+	})
+
+	it("take in a word that is never written from its English after its gap", () => {
+		const town = (type: Passed["type"], variant: string) =>
+			blanks([{ note: "oulu", type, variant }], "olla")
+		expect(town("listen", "entry")).toEqual(["[Olen Anna.]"])
+		expect(town("cloze", "s1")).toEqual(["[Olen Anna.]"])
+		expect(town("cloze", "s2")).toEqual(["[Olen Anna.]", "[Olen Oulussa.]"])
 	})
 })
 

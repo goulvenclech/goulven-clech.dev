@@ -448,8 +448,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Hyvää {matkaa} Turkuun!",
-				"en": "Have a good trip to Turku!",
+				"fi": "Hyvää {matkaa} Jyväskylään!",
+				"en": "Have a good trip to Jyväskylä!",
 				"lemma": "matka",
 				"form": "sg par"
 			},
@@ -646,8 +646,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "{Pidä} hauskaa Turussa!",
-				"en": "Have fun in Turku! (singular)",
+				"fi": "{Pidä} hauskaa Porissa!",
+				"en": "Have fun in Pori! (singular)",
 				"lemma": "pitää",
 				"form": "imp sg2"
 			},
@@ -978,8 +978,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "{Asun} yksin Tampereella.",
-				"en": "I live alone in Tampere.",
+				"fi": "{Asun} yksin Jyväskylässä.",
+				"en": "I live alone in Jyväskylä.",
 				"lemma": "asua",
 				"form": "prs sg1"
 			},
@@ -1067,8 +1067,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Olen töissä {pankissa} Turussa.",
-				"en": "I work at a bank in Turku.",
+				"fi": "Olen töissä {pankissa} Lahdessa.",
+				"en": "I work at a bank in Lahti.",
 				"lemma": "pankki",
 				"form": "sg ine"
 			},

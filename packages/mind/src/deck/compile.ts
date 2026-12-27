@@ -17,6 +17,7 @@ import {
 import { fold } from "../spelling.ts"
 import {
 	deckSourcesSchema,
+	NOTE_CARDS,
 	type DeckSources,
 	type EnglishSlot,
 	type NoteSource,
@@ -141,6 +142,7 @@ function compileNote(
 		cue: note.cue,
 		also: note.also,
 		rank,
+		types: note.cards ?? NOTE_CARDS,
 		audio: clip(fi)!,
 		sentences: note.sentences.map((sentence) => {
 			const cloze = clozeOf(sentence)

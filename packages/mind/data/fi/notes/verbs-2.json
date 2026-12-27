@@ -137,8 +137,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "{Tapasin} Annan eilen Turussa.",
-				"en": "I met Anna yesterday in Turku.",
+				"fi": "{Tapasin} Annan eilen Lahdessa.",
+				"en": "I met Anna yesterday in Lahti.",
 				"form": "pst sg1"
 			},
 			{
@@ -401,8 +401,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Oletko {käynyt} Helsingissä?",
-				"en": "Have you been to Helsinki?",
+				"fi": "Oletko {käynyt} Rovaniemellä?",
+				"en": "Have you been to Rovaniemi?",
 				"form": "nut sg"
 			},
 			{
@@ -479,8 +479,8 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Anna {jäi} Tampereelle.",
-				"en": "Anna stayed in Tampere.",
+				"fi": "Anna {jäi} Poriin.",
+				"en": "Anna stayed in Pori.",
 				"form": "pst sg3"
 			}
 		]
@@ -513,8 +513,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "{Muutan} Turkuun ensi kuussa.",
-				"en": "I'm moving to Turku next month.",
+				"fi": "{Muutan} Raumalle ensi kuussa.",
+				"en": "I'm moving to Rauma next month.",
 				"form": "prs sg1"
 			},
 			{
@@ -533,8 +533,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "{Synnyin} Helsingissä.",
-				"en": "I was born in Helsinki.",
+				"fi": "{Synnyin} Hämeenlinnassa.",
+				"en": "I was born in Hämeenlinna.",
 				"cue": "simple past",
 				"form": "pst sg1"
 			},
