@@ -11,6 +11,10 @@ import {
 import { withoutGiven } from "$src/deck/sentence"
 import type { Feedback } from "$src/engine"
 import { compareAnswer, type Comparison } from "$src/engine/answer"
+import { judgeTap } from "$src/map/findCard"
+import { icons as mapIcons } from "$src/map/icons"
+import { preloadMap } from "$src/map/mapData"
+import { strings as mapText } from "$src/map/strings"
 import { fold } from "$src/spelling"
 import {
 	answerField,
@@ -18,6 +22,7 @@ import {
 	fitField,
 	keyboardKeeper,
 	nextButton,
+	tick,
 	underlined,
 	type CardSet,
 	type Child,
@@ -27,6 +32,7 @@ import {
 } from "./card"
 import { el, spoken } from "./dom"
 import { caretMark, icons, strikeMark } from "./icons"
+import { finnishFindCard } from "./finnishFindCard"
 import { clipsOf } from "./lesson"
 import {
 	compareSparing,
@@ -34,7 +40,14 @@ import {
 	type Correction,
 	type Mark,
 } from "./marks"
-import { button, FOCUS_ATTRIBUTE, soundButton, withAsides } from "./sheet"
+import { pictured } from "./picture"
+import {
+	button,
+	exampleLine,
+	FOCUS_ATTRIBUTE,
+	soundButton,
+	withAsides,
+} from "./sheet"
 import { strings } from "./strings"
 import { ANSWER_LINE, SENTENCE_LINE, sizeClass } from "./typesetting"
 
@@ -47,20 +60,33 @@ interface FinnishScreen extends LessonScreen {
 	explain: FinnishDeck["explain"]
 }
 
-export const finnishCards = (deck: FinnishDeck): CardSet => ({
-	judge: (typed, exercise) =>
-		isGrown(exercise) ? deck.judge(typed, exercise) : null,
-	preload: (session, player) => player.preload(clipsOf(session)),
-	icon: ({ type }: FinnishExercise) => icons[type](),
-	name: typeName,
-	face: (screen, exercise: FinnishExercise) =>
-		faceOf({ ...screen, explain: deck.explain }, exercise),
-})
+export function finnishCards(deck: FinnishDeck): CardSet {
+	const findFace = finnishFindCard(deck)
+	return {
+		judge(typed, exercise) {
+			if (exercise.type === "find") return judgeTap(typed, exercise)
+			return isGrown(exercise) ? deck.judge(typed, exercise) : null
+		},
+		preload(session, player) {
+			player.preload(clipsOf(session))
+			for (const { exercise } of session.steps)
+				if (exercise.type === "find") preloadMap(exercise.map)
+		},
+		icon: ({ type }: FinnishExercise) =>
+			type === "find" ? mapIcons.find() : icons[type](),
+		name: typeName,
+		face: (screen, exercise: FinnishExercise) =>
+			exercise.type === "find"
+				? pictured(findFace(screen, exercise))
+				: faceOf({ ...screen, explain: deck.explain }, exercise),
+	}
+}
 
 /** Set the way the card works: heard, written by hand, left blank. */
 function typeName(exercise: FinnishExercise): HTMLElement {
 	if (isWholeSentence(exercise)) return el("em", {}, text.writeSentence)
 	const { type } = exercise
+	if (type === "find") return el("span", {}, mapText.find)
 	const name = text.types[type]
 	if (type === "write") return el("em", {}, name)
 	if (type === "listen") return el("span", {}, name)
@@ -68,7 +94,10 @@ function typeName(exercise: FinnishExercise): HTMLElement {
 	return el("span", {}, `${start} `, el("u", {}, blank))
 }
 
-function faceOf(screen: FinnishScreen, exercise: FinnishExercise): Face {
+function faceOf(
+	screen: FinnishScreen,
+	exercise: ListenExercise | TypedExercise,
+): Face {
 	const { lesson } = screen
 	const { phase } = lesson.session
 	if (exercise.type === "listen") {
@@ -213,7 +242,7 @@ function meaningFace(screen: FinnishScreen, exercise: ListenExercise): Face {
 				...(correction && fi.search(INNER_MARKS) === -1
 					? underlined(correction.answer)
 					: [heard?.correct ? el("i", {}, fi) : fi]),
-				heard?.correct ? el("span", { class: "tick" }, icons.tick()) : null,
+				heard?.correct ? tick() : null,
 			),
 		),
 		reply: el(
@@ -243,16 +272,7 @@ function meaningFace(screen: FinnishScreen, exercise: ListenExercise): Face {
 					),
 				)
 			: about
-				? el(
-						"div",
-						{ class: "more" },
-						el(
-							"p",
-							{ class: "example" },
-							el("span", { lang: "fi" }, about.fi),
-							el("span", { class: "translation" }, about.en),
-						),
-					)
+				? el("div", { class: "more" }, exampleLine(about))
 				: null,
 		actions: isNew
 			? [nextButton({ onPress: lesson.next })]
@@ -476,8 +496,6 @@ function correctionBeside(
 /** Whether the answer on screen says it all: it was typed, or nothing was. */
 const saysItAll = ({ passed, canOverrule, judgement }: Feedback): boolean =>
 	passed ? !judgement || judgement.verdict === "exact" : !canOverrule
-
-const tick = () => el("span", { class: "tick" }, icons.tick())
 
 function feedbackFace(
 	screen: FinnishScreen,

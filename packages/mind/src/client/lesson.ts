@@ -136,6 +136,9 @@ export function createLesson({
 	}
 }
 
+/** Cards that say their question: it gives no answer away. */
+const isAloud = ({ type }: Exercise) => type === "listen" || type === "find"
+
 /** The clip a card may play now; none while its answer is still a question. */
 export function clipOf({ phase }: Session): string | undefined {
 	switch (phase.kind) {
@@ -143,7 +146,7 @@ export function clipOf({ phase }: Session): string | undefined {
 		case "feedback":
 			return phase.exercise.audio
 		case "test":
-			return phase.exercise.type === "listen" ? phase.exercise.audio : undefined
+			return isAloud(phase.exercise) ? phase.exercise.audio : undefined
 		case "done":
 			return undefined
 	}
@@ -151,8 +154,7 @@ export function clipOf({ phase }: Session): string | undefined {
 
 /** Cards that open with their sound. */
 export const startsWithSound = ({ phase }: Session): boolean =>
-	(phase.kind === "learn" || phase.kind === "test") &&
-	phase.exercise.type === "listen"
+	(phase.kind === "learn" || phase.kind === "test") && isAloud(phase.exercise)
 
 /**
  * Every clip the lesson can need, in the order it will. A card that is missed

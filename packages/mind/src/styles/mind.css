@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "../client/brazier/brazier.css";
 @import "./home.css";
+@import "../client/picture.css";
+@import "../map/map.css";
 
 /* Libron v0.33, the unmodified release files. SIL OFL 1.1, see /fonts/LICENSE.txt. */
 @font-face {

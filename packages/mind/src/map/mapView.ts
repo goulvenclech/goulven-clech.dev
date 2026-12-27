@@ -15,6 +15,7 @@ import {
 	joined,
 	landmarks,
 	reshaped,
+	showing,
 	spotsAlong,
 	spotsAround,
 	TOLERANCE,
@@ -436,7 +437,11 @@ export function createMap(
 		pick(null)
 		isMoved = true
 		const middles = hits.map((id) => shapeOf(id).at)
-		goTo(zoomed(view, zoomToSplit(middles, scale()), at, whole()))
+		const closer = zoomed(view, zoomToSplit(middles, scale()), at, whole())
+		// A dot near an edge would leave the screen by it.
+		const dots = hits.filter(isPoint).map((id) => shapeOf(id).at)
+		const air = (TOLERANCE.point * closer.w) / size.w
+		goTo(dots.length > 0 ? showing(closer, dots, air) : closer)
 	}
 
 	// Moving

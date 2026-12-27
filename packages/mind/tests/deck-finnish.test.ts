@@ -35,6 +35,7 @@ import {
 	parseDeckSources,
 } from "$src/deck/compile"
 import { openDeck } from "$src/deck/compiled"
+import { addDays } from "$src/dates"
 import { finnishCards } from "$src/client/finnishCards"
 import { finnishSources } from "$src/deck/finnish"
 import {
@@ -44,15 +45,16 @@ import {
 	startSession,
 	submitAnswer,
 } from "$src/engine"
+import { CARDS_BETWEEN } from "$src/engine/order"
 import { cardKey } from "$src/engine/progress"
 import { DAILY_NEW_CARDS } from "$src/engine/queue"
 import { chooseExercise } from "$src/engine/variants"
 import type { ReviewEntry } from "$src/log/schema"
-import { uuid } from "./helpers/log"
+import { review, uuid } from "./helpers/log"
 
 const attestation: Attestation = attestationJson
 const settled = settledJson as Settled
-const review: ReviewRecord = reviewJson
+const readings: ReviewRecord = reviewJson
 
 const sources = parseDeckSources(finnishSources)
 const sentences = allSentences(sources)
@@ -69,7 +71,7 @@ const claim = (change: Partial<Claim>): Claim => ({
 })
 
 describe("the Finnish deck", () => {
-	const texts = clipTexts(sources.notes)
+	const texts = clipTexts(sources)
 	const clips = Object.fromEntries(
 		[...texts.entries, ...texts.sentences].map((text) => [
 			text,
@@ -96,7 +98,7 @@ describe("the Finnish deck", () => {
 		const towns = sources.notes.filter(({ en }) => en.endsWith("(city)"))
 		expect(towns).not.toEqual([])
 		for (const { id, cards, sentences } of towns) {
-			expect(cards, id).toEqual(["listen", "cloze"])
+			expect(cards, id).toEqual(["find", "cloze"])
 			expect(
 				[
 					["sg ine", "sg ill"],
@@ -105,6 +107,41 @@ describe("the Finnish deck", () => {
 				id,
 			).toContainEqual(sentences.map(({ form }) => form))
 		}
+	})
+
+	it("shows on the map a town once learned by ear, and keeps the dates of its gap", () => {
+		const words = deck.notes.slice(0, 12)
+		const tampere = deck.notes.find(({ id }) => id === "tampere")!
+		const log = [
+			...words.map(({ id }) =>
+				review("2027-01-20", { note: id, type: "listen", variant: "entry" }),
+			),
+			review("2027-01-30", {
+				note: "tampere",
+				type: "listen",
+				variant: "entry",
+			}),
+			review("2027-01-31", { note: "tampere", type: "cloze", variant: "s1" }),
+		]
+		const progress = replayLog(log)
+		const stepsOn = (today: string) =>
+			startSession({
+				deck: { ...deck, notes: [...words, tampere], grownBy: undefined },
+				progress,
+				today,
+			}).steps.map(
+				({ kind, exercise }) => `${kind} ${exercise.noteId} ${exercise.type}`,
+			)
+		const { dueDay } = progress.tracks.get(cardKey("fi", "tampere", "cloze"))!
+
+		const before = stepsOn(addDays(dueDay, -1))
+		const shown = before.indexOf("learn tampere find")
+		expect(shown).toBeGreaterThanOrEqual(0)
+		expect(before.indexOf("test tampere find") - shown).toBeGreaterThan(
+			CARDS_BETWEEN,
+		)
+		const onDueDay = stepsOn(dueDay).filter((step) => step.includes("tampere"))
+		expect(onDueDay).toEqual(["test tampere cloze"])
 	})
 
 	it("fills ten lessons of the engine", () => {
@@ -314,9 +351,9 @@ describe("the Finnish deck", () => {
 	})
 
 	it.each(REVIEW_PASSES)("has passed its %s review", (pass) => {
-		expect(pendingReviews(sources, review, pass).map(({ key }) => key)).toEqual(
-			[],
-		)
+		expect(
+			pendingReviews(sources, readings, pass).map(({ key }) => key),
+		).toEqual([])
 	})
 })
 

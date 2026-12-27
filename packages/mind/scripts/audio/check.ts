@@ -16,7 +16,7 @@ import { MANIFEST, REFUSED, STORE, VOICE, holds, readRecords } from "./store.ts"
 import overridesJson from "./overrides.fi.json" with { type: "json" }
 
 const overrides = overridesSchema.parse(overridesJson)
-const texts = clipTexts(readDeck().notes)
+const texts = clipTexts(readDeck())
 const manifest = audioManifestSchema.parse(
 	JSON.parse(readFileSync(MANIFEST, "utf8")),
 )

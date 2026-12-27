@@ -35,4 +35,6 @@ export function loadMap(name: string): Promise<MapData> {
 	return map
 }
 
-export const flagUrl = (id: string) => `/flags/${id}.webp`
+/** The card shows a map that failed, and asks for it again. */
+export const preloadMap = (name: string): void =>
+	void loadMap(name).catch(() => {})

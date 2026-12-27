@@ -63,6 +63,7 @@ export function deckOf(
 		id,
 		title: "Pack",
 		notes,
+		places: new Map(),
 		exercises: (noteId, type) => [
 			...exercisesOf(noteId, type, tiers[type]),
 			...(type === "cloze" ? grownOf(noteId, tiers.grown ?? []) : []),

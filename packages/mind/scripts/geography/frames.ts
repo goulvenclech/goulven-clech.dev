@@ -7,6 +7,8 @@ export interface Frame {
 	centre: [number, number]
 	/** What has to be on screen, in degrees: west, south, east, north. */
 	focus: [number, number, number, number]
+	/** Near enough for its lakes to be landmarks. */
+	lakes?: true
 }
 
 export const frames: Record<string, Frame> = {
@@ -21,4 +23,5 @@ export const frames: Record<string, Frame> = {
 	oceania: { centre: [160, -12], focus: [113, -46, -155, 20] },
 	australasia: { centre: [145, -26], focus: [113, -46, 178.5, 0] },
 	asia: { centre: [92, 36], focus: [27, -9, 148, 72] },
+	finland: { centre: [26, 64.5], focus: [20, 59.5, 31.6, 70.1], lakes: true },
 }

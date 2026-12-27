@@ -2,6 +2,7 @@ import type { Exercise, Judge } from "$src/deck/exercise"
 import type { Session } from "$src/engine"
 import type { Player, Sound } from "./audio"
 import { el } from "./dom"
+import { icons } from "./icons"
 import type { Lesson } from "./lesson"
 import { button, FOCUS_ATTRIBUTE, KEEPER_FOCUS } from "./sheet"
 import { strings } from "./strings"
@@ -39,7 +40,7 @@ export interface LessonScreen {
 
 /** The four zones between a card's type and the bottom of the sheet. */
 export interface Face {
-	given: Node
+	given: HTMLElement
 	reply?: Node | null
 	more?: Node | null
 	actions: Node[]
@@ -49,6 +50,10 @@ export interface Face {
 }
 
 export type Child = Node | string | null
+
+/** Beside an answer that is right. */
+export const tick = (): HTMLElement =>
+	el("span", { class: "tick" }, icons.tick())
 
 export const nextButton = (
 	options: { submit: true } | { onPress: () => void },

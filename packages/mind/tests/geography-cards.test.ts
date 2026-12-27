@@ -1,16 +1,22 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { LessonScreen } from "$src/client/card"
-import { createLesson, SETTLE_MS, type Lesson } from "$src/client/lesson"
+import {
+	clipOf,
+	createLesson,
+	SETTLE_MS,
+	type Lesson,
+} from "$src/client/lesson"
 import { lessonView } from "$src/client/lessonView"
 import { replayLog, startSession } from "$src/engine"
 import type { PlaceExercise } from "$src/deck/exercise"
 import type { LogEntry } from "$src/log/schema"
 import { placeCards } from "$src/geography/cards"
 import { openAtlas, type Place } from "$src/geography/deck"
-import type { MapData } from "$src/geography/mapData"
-import { createMap } from "$src/geography/mapView"
+import type { MapData } from "$src/map/mapData"
+import { createMap } from "$src/map/mapView"
 import { uuid } from "./helpers/log"
+import { stubMap } from "./helpers/map"
 
 const today = "2026-01-01"
 
@@ -87,16 +93,7 @@ let log: LogEntry[]
 beforeEach(() => {
 	clock = 0
 	log = []
-	vi.stubGlobal("fetch", async () => Response.json(map))
-	// As large as the map, so that no country is a small one.
-	const contentRect = { width: map.w, height: map.h }
-	vi.stubGlobal(
-		"ResizeObserver",
-		class {
-			constructor(readonly tell: (entries: unknown[]) => void) {}
-			observe = () => this.tell([{ contentRect }])
-		},
-	)
+	stubMap(map)
 	document.body.innerHTML = ""
 	return () => vi.unstubAllGlobals()
 })
@@ -159,6 +156,8 @@ describe("finding a place", () => {
 		await mapDrawn()
 		expect(onMap("right")).toBeUndefined()
 		expect(text(".acts")).toContain("I don’t know")
+		// The map asks aloud only where a pack has a clip for it.
+		expect(clipOf(lesson.session)).toBeUndefined()
 
 		// The first one is in the middle of the map.
 		for (const [key, id] of [
@@ -237,6 +236,36 @@ describe("finding a place", () => {
 		expect(onMap("picked")).toBeUndefined()
 	})
 
+	it("keeps on screen the dots that a tap could mean, once closer", async () => {
+		const twoDots: MapData = {
+			w: 500,
+			h: 500,
+			neutral: "M0 0h1v1z",
+			countries: {},
+			features: { west: { at: [12, 250] }, east: { at: [24, 250] } },
+		}
+		stubMap(twoDots)
+		vi.stubGlobal("matchMedia", () => ({ matches: true }))
+		const { element, ask } = createMap("point", "Map", async () => twoDots)
+		ask(["west", "east"], [], () => {})
+		await vi.waitFor(() =>
+			expect(element.querySelector("[data-id]")).toBeTruthy(),
+		)
+		const canvas = element.querySelector("svg")!
+		canvas.setPointerCapture = () => {}
+		document.elementsFromPoint = () => [
+			...canvas.querySelectorAll(".touch [data-id]"),
+		]
+		const right = { pointerId: 1, clientX: 30, clientY: 250 }
+		for (const type of ["pointerdown", "pointerup"])
+			canvas.dispatchEvent(new PointerEvent(type, right))
+
+		const [x, , w] = canvas.getAttribute("viewBox")!.split(" ").map(Number)
+		expect(w).toBeLessThan(500)
+		expect(x).toBeLessThan(12)
+		expect(x! + w!).toBeGreaterThan(24)
+	})
+
 	it("offers the map again when it did not load", async () => {
 		const load = vi
 			.fn<() => Promise<MapData>>()
@@ -279,7 +308,7 @@ describe("typing an answer", () => {
 		lesson.next()
 		expect(text(".note")).toBe("In Africa")
 		lesson.check("Romania")
-		expect(text(".flags")).toBe("ChadRomania")
+		expect(text(".pictures")).toBe("ChadRomania")
 		expect(text(".note")).toBe(
 			"Chad’s blue is dark. Romania’s is lighter than Chad’s.",
 		)

@@ -33,7 +33,7 @@ export interface ListenExercise extends ExerciseBase {
 	audio: string
 	fi: string
 	en: string
-	example?: { fi: string; en: string; audio?: string }
+	example?: { fi: string; en: string }
 	/** The note's word, on a card that plays one of its sentences. */
 	word?: { fi: string; en: string }
 }
@@ -70,15 +70,36 @@ export interface ClozeExercise extends ExerciseBase {
 
 export type GrownExercise = ClozeExercise & { own: string }
 
-export type FinnishExercise = ListenExercise | WriteExercise | ClozeExercise
-
-/** A question on a place; the geography pack knows the place by its note. */
-export interface PlaceExercise extends ExerciseBase {
-	type: "find" | "name" | "capital" | "flag"
-	/** The name to type, or on a `find` card the note to tap. */
+/** Tap a place on a map. */
+export interface FindExercise extends ExerciseBase {
+	type: "find"
+	/** The map that has it, in `/maps/`. */
+	map: string
+	/** The note to tap. */
 	answer: string
+	/** The clip of its question, where a pack says it. */
 	audio?: string
 }
+
+/** The same, asked in Finnish. */
+export interface FinnishFindExercise extends FindExercise {
+	fi: string
+	audio: string
+	/** The name in use. */
+	example: { fi: string; en: string }
+}
+
+export type FinnishExercise =
+	ListenExercise | WriteExercise | ClozeExercise | FinnishFindExercise
+
+/** Type a name; the geography pack knows the place by its note. */
+export interface NameExercise extends ExerciseBase {
+	type: "name" | "capital" | "flag"
+	answer: string
+	audio?: undefined
+}
+
+export type PlaceExercise = FindExercise | NameExercise
 
 export type Exercise = FinnishExercise | PlaceExercise
 

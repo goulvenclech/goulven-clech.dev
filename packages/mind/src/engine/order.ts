@@ -28,23 +28,28 @@ export function arrangeLesson(
 	cards: readonly QueuedCard[],
 	today: string,
 ): PlannedStep[] {
-	const typed = cards.filter(({ type }) => type !== "find")
+	if (cards.some(({ type }) => !PLACE_TYPES.includes(type)))
+		return arrange(cards, today)
+	const isTapped = ({ type }: QueuedCard) => type === "find"
 	return [
 		// Tapped on a map: first, so that a phone opens its keyboard once.
+		...inGroups(cards.filter(isTapped), today),
 		...inGroups(
-			cards.filter(({ type }) => type === "find"),
-			today,
-		),
-		...inGroups(typed.filter(isOfPlace), today),
-		...arrange(
-			typed.filter((card) => !isOfPlace(card)),
+			cards.filter((card) => !isTapped(card)),
 			today,
 		),
 	]
 }
 
-const isOfPlace = ({ type }: QueuedCard): boolean =>
-	type === "name" || type === "capital" || type === "flag"
+const PLACE_TYPES: readonly CardType[] = ["find", "name", "capital", "flag"]
+
+/**
+ * Among words, a place to tap is one more note first met by ear. Lanes are
+ * spread over the lesson, so a few places in one of their own would each be
+ * asked long after they were shown.
+ */
+const laneOf = ({ type }: QueuedCard): CardType =>
+	type === "find" ? "listen" : type
 
 /**
  * A place is presented once for each of its types, so their presentations add
@@ -87,7 +92,7 @@ const mixed = (cards: readonly QueuedCard[], today: string): QueuedCard[] =>
 function arrange(cards: readonly QueuedCard[], today: string): PlannedStep[] {
 	return weave(
 		CARD_TYPES.flatMap((type) =>
-			laneSteps(cards.filter((card) => card.type === type)),
+			laneSteps(cards.filter((card) => laneOf(card) === type)),
 		),
 		today,
 	)
@@ -103,7 +108,7 @@ function weave(
 	const tieRank = (type: CardType) => hash(`${today}:${type}`)
 	const lanes = CARD_TYPES.toSorted((a, b) => tieRank(b) - tieRank(a)).map(
 		(type): Lane => {
-			const own = steps.filter(({ card }) => card.type === type)
+			const own = steps.filter(({ card }) => laneOf(card) === type)
 			return { type, total: own.length, steps: own }
 		},
 	)
@@ -177,7 +182,7 @@ function pickLane(
 	open: readonly Lane[],
 	plan: readonly PlannedStep[],
 ): Lane {
-	const previous = plan.map(({ card }) => card.type).reverse()
+	const previous = plan.map(({ card }) => laneOf(card)).reverse()
 	const isVaried = ({ type }: Lane) => countWhile(previous, type) < 2
 	const stepsLeft = open.reduce((sum, { steps }) => sum + steps.length, 0)
 

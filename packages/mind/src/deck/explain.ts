@@ -18,6 +18,8 @@ export function explainer(
 		const wrote = fold(typed)
 		if (!note || wrote === "") return null
 		switch (exercise.type) {
+			case "find":
+				return null
 			case "listen":
 				return heard(wrote, fold(exercise.fi), index)
 			case "write": {

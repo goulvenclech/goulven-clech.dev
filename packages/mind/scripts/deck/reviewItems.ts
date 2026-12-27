@@ -1,5 +1,10 @@
 import { createHash } from "node:crypto"
-import { clozeOf, compileGenerator, lemmaOf } from "../../src/deck/compile.ts"
+import {
+	clozeOf,
+	compileGenerator,
+	lemmaOf,
+	questionOf,
+} from "../../src/deck/compile.ts"
 import { generatedClozes } from "../../src/deck/compiled.ts"
 import type { DeckSources } from "../../src/deck/schema.ts"
 
@@ -50,19 +55,23 @@ export function pendingReviews(
 type Gloss = (en: string, cue?: string) => string
 
 function noteItems(
-	{ notes }: DeckSources,
+	deck: DeckSources,
 	gloss: Gloss,
 ): Omit<ReviewItem, "hash">[] {
-	return notes.map((note) => ({
-		key: note.id,
-		text: [
-			`${note.kind}: ${note.fi}${gloss(note.en, note.cue)}`,
-			...note.sentences.map((sentence) => {
-				const reading = `${lemmaOf(note, sentence)}, ${sentence.form}`
-				return `${sentence.id}: ${sentence.fi} [${clozeOf(sentence).answer}: ${reading}]${gloss(sentence.en, sentence.cue)}`
-			}),
-		].join("\n"),
-	}))
+	return deck.notes.map((note) => {
+		const question = questionOf(note, deck)
+		return {
+			key: note.id,
+			text: [
+				`${note.kind}: ${note.fi}${gloss(note.en, note.cue)}`,
+				...(question ? [`map: ${question}`] : []),
+				...note.sentences.map((sentence) => {
+					const reading = `${lemmaOf(note, sentence)}, ${sentence.form}`
+					return `${sentence.id}: ${sentence.fi} [${clozeOf(sentence).answer}: ${reading}]${gloss(sentence.en, sentence.cue)}`
+				}),
+			].join("\n"),
+		}
+	})
 }
 
 function patternItems(

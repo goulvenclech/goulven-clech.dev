@@ -20,17 +20,7 @@ export const strings = {
 	flag: "Name the country",
 	capital: "Name the capital",
 	field: { name: "Its name", capital: "The capital" },
-	/** The map while it asks, for who cannot see it. */
-	findLabel: (name: string) =>
-		`Map. Find ${name}. The arrow keys go from place to place.`,
-	mapLabel: "Map, with one place marked",
 	flagLabel: "A flag",
-	picked: "One place picked",
-	wholeMap: "Show the whole map",
-	mapFailed: "The map didn’t load.",
-	youPicked: (name: string) => `You picked ${name}.`,
-	/** Read out: the map shows the right place. */
-	shown: "The right place is marked.",
 	capitalOf: (capital: string, country: string) =>
 		`${capital} is the capital of ${country}.`,
 	capitalWas: (capital: string, country: string) =>

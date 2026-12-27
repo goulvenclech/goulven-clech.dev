@@ -61,6 +61,15 @@ const soundLabel = (sound: Sound) =>
 		? `${strings.lesson.silent} ${strings.retry}`
 		: strings.lesson.replay
 
+/** A Finnish sentence that shows its word in use. */
+export const exampleLine = ({ fi, en }: { fi: string; en: string }) =>
+	el(
+		"p",
+		{ class: "example" },
+		el("span", { lang: "fi" }, fi),
+		el("span", { class: "translation" }, en),
+	)
+
 /** The play button; `showSound` keeps it in step without a new render. */
 export function soundButton(
 	size: "ear" | "hear",

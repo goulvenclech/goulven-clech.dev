@@ -129,7 +129,7 @@ describe("the committed Finnish audio", () => {
 		expect(
 			coverageProblems(
 				VOICE,
-				clipTexts(readDeck().notes),
+				clipTexts(readDeck()),
 				audioManifestSchema.parse(manifestJson),
 				readRecords(REFUSED),
 				overridesSchema.parse(overridesJson),

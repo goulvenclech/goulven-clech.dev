@@ -1,4 +1,5 @@
 import deck from "../../data/fi/deck.json"
+import map from "../../data/fi/map.json"
 import nouns from "../../data/fi/nouns.json"
 import order from "../../data/fi/order.json"
 import patterns from "../../data/fi/patterns.json"
@@ -21,4 +22,5 @@ export const finnishSources: unknown = {
 	order,
 	patterns,
 	nouns,
+	map,
 }

@@ -3,6 +3,7 @@ import {
 	checkButton,
 	keyboardKeeper,
 	nextButton,
+	tick,
 	underlined,
 	type CardSet,
 	type Child,
@@ -10,17 +11,24 @@ import {
 	type LessonScreen,
 } from "$src/client/card"
 import { el } from "$src/client/dom"
-import { icons as shared } from "$src/client/icons"
 import { correctionOf } from "$src/client/marks"
+import { pictured, picturesOf, type Picture } from "$src/client/picture"
 import { button } from "$src/client/sheet"
 import { strings as app } from "$src/client/strings"
 import { sizeClass } from "$src/client/typesetting"
-import type { Exercise, PlaceExercise } from "$src/deck/exercise"
+import type { Exercise, NameExercise, PlaceExercise } from "$src/deck/exercise"
 import type { Feedback, Session } from "$src/engine"
+import { judgeTap, mapCards, outcomeOf } from "$src/map/findCard"
+import { loadMap, preloadMap } from "$src/map/mapData"
+import {
+	createMap,
+	type AtlasMap,
+	type Drawn,
+	type Mark,
+} from "$src/map/mapView"
+import { strings as mapText } from "$src/map/strings"
 import { inSentence, type Atlas, type Place } from "./deck"
 import { icons } from "./icons"
-import { flagUrl, loadMap } from "./mapData"
-import { createMap, type AtlasMap, type Drawn, type Mark } from "./mapView"
 import { nameJudge, normalise } from "./names"
 import { strings } from "./strings"
 import styles from "./geography.css?inline"
@@ -41,19 +49,10 @@ const DRAWN: Record<Place["kind"], Drawn> = {
 	range: "area",
 }
 
-type PlaceFace = Face & { given: HTMLElement }
-
-/** The map of the card on screen; an answer shows on its question's own. */
-interface OpenMap {
-	phase: unknown
-	map: AtlasMap
-	picked: string | null
-}
-
 export function placeCards(deck: Atlas): CardSet {
 	const { places } = deck
 	const names = nameJudge(places)
-	let open: OpenMap | null = null
+	const maps = mapCards()
 
 	const placeOf = ({ noteId }: Exercise): Place => places.get(noteId)!
 	/** What tells a flag from those it looks like, and one it was taken for. */
@@ -93,21 +92,10 @@ export function placeCards(deck: Atlas): CardSet {
 		return to && strings.flows(start, to)
 	}
 
-	function mapFor(phase: unknown, place: Place, label: string): OpenMap {
-		if (open && open.phase === phase) return open
-		const map = mapOf(place, label)
-		const next: OpenMap = { phase, map, picked: null }
-		open = next
-		return next
-	}
+	const nameLine = ({ name }: Place, ...more: Child[]) =>
+		el("p", { class: `given ${sizeClass(name)}` }, name, ...more)
 
-	function findFace({ lesson }: LessonScreen, place: Place): PlaceFace {
-		const { phase } = lesson.session
-		const shown = mapFor(phase, place, strings.findLabel(inSentence(place)))
-		const label = el("span")
-		const update = () => {
-			label.textContent = shown.picked ? text.check : text.unknown
-		}
+	function findFace(screen: LessonScreen, place: Place): Face {
 		const drawn = DRAWN[place.kind]
 		// Any country drawn can be picked, but the answer is one that has this map.
 		const targets = [...places.values()].filter((other) =>
@@ -116,58 +104,34 @@ export function placeCards(deck: Atlas): CardSet {
 				: DRAWN[other.kind] === drawn && other.map === place.map,
 		)
 		const idsOf = (some: readonly Place[]) => some.map(({ id }) => id)
-		const among = targets.filter(({ map }) => map === place.map)
-		shown.map.ask(idsOf(targets), idsOf(among), (id) => {
-			shown.picked = id
-			update()
-		})
-		update()
-		const check = el(
-			"button",
-			{ type: "button", class: "btn is-main", "data-key": "enter" },
-			label,
-			el("kbd", { "aria-hidden": "true" }, "Enter"),
-		)
-		check.addEventListener("click", () => lesson.check(shown.picked ?? ""))
-		return {
-			given: el("p", { class: `given ${sizeClass(place.name)}` }, place.name),
-			reply: asReply(shown.map.element),
-			actions: [check],
+		return maps.question(screen, {
+			given: nameLine(place),
+			draw: () => mapOf(place, mapText.findLabel(inSentence(place))),
+			targets: idsOf(targets),
+			among: idsOf(targets.filter(({ map }) => map === place.map)),
 			announce: [el("p", {}, `${strings.find(place.kind)}: ${place.name}`)],
-		}
+		})
 	}
 
 	function foundFace(
-		{ lesson }: LessonScreen,
+		screen: LessonScreen,
 		place: Place,
 		feedback: Feedback,
-	): PlaceFace {
+	): Face {
 		const { passed } = feedback
-		const { map } = open!
-		const picked = passed ? undefined : places.get(lesson.typed)
-		map.show(marksOf(place, picked), passed ? "here" : "close", homeOf(place))
-		const line = picked ? strings.youPicked(inSentence(picked)) : ""
+		const picked = passed ? undefined : places.get(screen.lesson.typed)
+		const line = picked ? mapText.youPicked(inSentence(picked)) : ""
 		const about = aboutOf(place)
-		return {
-			given: el(
-				"p",
-				{ class: `given ${sizeClass(place.name)}` },
-				place.name,
-				passed ? tick() : null,
-			),
-			reply: asReply(map.element),
+		return maps.answer(screen, feedback, {
+			given: nameLine(place, passed ? tick() : null),
+			marks: marksOf(place, picked),
+			home: homeOf(place),
 			more: noteLine([line, about].filter(Boolean).join(" ")),
-			actions: [nextButton({ onPress: lesson.next })],
 			announce: [
-				el("p", {}, passed ? `${text.right}.` : `${line} ${strings.shown}`),
+				el("p", {}, outcomeOf(feedback, picked && inSentence(picked))),
 				...(about ? [el("p", {}, about)] : []),
 			],
-		}
-	}
-
-	const asReply = (map: HTMLElement) => {
-		map.classList.add("is-reply")
-		return map
+		})
 	}
 
 	/** One name on the map is on the card already; two have to be told apart. */
@@ -182,19 +146,15 @@ export function placeCards(deck: Atlas): CardSet {
 	/** The picture a typed card asks about, and what its answer adds to it. */
 	function pictureOf(
 		screen: LessonScreen,
-		exercise: PlaceExercise,
+		exercise: NameExercise,
 		other?: Place,
 	): HTMLElement {
 		const place = placeOf(exercise)
 		const { phase } = screen.lesson.session
 		const isAsked = phase.kind === "test"
 		switch (exercise.type) {
-			case "find":
 			case "name": {
-				const map =
-					phase.kind === "feedback"
-						? open!.map
-						: mapFor(phase, place, strings.mapLabel).map
+				const map = maps.mapOf(screen, () => mapOf(place, mapText.mapLabel))
 				const beside =
 					other !== place &&
 					other?.map === place.map &&
@@ -221,12 +181,12 @@ export function placeCards(deck: Atlas): CardSet {
 				)
 			case "flag": {
 				const beside = other?.flag && other !== place ? other : undefined
-				return el(
-					"div",
-					{ class: "flags" },
-					flagOf(place, beside && place.name),
-					beside ? flagOf(beside, beside.name) : null,
-				)
+				return beside
+					? picturesOf(
+							{ ...flagOf(place), name: place.name },
+							{ ...flagOf(beside), name: beside.name },
+						)
+					: picturesOf(flagOf(place))
 			}
 		}
 	}
@@ -235,7 +195,7 @@ export function placeCards(deck: Atlas): CardSet {
 	function seatMap(place: Place, other?: Place): HTMLElement {
 		const beside = other && isOnMapOf(place, other) ? other : undefined
 		if (beside?.kind === "city" && !place.was) {
-			const map = mapOf(place, strings.mapLabel, "point")
+			const map = mapOf(place, mapText.mapLabel, "point")
 			map.show(
 				[
 					{ id: beside.id, as: "wrong", name: beside.name },
@@ -246,7 +206,7 @@ export function placeCards(deck: Atlas): CardSet {
 			)
 			return map.element
 		}
-		const map = mapOf(place, strings.mapLabel)
+		const map = mapOf(place, mapText.mapLabel)
 		map.show(
 			marksOf(place, beside).map((mark) => ({ ...mark, seat: true })),
 			"close",
@@ -259,16 +219,13 @@ export function placeCards(deck: Atlas): CardSet {
 		map === other.map || map === places.get(homeOf(other) ?? other.id)!.map
 
 	/** Nothing on a map or a flag says which years or which continent. */
-	const cueOf = (place: Place, { type }: PlaceExercise): string =>
+	const cueOf = (place: Place, { type }: NameExercise): string =>
 		type === "capital"
 			? ""
 			: (place.was?.years ??
 				(type === "flag" && place.flag?.cue ? strings.in(place.where) : ""))
 
-	function questionFace(
-		screen: LessonScreen,
-		exercise: PlaceExercise,
-	): PlaceFace {
+	function questionFace(screen: LessonScreen, exercise: NameExercise): Face {
 		const { lesson } = screen
 		const place = placeOf(exercise)
 		const isCapital = exercise.type === "capital"
@@ -296,9 +253,9 @@ export function placeCards(deck: Atlas): CardSet {
 
 	function answerFace(
 		screen: LessonScreen,
-		exercise: PlaceExercise,
+		exercise: NameExercise,
 		{ passed, comparison, canOverrule, judgement }: Feedback,
-	): PlaceFace {
+	): Face {
 		const { lesson, touch } = screen
 		const { typed } = lesson
 		const place = placeOf(exercise)
@@ -375,7 +332,7 @@ export function placeCards(deck: Atlas): CardSet {
 
 	/** What the wrong answer is the answer to, when the pack knows. */
 	function whyOf(
-		{ type, noteId }: PlaceExercise,
+		{ type, noteId }: NameExercise,
 		typed: string,
 		other: Place | undefined,
 	): Child[] {
@@ -392,11 +349,8 @@ export function placeCards(deck: Atlas): CardSet {
 	}
 
 	/** A card that shows its answer before it asks for it. */
-	function learnFace(screen: LessonScreen, exercise: PlaceExercise): PlaceFace {
+	function learnFace(screen: LessonScreen, exercise: PlaceExercise): Face {
 		const place = placeOf(exercise)
-		const { lesson } = screen
-		const isFind = exercise.type === "find"
-		const answer = isFind ? place.name : exercise.answer
 		const note =
 			exercise.type === "capital"
 				? place.capital!.note
@@ -405,34 +359,40 @@ export function placeCards(deck: Atlas): CardSet {
 					: place.was
 						? `${place.was.years}. ${place.was.end}`
 						: aboutOf(place)
+		const announced = (answer: string) => [
+			el("p", {}, `${text.fresh}. ${answer}`),
+			...(note ? [el("p", {}, note)] : []),
+		]
+		if (exercise.type === "find")
+			return maps.presentation(screen, {
+				draw: () => mapOf(place, mapText.mapLabel),
+				given: nameLine(place),
+				marks: marksOf(place),
+				home: homeOf(place),
+				more: noteLine(note),
+				announce: announced(`${place.name}.`),
+			})
+		const { answer } = exercise
 		return {
-			given: isFind
-				? el("p", { class: `given ${sizeClass(answer)}` }, answer)
-				: pictureOf(screen, exercise),
-			reply: isFind
-				? asReply(pictureOf(screen, exercise))
-				: el("div", { class: `reply ${sizeOf(answer)}` }, el("p", {}, answer)),
+			given: pictureOf(screen, exercise),
+			reply: el(
+				"div",
+				{ class: `reply ${sizeOf(answer)}` },
+				el("p", {}, answer),
+			),
 			more: noteLine(note, exercise.type === "capital" ? seatMap(place) : null),
-			actions: [nextButton({ onPress: lesson.next })],
-			announce: [
-				el(
-					"p",
-					{},
-					`${text.fresh}. ` +
-						(exercise.type === "capital" ? seatOf(place) : `${answer}.`),
-				),
-				...(note ? [el("p", {}, note)] : []),
-			],
+			actions: [nextButton({ onPress: screen.lesson.next })],
+			announce: announced(
+				exercise.type === "capital" ? seatOf(place) : `${answer}.`,
+			),
 		}
 	}
 
 	return {
 		judge(typed, exercise) {
-			const { type, noteId } = exercise as PlaceExercise
-			if (type !== "find") return names.judge(typed, noteId, type)
-			return typed === noteId
-				? { verdict: "exact" }
-				: { verdict: "mistaken", other: typed || null }
+			if (exercise.type === "find") return judgeTap(typed, exercise)
+			const { type, noteId } = exercise as NameExercise
+			return names.judge(typed, noteId, type)
 		},
 		icon: ({ type }: PlaceExercise) => icons[type](),
 		name(exercise: PlaceExercise) {
@@ -449,27 +409,25 @@ export function placeCards(deck: Atlas): CardSet {
 		face(screen, exercise: PlaceExercise) {
 			const { phase } = screen.lesson.session
 			const place = placeOf(exercise)
-			const isFind = exercise.type === "find"
-			const face =
-				phase.kind === "learn"
-					? learnFace(screen, exercise)
-					: phase.kind === "feedback"
-						? isFind
-							? foundFace(screen, place, phase.feedback)
-							: answerFace(screen, exercise, phase.feedback)
-						: isFind
-							? findFace(screen, place)
-							: questionFace(screen, exercise)
-			// What geography.css knows its sheets by.
-			face.given.classList.add("geography")
-			return face
+			if (phase.kind === "learn") return pictured(learnFace(screen, exercise))
+			const feedback = phase.kind === "feedback" ? phase.feedback : null
+			if (exercise.type === "find")
+				return pictured(
+					feedback
+						? foundFace(screen, place, feedback)
+						: findFace(screen, place),
+				)
+			return pictured(
+				feedback
+					? answerFace(screen, exercise, feedback)
+					: questionFace(screen, exercise),
+			)
 		},
 		preload({ steps }: Session) {
 			for (const { exercise } of steps) {
 				const place = placeOf(exercise)
 				if (exercise.type === "flag") new Image().src = flagUrl(place.id)
-				// The card shows a map that failed, and asks for it again.
-				else loadMap(place.map).catch(() => {})
+				else preloadMap(place.map)
 			}
 		},
 	}
@@ -506,8 +464,6 @@ const sizeOf = ({ length }: string): string =>
 				? "is-long"
 				: ""
 
-const tick = (): HTMLElement => el("span", { class: "tick" }, shared.tick())
-
 /** Italic is the learner's voice, as in the field, and upright the app's. */
 const asTyped = (name: string, typed: string): Child =>
 	normalise(name) === normalise(typed) ? el("i", {}, name) : name
@@ -530,15 +486,9 @@ const noteLine = (
 		below,
 	)
 
-/** Its size is known before it loads, so that nothing moves. */
-const flagOf = ({ id, flag }: Place, name: string | undefined): HTMLElement =>
-	el(
-		"figure",
-		{ style: `--ratio: ${flag!.ratio}` },
-		el("img", {
-			src: flagUrl(id),
-			alt: name ? "" : strings.flagLabel,
-			draggable: "false",
-		}),
-		name ? el("figcaption", {}, name) : null,
-	)
+const flagUrl = (id: string) => `/flags/${id}.webp`
+const flagOf = ({ id, flag }: Place): Picture => ({
+	src: flagUrl(id),
+	ratio: flag!.ratio,
+	alt: strings.flagLabel,
+})

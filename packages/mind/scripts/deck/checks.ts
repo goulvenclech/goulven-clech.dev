@@ -131,7 +131,7 @@ export function generatedExercises(deck: DeckSources): ClozeExercise[] {
 
 export function allSentences(deck: DeckSources): Sentence[] {
 	return [
-		...clipTexts(deck.notes).entries.map((fi) => ({ where: fi, fi })),
+		...clipTexts(deck).entries.map((fi) => ({ where: fi, fi })),
 		...fixedSentences(deck),
 		...generatedExercises(deck).map((exercise) => ({
 			where: `${exercise.noteId} ${exercise.variant}`,

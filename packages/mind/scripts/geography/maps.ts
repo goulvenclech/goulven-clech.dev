@@ -1,5 +1,5 @@
 /**
- * Draws the maps of the geography pack from Natural Earth, in `public/maps/`.
+ * Draws the maps of both packs from Natural Earth, in `public/maps/`.
  *
  *     pnpm geography:maps
  *
@@ -234,6 +234,8 @@ const countries: any[] = readJson(join(DATA, "countries.json"))
 const places: any[] = readJson(join(DATA, "places.json"))
 const former: any[] = readJson(join(DATA, "former.json")).countries
 const borders = readJson(join(DATA, "borders.json"))
+/** The Finnish pack's own map, and its towns by note. */
+const towns = readJson(join(DATA, "../fi/map.json"))
 const moved = new Map<string, string | null>(
 	borders.moved.map((m: any) => [m.code, m.to]),
 )
@@ -273,6 +275,9 @@ await mapshaper(
 	`-i ${WORK}/base.geojson ${disputed} combine-files
 	-merge-layers force -dissolve2 id -o ${world}`,
 )
+const lakes = save("lakes", await naturalEarth("ne_10m_lakes"))
+const lakeland = join(WORK, "lakeland.geojson")
+await mapshaper(`-i ${world} -erase ${lakes} -o ${lakeland}`)
 const drawn = new Map(load(world).map((f) => [f.properties.id, f]))
 const missing = countries.filter(({ id }) => !drawn.has(id))
 if (missing.length > 0)
@@ -465,7 +470,7 @@ async function build(name: string) {
 		return shapes.flat()
 	}
 	const [land, unionShapes, lineShapes, areaShapes] = await Promise.all([
-		projected(world, "land"),
+		projected(frame.lakes ? lakeland : world, "land"),
 		apart(unions, "unions"),
 		projected(lines, "lines"),
 		apart(areas, "areas"),
@@ -522,6 +527,9 @@ async function build(name: string) {
 	for (const place of places)
 		if (place.at && (home(place.id) || holds(place.country)))
 			features[place.id] = { at: plan.place(place.at) }
+	if (name === towns.name)
+		for (const [id, at] of Object.entries<Point>(towns.places))
+			features[id] = { at: plan.place(at) }
 
 	const file = JSON.stringify({
 		w: plan.w,

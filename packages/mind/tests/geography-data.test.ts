@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
+import finnishMap from "../data/fi/map.json"
 import attested from "../data/geography/attested.json"
 import countries from "../data/geography/countries.json"
 import flagFacts from "../data/geography/flags.attested.json"
@@ -10,7 +11,7 @@ import settled from "../data/geography/settled.json"
 import witnesses from "../data/geography/witnesses.json"
 import { mapOf } from "$src/geography/compile"
 import type { About } from "$src/geography/deck"
-import type { MapData } from "$src/geography/mapData"
+import type { MapData } from "$src/map/mapData"
 
 /** Every fact has two sources behind it, or the reason why one is enough. */
 
@@ -235,6 +236,14 @@ describe("pictures", () => {
 			}),
 		]
 		expect(undrawn).toEqual([])
+	})
+
+	it("draw every town of the Finnish pack", () => {
+		const { name, places: towns } = finnishMap
+		const { features } = maps.get(name)!
+		expect(Object.keys(features).toSorted()).toEqual(
+			Object.keys(towns).toSorted(),
+		)
 	})
 
 	it("draw a city, and what it is in, on the map of its country too", () => {

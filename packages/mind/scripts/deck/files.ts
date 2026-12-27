@@ -23,7 +23,10 @@ export function writeData(
 
 /** The whole deck, or one file of notes on its own while it is written. */
 export function readDeck(onlyFile?: string): DeckSources {
-	const deck = readData<object>("deck.json")
+	const deck = {
+		...readData<object>("deck.json"),
+		map: readData("map.json"),
+	}
 	if (onlyFile) {
 		const notes = JSON.parse(readFileSync(onlyFile, "utf8")) as { id: string }[]
 		const order = notes.map((note) => note.id)

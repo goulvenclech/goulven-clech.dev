@@ -1,0 +1,115 @@
+/* A map or a flag takes the room a Finnish word leaves empty: these sheets are
+   as tall as the screen allows, and the picture is what stretches. */
+.sheet:has(.pictured) {
+	height: min(calc(100dvh - 16px), 860px);
+	grid-template-rows: 40px 44px minmax(0, 1fr) 64px minmax(58px, auto) 54px;
+	row-gap: 6px;
+}
+.sheet:has(.pictured) .reply {
+	font-size: 40px;
+	padding-bottom: 10px;
+}
+.sheet:has(.pictured) .reply.is-long {
+	font-size: 32px;
+}
+.sheet:has(.pictured) .reply.is-wrap {
+	font-size: 25px;
+	white-space: nowrap;
+}
+.sheet:has(.pictured) .reply.is-full {
+	font-size: 18px;
+	white-space: nowrap;
+	letter-spacing: -0.02em;
+}
+.sheet:has(.pictured) .more {
+	padding-top: 6px;
+	display: block;
+}
+.sheet:has(.pictured) .note {
+	font-size: 16px;
+	line-height: 1.35;
+	color: var(--ink);
+	text-wrap: pretty;
+}
+
+.pictures {
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 20px;
+}
+.pictures figure {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-height: 100%;
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+}
+.pictures img {
+	aspect-ratio: var(--ratio);
+	width: min(100%, 300px, calc(var(--ratio) * 200px));
+	border-radius: 4px;
+	/* A white flag must not melt into the sheet. */
+	box-shadow: 0 0 0 1px light-dark(#221e1a26, #efebe533);
+}
+.pictures figcaption {
+	font-size: 15px;
+	color: var(--soft);
+	text-align: center;
+}
+
+@media (min-width: 720px) {
+	/* As wide as a map can use: a word needs less. */
+	.lesson:has(.pictured) {
+		grid-template-columns: min(100vw - 64px, 880px);
+	}
+	.sheet:has(.pictured) {
+		height: min(calc(100dvh - 32px), 860px);
+		grid-template-rows: 44px 44px minmax(0, 1fr) 84px minmax(58px, auto) 54px;
+	}
+	.sheet:has(.pictured) .reply {
+		font-size: 52px;
+	}
+	.sheet:has(.pictured) .reply.is-long {
+		font-size: 42px;
+	}
+	.sheet:has(.pictured) .reply.is-wrap {
+		font-size: 36px;
+	}
+	.sheet:has(.pictured) .reply.is-full {
+		font-size: 30px;
+	}
+	.sheet:has(.pictured) .note {
+		font-size: 18px;
+	}
+	.pictures img {
+		width: min(100%, 420px, calc(var(--ratio) * 280px));
+	}
+}
+@media (max-width: 719px) {
+	.short .sheet:has(.pictured) {
+		height: auto;
+		min-height: 364px;
+		grid-template-rows: 40px 22px minmax(100px, 1fr) 44px auto 50px;
+	}
+	.short .sheet:has(.pictured) .reply {
+		padding-bottom: 6px;
+	}
+	.short .sheet:has(.pictured) .reply:not(.is-wrap, .is-full) {
+		font-size: 28px;
+	}
+	.short .sheet:has(.pictured) .more {
+		padding-block: 2px;
+	}
+	.short .sheet:has(.pictured) .note {
+		font-size: 15px;
+	}
+	.short .pictures img {
+		width: min(100%, 260px, calc(var(--ratio) * 104px));
+	}
+	.short .pictures:has(figure + figure) img {
+		width: min(100%, calc(var(--ratio) * 74px));
+	}
+}

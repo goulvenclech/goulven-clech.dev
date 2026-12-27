@@ -102,20 +102,12 @@ export function openAtlas({ id, title, places, tells }: CompiledAtlas): Atlas {
 			const place = byId.get(noteId)
 			const asked = place?.types.find((other) => other === type)
 			if (!place || !asked) return []
-			return [
-				{
-					noteId,
-					type: asked,
-					variant: "entry",
-					tier: 1,
-					answer:
-						asked === "find"
-							? place.id
-							: asked === "capital"
-								? place.capital!.name
-								: place.name,
-				},
-			]
+			const entry = { noteId, variant: "entry", tier: 1 }
+			if (asked === "find")
+				return [{ ...entry, type: asked, map: place.map, answer: place.id }]
+			const { name, capital } = place
+			const answer = asked === "capital" ? capital!.name : name
+			return [{ ...entry, type: asked, answer }]
 		},
 	}
 }

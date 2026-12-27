@@ -8,6 +8,7 @@ import {
 	landmarks,
 	meantBy,
 	reshaped,
+	showing,
 	spotsAlong,
 	spotsAround,
 	towards,
@@ -15,7 +16,7 @@ import {
 	zoomToSplit,
 	type Box,
 	type Point,
-} from "$src/geography/view"
+} from "$src/map/view"
 
 const whole: Box = { x: 0, y: 0, w: 2000, h: 1000 }
 
@@ -27,6 +28,33 @@ describe("a view of the map", () => {
 			w: 200,
 			h: 100,
 		})
+	})
+
+	it("moves no more than the points to show ask for", () => {
+		const view = { x: 100, y: 100, w: 200, h: 100 }
+		expect(showing(view, [[150, 150]], 10)).toEqual(view)
+		// One below the window, one at its left edge.
+		expect(
+			showing(
+				view,
+				[
+					[105, 150],
+					[150, 230],
+				],
+				10,
+			),
+		).toEqual({ ...view, x: 95, y: 140 })
+		// Too far apart for the window: it stands between them.
+		expect(
+			showing(
+				view,
+				[
+					[100, 150],
+					[400, 150],
+				],
+				10,
+			),
+		).toEqual({ ...view, x: 150 })
 	})
 
 	it("keeps the point under the finger in place", () => {

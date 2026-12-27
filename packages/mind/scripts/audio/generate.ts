@@ -66,7 +66,7 @@ function render(texts: readonly string[]): void {
 	appendFileSync(WORKSHOP.records, formatRecords(records))
 }
 
-const { entries, sentences } = clipTexts(readDeck().notes)
+const { entries, sentences } = clipTexts(readDeck())
 const entryTexts = new Set(entries)
 const texts = [...new Set([...entries, ...sentences])]
 

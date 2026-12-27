@@ -73,7 +73,10 @@ export function saying(screen: LessonScreen): string {
 	if (unsaved) return ""
 	if (notice) return text[notice]
 	const { phase } = lesson.session
-	const bigButton = phase.kind === "test" && lesson.side !== "answer"
+	const bigButton =
+		phase.kind === "test" &&
+		phase.exercise.type === "listen" &&
+		lesson.side !== "answer"
 	return sound === "failed" && !bigButton ? text.silent : ""
 }
 

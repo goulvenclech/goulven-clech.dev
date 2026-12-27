@@ -5,13 +5,15 @@ Personal flashcard app at [mind.goulven-clech.dev](https://mind.goulven-clech.de
 ## How it works
 
 - `data/fi/` holds the Finnish pack: 623 words and 294 expressions, each with two or three short sentences, and the patterns that generate more sentences from a list of nouns. [src/deck/compile.ts](./src/deck/compile.ts) parses it against the Zod schemas in [src/deck/schema.ts](./src/deck/schema.ts) and [src/pages/decks/fi.json.ts](./src/pages/decks/fi.json.ts) serves the result as `/decks/fi.json`. An invalid file breaks the build.
-- A Finnish note gives three cards, each with its own memory: hear it and recall the meaning, write it from English, and fill the gap in a sentence. A town skips the second, as its English name would give the answer. Typed answers are compared letter by letter ([src/engine/answer.ts](./src/engine/answer.ts)), so `tuli` is not `tuuli`, and the card shows where they differ. « I was right » overrules a refusal.
+- A Finnish note gives three cards, each with its own memory: hear it and recall the meaning, write it from English, and fill the gap in a sentence. A town has two: find it on the map when its name is asked aloud, then fill the gap. Its English name would give the others away. Typed answers are compared letter by letter ([src/engine/answer.ts](./src/engine/answer.ts)), so `tuli` is not `tuuli`, and the card shows where they differ. « I was right » overrules a refusal.
 - The listening card takes what was heard before it shows the answer. That text is kept in the log and never grades the card. Once the word alone has passed twice, one review in three plays one of its sentences ([src/engine/variants.ts](./src/engine/variants.ts)).
 - One review in two, the gap card asks for more than its word. The blank also takes in the words beside it that the learner can write, one more with each pass, up to the whole sentence ([src/deck/blank.ts](./src/deck/blank.ts)). A word is known once it was written from its English, or in its own gap when it has no such card, and a form once a sentence asked for it. The note's word decides the grade ([src/deck/sentence.ts](./src/deck/sentence.ts)). A subject pronoun more or less passes, another word misspelled or left out passes with its mark, and another order or another sentence is the learner's to grade.
 - A correction adds one line when the pack is certain of it: the answer is another word of the pack, or the right word in another form ([src/deck/explain.ts](./src/deck/explain.ts)). The forms come from the morphology check of `data/fi/attestation.generated.json`, compiled into the pack.
 - The only runtime state is the log ([src/store/logStore.ts](./src/store/logStore.ts), entries in [src/log/schema.ts](./src/log/schema.ts)). A correction appends too. [src/engine](./src/engine) replays the log on every load: FSRS at 90% retention with two grades ([scheduler.ts](./src/engine/scheduler.ts)), a lesson chosen when the day starts to last about 20 minutes at the pace of the last lessons, with at most 20 new cards ([queue.ts](./src/engine/queue.ts), [pace.ts](./src/engine/pace.ts)), and the fire on the home page, which dies down over three days without a lesson ([flame.ts](./src/engine/flame.ts)).
-- A new Finnish note starts with its listening card. Each of the next, writing then the gap, opens once the one before has passed on an earlier day.
+- A new Finnish note starts with its first card, shown with its answer. Each of the next opens once the one before has passed on an earlier day.
 - Sync goes through [Mind API](../mind-api), the Cloudflare Worker that also serves the site, in front of a Turso database ([src/store/sync.ts](./src/store/sync.ts)). The first lesson of a browser asks for the shared catalogue password and keeps a token in localStorage. IndexedDB takes every answer first, and a finished lesson pushes its entries and pulls the other devices'.
+- `data/fi/map.json` holds the map of the towns: where each one is, and the question asked about them. A town is a note whose first card is `find`, and the build refuses one that the map does not have.
+- [src/map](./src/map) draws the maps of both packs and takes the taps. A question opens on the part of the map that has the places to pick from. A tap that could mean several of them brings the map closer instead of picking one. A tap on another country is a mistake, but one just off a coast, a river, a range or a town still counts, within the pixels `TOLERANCE` gives ([src/map/view.ts](./src/map/view.ts)).
 - `public/audio/fi` holds one AAC clip per Finnish text, named by a hash of the voice and the text. `data/fi/audio.generated.json` lists them, and a sentence whose clip failed screening stays silent.
 - A pack is one entry of [src/client/packs.ts](./src/client/packs.ts): what home needs to count its cards, then a `CardSet` ([src/client/card.ts](./src/client/card.ts)) that judges its answers and draws its cards. The engine, the log and the shell of the lesson are the same for all of them.
 
@@ -21,9 +23,8 @@ Personal flashcard app at [mind.goulven-clech.dev](https://mind.goulven-clech.de
 - A country gives up to four cards: find it on the map, name it once it is highlighted, give its capital, and name it from its flag. A city, a river, a desert or a range gives the first two, and a former country all but the first. [src/geography/compile.ts](./src/geography/compile.ts) orders them, the best known countries first and those that are easy to mix up some way apart. At most four new cards come in a row ([src/engine/order.ts](./src/engine/order.ts)).
 - A typed name passes with a slip or two, unless it is as close to another name that kind of card can ask for ([src/geography/names.ts](./src/geography/names.ts)). A wrong answer shows the place, the flag or the country it belongs to beside the right one. `lookalikes.json` has one line for each flag that is easy to take for another.
 - The answer about a city, a river, a desert or a range adds one line: its countries, where it rises and ends, or its highest peak. The map tints the country of a city, never on the question. `about.json` holds the facts, and leaves out what two sources do not agree on.
-- A question opens on the part of the map that has the places to pick from. A tap that could mean several of them brings the map closer instead of picking one. A tap on another country is a mistake, but one just off a coast, a river or a range still counts, within the pixels `TOLERANCE` gives ([src/geography/view.ts](./src/geography/view.ts)).
 - Borders follow the resolutions of the United Nations. `borders.json` lists each area this moves, with the resolution or the reason.
-- Home loads only the list of places. The code, the maps and the flags wait for the first geography lesson.
+- Home loads only the list of places. The code of the pack, its maps and its flags wait for the first geography lesson.
 
 ## Local development
 
@@ -59,7 +60,7 @@ The tests refuse a country that the United Nations does not list, a capital that
 ```sh
 npm install --prefix ~/.cache/mind-tools/geo/tool mapshaper@0.8.23 sharp@0.35.6   # once
 pnpm geography:select   # applies the rule of selection.json, writes places.json
-pnpm geography:maps     # draws public/maps
+pnpm geography:maps     # draws public/maps, the map of the Finnish towns included
 pnpm geography:about    # writes about.json, what an answer adds about a place
 pnpm geography:attest   # freezes what the sources say about every fact
 pnpm geography:flags    # renders public/flags
@@ -75,11 +76,11 @@ The [Mind API](../mind-api/README.md#deployment) Worker serves the build of this
 
 The clips are synthetic speech from the Piper voice [`fi_FI-harri-medium`](https://huggingface.co/rhasspy/piper-voices/tree/main/fi/fi_FI/harri/medium), trained on the [Finnish Single Speaker Speech Dataset](https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset) (CC0).
 
-## Sources of the geography pack
+## Sources of the places
 
 - Maps, cities, rivers, deserts and ranges: [Natural Earth](https://www.naturalearthdata.com) 5.1.2, public domain. The Mojave Desert comes from the [ecoregions of the EPA](https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states), public domain.
 - Names, dates and capitals: [Wikidata](https://www.wikidata.org) (CC0), checked against the [United Nations](https://www.un.org/en/about-us/member-states), Natural Earth and [GeoNames](https://www.geonames.org) (CC BY 4.0).
-- Populations of the countries, which weigh in their order: GeoNames.
+- Populations of the countries, which weigh in their order, and coordinates of the Finnish towns: GeoNames.
 - Former countries: the pages of the US State Department, the Library of Congress, the CIA World Factbook and the 1911 Encyclopædia Britannica that `witnesses.json` quotes, all in the public domain.
 - Heights of the peaks: Wikidata and Natural Earth, checked against [OpenStreetMap](https://www.openstreetmap.org/copyright), from which nothing is copied.
 - Flags: [Wikimedia Commons](https://commons.wikimedia.org). Most are in the public domain, and [public/flags/LICENSE.txt](./public/flags/LICENSE.txt) credits the others.

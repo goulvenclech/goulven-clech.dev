@@ -28,6 +28,8 @@ export interface CompiledDeck {
 	patterns: CompiledPattern[]
 	/** By note id. */
 	nouns: Record<string, CompiledNoun>
+	/** The map of its places, in `/maps/`. */
+	map?: string
 	forms: CompiledForms
 	/**
 	 * By spelling: the persons it may be as a verb (`sg1`), for the subject
@@ -56,6 +58,8 @@ export interface CompiledNote {
 	/** Other entries that also answer this note's cards, for explanations. */
 	also?: string[]
 	audio: string
+	/** What its map card asks. */
+	question?: { fi: string; audio: string }
 	sentences: CompiledSentence[]
 }
 
@@ -109,6 +113,8 @@ const FIXED_TIER = 1
 const LISTEN_SENTENCE_TIER = 3
 
 export interface FinnishDeck extends Deck {
+	/** The names on its map, by note. */
+	places: ReadonlyMap<string, string>
 	exercises(noteId: string, type: CardType): readonly FinnishExercise[]
 	/**
 	 * What a correction may add about an answer that differs from the
@@ -123,14 +129,20 @@ const NOTHING: Known = { notes: new Set(), forms: new Set() }
 export function openDeck(compiled: CompiledDeck): FinnishDeck {
 	const notes = new Map(compiled.notes.map((note) => [note.id, note]))
 	const index = indexer(compiled)
+	const places = new Map(
+		compiled.notes
+			.filter(({ question }) => question)
+			.map(({ id, fi }) => [id, fi]),
+	)
 	const deckFor = (known: Known): FinnishDeck => ({
 		id: compiled.id,
 		title: compiled.title,
+		places,
 		notes: compiled.notes.map(({ id, rank, types }) => ({
 			id,
 			rank,
 			types,
-			introduced: ["listen"],
+			introduced: types.slice(0, 1),
 		})),
 		exercises(noteId, type) {
 			const note = notes.get(noteId)
@@ -143,6 +155,11 @@ export function openDeck(compiled: CompiledDeck): FinnishDeck {
 	return deckFor(NOTHING)
 }
 
+const exampleOf = ({ sentences: [first] }: CompiledNote) => ({
+	fi: `${first.before}${first.answer}${first.after}`,
+	en: first.en,
+})
+
 function exercisesOf(
 	deck: CompiledDeck,
 	note: CompiledNote,
@@ -152,7 +169,6 @@ function exercisesOf(
 	const entry = { noteId: note.id, variant: "entry", tier: FIXED_TIER }
 	switch (type) {
 		case "listen": {
-			const [example] = note.sentences
 			return [
 				{
 					...entry,
@@ -160,11 +176,7 @@ function exercisesOf(
 					audio: note.audio,
 					fi: note.fi,
 					en: note.en,
-					example: {
-						fi: `${example.before}${example.answer}${example.after}`,
-						en: example.en,
-						audio: example.audio,
-					},
+					example: exampleOf(note),
 				},
 				...note.sentences.flatMap(({ id, before, answer, after, en, audio }) =>
 					audio
@@ -210,6 +222,18 @@ function exercisesOf(
 				...note.sentences.flatMap((sentence) =>
 					grownBlanks(note.id, sentence, known),
 				),
+			]
+		case "find":
+			if (!deck.map || !note.question) return []
+			return [
+				{
+					...entry,
+					type,
+					map: deck.map,
+					answer: note.id,
+					...note.question,
+					example: exampleOf(note),
+				},
 			]
 		default:
 			return []

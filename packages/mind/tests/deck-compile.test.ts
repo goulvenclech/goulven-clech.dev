@@ -98,6 +98,25 @@ const open = (compiled: CompiledDeck) =>
 
 const deck = open(compileDeck("fi", sources, manifest))
 
+/** The same deck, with a coffee to find on a map. */
+const mapped = {
+	...sources,
+	notes: [
+		{ ...sources.notes[0]!, cards: ["find", "cloze"] as const },
+		sources.notes[1]!,
+	],
+	map: {
+		name: "finland",
+		question: "Missä {nom} on?",
+		places: { kahvi: [25, 60] },
+	},
+}
+const QUESTION = "Missä kahvi on?"
+const mappedManifest = {
+	...manifest,
+	clips: { ...manifest.clips, [QUESTION]: "0000000000000004.m4a" },
+}
+
 describe("a compiled deck", () => {
 	it("lists its notes in the order of introduction", () => {
 		expect(deck.notes.map(({ id, rank }) => [id, rank])).toEqual([
@@ -118,6 +137,31 @@ describe("a compiled deck", () => {
 		])
 	})
 
+	it("asks aloud where a place is, once it has shown it", () => {
+		const opened = open(compileDeck("fi", mapped, mappedManifest))
+		expect(opened.exercises("kahvi", "find")).toEqual([
+			{
+				type: "find",
+				noteId: "kahvi",
+				variant: "entry",
+				tier: 1,
+				map: "finland",
+				answer: "kahvi",
+				fi: QUESTION,
+				audio: "/audio/fi/0000000000000004.m4a",
+				example: {
+					fi: "Juon kahvia.",
+					en: "I drink coffee.",
+				},
+			},
+		])
+		expect([...opened.places]).toEqual([["kahvi", "kahvi"]])
+		const [laskun, kahvi] = opened.notes
+		expect(kahvi!.introduced).toEqual(["find"])
+		expect(laskun!.introduced).toEqual(["listen"])
+		expect(opened.exercises("saisinko-laskun", "find")).toEqual([])
+	})
+
 	it("carries the title of its lesson button", () => {
 		expect(deck.title).toBe("Finnish")
 	})
@@ -135,7 +179,6 @@ describe("a compiled deck", () => {
 				example: {
 					fi: "Juon kahvia.",
 					en: "I drink coffee.",
-					audio: "/audio/fi/0000000000000003.m4a",
 				},
 			},
 			{
@@ -350,11 +393,15 @@ describe("compileDeck", () => {
 		expect(build).toThrow("Saisinko laskun?")
 		expect(build).toThrow("kahvi")
 	})
+
+	it("names a map card whose question has no clip", () => {
+		expect(() => compileDeck("fi", mapped, manifest)).toThrow(QUESTION)
+	})
 })
 
 describe("clipTexts", () => {
 	it("lists entries and sentences without their marks", () => {
-		expect(clipTexts(sources.notes)).toEqual({
+		expect(clipTexts(sources)).toEqual({
 			entries: ["kahvi", "Saisinko laskun?"],
 			sentences: [
 				"Juon kahvia.",
@@ -363,6 +410,7 @@ describe("clipTexts", () => {
 				"Anteeksi, saisinko laskun?",
 			],
 		})
+		expect(clipTexts(parseDeckSources(mapped)).entries).toContain(QUESTION)
 	})
 })
 
@@ -398,6 +446,11 @@ describe("parseDeckSources", () => {
 			"a note first met on a card it must answer",
 			withKahvi({ cards: ["write", "cloze"] }),
 			'"cards"',
+		],
+		[
+			"a place the map does not have",
+			{ ...mapped, map: { ...mapped.map, places: {} } },
+			"kahvi is to find, and the map has no such place",
 		],
 		["a cue in parentheses", withKahvi({ cue: "(one word)" }), '"cue"'],
 		["a cue with a capital", withSentence({ cue: "One word" }), '"cue"'],

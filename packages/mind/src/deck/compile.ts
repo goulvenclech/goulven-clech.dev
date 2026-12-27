@@ -41,9 +41,9 @@ export function compileDeck(
 	tokens: Tokens = {},
 ): CompiledDeck {
 	const deck = parseDeckSources(sources)
-	const missing = deck.notes
-		.map((note) => note.fi)
-		.filter((text) => !(text in manifest.clips))
+	const missing = clipTexts(deck).entries.filter(
+		(text) => !(text in manifest.clips),
+	)
 	if (missing.length > 0) {
 		throw new Error(`No audio clip for: ${missing.join(" | ")}`)
 	}
@@ -61,30 +61,49 @@ export function compileDeck(
 	return {
 		id,
 		title: deck.title,
-		notes: deck.order.map((noteId, index) =>
-			compileNote(byId.get(noteId)!, index + 1, clip, read),
-		),
+		notes: deck.order.map((noteId, index) => {
+			const note = byId.get(noteId)!
+			const fi = questionOf(note, deck)
+			return {
+				...compileNote(note, index + 1, clip, read),
+				question: fi ? { fi, audio: clip(fi)! } : undefined,
+			}
+		}),
 		...compileGenerator(deck),
+		map: deck.map?.name,
 		forms: compileForms(deck, tokens),
 		persons: compilePersons(deck, tokens),
 	}
 }
 
 /**
- * Every text that needs a clip. A note without one breaks the build; a
- * sentence without one stays silent.
+ * Every text that needs a clip. A note without one, for its entry or for the
+ * question of its map card, breaks the build; a sentence without one stays
+ * silent.
  */
-export function clipTexts(notes: readonly NoteSource[]): {
+export function clipTexts(deck: Pick<DeckSources, "notes" | "map">): {
 	entries: string[]
 	sentences: string[]
 } {
 	return {
-		entries: notes.map((note) => note.fi),
-		sentences: notes.flatMap((note) =>
+		entries: [
+			...deck.notes.map((note) => note.fi),
+			...deck.notes.flatMap((note) => questionOf(note, deck) ?? []),
+		],
+		sentences: deck.notes.flatMap((note) =>
 			note.sentences.map((sentence) => clozeOf(sentence).plain),
 		),
 	}
 }
+
+const isOnMap = ({ cards }: NoteSource) => cards?.[0] === "find"
+
+/** What a map card asks for a note. */
+export const questionOf = (
+	note: NoteSource,
+	{ map }: Pick<DeckSources, "map">,
+): string | undefined =>
+	map && isOnMap(note) ? map.question.replace(/\{.*\}/, note.fi) : undefined
 
 export function parseDeckSources(sources: unknown): DeckSources {
 	const deck = deckSourcesSchema.parse(sources)
@@ -193,7 +212,7 @@ function hintFor(answer: string, lemma: string): string | undefined {
 const curlyApostrophes = (text: string): string =>
 	text.replaceAll("'", "\u2019")
 
-function noteProblems({ notes, order }: DeckSources): string[] {
+function noteProblems({ notes, order, map }: DeckSources): string[] {
 	const ids = notes.map((note) => note.id)
 	return [
 		...duplicates(ids).map((id) => `two notes are called ${id}`),
@@ -202,6 +221,9 @@ function noteProblems({ notes, order }: DeckSources): string[] {
 		...order
 			.filter((id) => !ids.includes(id))
 			.map((id) => `${id} is ranked but does not exist`),
+		...notes
+			.filter((note) => isOnMap(note) && !map?.places[note.id])
+			.map(({ id }) => `${id} is to find, and the map has no such place`),
 		// Exact repeats only: the tests apply the app's rule.
 		...duplicates(notes.map((note) => note.fi)).map(
 			(fi) => `two notes teach "${fi}"`,
@@ -218,7 +240,7 @@ function noteProblems({ notes, order }: DeckSources): string[] {
 					(fi) => `${note.id} also takes "${fi}", which no other note teaches`,
 				),
 		),
-		...duplicates(clipTexts(notes).sentences).map(
+		...duplicates(clipTexts({ notes }).sentences).map(
 			(fi) => `"${fi}" appears twice`,
 		),
 		...notes.flatMap(sentenceProblems),

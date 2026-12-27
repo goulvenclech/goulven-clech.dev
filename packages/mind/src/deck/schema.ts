@@ -139,7 +139,9 @@ const noteSchema = z.strictObject({
 	 */
 	also: z.array(finnishText).min(1).optional(),
 	/** Its cards, when it has not all three. Only the first presents a note. */
-	cards: z.tuple([z.literal("listen")], z.enum(["write", "cloze"])).optional(),
+	cards: z
+		.tuple([z.enum(["listen", "find"])], z.enum(["write", "cloze"]))
+		.optional(),
 	sentences: z.array(sentenceSchema).min(2).max(3),
 })
 export type NoteSource = z.infer<typeof noteSchema>
@@ -180,6 +182,16 @@ const nounSchema = z.strictObject({
 })
 export type NounSource = z.infer<typeof nounSchema>
 
+/** The map of the pack's places, and how it asks for one of them. */
+const mapSchema = z.strictObject({
+	/** A frame of `scripts/geography/frames.ts`. */
+	name: slug,
+	/** The hole takes a note's entry as it is. */
+	question: markedText.regex(hole(["nom"])),
+	/** Longitude and latitude, by note. */
+	places: z.record(slug, z.tuple([z.number(), z.number()])),
+})
+
 export const deckSourcesSchema = z.strictObject({
 	/** The pack's name on its lesson button. */
 	title: englishText,
@@ -188,5 +200,6 @@ export const deckSourcesSchema = z.strictObject({
 	order: z.array(slug),
 	patterns: z.array(patternSchema),
 	nouns: z.array(nounSchema),
+	map: mapSchema.optional(),
 })
 export type DeckSources = z.infer<typeof deckSourcesSchema>

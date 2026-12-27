@@ -174,6 +174,41 @@ describe("arrangeLesson, for cards answered on a map", () => {
 	})
 })
 
+describe("arrangeLesson, for places among words", () => {
+	it("asks for each soon after it is shown, as for a word", () => {
+		for (const towns of [1, 2, 5])
+			for (const words of [5, 20]) {
+				const plan = arrangeLesson(
+					[
+						...lesson({ listen: words, write: words, cloze: words }),
+						...Array.from({ length: towns }, (_, index): QueuedCard => ({
+							note: {
+								...notes[index]!,
+								id: `town-${index}`,
+								introduced: ["find"],
+							},
+							type: "find",
+							track: null,
+						})),
+					],
+					"2026-01-05",
+				)
+				const at = (kind: string, id: string) =>
+					plan.findIndex(
+						(step) => step.kind === kind && step.card.note.id === id,
+					)
+				for (const index of range(towns - 1)) {
+					const id = `town-${index}`
+					const wait = at("test", id) - at("learn", id)
+					expect(wait).toBeGreaterThan(3)
+					expect(wait).toBeLessThan(20)
+				}
+				const types = plan.map(({ card }) => card.type)
+				expect(longestRun(types)).toBeLessThanOrEqual(2)
+			}
+	})
+})
+
 describe("arrangeLesson, for the typed cards of a place", () => {
 	const types = ["name", "capital", "flag"] as const
 	/** So many new cards of each type, then so many known ones. */

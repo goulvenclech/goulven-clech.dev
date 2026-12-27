@@ -29,6 +29,7 @@ const deck: FinnishDeck = {
 		types: ["listen", "write", "cloze"],
 		introduced: ["listen"],
 	})),
+	places: new Map(),
 	exercises(noteId, type): FinnishExercise[] {
 		const base = { noteId, variant: "entry", tier: 1, en: `<b>${noteId}</b>` }
 		if (type === "listen")

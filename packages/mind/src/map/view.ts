@@ -80,6 +80,23 @@ export function zoomed(view: Box, by: number, [x, y]: Point, whole: Box): Box {
 	}
 }
 
+/**
+ * Moved as little as it takes to have these points in the window, with some
+ * air between them and its edges.
+ */
+export function showing(view: Box, points: readonly Point[], air: number): Box {
+	const box = joined(points.map(([x, y]) => ({ x, y, w: 0, h: 0 })))
+	const moved = (from: number, length: number, first: number, size: number) =>
+		size + 2 * air > length
+			? first + (size - length) / 2
+			: Math.min(first - air, Math.max(first + size + air - length, from))
+	return {
+		...view,
+		x: moved(view.x, view.w, box.x, box.w),
+		y: moved(view.y, view.h, box.y, box.h),
+	}
+}
+
 export const between = (from: Box, to: Box, t: number): Box => ({
 	x: from.x + (to.x - from.x) * t,
 	y: from.y + (to.y - from.y) * t,
