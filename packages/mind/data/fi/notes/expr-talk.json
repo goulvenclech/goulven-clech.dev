@@ -1132,8 +1132,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Älä {unohda} avainta!",
-				"en": "Don't forget the key! (singular)",
+				"fi": "Älä {unohda} heijastinta!",
+				"en": "Don't forget the reflector! (singular)",
 				"lemma": "unohtaa",
 				"form": "neg"
 			},
@@ -1154,8 +1154,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Älä {koske} siihen koiraan!",
-				"en": "Don't touch that dog! (singular)",
+				"fi": "Älä {koske} siihen kiukaaseen!",
+				"en": "Don't touch that sauna stove! (singular)",
 				"lemma": "koskea",
 				"form": "neg"
 			},

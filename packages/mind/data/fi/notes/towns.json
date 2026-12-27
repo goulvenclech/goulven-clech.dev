@@ -176,8 +176,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Meillä on pieni talo {Porissa}.",
-				"en": "We have a small house in Pori.",
+				"fi": "Meillä on pieni mökki {Porissa}.",
+				"en": "We have a small cottage in Pori.",
 				"form": "sg ine"
 			},
 			{

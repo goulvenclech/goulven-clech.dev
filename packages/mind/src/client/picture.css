@@ -16,6 +16,10 @@
 	font-size: 25px;
 	white-space: nowrap;
 }
+/* The longest names, with their tick. */
+.sheet:has(.about) .reply.is-wrap {
+	font-size: 23px;
+}
 .sheet:has(.pictured) .reply.is-full {
 	font-size: 18px;
 	white-space: nowrap;
@@ -23,6 +27,8 @@
 }
 .sheet:has(.pictured) .more {
 	padding-top: 6px;
+}
+.sheet:has(.pictured) .more:not(.keys, :has(.ear)) {
 	display: block;
 }
 .sheet:has(.pictured) .note {
@@ -58,6 +64,35 @@
 	font-size: 15px;
 	color: var(--soft);
 	text-align: center;
+}
+/* The word in use, and who took its photo. The photo gives up what they need
+   of the sheet, and the words that helped with the answer. */
+.about {
+	min-width: 0;
+}
+.sheet:has(.about) .pictures {
+	container-type: size;
+}
+.sheet:has(.about) .pictures img {
+	max-width: calc(var(--ratio) * 100cqh);
+}
+.sheet:has(.about) figcaption {
+	display: none;
+}
+/* Too small to tell anything. */
+@container (max-height: 40px) {
+	.pictures img {
+		display: none;
+	}
+}
+.is-told .about {
+	grid-column: 1 / -1;
+}
+.credit {
+	margin-top: 4px;
+	text-wrap: balance;
+	font-size: 13px;
+	color: var(--soft);
 }
 
 @media (min-width: 720px) {
@@ -108,6 +143,15 @@
 	}
 	.short .pictures img {
 		width: min(100%, 260px, calc(var(--ratio) * 104px));
+	}
+	/* The answer, its sentence and the credit fit above the keyboard. */
+	.short .sheet:has(.about) {
+		max-height: calc(var(--visible) - 16px);
+		grid-template-rows: 40px 22px minmax(0, 66px) 40px auto 50px;
+	}
+	/* What explains the mistake comes before one more sentence. */
+	.short .is-told:has(.why) .about .example {
+		display: none;
 	}
 	.short .pictures:has(figure + figure) img {
 		width: min(100%, calc(var(--ratio) * 74px));

@@ -238,11 +238,13 @@ describe("pictures", () => {
 		expect(undrawn).toEqual([])
 	})
 
-	it("draw every town of the Finnish pack", () => {
-		const { name, places: towns } = finnishMap
+	it("draw every town, lake and river of the Finnish pack", () => {
+		const { name, towns, lakes, rivers } = finnishMap
 		const { features } = maps.get(name)!
+		for (const id of Object.keys({ ...lakes, ...rivers }))
+			expect(features[id]?.d, id).toBeTruthy()
 		expect(Object.keys(features).toSorted()).toEqual(
-			Object.keys(towns).toSorted(),
+			Object.keys({ ...towns, ...lakes, ...rivers }).toSorted(),
 		)
 	})
 

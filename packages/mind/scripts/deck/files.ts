@@ -26,11 +26,20 @@ export function readDeck(onlyFile?: string): DeckSources {
 	const deck = {
 		...readData<object>("deck.json"),
 		map: readData("map.json"),
+		pictures: readData<{ note: string }[]>("pictures.generated.json"),
 	}
 	if (onlyFile) {
 		const notes = JSON.parse(readFileSync(onlyFile, "utf8")) as { id: string }[]
 		const order = notes.map((note) => note.id)
-		return parseDeckSources({ ...deck, notes, order, patterns: [], nouns: [] })
+		const pictures = deck.pictures.filter(({ note }) => order.includes(note))
+		return parseDeckSources({
+			...deck,
+			notes,
+			order,
+			pictures,
+			patterns: [],
+			nouns: [],
+		})
 	}
 	return parseDeckSources({
 		...deck,

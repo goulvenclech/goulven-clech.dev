@@ -1426,8 +1426,8 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Järvi on {todella} kaunis.",
-				"en": "The lake is really beautiful.",
+				"fi": "Saimaa on {todella} kaunis.",
+				"en": "Saimaa is really beautiful.",
 				"form": "inv"
 			}
 		]
@@ -1688,8 +1688,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "{Oikealla} näkyy järvi.",
-				"en": "A lake can be seen on the right.",
+				"fi": "{Oikealla} näkyy Olavinlinna.",
+				"en": "St Olaf's Castle can be seen on the right.",
 				"form": "inv"
 			},
 			{
@@ -1714,8 +1714,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "{Vasemmalla} on vanha kirkko.",
-				"en": "There is an old church on the left.",
+				"fi": "{Vasemmalla} on Uspenskin katedraali.",
+				"en": "Uspenski Cathedral is on the left.",
 				"form": "inv"
 			},
 			{
@@ -1800,8 +1800,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Kengät ovat sängyn {alla}.",
-				"en": "The shoes are under the bed.",
+				"fi": "Villasukat ovat sängyn {alla}.",
+				"en": "The woollen socks are under the bed.",
 				"form": "inv"
 			}
 		]
@@ -1872,8 +1872,8 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Älä mene ulos {ilman} takkia!",
-				"en": "Don't go out without a coat!",
+				"fi": "Älä mene ulos {ilman} pipoa!",
+				"en": "Don't go out without a woolly hat!",
 				"form": "inv"
 			}
 		]
@@ -1944,8 +1944,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Järvi on {niin} kaunis!",
-				"en": "The lake is so beautiful!",
+				"fi": "Päijänne on {niin} kaunis!",
+				"en": "Päijänne is so beautiful!",
 				"form": "inv"
 			},
 			{

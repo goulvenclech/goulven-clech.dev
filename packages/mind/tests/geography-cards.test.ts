@@ -1,24 +1,14 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import type { LessonScreen } from "$src/client/card"
-import {
-	clipOf,
-	createLesson,
-	SETTLE_MS,
-	type Lesson,
-} from "$src/client/lesson"
-import { lessonView } from "$src/client/lessonView"
-import { replayLog, startSession } from "$src/engine"
+import { clipOf } from "$src/client/lesson"
 import type { PlaceExercise } from "$src/deck/exercise"
 import type { LogEntry } from "$src/log/schema"
 import { placeCards } from "$src/geography/cards"
 import { openAtlas, type Place } from "$src/geography/deck"
 import type { MapData } from "$src/map/mapData"
 import { createMap } from "$src/map/mapView"
-import { uuid } from "./helpers/log"
+import { openLesson, text } from "./helpers/lesson"
 import { stubMap } from "./helpers/map"
-
-const today = "2026-01-01"
 
 const place = (id: string, name: string, over: Partial<Place> = {}): Place => ({
 	id,
@@ -88,10 +78,8 @@ const map: MapData = {
 	},
 }
 
-let clock: number
 let log: LogEntry[]
 beforeEach(() => {
-	clock = 0
 	log = []
 	stubMap(map)
 	document.body.innerHTML = ""
@@ -110,35 +98,8 @@ function open(id: string, type: PlaceExercise["type"]) {
 			{ td: "Chad’s blue is dark.", ro: "Romania’s is lighter than Chad’s." },
 		],
 	})
-	const cards = placeCards(deck)
-	const render = () => {
-		const screen = {
-			lesson,
-			sound: "idle",
-			notice: null,
-			unsaved: false,
-			touch: false,
-		} as unknown as LessonScreen
-		const view = lessonView(screen, cards)
-		document.body.replaceChildren(view.element)
-	}
-	const lesson: Lesson = createLesson({
-		session: startSession({ deck, progress: replayLog([]), today }),
-		judge: cards.judge,
-		record: (entry) => log.push(entry),
-		onChange: () => render(),
-		now: () => (clock += SETTLE_MS),
-		stamp: () => ({
-			id: uuid(log.length + 1),
-			at: `${today}T08:00:00.000Z`,
-			day: today,
-		}),
-	})
-	render()
-	return lesson
+	return openLesson(deck, placeCards(deck), log)
 }
-const text = (selector: string) =>
-	document.querySelector(selector)?.textContent ?? null
 const atlas = () => document.querySelector<HTMLElement>(".atlas")!
 const mapDrawn = () =>
 	vi.waitFor(() => expect(atlas().querySelector("[data-id]")).toBeTruthy())

@@ -22,6 +22,11 @@
 			"reason": "Voikko files the comparative under its adjective."
 		},
 		{
+			"lemma": "Repovesi",
+			"readAs": "repovesi",
+			"reason": "Voikko reads the name as its two common nouns, in lower case."
+		},
+		{
 			"lemma": "seistä",
 			"readAs": "seisoa",
 			"reason": "Two infinitives of one verb; the present forms belong to both."

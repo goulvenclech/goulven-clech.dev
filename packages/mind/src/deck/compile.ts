@@ -7,6 +7,7 @@ import type {
 	CompiledNoun,
 	CompiledPattern,
 	CompiledSentence,
+	PlaceKind,
 } from "./compiled.ts"
 import {
 	compileForms,
@@ -51,6 +52,12 @@ export function compileDeck(
 		text in manifest.clips ? audioUrl(id, manifest.clips[text]) : undefined
 
 	const byId = new Map(deck.notes.map((note) => [note.id, note]))
+	const pictures = new Map(
+		deck.pictures.map(({ note, file, ...picture }) => [
+			note,
+			{ ...picture, src: `/pictures/${id}/${file}` },
+		]),
+	)
 	const wordNotes = new Map(
 		deck.notes
 			.filter(({ kind }) => kind === "word")
@@ -66,7 +73,10 @@ export function compileDeck(
 			const fi = questionOf(note, deck)
 			return {
 				...compileNote(note, index + 1, clip, read),
-				question: fi ? { fi, audio: clip(fi)! } : undefined,
+				question: fi
+					? { fi, audio: clip(fi)!, kind: kindOf(noteId, deck)! }
+					: undefined,
+				picture: pictures.get(noteId),
 			}
 		}),
 		...compileGenerator(deck),
@@ -79,7 +89,7 @@ export function compileDeck(
 /**
  * Every text that needs a clip. A note without one, for its entry or for the
  * question of its map card, breaks the build; a sentence without one stays
- * silent.
+ * silent, as do those no card plays.
  */
 export function clipTexts(deck: Pick<DeckSources, "notes" | "map">): {
 	entries: string[]
@@ -90,13 +100,27 @@ export function clipTexts(deck: Pick<DeckSources, "notes" | "map">): {
 			...deck.notes.map((note) => note.fi),
 			...deck.notes.flatMap((note) => questionOf(note, deck) ?? []),
 		],
-		sentences: deck.notes.flatMap((note) =>
-			note.sentences.map((sentence) => clozeOf(sentence).plain),
-		),
+		sentences: deck.notes.filter(asksSentences).flatMap(plainSentences),
 	}
 }
 
+const plainSentences = ({ sentences }: NoteSource): string[] =>
+	sentences.map((sentence) => clozeOf(sentence).plain)
+
+const asksSentences = ({ cards }: NoteSource): boolean =>
+	(cards ?? NOTE_CARDS).some((type) => type === "listen" || type === "cloze")
+
 const isOnMap = ({ cards }: NoteSource) => cards?.[0] === "find"
+
+const kindOf = (
+	id: string,
+	{ map }: Pick<DeckSources, "map">,
+): PlaceKind | undefined => {
+	if (!map) return undefined
+	if (id in map.towns) return "town"
+	if (id in map.lakes) return "lake"
+	return id in map.rivers ? "river" : undefined
+}
 
 /** What a map card asks for a note. */
 export const questionOf = (
@@ -212,8 +236,10 @@ function hintFor(answer: string, lemma: string): string | undefined {
 const curlyApostrophes = (text: string): string =>
 	text.replaceAll("'", "\u2019")
 
-function noteProblems({ notes, order, map }: DeckSources): string[] {
+function noteProblems(deck: DeckSources): string[] {
+	const { notes, order, pictures } = deck
 	const ids = notes.map((note) => note.id)
+	const inPictures = pictures.map(({ note }) => note)
 	return [
 		...duplicates(ids).map((id) => `two notes are called ${id}`),
 		...duplicates(order).map((id) => `${id} is ranked twice`),
@@ -222,8 +248,19 @@ function noteProblems({ notes, order, map }: DeckSources): string[] {
 			.filter((id) => !ids.includes(id))
 			.map((id) => `${id} is ranked but does not exist`),
 		...notes
-			.filter((note) => isOnMap(note) && !map?.places[note.id])
+			.filter((note) => isOnMap(note) && !kindOf(note.id, deck))
 			.map(({ id }) => `${id} is to find, and the map has no such place`),
+		...notes
+			.filter(
+				({ id, cards }) => cards?.[0] === "write" && !inPictures.includes(id),
+			)
+			.map(
+				({ id }) => `${id} is first met on a write card, and has no picture`,
+			),
+		...inPictures
+			.filter((id) => !ids.includes(id))
+			.map((id) => `a picture shows ${id}, which does not exist`),
+		...duplicates(inPictures).map((id) => `${id} has two pictures`),
 		// Exact repeats only: the tests apply the app's rule.
 		...duplicates(notes.map((note) => note.fi)).map(
 			(fi) => `two notes teach "${fi}"`,
@@ -240,7 +277,7 @@ function noteProblems({ notes, order, map }: DeckSources): string[] {
 					(fi) => `${note.id} also takes "${fi}", which no other note teaches`,
 				),
 		),
-		...duplicates(clipTexts({ notes }).sentences).map(
+		...duplicates(notes.flatMap(plainSentences)).map(
 			(fi) => `"${fi}" appears twice`,
 		),
 		...notes.flatMap(sentenceProblems),
@@ -252,6 +289,9 @@ function sentenceProblems(note: NoteSource): string[] {
 	const isWord = note.kind === "word"
 	return [
 		...duplicates(ids).map((id) => `${note.id} has two sentences ${id}`),
+		...(ids.length === 1 && asksSentences(note)
+			? [`${note.id} asks for its sentences, and has only one`]
+			: []),
 		...(isWord === !/[ ,.!?]/.test(note.fi)
 			? []
 			: [`${note.id} is not ${isWord ? "a single word" : "an expression"}`]),

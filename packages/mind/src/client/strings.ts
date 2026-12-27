@@ -68,6 +68,7 @@ export const strings = {
 		types: { listen: "Listen", write: "Write", cloze: "Fill the gap" },
 		writeSentence: "Write the sentence",
 		fresh: "New",
+		photo: (credit: string) => `Photo: ${credit}`,
 		leave: "Leave the lesson",
 		progress: (left: number) => `${cards(left)} left in this lesson`,
 		offline: "Offline, answers saved",

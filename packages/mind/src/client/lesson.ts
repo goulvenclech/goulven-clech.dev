@@ -152,10 +152,6 @@ export function clipOf({ phase }: Session): string | undefined {
 	}
 }
 
-/** Cards that open with their sound. */
-export const startsWithSound = ({ phase }: Session): boolean =>
-	(phase.kind === "learn" || phase.kind === "test") && isAloud(phase.exercise)
-
 /**
  * Every clip the lesson can need, in the order it will. A card that is missed
  * comes back as another of its exercises, which must play offline too: a

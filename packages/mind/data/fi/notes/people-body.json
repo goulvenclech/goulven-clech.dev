@@ -813,8 +813,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Karkki sulaa {suussa}.",
-				"en": "The sweet is melting in the mouth.",
+				"fi": "Salmiakki sulaa {suussa}.",
+				"en": "Salty liquorice melts in the mouth.",
 				"form": "sg ine"
 			}
 		]

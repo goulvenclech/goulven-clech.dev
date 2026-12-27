@@ -138,11 +138,15 @@ const noteSchema = z.strictObject({
 	 * not call them another word. They are still not the answer.
 	 */
 	also: z.array(finnishText).min(1).optional(),
-	/** Its cards, when it has not all three. Only the first presents a note. */
+	/**
+	 * Its cards, when it has not all three. Only the first presents a note: a
+	 * write card does it with a picture.
+	 */
 	cards: z
-		.tuple([z.enum(["listen", "find"])], z.enum(["write", "cloze"]))
+		.tuple([z.enum(["listen", "find", "write"])], z.enum(["write", "cloze"]))
 		.optional(),
-	sentences: z.array(sentenceSchema).min(2).max(3),
+	/** A listen or a cloze card needs two; the others show the first. */
+	sentences: z.array(sentenceSchema).min(1).max(3),
 })
 export type NoteSource = z.infer<typeof noteSchema>
 
@@ -189,8 +193,26 @@ const mapSchema = z.strictObject({
 	/** The hole takes a note's entry as it is. */
 	question: markedText.regex(hole(["nom"])),
 	/** Longitude and latitude, by note. */
-	places: z.record(slug, z.tuple([z.number(), z.number()])),
+	towns: z.record(slug, z.tuple([z.number(), z.number()])),
+	/** Their `ne_id` in Natural Earth, by note. */
+	lakes: z.record(slug, z.int()).default({}),
+	/** Their `rivernum` in Natural Earth, by note. */
+	rivers: z.record(slug, z.int()).default({}),
 })
+
+/** A photo that a note's write card asks about, in `public/pictures/<deck>/`. */
+const pictureSchema = z.strictObject({
+	note: slug,
+	/** Named after its content: a name that answers would show in the page. */
+	file: z.string().regex(/^[0-9a-f]{8}\.webp$/),
+	/** Width over height. */
+	ratio: z.number().positive(),
+	/** What it shows, without its name: read out with the question. */
+	alt: englishText,
+	/** Who took it, and its licence; `LICENSE.txt` beside it says the rest. */
+	credit: z.string().min(1),
+})
+export type PictureSource = z.infer<typeof pictureSchema>
 
 export const deckSourcesSchema = z.strictObject({
 	/** The pack's name on its lesson button. */
@@ -201,5 +223,6 @@ export const deckSourcesSchema = z.strictObject({
 	patterns: z.array(patternSchema),
 	nouns: z.array(nounSchema),
 	map: mapSchema.optional(),
+	pictures: z.array(pictureSchema).default([]),
 })
 export type DeckSources = z.infer<typeof deckSourcesSchema>

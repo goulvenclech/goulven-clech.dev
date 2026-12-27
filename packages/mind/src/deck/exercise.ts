@@ -26,6 +26,17 @@ interface ExerciseBase {
 	tier: number
 }
 
+/** A photo that stands for a note's word. */
+export interface NotePicture {
+	src: string
+	/** Width over height. */
+	ratio: number
+	/** What it shows, without the word. */
+	alt: string
+	/** Who took it, and its licence. */
+	credit: string
+}
+
 /** Hear Finnish, recall the meaning, grade yourself. */
 export interface ListenExercise extends ExerciseBase {
 	type: "listen"
@@ -36,16 +47,22 @@ export interface ListenExercise extends ExerciseBase {
 	example?: { fi: string; en: string }
 	/** The note's word, on a card that plays one of its sentences. */
 	word?: { fi: string; en: string }
+	/** Shown with a word that is new. */
+	picture?: NotePicture
 }
 
-/** Read English, type the Finnish. */
+/** Read English or see a photo, type the Finnish. */
 export interface WriteExercise extends ExerciseBase {
 	type: "write"
 	en: string
-	/** What to write, when the English allows more than one answer. */
+	/** What to write, when the question allows more than one answer. */
 	cue?: string
 	answer: string
 	audio?: string
+	/** Asks in place of the English. */
+	picture?: NotePicture
+	/** The word in use, for its answer. */
+	example?: { fi: string; en: string }
 }
 
 /** Type what a Finnish sentence leaves blank: a word, or more around it. */

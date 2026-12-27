@@ -42,10 +42,10 @@ export interface Known {
 }
 
 /**
- * A word is known once it was written from its English, or in its own gap when
- * it has no such card, and a form once a sentence of any note asked for it. What
- * is missed later is asked again by its own cards. The gaps made from patterns
- * are left out: each of their forms has a sentence too.
+ * A word is known once it was written from its English, or passed its last card
+ * when it has no such card, and a form once a sentence of any note asked for it.
+ * What is missed later is asked again by its own cards. The gaps made from
+ * patterns are left out: each of their forms has a sentence too.
  */
 export function knownFrom(
 	passed: Iterable<Passed>,
@@ -55,7 +55,7 @@ export function knownFrom(
 	for (const { note: id, type, variant } of passed) {
 		const note = notes.get(id)
 		if (!note) continue
-		if (type === (note.types.includes("write") ? "write" : "cloze"))
+		if (type === (note.types.includes("write") ? "write" : note.types.at(-1)))
 			known.notes.add(id)
 		if (type !== "cloze") continue
 		const sentence = note.sentences.find(

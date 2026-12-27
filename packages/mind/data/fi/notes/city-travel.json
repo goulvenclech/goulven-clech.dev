@@ -485,8 +485,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "{Hotelli} on aseman lähellä.",
-				"en": "The hotel is near the station.",
+				"fi": "{Hotelli} on rautatieaseman lähellä.",
+				"en": "The hotel is near the railway station.",
 				"form": "sg nom"
 			},
 			{
@@ -937,8 +937,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Lappi on {pohjoisessa}.",
-				"en": "Lapland is in the north.",
+				"fi": "Inarijärvi on {pohjoisessa}.",
+				"en": "Inarijärvi is in the north.",
 				"form": "sg ine"
 			},
 			{

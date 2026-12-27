@@ -979,8 +979,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Kuinka {kaukana} asema on?",
-				"en": "How far is the station?",
+				"fi": "Kuinka {kaukana} Imatrankoski on?",
+				"en": "How far are the Imatra rapids?",
 				"lemma": "kaukana",
 				"form": "inv"
 			},

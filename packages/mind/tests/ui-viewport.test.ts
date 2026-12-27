@@ -37,5 +37,8 @@ it("marks the page only while the keyboard takes the sheet's room", () => {
 		Object.assign(viewport, { height, scale })
 		viewport.dispatchEvent(new Event("resize"))
 		expect(isShort()).toBe(short)
+		expect(document.documentElement.style.getPropertyValue("--visible")).toBe(
+			`${height * scale}px`,
+		)
 	}
 })

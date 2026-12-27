@@ -12,6 +12,7 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"deck:attest": "node scripts/deck/attest.ts",
+		"deck:pictures": "node scripts/deck/pictures.ts",
 		"geography:select": "node scripts/geography/select.ts",
 		"geography:about": "node scripts/geography/about.ts",
 		"geography:attest": "node scripts/geography/attest.ts",

@@ -12,7 +12,6 @@ export interface PlannedStep {
 }
 
 interface Lane {
-	type: CardType
 	total: number
 	/** What is left, in the order it must be shown. */
 	steps: PlannedStep[]
@@ -44,12 +43,14 @@ export function arrangeLesson(
 const PLACE_TYPES: readonly CardType[] = ["find", "name", "capital", "flag"]
 
 /**
- * Among words, a place to tap is one more note first met by ear. Lanes are
- * spread over the lesson, so a few places in one of their own would each be
- * asked long after they were shown.
+ * Among words, a place to tap or a photo that is new is one more note first met
+ * by ear. Lanes are spread over the lesson, so a few of them in one of their own
+ * would each be asked long after they were shown.
  */
-const laneOf = ({ type }: QueuedCard): CardType =>
-	type === "find" ? "listen" : type
+const laneOf = (card: QueuedCard): CardType =>
+	card.type === "find" || (card.type === "write" && isPresented(card))
+		? "listen"
+		: card.type
 
 /**
  * A place is presented once for each of its types, so their presentations add
@@ -109,7 +110,7 @@ function weave(
 	const lanes = CARD_TYPES.toSorted((a, b) => tieRank(b) - tieRank(a)).map(
 		(type): Lane => {
 			const own = steps.filter(({ card }) => laneOf(card) === type)
-			return { type, total: own.length, steps: own }
+			return { total: own.length, steps: own }
 		},
 	)
 	const plan = [...before]
@@ -182,8 +183,9 @@ function pickLane(
 	open: readonly Lane[],
 	plan: readonly PlannedStep[],
 ): Lane {
-	const previous = plan.map(({ card }) => laneOf(card)).reverse()
-	const isVaried = ({ type }: Lane) => countWhile(previous, type) < 2
+	const previous = plan.map(({ card }) => card.type).reverse()
+	const isVaried = ({ steps }: Lane) =>
+		countWhile(previous, steps[0].card.type) < 2
 	const stepsLeft = open.reduce((sum, { steps }) => sum + steps.length, 0)
 
 	const varied = choices.filter(isVaried)

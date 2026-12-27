@@ -1,7 +1,7 @@
 {
 	"name": "finland",
 	"question": "Missä {nom} on?",
-	"places": {
+	"towns": {
 		"helsinki": [24.935, 60.17],
 		"tampere": [23.787, 61.499],
 		"turku": [22.269, 60.451],
@@ -21,5 +21,14 @@
 		"rauma": [21.511, 61.127],
 		"joensuu": [29.763, 62.601],
 		"rovaniemi": [25.689, 66.499]
+	},
+	"lakes": {
+		"saimaa": 1159113295,
+		"paijanne": 1159113395,
+		"inarijarvi": 1159113545
+	},
+	"rivers": {
+		"kemijoki": 268,
+		"tornionjoki": 576
 	}
 }

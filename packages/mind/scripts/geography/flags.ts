@@ -6,71 +6,20 @@
  *
  *     pnpm geography:flags
  */
-import { createHash } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { join } from "node:path"
-import { CACHE, DATA, PUBLIC, readJson, USER_AGENT } from "./sources.ts"
+import { commonsFiles, commonsOriginal } from "../commons.ts"
+import { CACHE, DATA, PUBLIC, readJson } from "./sources.ts"
 
 const tool = createRequire(join(CACHE, "tool/package.json"))
 const sharp = tool("sharp")
-const API = "https://commons.wikimedia.org/w/api.php"
-const headers = { "user-agent": USER_AGENT }
 const WIDTH = 560
-/** Commons licences that let anyone reuse a file, with or without a credit. */
-const FREE =
-	/^(public domain|pd|cc0|cc[ -]by([ -]sa)?[ -]\d|gfdl|mit|fal|ogl|attribution)/i
 
 const files: Record<string, string> = readJson(join(DATA, "flags.json"))
 const names = [...new Set(Object.values(files))]
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const pages = await commonsFiles(names)
 
-async function get(url: string): Promise<Response> {
-	for (let attempt = 1; ; attempt++) {
-		const answer = await fetch(url, { headers })
-		if (answer.ok) return answer
-		if (attempt === 5) throw new Error(`${url} answered ${answer.status}`)
-		await wait((Number(answer.headers.get("retry-after")) || 5) * 1000)
-	}
-}
-
-const plain = (html = "") =>
-	html
-		.replace(/<style[\s\S]*?<\/style>/g, "")
-		.replace(/<[^>]+>/g, " ")
-		.replace(/&amp;/g, "&")
-		.replace(/\s+/g, " ")
-		.trim()
-		.slice(0, 120)
-
-const pages = new Map<string, any>()
-for (let from = 0; from < names.length; from += 40) {
-	const query = new URLSearchParams({
-		action: "query",
-		format: "json",
-		formatversion: "2",
-		redirects: "1",
-		prop: "imageinfo",
-		iiprop: "url|sha1|timestamp|extmetadata",
-		iiextmetadatafilter: "LicenseShortName|Artist",
-		titles: names
-			.slice(from, from + 40)
-			.map((name) => `File:${name}`)
-			.join("|"),
-	})
-	const { query: found } = (await (await get(`${API}?${query}`)).json()) as any
-	const redirects = new Map(
-		(found.redirects ?? []).map((r: any) => [r.from, r.to]),
-	)
-	for (const name of names.slice(from, from + 40)) {
-		const title = redirects.get(`File:${name}`) ?? `File:${name}`
-		const page = found.pages.find((p: any) => p.title === title)
-		if (!page?.imageinfo) throw new Error(`Commons has no ${name}`)
-		pages.set(name, page.imageinfo[0])
-	}
-}
-
-mkdirSync(join(CACHE, "flags"), { recursive: true })
 mkdirSync(join(PUBLIC, "flags"), { recursive: true })
 
 const raster = (path: string) =>
@@ -83,18 +32,8 @@ const raster = (path: string) =>
 
 const attested: Record<string, object> = {}
 for (const [id, file] of Object.entries(files)) {
-	const info = pages.get(file)
-	const licence = info.extmetadata.LicenseShortName?.value ?? "none"
-	if (!FREE.test(licence)) throw new Error(`${file}: licence ${licence}`)
-	const path = join(CACHE, "flags", `${info.sha1}.svg`)
-	if (!existsSync(path)) {
-		const url = String(info.url).split("?")[0]!
-		writeFileSync(path, Buffer.from(await (await get(url)).arrayBuffer()))
-		await wait(250)
-	}
-	const svg = readFileSync(path)
-	if (createHash("sha1").update(svg).digest("hex") !== info.sha1)
-		throw new Error(`${file}: the download is not the revision asked for`)
+	const page = pages.get(file)!
+	const svg = await commonsOriginal(page, join(CACHE, "flags"))
 	const { width } = await sharp(svg, { unlimited: true }).metadata()
 	const target = join(PUBLIC, "flags", `${id}.webp`)
 	const out = await sharp(svg, {
@@ -116,10 +55,10 @@ for (const [id, file] of Object.entries(files)) {
 		: null
 	attested[id] = {
 		file,
-		revision: info.sha1,
-		date: info.timestamp.slice(0, 10),
-		licence,
-		author: plain(info.extmetadata.Artist?.value),
+		revision: page.sha1,
+		date: page.date,
+		licence: page.licence,
+		author: page.author.slice(0, 120),
 		width: out.width,
 		height: out.height,
 		apart: apart === null ? null : Math.round(apart),

@@ -22,7 +22,7 @@ import { homeModel, homeNotice, isLitOn, type DeckSlot } from "./home"
 import { createHome, noticeText, storageView, type Home } from "./homeView"
 import { createJournal } from "./journal"
 import { keyAction, type KeyPress } from "./keyboard"
-import { clipOf, createLesson, startsWithSound, type Lesson } from "./lesson"
+import { clipOf, createLesson, type Lesson } from "./lesson"
 import type { CardSet, LessonNotice, LessonScreen } from "./card"
 import { lessonView, saying } from "./lessonView"
 import { packs as allPacks, type Pack } from "./packs"
@@ -254,7 +254,7 @@ export async function startApp(
 		if (isNewCard) player.stop()
 		renderLesson()
 		const clip = clipOf(session)
-		if (isNewCard && clip && startsWithSound(session)) void player.play(clip)
+		if (isNewCard && clip) void player.play(clip)
 	}
 
 	function renderLesson() {

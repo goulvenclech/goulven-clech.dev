@@ -479,8 +479,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Talon edessä on pieni {piha}.",
-				"en": "There is a small yard in front of the house.",
+				"fi": "Mökin edessä on pieni {piha}.",
+				"en": "There is a small yard in front of the cottage.",
 				"form": "sg nom"
 			}
 		]
@@ -599,8 +599,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Syön salaattia {haarukalla}.",
-				"en": "I eat salad with a fork.",
+				"fi": "Syön makkaraa {haarukalla}.",
+				"en": "I eat sausage with a fork.",
 				"form": "sg ade"
 			},
 			{
@@ -693,6 +693,68 @@
 				"id": "s3",
 				"fi": "Katson {kelloa}.",
 				"en": "I'm looking at the clock.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "mokki",
+		"kind": "word",
+		"fi": "mökki",
+		"en": "cottage (summer house)",
+		"cue": "for holidays",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Menemme viikonloppuna {mökille}.",
+				"en": "We're going to the cottage at the weekend.",
+				"form": "sg all"
+			},
+			{
+				"id": "s2",
+				"fi": "Tämä {mökki} on järven rannalla.",
+				"en": "This cottage is on the shore of a lake.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kiuas",
+		"kind": "word",
+		"fi": "kiuas",
+		"en": "sauna stove",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kiuas} on jo kuuma.",
+				"en": "The sauna stove is already hot.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Heitän vettä {kiukaalle}.",
+				"en": "I throw water on the sauna stove.",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "puukko",
+		"kind": "word",
+		"fi": "puukko",
+		"en": "sheath knife",
+		"cue": "the kind with a sheath",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Isoisällä on vanha {puukko}.",
+				"en": "Grandpa has an old sheath knife.",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "Minulla ei ole {puukkoa}.",
+				"en": "I don't have a sheath knife.",
 				"form": "sg par"
 			}
 		]

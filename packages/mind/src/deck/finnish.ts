@@ -3,6 +3,7 @@ import map from "../../data/fi/map.json"
 import nouns from "../../data/fi/nouns.json"
 import order from "../../data/fi/order.json"
 import patterns from "../../data/fi/patterns.json"
+import pictures from "../../data/fi/pictures.generated.json"
 
 const noteFiles = import.meta.glob<unknown[]>("../../data/fi/notes/*.json", {
 	eager: true,
@@ -23,4 +24,5 @@ export const finnishSources: unknown = {
 	patterns,
 	nouns,
 	map,
+	pictures,
 }

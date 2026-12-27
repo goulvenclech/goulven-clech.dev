@@ -163,8 +163,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Laitan leivälle {voita}.",
-				"en": "I put butter on the bread.",
+				"fi": "Laitan karjalanpiirakalle {voita}.",
+				"en": "I put butter on the Karelian pasty.",
 				"form": "sg par"
 			},
 			{
@@ -982,6 +982,68 @@
 				"fi": "Onko teillä {jano}?",
 				"en": "Are you thirsty?",
 				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "karjalanpiirakka",
+		"kind": "word",
+		"fi": "karjalanpiirakka",
+		"en": "Karelian pasty",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Saanko yhden {karjalanpiirakan}?",
+				"en": "Can I have one Karelian pasty?",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Otatko kaksi {karjalanpiirakkaa}?",
+				"en": "Will you have two Karelian pasties?",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "korvapuusti",
+		"kind": "word",
+		"fi": "korvapuusti",
+		"en": "cinnamon bun",
+		"cue": "with cinnamon",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Ostan yhden {korvapuustin}.",
+				"en": "I'll buy one cinnamon bun.",
+				"form": "sg gen"
+			},
+			{
+				"id": "s2",
+				"fi": "Otamme kolme {korvapuustia}.",
+				"en": "We'll have three cinnamon buns.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "salmiakki",
+		"kind": "word",
+		"fi": "salmiakki",
+		"en": "salty liquorice",
+		"cue": "the salty kind",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Pidätkö {salmiakista}?",
+				"en": "Do you like salty liquorice?",
+				"form": "sg ela"
+			},
+			{
+				"id": "s2",
+				"fi": "Suomalaiset syövät paljon {salmiakkia}.",
+				"en": "Finns eat a lot of salty liquorice.",
+				"form": "sg par"
 			}
 		]
 	}

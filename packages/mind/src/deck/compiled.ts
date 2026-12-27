@@ -6,6 +6,7 @@ import type {
 	FinnishExercise,
 	GrownExercise,
 	Judgement,
+	NotePicture,
 } from "./exercise.ts"
 import { grownBlanks, knownFrom, type Known } from "./blank.ts"
 import { explainer, indexer } from "./explain.ts"
@@ -44,6 +45,9 @@ export interface CompiledDeck {
  */
 export type CompiledForms = Record<string, Record<string, string>>
 
+/** A place is asked for among those of its kind. */
+export type PlaceKind = "town" | "lake" | "river"
+
 export interface CompiledNote {
 	id: string
 	kind: "word" | "expression"
@@ -58,8 +62,9 @@ export interface CompiledNote {
 	/** Other entries that also answer this note's cards, for explanations. */
 	also?: string[]
 	audio: string
-	/** What its map card asks. */
-	question?: { fi: string; audio: string }
+	/** What its map card asks, and what its place is. */
+	question?: { fi: string; audio: string; kind: PlaceKind }
+	picture?: NotePicture
 	sentences: CompiledSentence[]
 }
 
@@ -113,8 +118,8 @@ const FIXED_TIER = 1
 const LISTEN_SENTENCE_TIER = 3
 
 export interface FinnishDeck extends Deck {
-	/** The names on its map, by note. */
-	places: ReadonlyMap<string, string>
+	/** What is on its map, by note. */
+	places: ReadonlyMap<string, { name: string; kind: PlaceKind }>
 	exercises(noteId: string, type: CardType): readonly FinnishExercise[]
 	/**
 	 * What a correction may add about an answer that differs from the
@@ -130,9 +135,9 @@ export function openDeck(compiled: CompiledDeck): FinnishDeck {
 	const notes = new Map(compiled.notes.map((note) => [note.id, note]))
 	const index = indexer(compiled)
 	const places = new Map(
-		compiled.notes
-			.filter(({ question }) => question)
-			.map(({ id, fi }) => [id, fi]),
+		compiled.notes.flatMap(({ id, fi, question }) =>
+			question ? [[id, { name: fi, kind: question.kind }] as const] : [],
+		),
 	)
 	const deckFor = (known: Known): FinnishDeck => ({
 		id: compiled.id,
@@ -177,6 +182,7 @@ function exercisesOf(
 					fi: note.fi,
 					en: note.en,
 					example: exampleOf(note),
+					picture: note.picture,
 				},
 				...note.sentences.flatMap(({ id, before, answer, after, en, audio }) =>
 					audio
@@ -205,6 +211,10 @@ function exercisesOf(
 					cue: note.cue,
 					answer: note.fi,
 					audio: note.audio,
+					...(note.picture && {
+						picture: note.picture,
+						example: exampleOf(note),
+					}),
 				},
 			]
 		case "cloze":
@@ -231,7 +241,8 @@ function exercisesOf(
 					type,
 					map: deck.map,
 					answer: note.id,
-					...note.question,
+					fi: note.question.fi,
+					audio: note.question.audio,
 					example: exampleOf(note),
 				},
 			]

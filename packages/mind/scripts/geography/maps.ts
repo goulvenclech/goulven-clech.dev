@@ -234,8 +234,8 @@ const countries: any[] = readJson(join(DATA, "countries.json"))
 const places: any[] = readJson(join(DATA, "places.json"))
 const former: any[] = readJson(join(DATA, "former.json")).countries
 const borders = readJson(join(DATA, "borders.json"))
-/** The Finnish pack's own map, and its towns by note. */
-const towns = readJson(join(DATA, "../fi/map.json"))
+/** The Finnish pack's own map, and its places by note. */
+const finnish = readJson(join(DATA, "../fi/map.json"))
 const moved = new Map<string, string | null>(
 	borders.moved.map((m: any) => [m.code, m.to]),
 )
@@ -275,9 +275,9 @@ await mapshaper(
 	`-i ${WORK}/base.geojson ${disputed} combine-files
 	-merge-layers force -dissolve2 id -o ${world}`,
 )
-const lakes = save("lakes", await naturalEarth("ne_10m_lakes"))
+const lakes = await naturalEarth("ne_10m_lakes")
 const lakeland = join(WORK, "lakeland.geojson")
-await mapshaper(`-i ${world} -erase ${lakes} -o ${lakeland}`)
+await mapshaper(`-i ${world} -erase ${save("lakes", lakes)} -o ${lakeland}`)
 const drawn = new Map(load(world).map((f) => [f.properties.id, f]))
 const missing = countries.filter(({ id }) => !drawn.has(id))
 if (missing.length > 0)
@@ -371,29 +371,33 @@ const regions = await naturalEarth("ne_10m_geography_regions_polys")
 const seas = await naturalEarth("ne_10m_geography_marine_polys")
 const lines = save(
 	"rivers",
-	places
-		.filter(({ stretches }) => stretches)
-		.flatMap(({ id, stretches, cut }) =>
-			(stretches as number[]).flatMap((stretch) =>
-				streams
-					.filter(({ properties: p }) => p.rivernum === stretch)
-					.flatMap((f) => parts(f.geometry, "LineString"))
-					.map((line: number[][]) =>
-						cut?.stretch === stretch
-							? line.filter(
-									([, lat]) =>
-										lat! <= (cut.south ?? 90) && lat! >= (cut.north ?? -90),
-								)
-							: line,
-					)
-					.filter((line: number[][]) => line.length > 1)
-					.map((coordinates: number[][]) => ({
-						type: "Feature",
-						properties: { id },
-						geometry: { type: "LineString", coordinates },
-					})),
-			),
+	[
+		...places.filter(({ stretches }) => stretches),
+		...Object.entries(finnish.rivers).map(([id, river]) => ({
+			id,
+			stretches: [river],
+		})),
+	].flatMap(({ id, stretches, cut }) =>
+		(stretches as number[]).flatMap((stretch) =>
+			streams
+				.filter(({ properties: p }) => p.rivernum === stretch)
+				.flatMap((f) => parts(f.geometry, "LineString"))
+				.map((line: number[][]) =>
+					cut?.stretch === stretch
+						? line.filter(
+								([, lat]) =>
+									lat! <= (cut.south ?? 90) && lat! >= (cut.north ?? -90),
+							)
+						: line,
+				)
+				.filter((line: number[][]) => line.length > 1)
+				.map((coordinates: number[][]) => ({
+					type: "Feature",
+					properties: { id },
+					geometry: { type: "LineString", coordinates },
+				})),
 		),
+	),
 )
 const elsewhere: Feature[] = await Promise.all(
 	places
@@ -405,6 +409,11 @@ const elsewhere: Feature[] = await Promise.all(
 )
 const areas = save("areas", [
 	...elsewhere.map((f) => ({ type: "Feature", ...f })),
+	...Object.entries(finnish.lakes).map(([id, lake]) => {
+		const shape = lakes.find(({ properties: p }) => p.ne_id === lake)
+		if (!shape) throw new Error(`No shape for ${id}`)
+		return { ...shape, properties: { id } }
+	}),
 	...places.flatMap(({ id, region, waters }) => {
 		const shape = region
 			? regions.find(({ properties: p }) => p.NE_ID === region)
@@ -453,6 +462,7 @@ async function build(name: string) {
 	}
 	const home = (id: string) =>
 		former.some((place) => place.id === id && place.frame === name) ||
+		(name === finnish.name && (id in finnish.lakes || id in finnish.rivers)) ||
 		places.some((place) => place.id === id && mapOf(place) === name)
 	/** One by one: together, those that overlap would share it out. */
 	const apart = async (input: string, kind: string) => {
@@ -527,8 +537,8 @@ async function build(name: string) {
 	for (const place of places)
 		if (place.at && (home(place.id) || holds(place.country)))
 			features[place.id] = { at: plan.place(place.at) }
-	if (name === towns.name)
-		for (const [id, at] of Object.entries<Point>(towns.places))
+	if (name === finnish.name)
+		for (const [id, at] of Object.entries<Point>(finnish.towns))
 			features[id] = { at: plan.place(at) }
 
 	const file = JSON.stringify({

@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process"
+import { readdirSync, readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import attestationJson from "../data/fi/attestation.generated.json"
@@ -142,6 +143,22 @@ describe("the Finnish deck", () => {
 		)
 		const onDueDay = stepsOn(dueDay).filter((step) => step.includes("tampere"))
 		expect(onDueDay).toEqual(["test tampere cloze"])
+	})
+
+	it("serves each of its photos, credited beside them and never named after the answer", () => {
+		const folder = new URL("../public/pictures/fi/", import.meta.url)
+		const credits = readFileSync(new URL("LICENSE.txt", folder), "utf8")
+		const files = sources.pictures.map(({ file }) => file)
+		expect(files).not.toEqual([])
+		expect(readdirSync(folder).toSorted()).toEqual(
+			["LICENSE.txt", ...files].toSorted(),
+		)
+		expect(credits.match(/^\S+\.webp$/gm)?.toSorted()).toEqual(files.toSorted())
+		for (const { note, alt } of sources.pictures) {
+			const { fi } = sources.notes.find(({ id }) => id === note)!
+			for (const word of fi.toLowerCase().split(" "))
+				expect(alt.toLowerCase(), note).not.toContain(word)
+		}
 	})
 
 	it("fills ten lessons of the engine", () => {

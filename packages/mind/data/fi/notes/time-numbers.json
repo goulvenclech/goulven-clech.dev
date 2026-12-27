@@ -1070,8 +1070,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Syön {puolet} kakusta.",
-				"en": "I'll eat half of the cake.",
+				"fi": "Syön {puolet} korvapuustista.",
+				"en": "I'll eat half of the cinnamon bun.",
 				"form": "pl nom"
 			},
 			{
@@ -1488,8 +1488,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Konsertissa oli {tuhat} ihmistä.",
-				"en": "There were a thousand people at the concert.",
+				"fi": "Tuomiokirkossa oli {tuhat} ihmistä.",
+				"en": "There were a thousand people in the cathedral.",
 				"form": "sg nom"
 			},
 			{

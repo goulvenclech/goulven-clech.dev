@@ -255,8 +255,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Otan {kuvan} järvestä.",
-				"en": "I'll take a picture of the lake.",
+				"fi": "Otan {kuvan} Saanasta.",
+				"en": "I'll take a picture of Saana fell.",
 				"form": "sg gen"
 			},
 			{
@@ -566,8 +566,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Ostan {pussin} karkkeja.",
-				"en": "I'll buy a bag of sweets.",
+				"fi": "Ostan {pussin} salmiakkia.",
+				"en": "I'll buy a bag of salty liquorice.",
 				"form": "sg gen"
 			},
 			{
@@ -667,6 +667,68 @@
 				"fi": "Ostin lampun kymmenellä {eurolla}.",
 				"en": "I bought the lamp for ten euros.",
 				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "villasukka",
+		"kind": "word",
+		"fi": "villasukka",
+		"en": "woollen sock",
+		"cue": "just one, made of wool",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Talvella käytän {villasukkia}.",
+				"en": "In winter I wear woollen socks.",
+				"form": "pl par"
+			},
+			{
+				"id": "s2",
+				"fi": "Mummo tekee minulle {villasukat}.",
+				"en": "Granny will make me a pair of woollen socks.",
+				"form": "pl nom"
+			}
+		]
+	},
+	{
+		"id": "pipo",
+		"kind": "word",
+		"fi": "pipo",
+		"en": "woolly hat",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Laita {pipo} päähän!",
+				"en": "Put a woolly hat on!",
+				"form": "sg nom"
+			},
+			{
+				"id": "s2",
+				"fi": "En löydä {pipoa}.",
+				"en": "I can't find the woolly hat.",
+				"form": "sg par"
+			}
+		]
+	},
+	{
+		"id": "heijastin",
+		"kind": "word",
+		"fi": "heijastin",
+		"en": "reflector (worn on a coat)",
+		"cue": "worn in the dark",
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Käytä pimeässä {heijastinta}!",
+				"en": "Wear a reflector in the dark!",
+				"form": "sg par"
+			},
+			{
+				"id": "s2",
+				"fi": "{Heijastin} on takin taskussa.",
+				"en": "The reflector is in the coat pocket.",
+				"form": "sg nom"
 			}
 		]
 	}

@@ -408,8 +408,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Suomen {luonto} on kaunis.",
-				"en": "Finnish nature is beautiful.",
+				"fi": "Punkaharjun {luonto} on kaunis.",
+				"en": "Nature at Punkaharju is beautiful.",
 				"form": "sg nom"
 			},
 			{
@@ -440,8 +440,8 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Metsässä asuu monta {eläintä}.",
-				"en": "Many animals live in the forest.",
+				"fi": "Näimme Repovedellä monta {eläintä}.",
+				"en": "We saw a lot of animals at Repovesi.",
 				"form": "sg par"
 			}
 		]

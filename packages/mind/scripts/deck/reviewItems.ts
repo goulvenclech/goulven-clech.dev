@@ -60,11 +60,14 @@ function noteItems(
 ): Omit<ReviewItem, "hash">[] {
 	return deck.notes.map((note) => {
 		const question = questionOf(note, deck)
+		const picture = deck.pictures.find((one) => one.note === note.id)
+		const shown = picture && gloss(picture.alt)
 		return {
 			key: note.id,
 			text: [
 				`${note.kind}: ${note.fi}${gloss(note.en, note.cue)}`,
 				...(question ? [`map: ${question}`] : []),
+				...(shown ? [`photo${shown}`] : []),
 				...note.sentences.map((sentence) => {
 					const reading = `${lemmaOf(note, sentence)}, ${sentence.form}`
 					return `${sentence.id}: ${sentence.fi} [${clozeOf(sentence).answer}: ${reading}]${gloss(sentence.en, sentence.cue)}`

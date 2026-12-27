@@ -1,0 +1,77 @@
+[
+	{
+		"id": "saimaa",
+		"kind": "word",
+		"fi": "Saimaa",
+		"en": "Saimaa (lake)",
+		"cards": ["find"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Saimaa} on Suomen suurin järvi.",
+				"en": "Saimaa is the largest lake in Finland.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "kemijoki",
+		"kind": "word",
+		"fi": "Kemijoki",
+		"en": "Kemijoki (river)",
+		"cards": ["find"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kemijoki} on Suomen pisin joki.",
+				"en": "The Kemijoki is the longest river in Finland.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "paijanne",
+		"kind": "word",
+		"fi": "Päijänne",
+		"en": "Päijänne (lake)",
+		"cards": ["find"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Päijänne} on pitkä järvi.",
+				"en": "Päijänne is a long lake.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "tornionjoki",
+		"kind": "word",
+		"fi": "Tornionjoki",
+		"en": "Tornionjoki (river)",
+		"cards": ["find"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Tornionjoki} on Suomen ja Ruotsin rajalla.",
+				"en": "The Tornionjoki is on the border between Finland and Sweden.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "inarijarvi",
+		"kind": "word",
+		"fi": "Inarijärvi",
+		"en": "Inarijärvi (lake)",
+		"cards": ["find"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Inarijärvi} on Lapissa.",
+				"en": "Inarijärvi is in Lapland.",
+				"form": "sg nom"
+			}
+		]
+	}
+]

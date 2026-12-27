@@ -1,0 +1,149 @@
+Photos from Wikimedia Commons (https://commons.wikimedia.org), as WebP files of
+800 pixels at most. Each keeps the licence of its original.
+
+7aa93dab.webp
+  "Suomenlinna aerial.JPG" by Migro, public domain
+  https://commons.wikimedia.org/wiki/File:Suomenlinna_aerial.JPG
+  Changes: made smaller
+
+cb56074e.webp
+  "Estación central de FF.CC. de Helsinki, Finlandia, 2012-08-14, DD 01.JPG" by Diego Delso, delso.photo, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_central_de_FF.CC._de_Helsinki%2C_Finlandia%2C_2012-08-14%2C_DD_01.JPG
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: cropped, made smaller
+
+a2ccf043.webp
+  "Helsinki July 2013-27a.jpg" by Alvesgaspar, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Helsinki_July_2013-27a.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: cropped, made smaller
+
+6b775287.webp
+  "Saana at Kilpisjärvi, 2012 March.jpg" by Ximonic (Simo Räsänen), CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Saana_at_Kilpisj%C3%A4rvi%2C_2012_March.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: made smaller
+
+4e98e0ef.webp
+  "Turun linna 1.jpg" by kallerna, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Turun_linna_1.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: cropped, made smaller
+
+2b0676cf.webp
+  "Koli National Park, North Karelia, Finland - Scenery from Ukkokoli.jpeg" by Pentti Rautio, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Koli_National_Park%2C_North_Karelia%2C_Finland_-_Scenery_from_Ukkokoli.jpeg
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: made smaller
+
+35dcfd16.webp
+  "Uspenski Cathedral 2.JPG" by Óðinn, CC BY-SA 2.5 CA
+  https://commons.wikimedia.org/wiki/File:Uspenski_Cathedral_2.JPG
+  https://creativecommons.org/licenses/by-sa/2.5/ca/
+  Changes: cropped, made smaller
+
+61721ae5.webp
+  "Punkaharju esker between Syvälahti and Laukanlahti in Savonlinna, Southern Savonia, Finland, 2022 June.jpg" by Simo Räsänen, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Punkaharju_esker_between_Syv%C3%A4lahti_and_Laukanlahti_in_Savonlinna%2C_Southern_Savonia%2C_Finland%2C_2022_June.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: made smaller
+
+640e7a51.webp
+  "Turun tuomiokirkko edit.jpg" by Markus Koljonen (Dilaudid), CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Turun_tuomiokirkko_edit.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: cropped, made smaller
+
+71751390.webp
+  "Imatra Rapids River Vuoksi2.jpg" by Ninaraas, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Imatra_Rapids_River_Vuoksi2.jpg
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: made smaller
+
+737dcc8a.webp
+  "Tampere, cattedrale, ext. 01.JPG" by Sailko, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Tampere%2C_cattedrale%2C_ext._01.JPG
+  https://creativecommons.org/licenses/by/3.0/
+  Changes: cropped, made smaller
+
+1828c796.webp
+  "Lapinsalmi bridge deck view Repovesi National Park.jpg" by Antti Leppänen, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Lapinsalmi_bridge_deck_view_Repovesi_National_Park.jpg
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: made smaller
+
+3f3e6aed.webp
+  "Porvoo Cathedral in September 2024.jpg" by Christian David, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Porvoo_Cathedral_in_September_2024.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: cropped, made smaller
+
+b6e5f4e1.webp
+  "Savonlinna heinäkuu 2002 IMG 1635.JPG" by Mikko Paananen, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Savonlinna_hein%C3%A4kuu_2002_IMG_1635.JPG
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: contrast by Zarex, made smaller
+
+aa280caf.webp
+  "Hame Castle 2019-08.jpg" by Kanta-Hämeen kuvapankki, CC0
+  https://commons.wikimedia.org/wiki/File:Hame_Castle_2019-08.jpg
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Changes: cropped, made smaller
+
+cd39fc7e.webp
+  "Summer cottage Kalkkinen.jpg" by kallerna, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Summer_cottage_Kalkkinen.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: made smaller
+
+30979e4e.webp
+  "Karjalanpiirakka-20060227.jpg" by Jarno Elonen, public domain
+  https://commons.wikimedia.org/wiki/File:Karjalanpiirakka-20060227.jpg
+  Changes: made smaller
+
+b5e43d77.webp
+  "Sausages on a Grill.jpg" by Adrian Scottow, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Sausages_on_a_Grill.jpg
+  https://creativecommons.org/licenses/by-sa/2.0/
+  Changes: made smaller
+
+dc9e9355.webp
+  "Korvapuusti.jpg" by Neurovelho, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Korvapuusti.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: made smaller
+
+b0b3267c.webp
+  "Hand knitted socks.jpg" by Peterdownunder, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Hand_knitted_socks.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: made smaller
+
+d0496d65.webp
+  "Tuque.jpg" by Rathernotto, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Tuque.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: made smaller
+
+719866d0.webp
+  "Finnish kiuas.JPG" by SeppVei, public domain
+  https://commons.wikimedia.org/wiki/File:Finnish_kiuas.JPG
+  Changes: cropped, made smaller
+
+0654c5e3.webp
+  "Apteekin Salmiakki.jpg" by Tiia Monto, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Apteekin_Salmiakki.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: made smaller
+
+97659a81.webp
+  "Tommi-puukko.jpg" by JarkkoTK, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Tommi-puukko.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: made smaller
+
+aeb2ed16.webp
+  "Turvaheijastin.jpg" by Carl-Magnus Dumell, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Turvaheijastin.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Changes: made smaller

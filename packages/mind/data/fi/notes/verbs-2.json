@@ -269,8 +269,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Talvella me {hiihdämme} paljon.",
-				"en": "We ski a lot in winter.",
+				"fi": "Talvella me {hiihdämme} Kolilla.",
+				"en": "In winter we ski at Koli.",
 				"form": "prs pl1"
 			},
 			{
@@ -407,8 +407,8 @@
 			},
 			{
 				"id": "s3",
-				"fi": "Eilen {kävimme} museossa.",
-				"en": "Yesterday we visited a museum.",
+				"fi": "Eilen {kävimme} Suomenlinnassa.",
+				"en": "Yesterday we visited Suomenlinna.",
 				"form": "pst pl1"
 			}
 		]
@@ -753,8 +753,8 @@
 			},
 			{
 				"id": "s2",
-				"fi": "Voitko {lainata} minulle kynää?",
-				"en": "Can you lend me a pen?",
+				"fi": "Voitko {lainata} minulle puukkoa?",
+				"en": "Can you lend me a sheath knife?",
 				"form": "inf"
 			}
 		]

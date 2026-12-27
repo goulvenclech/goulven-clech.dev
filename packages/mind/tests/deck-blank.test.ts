@@ -62,6 +62,21 @@ const notes = [
 		id: "oulu",
 		cards: ["listen" as const, "cloze" as const],
 	},
+	word(
+		"suuri",
+		"large",
+		["{Suuri} Saimaa!", "Great Saimaa!", "sg nom"],
+		["{Suuri} kala!", "A large fish!", "sg nom"],
+	),
+	{
+		...word("Saimaa", "Saimaa (lake)", [
+			"{Saimaa} on kaunis.",
+			"Saimaa is beautiful.",
+			"sg nom",
+		]),
+		id: "saimaa",
+		cards: ["find" as const],
+	},
 ]
 const deck = openDeck(
 	compileDeck(
@@ -72,10 +87,22 @@ const deck = openDeck(
 			order: notes.map(({ id }) => id),
 			patterns: [],
 			nouns: [],
+			map: {
+				name: "finland",
+				question: "Missä {nom} on?",
+				towns: {},
+				lakes: { saimaa: 1 },
+				rivers: {},
+			},
 		},
 		{
 			voice: "test",
-			clips: Object.fromEntries(notes.map(({ fi }) => [fi, "0.m4a"])),
+			clips: Object.fromEntries(
+				[...notes.map(({ fi }) => fi), "Missä Saimaa on?"].map((words) => [
+					words,
+					"0.m4a",
+				]),
+			),
 		},
 		{
 			Juon: { voikko: ["juoda|prs sg1"], omorfi: [] },
@@ -147,6 +174,12 @@ describe("the blanks of a sentence", () => {
 		expect(town("listen", "entry")).toEqual(["[Olen Anna.]"])
 		expect(town("cloze", "s1")).toEqual(["[Olen Anna.]"])
 		expect(town("cloze", "s2")).toEqual(["[Olen Anna.]", "[Olen Oulussa.]"])
+	})
+
+	it("take in a lake once it was found on the map, its only card", () => {
+		const found: Passed = { note: "saimaa", type: "find", variant: "entry" }
+		expect(blanks([], "suuri")).toEqual([])
+		expect(blanks([found], "suuri")).toEqual(["[Suuri Saimaa!]"])
 	})
 })
 

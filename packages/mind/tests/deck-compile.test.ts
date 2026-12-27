@@ -81,6 +81,7 @@ const sources = {
 			en: { bare: "coffee", indef: "a coffee" },
 		},
 	],
+	pictures: [],
 } satisfies DeckSources
 
 const manifest: AudioManifest = {
@@ -108,10 +109,30 @@ const mapped = {
 	map: {
 		name: "finland",
 		question: "Missä {nom} on?",
-		places: { kahvi: [25, 60] },
+		towns: { kahvi: [25, 60] },
 	},
 }
 const QUESTION = "Missä kahvi on?"
+const photo = {
+	note: "kahvi",
+	file: "0a1b2c3d.webp",
+	ratio: 1.5,
+	alt: "A cup on a table",
+	credit: "Someone, CC BY 4.0",
+}
+/** The same deck, with a coffee known by its photo alone. */
+const pictured = {
+	...sources,
+	notes: [
+		{
+			...sources.notes[0]!,
+			cards: ["write"] as const,
+			sentences: sources.notes[0]!.sentences.slice(0, 1),
+		},
+		sources.notes[1]!,
+	],
+	pictures: [photo],
+}
 const mappedManifest = {
 	...manifest,
 	clips: { ...manifest.clips, [QUESTION]: "0000000000000004.m4a" },
@@ -155,11 +176,46 @@ describe("a compiled deck", () => {
 				},
 			},
 		])
-		expect([...opened.places]).toEqual([["kahvi", "kahvi"]])
+		expect([...opened.places]).toEqual([
+			["kahvi", { name: "kahvi", kind: "town" }],
+		])
 		const [laskun, kahvi] = opened.notes
 		expect(kahvi!.introduced).toEqual(["find"])
 		expect(laskun!.introduced).toEqual(["listen"])
 		expect(opened.exercises("saisinko-laskun", "find")).toEqual([])
+	})
+
+	it("asks for a note by its photo, on the card that first shows it", () => {
+		const opened = open(compileDeck("fi", pictured, manifest))
+		const kahvi = opened.notes.find(({ id }) => id === "kahvi")!
+		expect(kahvi.types).toEqual(["write"])
+		expect(kahvi.introduced).toEqual(["write"])
+		expect(opened.exercises("kahvi", "write")).toMatchObject([
+			{
+				answer: "kahvi",
+				picture: {
+					src: "/pictures/fi/0a1b2c3d.webp",
+					ratio: 1.5,
+					alt: "A cup on a table",
+					credit: "Someone, CC BY 4.0",
+				},
+				example: { fi: "Juon kahvia.", en: "I drink coffee." },
+			},
+		])
+	})
+
+	it("shows a photo with a word met by ear, and keeps its other cards", () => {
+		const opened = open(
+			compileDeck("fi", { ...sources, pictures: [photo] }, manifest),
+		)
+		const pictures = (type: "listen" | "write" | "cloze") =>
+			opened.exercises("kahvi", type).map((exercise) => "picture" in exercise)
+		expect(pictures("listen")).toEqual([true, false])
+		expect(pictures("write")).toEqual([true])
+		expect(pictures("cloze").includes(true)).toBe(false)
+		expect(opened.exercises("saisinko-laskun", "write")[0]).not.toHaveProperty(
+			"picture",
+		)
 	})
 
 	it("carries the title of its lesson button", () => {
@@ -411,6 +467,10 @@ describe("clipTexts", () => {
 			],
 		})
 		expect(clipTexts(parseDeckSources(mapped)).entries).toContain(QUESTION)
+		// No card plays the sentence of a note asked by its photo alone.
+		expect(clipTexts(parseDeckSources(pictured)).sentences).not.toContain(
+			"Juon kahvia.",
+		)
 	})
 })
 
@@ -432,10 +492,11 @@ describe("parseDeckSources", () => {
 	})
 
 	it.each([
+		["no sentence", withKahvi({ sentences: [] }), '"sentences"'],
 		[
-			"a single sentence",
+			"a single sentence, for a card that asks for it",
 			withKahvi({ sentences: [kahvi.sentences[0]] }),
-			'"sentences"',
+			"kahvi asks for its sentences, and has only one",
 		],
 		["a decomposed ä", withKahvi({ fi: "ta\u0308ma\u0308" }), '"fi"'],
 		["a no-break space", withKahvi({ en: "hot\u00a0coffee" }), '"en"'],
@@ -443,13 +504,33 @@ describe("parseDeckSources", () => {
 		["braces outside a pattern", withKahvi({ en: "{coffee}" }), '"en"'],
 		["a trailing space", withKahvi({ fi: "kahvi " }), '"fi"'],
 		[
-			"a note first met on a card it must answer",
-			withKahvi({ cards: ["write", "cloze"] }),
+			"a note first met on a gap",
+			withKahvi({ cards: ["cloze", "write"] }),
 			'"cards"',
 		],
 		[
+			"a note first met on a photo it does not have",
+			{ ...pictured, pictures: [] },
+			"kahvi is first met on a write card, and has no picture",
+		],
+		[
+			"a photo of nothing the pack teaches",
+			{ ...pictured, pictures: [photo, { ...photo, note: "tee" }] },
+			"a picture shows tee, which does not exist",
+		],
+		[
+			"two photos of one note",
+			{ ...pictured, pictures: [photo, photo] },
+			"kahvi has two pictures",
+		],
+		[
+			"a photo whose file name could give the answer",
+			{ ...pictured, pictures: [{ ...photo, file: "kahvi.webp" }] },
+			'"file"',
+		],
+		[
 			"a place the map does not have",
-			{ ...mapped, map: { ...mapped.map, places: {} } },
+			{ ...mapped, map: { ...mapped.map, towns: {} } },
 			"kahvi is to find, and the map has no such place",
 		],
 		["a cue in parentheses", withKahvi({ cue: "(one word)" }), '"cue"'],

@@ -1037,8 +1037,8 @@
 		"sentences": [
 			{
 				"id": "s1",
-				"fi": "Tämä on {herkullinen} piirakka!",
-				"en": "This is a delicious pie!",
+				"fi": "Tämä on {herkullinen} karjalanpiirakka!",
+				"en": "This is a delicious Karelian pasty!",
 				"form": "sg nom"
 			},
 			{

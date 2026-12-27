@@ -504,6 +504,33 @@ describe("a lesson", () => {
 		expect(player.play).toHaveBeenLastCalledWith("/tuuli.m4a")
 	})
 
+	it("says the name of a photo when it is new, and not when it asks for it", async () => {
+		signIn()
+		const photo = {
+			picture: { src: "/tuuli.webp", ratio: 1.5, alt: "", credit: "" },
+			example: { fi: "Kova tuuli!", en: "A strong wind!" },
+			audio: "/tuuli.m4a",
+		}
+		const { player } = await open({
+			load: async () => ({
+				...deck,
+				notes: [
+					{ id: "tuuli", rank: 1, types: ["write"], introduced: ["write"] },
+				],
+				exercises: (...card) =>
+					deck
+						.exercises(...card)
+						.map((exercise) => ({ ...exercise, ...photo })),
+			}),
+		})
+		button("Finnish").click()
+		expect(player.play).toHaveBeenCalledExactlyOnceWith("/tuuli.m4a")
+		settle()
+		button("Next").click()
+		button("I don’t know")
+		expect(player.play).toHaveBeenCalledOnce()
+	})
+
 	it("takes what was heard, shows it against the answer, and grades on the meaning", async () => {
 		signIn()
 		await open()

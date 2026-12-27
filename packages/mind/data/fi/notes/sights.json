@@ -1,0 +1,236 @@
+[
+	{
+		"id": "rautatieasema",
+		"kind": "expression",
+		"fi": "Helsingin rautatieasema",
+		"en": "Helsinki railway station",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Juna saapuu Helsingin {rautatieasemalle}.",
+				"en": "The train is arriving at Helsinki railway station.",
+				"lemma": "rautatieasema",
+				"form": "sg all"
+			}
+		]
+	},
+	{
+		"id": "suomenlinna",
+		"kind": "word",
+		"fi": "Suomenlinna",
+		"en": "Suomenlinna (sea fortress)",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Suomenlinnassa} asuu ihmisiä.",
+				"en": "People live in Suomenlinna.",
+				"form": "sg ine"
+			}
+		]
+	},
+	{
+		"id": "helsingin-tuomiokirkko",
+		"kind": "expression",
+		"fi": "Helsingin tuomiokirkko",
+		"en": "Helsinki Cathedral",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Helsingin {tuomiokirkko} on valkoinen.",
+				"en": "Helsinki Cathedral is white.",
+				"lemma": "tuomiokirkko",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "saana",
+		"kind": "word",
+		"fi": "Saana",
+		"en": "Saana (fell)",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Saanalla} on paljon lunta.",
+				"en": "There's a lot of snow on Saana.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "turun-linna",
+		"kind": "expression",
+		"fi": "Turun linna",
+		"en": "Turku Castle",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Turun {linna} on suuri.",
+				"en": "Turku Castle is big.",
+				"lemma": "linna",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "koli",
+		"kind": "word",
+		"fi": "Koli",
+		"en": "Koli (hills)",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Kolilla} on kaunis maisema.",
+				"en": "There's a beautiful view at Koli.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "uspenskin-katedraali",
+		"kind": "expression",
+		"fi": "Uspenskin katedraali",
+		"en": "Uspenski Cathedral",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Uspenskin {katedraali} on punainen.",
+				"en": "Uspenski Cathedral is red.",
+				"lemma": "katedraali",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "punkaharju",
+		"kind": "word",
+		"fi": "Punkaharju",
+		"en": "Punkaharju (ridge)",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Kävelemme {Punkaharjulla}.",
+				"en": "We're walking at Punkaharju.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "turun-tuomiokirkko",
+		"kind": "expression",
+		"fi": "Turun tuomiokirkko",
+		"en": "Turku Cathedral",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Turun {tuomiokirkko} on hyvin vanha.",
+				"en": "Turku Cathedral is very old.",
+				"lemma": "tuomiokirkko",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "imatrankoski",
+		"kind": "word",
+		"fi": "Imatrankoski",
+		"en": "the Imatra rapids",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Imatrankoskella} on paljon turisteja.",
+				"en": "There are a lot of tourists at the Imatra rapids.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "tampereen-tuomiokirkko",
+		"kind": "expression",
+		"fi": "Tampereen tuomiokirkko",
+		"en": "Tampere Cathedral",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Tampereen {tuomiokirkko} on kaunis.",
+				"en": "Tampere Cathedral is beautiful.",
+				"lemma": "tuomiokirkko",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "repovesi",
+		"kind": "word",
+		"fi": "Repovesi",
+		"en": "Repovesi (national park)",
+		"cue": "the national park",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Repovedellä} on hieno silta.",
+				"en": "There's a great bridge at Repovesi.",
+				"form": "sg ade"
+			}
+		]
+	},
+	{
+		"id": "porvoon-tuomiokirkko",
+		"kind": "expression",
+		"fi": "Porvoon tuomiokirkko",
+		"en": "Porvoo Cathedral",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Näimme Porvoon {tuomiokirkon}.",
+				"en": "We saw Porvoo Cathedral.",
+				"lemma": "tuomiokirkko",
+				"form": "sg gen"
+			}
+		]
+	},
+	{
+		"id": "olavinlinna",
+		"kind": "word",
+		"fi": "Olavinlinna",
+		"en": "St Olaf's Castle",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "{Olavinlinna} on Savonlinnassa.",
+				"en": "St Olaf's Castle is in Savonlinna.",
+				"form": "sg nom"
+			}
+		]
+	},
+	{
+		"id": "hameen-linna",
+		"kind": "expression",
+		"fi": "Hämeen linna",
+		"en": "Häme Castle",
+		"cards": ["write"],
+		"sentences": [
+			{
+				"id": "s1",
+				"fi": "Hämeen {linna} on Hämeenlinnassa.",
+				"en": "Häme Castle is in Hämeenlinna.",
+				"lemma": "linna",
+				"form": "sg nom"
+			}
+		]
+	}
+]

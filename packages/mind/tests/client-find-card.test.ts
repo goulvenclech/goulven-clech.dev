@@ -2,23 +2,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { LessonScreen } from "$src/client/card"
 import { finnishCards } from "$src/client/finnishCards"
-import {
-	clipOf,
-	clipsOf,
-	createLesson,
-	SETTLE_MS,
-	startsWithSound,
-	type Lesson,
-} from "$src/client/lesson"
-import { lessonView } from "$src/client/lessonView"
+import { clipOf, clipsOf, type Lesson } from "$src/client/lesson"
 import { compileDeck } from "$src/deck/compile"
 import { openDeck } from "$src/deck/compiled"
-import { replayLog, startSession } from "$src/engine"
 import type { LogEntry } from "$src/log/schema"
-import { uuid } from "./helpers/log"
+import { openLesson, text } from "./helpers/lesson"
 import { stubMap } from "./helpers/map"
-
-const today = "2026-01-01"
 
 const town = (fi: string, forms: [string, string]) => ({
 	id: fi.toLowerCase(),
@@ -41,9 +30,22 @@ const town = (fi: string, forms: [string, string]) => ({
 		},
 	],
 })
+const water = (id: string, fi: string, kind: string) => ({
+	id,
+	kind: "word",
+	fi,
+	en: `${fi} (${kind})`,
+	cards: ["find"],
+	sentences: [
+		{ id: "s1", fi: `{${fi}} on kaunis.`, en: "It is.", form: "sg nom" },
+	],
+})
 const notes = [
 	town("Oulu", ["Oulussa", "Ouluun"]),
 	town("Turku", ["Turussa", "Turkuun"]),
+	water("saimaa", "Saimaa", "lake"),
+	water("paijanne", "Päijänne", "lake"),
+	water("kemijoki", "Kemijoki", "river"),
 ]
 const deck = openDeck(
 	compileDeck(
@@ -51,32 +53,40 @@ const deck = openDeck(
 		{
 			title: "Finnish",
 			notes,
-			order: ["oulu", "turku"],
+			order: notes.map(({ id }) => id),
 			patterns: [],
 			nouns: [],
 			map: {
 				name: "test",
 				question: "Missä {nom} on?",
-				places: { oulu: [25, 65], turku: [22, 60] },
+				towns: { oulu: [25, 65], turku: [22, 60] },
+				lakes: { saimaa: 1, paijanne: 2 },
+				rivers: { kemijoki: 1 },
 			},
 		},
 		{
 			voice: "test",
-			clips: {
-				Oulu: "1.m4a",
-				Turku: "2.m4a",
-				"Missä Oulu on?": "3.m4a",
-				"Missä Turku on?": "4.m4a",
-			},
+			clips: Object.fromEntries(
+				[
+					"Oulu",
+					"Turku",
+					"Missä Oulu on?",
+					"Missä Turku on?",
+					...["Saimaa", "Päijänne", "Kemijoki"].flatMap((name) => [
+						name,
+						`Missä ${name} on?`,
+					]),
+				].map((words, index) => [words, `${index + 1}.m4a`]),
+			),
 		},
 	),
 )
 
-let clock: number
+const TOWNS = ["oulu", "turku"]
+
 let log: LogEntry[]
 let screen: Partial<LessonScreen>
 beforeEach(() => {
-	clock = 0
 	log = []
 	screen = {}
 	stubMap({
@@ -84,52 +94,36 @@ beforeEach(() => {
 		h: 500,
 		neutral: "M0 0h1v1z",
 		countries: { fi: { d: "M0 0h500v500h-500z", at: [250, 250] } },
-		features: { oulu: { at: [250, 100] }, turku: { at: [150, 400] } },
+		features: {
+			oulu: { at: [250, 100] },
+			turku: { at: [150, 400] },
+			saimaa: { at: [300, 350], d: "M300 350h40v40z" },
+			paijanne: { at: [220, 350], d: "M220 350h20v40z" },
+			kemijoki: { at: [260, 60], d: "M260 60l20 60" },
+		},
 	})
 	document.body.innerHTML = ""
 	return () => vi.unstubAllGlobals()
 })
 
-/** The first lesson, on its first card: Oulu, shown on the map. */
-function open(): Lesson {
-	const cards = finnishCards(deck)
-	const render = () => {
-		const { element } = lessonView(
-			{
-				lesson,
-				sound: "idle",
-				notice: null,
-				unsaved: false,
-				touch: false,
-				...screen,
-			} as LessonScreen,
-			cards,
-		)
-		document.body.replaceChildren(element)
-	}
-	const lesson = createLesson({
-		session: startSession({ deck, progress: replayLog([]), today }),
-		judge: cards.judge,
-		record: (entry) => log.push(entry),
-		onChange: () => render(),
-		now: () => (clock += SETTLE_MS),
-		stamp: () => ({
-			id: uuid(log.length + 1),
-			at: `${today}T08:00:00.000Z`,
-			day: today,
-		}),
-	})
-	render()
-	return lesson
-}
-/** The same lesson, on the question about Oulu. */
-function ask(): Lesson {
-	const lesson = open()
+/** The first lesson on these places, with the first of them on the map. */
+const open = (...ids: string[]) =>
+	openLesson(
+		{
+			...deck,
+			notes: deck.notes.filter(({ id }) => ids.includes(id)),
+			grownBy: undefined,
+		},
+		finnishCards(deck),
+		log,
+		screen,
+	)
+/** The same lesson, on its first question. */
+function ask(...ids: string[]): Lesson {
+	const lesson = open(...ids)
 	while (lesson.session.phase.kind === "learn") lesson.next()
 	return lesson
 }
-const text = (selector: string) =>
-	document.querySelector(selector)?.textContent ?? null
 const mark = (role: string) =>
 	document.querySelector(`.spot.${role}`)?.getAttribute("data-of")
 const mapDrawn = () =>
@@ -137,36 +131,34 @@ const mapDrawn = () =>
 
 describe("finding a town", () => {
 	it("shows where it is, with a sentence that uses its name", async () => {
-		const { session } = open()
+		const { session } = open(...TOWNS)
 		await mapDrawn()
 		expect(text(".given")).toContain("Missä Oulu on?")
 		expect(mark("right")).toBe("oulu")
 		expect(text(".example")).toBe("Asun Oulussa.I live in Oulu.")
-		expect(startsWithSound(session)).toBe(true)
 		expect(clipOf(session)).toBe("/audio/fi/3.m4a")
 	})
 
 	it("asks aloud, with every town to pick from and no answer in sight", async () => {
-		const { session } = ask()
+		const { session } = ask(...TOWNS)
 		await mapDrawn()
 		expect(text(".kind")).toContain("Find it on the map")
 		expect(document.querySelectorAll(".spot")).toHaveLength(2)
 		expect(mark("right")).toBeUndefined()
 		expect(text(".example")).toBeNull()
 		expect(text(".names")).toBe("")
-		expect(startsWithSound(session)).toBe(true)
 		expect(clipOf(session)).toBe("/audio/fi/3.m4a")
 		expect(clipsOf(session)).toEqual(["/audio/fi/3.m4a", "/audio/fi/4.m4a"])
 	})
 
 	it("says so when its question did not play", () => {
 		screen = { sound: "failed" }
-		ask()
+		ask(...TOWNS)
 		expect(text(".says")).toBe("The sound didn’t play.")
 	})
 
 	it("passes the right one", async () => {
-		const lesson = ask()
+		const lesson = ask(...TOWNS)
 		await mapDrawn()
 		lesson.check("oulu")
 		expect(log).toMatchObject([
@@ -178,7 +170,7 @@ describe("finding a town", () => {
 	})
 
 	it("names both towns when the wrong one was picked", async () => {
-		const lesson = ask()
+		const lesson = ask(...TOWNS)
 		await mapDrawn()
 		lesson.check("turku")
 		expect(log).toMatchObject([{ grade: "again", answer: "turku" }])
@@ -187,5 +179,33 @@ describe("finding a town", () => {
 		expect(text(".names")).toBe("TurkuOulu")
 		// A tap says where: there is nothing to argue.
 		expect(text(".acts")).not.toContain("I was right")
+	})
+})
+
+describe("finding a lake or a river", () => {
+	const touched = () =>
+		[...document.querySelectorAll(".touch [data-id]")]
+			.map((one) => one.getAttribute("data-id"))
+			.toSorted()
+
+	it.each([
+		["a lake among the lakes", "saimaa", ["paijanne", "saimaa"]],
+		["a river among the rivers", "kemijoki", ["kemijoki"]],
+		["a town among the towns", "turku", ["oulu", "turku"]],
+	])("asks for %s alone", async (_, id, targets) => {
+		ask(id)
+		await vi.waitFor(() => expect(touched()).not.toEqual([]))
+		expect(touched()).toEqual(targets)
+	})
+
+	it("names both lakes when the wrong one was picked", async () => {
+		const lesson = ask("saimaa")
+		await vi.waitFor(() => expect(touched()).not.toEqual([]))
+		lesson.check("paijanne")
+		expect(log).toMatchObject([
+			{ note: "saimaa", type: "find", grade: "again", answer: "paijanne" },
+		])
+		expect(text(".names")).toBe("PäijänneSaimaa")
+		expect(text(".example")).toBe("Saimaa on kaunis.It is.")
 	})
 })

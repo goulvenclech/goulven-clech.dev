@@ -3,6 +3,7 @@ import {
 	isGrown,
 	isWholeSentence,
 	type ClozeExercise,
+	type Exercise,
 	type Explanation,
 	type FinnishExercise,
 	type ListenExercise,
@@ -40,7 +41,7 @@ import {
 	type Correction,
 	type Mark,
 } from "./marks"
-import { pictured } from "./picture"
+import { pictured, picturesOf } from "./picture"
 import {
 	button,
 	exampleLine,
@@ -69,8 +70,13 @@ export function finnishCards(deck: FinnishDeck): CardSet {
 		},
 		preload(session, player) {
 			player.preload(clipsOf(session))
-			for (const { exercise } of session.steps)
+			for (const { kind, exercise } of session.steps) {
 				if (exercise.type === "find") preloadMap(exercise.map)
+				// What is heard shows its photo only when it is new.
+				const isShown = kind === "learn" || exercise.type !== "listen"
+				if (isShown && isPictured(exercise))
+					new Image().src = exercise.picture.src
+			}
 		},
 		icon: ({ type }: FinnishExercise) =>
 			type === "find" ? mapIcons.find() : icons[type](),
@@ -100,14 +106,18 @@ function faceOf(
 ): Face {
 	const { lesson } = screen
 	const { phase } = lesson.session
+	if (phase.kind === "learn" && isPictured(exercise))
+		return newPictureFace(screen, exercise)
 	if (exercise.type === "listen") {
 		if (phase.kind === "learn" || lesson.side === "answer")
 			return meaningFace(screen, exercise)
 		return soundFace(screen, exercise)
 	}
-	return phase.kind === "feedback"
-		? feedbackFace(screen, exercise, phase.feedback)
-		: questionFace(screen, exercise)
+	const face =
+		phase.kind === "feedback"
+			? feedbackFace(screen, exercise, phase.feedback)
+			: questionFace(screen, exercise)
+	return isPictured(exercise) ? pictured(face) : face
 }
 
 /** Listening, before the answer: the sound is the card. */
@@ -306,6 +316,53 @@ function meaningFace(screen: FinnishScreen, exercise: ListenExercise): Face {
 	}
 }
 
+type PicturedExercise = (ListenExercise | WriteExercise) &
+	Required<Pick<WriteExercise, "picture" | "example">>
+
+const isPictured = (exercise: Exercise): exercise is PicturedExercise =>
+	"picture" in exercise && exercise.picture !== undefined
+
+/** What a photo leaves to say once its word is out. */
+const aboutPicture = (
+	{ picture, example }: PicturedExercise,
+	...first: Child[]
+) =>
+	el(
+		"div",
+		{ class: "about" },
+		...first,
+		exampleLine(example),
+		el("p", { class: "credit" }, text.photo(picture.credit)),
+	)
+
+/** A new word that has a photo, whichever card presents it. */
+function newPictureFace(
+	{ lesson, sound, onReplay }: FinnishScreen,
+	exercise: PicturedExercise,
+): Face {
+	const name = exercise.type === "listen" ? exercise.fi : exercise.answer
+	const { en, picture } = exercise
+	return pictured({
+		given: picturesOf(picture),
+		reply: el(
+			"div",
+			{ class: `reply ${sizeClass(name, ANSWER_LINE)}` },
+			el("p", { lang: LANG }, name),
+		),
+		more: el(
+			"div",
+			{ class: "more" },
+			aboutPicture(exercise, el("p", {}, ...withAsides(en))),
+			soundButton("ear", sound, onReplay),
+		),
+		actions: [nextButton({ onPress: lesson.next })],
+		announce: [
+			el("p", {}, `${text.fresh}. `, el("span", { lang: LANG }, name)),
+			el("p", {}, en),
+		],
+	})
+}
+
 /** An expression's own full stop would end the line twice. */
 const bare = (words: string): string => words.replace(/[.!?]+$/, "")
 
@@ -326,13 +383,20 @@ type TypedExercise = WriteExercise | ClozeExercise
 const isGap = (exercise: TypedExercise): exercise is ClozeExercise =>
 	exercise.type === "cloze" && !isWholeSentence(exercise)
 
-const promptOf = ({ en, cue = "" }: TypedExercise) =>
-	el(
+function promptOf(exercise: TypedExercise): HTMLElement {
+	const { en, cue = "" } = exercise
+	if (isPictured(exercise)) {
+		const picture = picturesOf({ ...exercise.picture, cue })
+		picture.id = PROMPT_ID
+		return picture
+	}
+	return el(
 		"p",
 		{ class: `given ${sizeClass(en + cue)}`, id: PROMPT_ID },
 		...withAsides(en),
 		cue && el("span", { class: "cue" }, ` ${cue}`),
 	)
+}
 
 /** The sentence around a gap; nothing around a written answer. */
 const inSentence = (exercise: TypedExercise, ...answer: Child[]): Child[] =>
@@ -508,6 +572,7 @@ function feedbackFace(
 	const { passed, canOverrule, judgement } = feedback
 	const replay = exercise.audio ? soundButton("ear", sound, onReplay) : null
 	const keeper = touch ? [keyboardKeeper(LANG, text.next, "next")] : []
+	const about = isPictured(exercise) ? aboutPicture(exercise) : null
 
 	if (saysItAll(feedback)) {
 		// Italic is the learner's voice, as in the field, and upright the app's.
@@ -524,7 +589,7 @@ function feedbackFace(
 					passed && tick(),
 				),
 			),
-			more: el("div", { class: "more" }, el("span"), replay),
+			more: el("div", { class: "more" }, about ?? el("span"), replay),
 			actions: [...keeper, nextButton({ submit: true })],
 			onSubmit: lesson.next,
 			announce: [
@@ -597,6 +662,7 @@ function feedbackFace(
 					),
 				),
 				line,
+				about,
 			),
 			replay,
 		),
